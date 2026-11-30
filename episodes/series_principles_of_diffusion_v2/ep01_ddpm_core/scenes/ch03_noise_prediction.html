@@ -1,0 +1,278 @@
+<style>
+  .c3-stage { position: relative; width: 100%; height: 100%; font-family: "Noto Sans JP", sans-serif; }
+  .c3-phase {
+    position: absolute; inset: 0; padding: 14px 36px 72px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px; box-sizing: border-box;
+  }
+  .c3-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-shrink: 0; }
+  .c3-head-b { padding-right: 380px; box-sizing: border-box; }
+  .c3-head-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .c3-title { margin: 0; font-size: 27px; font-weight: 800; color: var(--text-primary); line-height: 1.25; }
+  .c3-top-row { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; align-items: stretch; flex-shrink: 0; }
+  .c3-chain-stage { height: 196px; padding: 8px 14px; box-sizing: border-box; }
+  .c3-inv-box {
+    height: 196px; justify-content: center; gap: 6px; padding: 10px 18px; box-sizing: border-box;
+  }
+  .c3-inv-tex { font-size: 21px; font-weight: 800; color: var(--text-primary); text-align: center; }
+  .c3-eq-card {
+    flex: 1; min-height: 0; overflow: visible; padding: 44px 28px 14px; gap: 10px;
+  }
+  .c3-eq-stage { min-height: 140px; overflow: visible; }
+  .c3-eq-math { font-size: 26px; font-weight: 800; color: var(--text-primary); text-align: center; }
+  .c3-svg-wrap { position: relative; flex: 1; min-height: 0; }
+  .c3-svg { width: 100%; height: 100%; display: block; }
+  .c3-lbl { font-family: "Noto Sans JP", sans-serif; font-weight: 800; }
+  .c3-tsumugi-callout {
+    position: absolute; top: 14px; left: 26px; width: 540px;
+    padding: 10px 18px; border-radius: 14px;
+    background: color-mix(in srgb, var(--accent-warn) 16%, var(--bg-card));
+    border: 2px solid var(--accent-warn); color: var(--text-primary);
+    font-size: 17px; font-weight: 800; pointer-events: none;
+  }
+  .c3-b-note {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 9px 18px; border-radius: 12px; flex-shrink: 0;
+    background: color-mix(in srgb, var(--bg-card) 92%, transparent);
+    border: 1px solid var(--border-strong); font-size: 17px; font-weight: 800; color: var(--text-primary);
+  }
+  .c3-core-wrap {
+    position: absolute; inset: 74px 120px 84px; display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+  }
+  .c3-core-card {
+    width: 100%; max-width: 1120px; padding: 26px 34px; gap: 16px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+  .c3-core-math { font-size: 27px; font-weight: 800; color: var(--text-primary); }
+</style>
+
+<div class="c3-stage">
+  <div id="c3-phase-a" class="c3-phase">
+    <div class="c3-head" id="c3-a-head">
+      <div class="c3-head-left">
+        <span class="dg-hero-badge"><span class="dg-hero-dot"></span>第3章 Phase A / 逆遷移平均とノイズ予測の導出</span>
+        <h2 class="c3-title">なぜ AI は「ノイズ <span class="dg-math-inline" data-tex="\eps" data-tex-display="inline"></span>」を予測するのか？</h2>
+      </div>
+      <span class="dg-pill-accent">ベイズの定理 → 逆算代入 → 分子の約分</span>
+    </div>
+
+    <div class="c3-top-row" id="c3-a-top">
+      <div class="dg-svg-stage c3-chain-stage">
+        <svg class="c3-svg" viewBox="0 0 880 165">
+          <defs>
+            <marker id="c3-arr-fwd" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="c3-arr-rev" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <rect x="34" y="42" width="160" height="62" rx="14" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="2.5"/>
+          <text x="114" y="72" text-anchor="middle" fill="#34d399" font-size="22" class="c3-lbl">x<tspan dy="4" font-size="14">0</tspan><tspan dy="-4"> (元)</tspan></text>
+          <text x="114" y="95" text-anchor="middle" fill="#cbd5e1" font-size="14" class="c3-lbl">条件付けの基準</text>
+
+          <rect x="360" y="42" width="170" height="62" rx="14" fill="rgba(20,184,166,0.16)" stroke="#14b8a6" stroke-width="2.5"/>
+          <text x="445" y="72" text-anchor="middle" fill="#5eead4" font-size="22" class="c3-lbl">x<tspan dy="4" font-size="14">t-1</tspan><tspan dy="-4"> (目標)</tspan></text>
+          <text x="445" y="95" text-anchor="middle" fill="#cbd5e1" font-size="14" class="c3-lbl">1ステップ前</text>
+
+          <rect x="686" y="42" width="160" height="62" rx="14" fill="rgba(245,158,11,0.16)" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="766" y="72" text-anchor="middle" fill="#fbbf24" font-size="22" class="c3-lbl">x<tspan dy="4" font-size="14">t</tspan><tspan dy="-4"> (入力)</tspan></text>
+          <text x="766" y="95" text-anchor="middle" fill="#cbd5e1" font-size="14" class="c3-lbl">現在のノイズ状態</text>
+
+          <path d="M 200 62 L 352 62" fill="none" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#c3-arr-fwd)"/>
+          <path d="M 536 62 L 678 62" fill="none" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#c3-arr-fwd)"/>
+          <text x="276" y="48" text-anchor="middle" fill="#cbd5e1" font-size="15" class="c3-lbl">q(x<tspan dy="3" font-size="12">t-1</tspan><tspan dy="-3"> | x</tspan><tspan dy="3" font-size="12">0</tspan><tspan dy="-3">)</tspan></text>
+          <text x="607" y="48" text-anchor="middle" fill="#cbd5e1" font-size="15" class="c3-lbl">q(x<tspan dy="3" font-size="12">t</tspan><tspan dy="-3"> | x</tspan><tspan dy="3" font-size="12">t-1</tspan><tspan dy="-3">)</tspan></text>
+
+          <path id="c3-bayes-arc" d="M 756 110 Q 600 156 460 112" fill="none" stroke="#14b8a6" stroke-width="3.2" marker-end="url(#c3-arr-rev)"/>
+          <path id="c3-bayes-flow" d="M 756 110 Q 600 156 460 112" fill="none" stroke="#5eead4" stroke-width="2.5" marker-end="url(#c3-arr-rev)"/>
+          <text x="605" y="154" text-anchor="middle" fill="#2dd4bf" font-size="16" class="c3-lbl">ベイズの定理：q(x<tspan dy="3" font-size="12">t-1</tspan><tspan dy="-3"> | x</tspan><tspan dy="3" font-size="12">t</tspan><tspan dy="-3">, x</tspan><tspan dy="3" font-size="12">0</tspan><tspan dy="-3">) なら厳密計算可</tspan></text>
+        </svg>
+      </div>
+
+      <div id="c3-inv-pill" class="dg-math-box c3-inv-box">
+        <div class="dg-card-head">
+          <span class="dg-pill-accent">前向き閉形式の逆算</span>
+          <span class="dg-pill-danger" id="c3-nox0-tag">生成時は x₀ が未知</span>
+        </div>
+        <div class="c3-inv-tex" data-tex="\x_0 = \frac{\x_t - \sqrt{1 - \abar_t}\,\eps}{\sqrt{\abar_t}}"></div>
+        <div class="dg-math-note">未知の元データ <span class="dg-math-inline" data-tex="\x_0" data-tex-display="inline"></span> を「現在の <span class="dg-math-inline" data-tex="\x_t" data-tex-display="inline"></span> とノイズ <span class="dg-math-inline" data-tex="\eps" data-tex-display="inline"></span>」だけで書き換える</div>
+      </div>
+    </div>
+
+    <div class="dg-eq-card c3-eq-card" id="c3-a-eqcard">
+      <div class="dg-eq-stage c3-eq-stage">
+        <div id="c3-eq-1" class="dg-eq-step">
+          <div class="c3-eq-math" data-tex="\mutilde_t(\x_t,\x_0) = \htmlId{c3-w0}{\htmlClass{dg-eq-term dg-eq-term-danger}{\frac{\sqrt{\abar_{t-1}}\beta_t}{1-\abar_t}}}\,\x_0 + \htmlId{c3-wt}{\htmlClass{dg-eq-term dg-eq-term-accent}{\frac{\sqrt{\alpha_t}(1-\abar_{t-1})}{1-\abar_t}}}\,\x_t"></div>
+          <div class="dg-brace-row">
+            <div id="c3-brace-nox0" class="dg-brace-note dg-brace-note-danger"><span class="dg-math-inline" data-tex="\x_0" data-tex-display="inline"></span> 側の重み（ただし推論時には未知！）</div>
+            <div class="dg-brace-note dg-brace-note-accent"><span class="dg-math-inline" data-tex="\x_t" data-tex-display="inline"></span> 側の重み（平方完成による重み付き平均）</div>
+          </div>
+        </div>
+        <div id="c3-eq-2" class="dg-eq-step">
+          <div class="c3-eq-math" data-tex="\mutilde_t = \frac{\sqrt{\abar_{t-1}}\beta_t}{1-\abar_t}\cdot\frac{\x_t - \sqrt{1-\abar_t}\,\eps}{\sqrt{\alpha_t}\sqrt{\abar_{t-1}}} + \frac{\sqrt{\alpha_t}(1-\abar_{t-1})}{1-\abar_t}\,\x_t"></div>
+          <div class="dg-brace-row">
+            <div class="dg-brace-note dg-brace-note-accent"><span class="dg-math-inline" data-tex="\x_0" data-tex-display="inline"></span> の逆算式を代入し、<span class="dg-math-inline" data-tex="\x_t" data-tex-display="inline"></span> の項をすべて1つの分数へ通分してまとめる</div>
+          </div>
+        </div>
+        <div id="c3-eq-3" class="dg-eq-step">
+          <div class="c3-eq-math" data-tex="\x_t\text{ の係数} = \frac{1}{\sqrt{\alpha_t}}\cdot\frac{\bigl(1\htmlId{c3-m-a}{\htmlClass{dg-eq-term dg-eq-term-danger}{-\alpha_t}}\bigr) + \htmlId{c3-p-a}{\htmlClass{dg-eq-term dg-eq-term-danger}{\alpha_t}} - \abar_t}{1-\abar_t} = \frac{1}{\sqrt{\alpha_t}}\cdot\htmlId{c3-reduce}{\htmlClass{dg-eq-term dg-eq-term-ok}{\frac{1-\abar_t}{1-\abar_t}}} = \frac{1}{\sqrt{\alpha_t}}"></div>
+          <div class="dg-brace-row">
+            <div class="dg-brace-note dg-brace-note-ok"><span class="dg-math-inline" data-tex="\beta_t = 1-\alpha_t" data-tex-display="inline"></span> と <span class="dg-math-inline" data-tex="\alpha_t\abar_{t-1}=\abar_t" data-tex-display="inline"></span> を展開 → 打消し後に <span class="dg-math-inline" data-tex="(1-\abar_t)" data-tex-display="inline"></span> を約分！</div>
+          </div>
+        </div>
+        <div id="c3-eq-4" class="dg-eq-step">
+          <div class="c3-eq-math" data-tex="\mutilde_t = \frac{1}{\sqrt{\alpha_t}}\!\left(\x_t - \frac{\beta_t}{\sqrt{1-\abar_t}}\,\htmlId{c3-eps-only}{\htmlClass{dg-eq-term dg-eq-term-ok}{\eps}}\right)"></div>
+          <div class="dg-brace-row">
+            <div class="dg-brace-note dg-brace-note-ok">残る未知数は「混ぜたノイズ <span class="dg-math-inline" data-tex="\eps" data-tex-display="inline"></span>」だけ → AI (<span class="dg-math-inline" data-tex="\eps_\theta" data-tex-display="inline"></span>) がノイズを当てれば逆平均が決まる！</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="c3-phase-b" class="c3-phase">
+    <div class="c3-head c3-head-b" id="c3-b-head">
+      <div class="c3-head-left">
+        <span class="dg-hero-badge"><span class="dg-hero-dot"></span>第3章 Phase B / 逆生成と微小ステップの必然性</span>
+        <h2 class="c3-title">1発逆算はなぜ平均ボケし、小刻みなら鮮明に分岐するのか？</h2>
+      </div>
+    </div>
+
+    <div class="dg-svg-stage c3-svg-wrap" id="c3-b-svg-stage">
+      <div id="c3-b-inv-callout" class="c3-tsumugi-callout">
+        <span class="dg-math-inline" data-tex="\xhat_0 = \frac{\x_t - \sqrt{1-\abar_t}\,\eps_\theta}{\sqrt{\abar_t}}" data-tex-display="inline"></span>
+        <span> を使えば1発で t=0 へ戻せないのか？</span>
+      </div>
+
+      <svg class="c3-svg" viewBox="0 0 1440 480">
+        <defs>
+          <marker id="c3-arr-red" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+            <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#f87171" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+          <marker id="c3-arr-cat" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+            <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+          <marker id="c3-arr-dog" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+            <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+
+        <line x1="160" y1="68" x2="160" y2="410" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 6" opacity="0.5"/>
+        <line x1="720" y1="68" x2="720" y2="410" stroke="#14b8a6" stroke-width="2" stroke-dasharray="6 6" opacity="0.5"/>
+        <line x1="1280" y1="184" x2="1280" y2="410" stroke="#10b981" stroke-width="2" stroke-dasharray="6 6" opacity="0.5"/>
+        <line x1="120" y1="418" x2="1320" y2="418" stroke="#64748b" stroke-width="2"/>
+        <text x="160" y="450" text-anchor="middle" fill="#f59e0b" font-size="18" class="c3-lbl">t = 1 (ガウスノイズ)</text>
+        <text x="720" y="450" text-anchor="middle" fill="#14b8a6" font-size="18" class="c3-lbl">t = 0.5 (分岐中間点)</text>
+        <text x="1280" y="450" text-anchor="middle" fill="#10b981" font-size="18" class="c3-lbl">t = 0 (データ軸)</text>
+
+        <path d="M 160 142 C 110 142, 76 196, 76 260 C 76 324, 110 378, 160 378 Z" fill="rgba(245,158,11,0.2)" stroke="#f59e0b" stroke-width="2.5"/>
+        <circle cx="160" cy="260" r="10" fill="#f59e0b"/>
+        <circle cx="720" cy="260" r="11" fill="#14b8a6"/>
+        <text x="720" y="294" text-anchor="middle" fill="#5eead4" font-size="17" class="c3-lbl">x<tspan dy="3" font-size="13">t</tspan><tspan dy="-3"> (両方から等距離)</tspan></text>
+
+        <g id="c3-cat-target">
+          <circle cx="1280" cy="204" r="14" fill="#10b981"/>
+          <rect x="1080" y="196" width="142" height="36" rx="10" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2"/>
+          <text x="1151" y="220" text-anchor="middle" fill="#34d399" font-size="19" class="c3-lbl">猫 (+6)</text>
+        </g>
+        <g id="c3-dog-target">
+          <circle cx="1280" cy="362" r="14" fill="#38bdf8"/>
+          <rect x="1080" y="344" width="142" height="36" rx="10" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2"/>
+          <text x="1151" y="368" text-anchor="middle" fill="#7dd3fc" font-size="19" class="c3-lbl">犬 (-6)</text>
+        </g>
+
+        <g id="c3-red-fail">
+          <path id="c3-red-arrow" d="M 734 260 L 1254 282" fill="none" stroke="#f87171" stroke-width="5" marker-end="url(#c3-arr-red)"/>
+          <circle id="c3-blur-zero" cx="1280" cy="282" r="16" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="3"/>
+          <rect x="860" y="248" width="265" height="38" rx="10" fill="rgba(15,23,42,0.9)" stroke="#f87171" stroke-width="2"/>
+          <text x="992" y="273" text-anchor="middle" fill="#fca5a5" font-size="17" class="c3-lbl">1発予測 → 平均ボケ 0 ✕</text>
+        </g>
+
+        <g id="c3-branch-group">
+          <path id="c3-cat-traj" d="M 172 256 C 360 250, 520 222, 720 218 C 910 212, 1080 206, 1262 204" fill="none" stroke="#10b981" stroke-width="4" marker-end="url(#c3-arr-cat)"/>
+          <path id="c3-cat-flow" d="M 172 256 C 360 250, 520 222, 720 218 C 910 212, 1080 206, 1262 204" fill="none" stroke="#6ee7b7" stroke-width="3" marker-end="url(#c3-arr-cat)"/>
+          <path id="c3-dog-traj" d="M 172 264 C 360 272, 520 318, 720 330 C 910 342, 1080 356, 1262 362" fill="none" stroke="#38bdf8" stroke-width="4" marker-end="url(#c3-arr-dog)"/>
+          <path id="c3-dog-flow" d="M 172 264 C 360 272, 520 318, 720 330 C 910 342, 1080 356, 1262 362" fill="none" stroke="#bae6fd" stroke-width="3" marker-end="url(#c3-arr-dog)"/>
+          <circle class="c3-stoch-dot" cx="420" cy="238" r="6" fill="#34d399"/>
+          <circle class="c3-stoch-dot" cx="560" cy="212" r="6" fill="#34d399"/>
+          <circle class="c3-stoch-dot" cx="920" cy="214" r="6" fill="#34d399"/>
+          <circle class="c3-stoch-dot" cx="420" cy="286" r="6" fill="#7dd3fc"/>
+          <circle class="c3-stoch-dot" cx="560" cy="322" r="6" fill="#7dd3fc"/>
+          <circle class="c3-stoch-dot" cx="920" cy="346" r="6" fill="#7dd3fc"/>
+        </g>
+      </svg>
+    </div>
+
+    <div id="c3-b-note" class="c3-b-note">
+      <span id="c3-b-note-text">微小ステップ + 微小ノイズ <span class="dg-math-inline" data-tex="\sigma_t \z" data-tex-display="inline"></span> で対称性を破り、猫(+6) または 犬(-6) のレーンへ分岐ロック</span>
+      <span class="dg-pill-ok">逆平均 <span class="dg-math-inline" data-tex="\mutilde_t" data-tex-display="inline"></span> のノイズ化</span>
+    </div>
+
+    <div id="c3-core1-overlay" class="c3-core-wrap">
+      <div class="dg-card-glow c3-core-card">
+        <span class="dg-hero-badge"><span class="dg-hero-dot"></span>CORE 1 / 変分的視点・逆生成の本質</span>
+        <div class="c3-core-math" data-tex="\mutilde_t = \frac{1}{\sqrt{\alpha_t}}\!\left(\x_t - \frac{\beta_t}{\sqrt{1-\abar_t}}\,\eps_\theta(\x_t,t)\right),\qquad \x_{t-1} = \mutilde_t + \sigma_t\z"></div>
+        <div class="dg-chip-row">
+          <span class="dg-chip dg-chip-accent">① 未知の <span class="dg-math-inline" data-tex="\x_0" data-tex-display="inline"></span> を逆算消去し <span class="dg-math-inline" data-tex="\eps" data-tex-display="inline"></span> のみを予測</span>
+          <span class="dg-chip dg-chip-accent">② 微小ステップ＋確率的ゆらぎ <span class="dg-math-inline" data-tex="\sigma_t \z" data-tex-display="inline"></span> で平均ボケを回避</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.__diagramBuilders['ch03_noise_prediction'] = function (tl, cues, data, rootEl) {
+    var opt = { scope: rootEl };
+    gsap.set('#c3-phase-a', { opacity: 1 });
+    gsap.set('#c3-phase-b', { opacity: 0 });
+    gsap.set(['#c3-eq-2', '#c3-eq-3', '#c3-eq-4'], { opacity: 0, y: 14 });
+    gsap.set(['#c3-b-inv-callout', '#c3-red-fail', '#c3-branch-group', '#c3-core1-overlay'], { opacity: 0 });
+
+    dgMotion.reveal(tl, ['#c3-a-head', '#c3-a-top', '#c3-a-eqcard'], 0.08, { y: 10, duration: 0.36, stagger: 0.06, scope: rootEl });
+    dgMotion.standby('#c3-inv-pill', { opacity: 0.35, scope: rootEl });
+    dgMotion.drawPath(tl, '#c3-bayes-arc', cues.c3_bayes_setup, { duration: 0.9, scope: rootEl });
+    dgMotion.flowDash(tl, '#c3-bayes-flow', cues.c3_zunda_bayes, cues.c3_inv_x0 - 0.3, { speed: 40, dash: '8 8', initialOpacity: 0, scope: rootEl });
+
+    dgMotion.pulse(tl, '#c3-eq-1', cues.c3_complete_sq, cues.c3_blend_mean - 0.3, { scope: rootEl, mode: 'opacity' });
+    dgMotion.highlightTerm(tl, ['#c3-w0', '#c3-wt'], cues.c3_blend_mean, cues.c3_zunda_no_x0 - 0.2, opt);
+    dgMotion.pulse(tl, ['#c3-w0', '#c3-brace-nox0'], cues.c3_zunda_no_x0, cues.c3_inv_x0 - 0.2, { scope: rootEl, mode: 'opacity' });
+    dgMotion.activate(tl, '#c3-inv-pill', cues.c3_inv_x0, { standbyOpacity: 0.35, duration: 0.45, scope: rootEl });
+
+    dgMotion.swapEq(tl, '#c3-eq-1', '#c3-eq-2', cues.c3_sub_mu, opt);
+    dgMotion.pulse(tl, '#c3-eq-2', cues.c3_zunda_frac, cues.c3_expand_num - 0.3, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.swapEq(tl, '#c3-eq-2', '#c3-eq-3', cues.c3_expand_num, opt);
+    dgMotion.strikeOut(tl, '#c3-m-a', cues.c3_strike_cancel, { badge: '打消し', scope: rootEl });
+    dgMotion.strikeOut(tl, '#c3-p-a', cues.c3_strike_cancel, { badge: '打消し', scope: rootEl });
+    dgMotion.highlightTerm(tl, '#c3-reduce', cues.c3_zunda_clean, cues.c3_only_eps - 0.2, opt);
+
+    dgMotion.swapEq(tl, '#c3-eq-3', '#c3-eq-4', cues.c3_only_eps, opt);
+    dgMotion.pulse(tl, '#c3-eps-only', cues.c3_only_eps + 0.4, cues.c3_phase2_gen - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.switchPhase(tl, '#c3-phase-a', '#c3-phase-b', cues.c3_phase2_gen, opt);
+    dgMotion.pulse(tl, '#c3-b-note', cues.c3_zunda_map, cues.c3_tsumugi_q1 - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.reveal(tl, '#c3-b-inv-callout', cues.c3_tsumugi_q1, { y: 8, duration: 0.4, scope: rootEl });
+    dgMotion.pulse(tl, '#c3-b-inv-callout', cues.c3_tsumugi_q2, cues.c3_blur_avg - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    tl.to('#c3-red-fail', { opacity: 1, duration: 0.25 }, cues.c3_blur_avg);
+    dgMotion.drawPath(tl, '#c3-red-arrow', cues.c3_blur_avg + 0.1, { duration: 0.9, scope: rootEl });
+    dgMotion.pulse(tl, '#c3-blur-zero', cues.c3_why_avg, cues.c3_zunda_why_step - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    tl.to('#c3-red-fail', { opacity: 0.26, duration: 0.4 }, cues.c3_step_branch);
+    tl.to('#c3-b-inv-callout', { opacity: 0.35, duration: 0.4 }, cues.c3_step_branch);
+    tl.to('#c3-branch-group', { opacity: 1, duration: 0.2 }, cues.c3_step_branch);
+    dgMotion.drawPath(tl, '#c3-cat-traj', cues.c3_step_branch, { duration: 1.2, scope: rootEl });
+    dgMotion.drawPath(tl, '#c3-dog-traj', cues.c3_step_branch + 0.2, { duration: 1.2, scope: rootEl });
+    dgMotion.reveal(tl, '.c3-stoch-dot', cues.c3_step_branch + 0.4, { y: 6, duration: 0.25, stagger: 0.14, scope: rootEl });
+
+    dgMotion.flowDash(tl, '#c3-cat-flow', cues.c3_lane_lock, cues.c3_core1_card - 0.3, { speed: 46, dash: '10 10', initialOpacity: 0, scope: rootEl });
+    dgMotion.flowDash(tl, '#c3-dog-flow', cues.c3_lane_lock, cues.c3_core1_card - 0.3, { speed: 46, dash: '10 10', initialOpacity: 0, scope: rootEl });
+    dgMotion.pulse(tl, ['#c3-cat-target', '#c3-dog-target'], cues.c3_zunda_branch, cues.c3_core1_card - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    tl.to('#c3-b-svg-stage', { opacity: 0.2, duration: 0.45 }, cues.c3_core1_card);
+    dgMotion.reveal(tl, '#c3-core1-overlay', cues.c3_core1_card + 0.1, { y: 12, duration: 0.5, scope: rootEl });
+  };
+</script>

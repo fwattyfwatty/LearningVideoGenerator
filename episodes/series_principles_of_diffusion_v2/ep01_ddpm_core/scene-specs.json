@@ -1,0 +1,131 @@
+{
+  "theme": "tech-dark",
+  "accent_color": "#14b8a6",
+  "theme_palette_note": "徹底解剖！ The Principles of Diffusion Models (v2) 第1回: 変分的視点（DDPM）。共有 (t,x) SVG (viewBox='0 0 1440 520', 左 t=1 Amber ガウスノイズ -> 右 t=0 Emerald 猫+6 / Sky 犬-6) と、高校数学橋渡しを含む省略なし数式展開ステージを 1〜2 フェーズでゆとり配置する。3秒待機カウントダウン・メタ装飾・過剰比喩は一切使用しない。strikeOut バッジを使うカードは padding-top >= 38px かつ overflow: visible を維持する。",
+  "chapters": [
+    {
+      "id": "ch01_intro",
+      "layout": "default",
+      "has_tsumugi_cutin": false,
+      "difficulty": "light",
+      "recommended_worker": "antigravity/gemini-4-hydrogen (medium)",
+      "visual_plan": "1-Canvas Opening with 1D Toy Model & Quadratic MSE Proof. Top: clean chapter title + subtle 3-perspective pill strip highlighting [1. 変分的視点（今回）] beside Score / Flow. Center-upper: spacious shared (t,x) SVG (viewBox='0 0 1440 440') establishing Left t=1 Amber Gaussian noise N(0,I) -> Right t=0 Emerald 猫 (+6) & Sky-Blue 犬 (-6) pixel-value toy axis, plus the red 1-step prediction arrow hitting blurred 0. Bottom (above y=804, height <= 176px): clean compact math strip appearing at c1_mse_setup showing 1/2(x̂-6)² + 1/2(x̂+6)² = x̂² + 36 -> min at x̂ = 0 (blurred mean), then transitioning at c1_small_steps to step-by-step Teal reverse dots reaching 猫 +6.",
+      "motion_beats": [
+        "c1_series_title / c1_three_views: Reveal title and 3-perspective pill strip (Variational highlighted in Teal)",
+        "c1_toy_setup: Reveal shared (t,x) SVG (t=1 Gaussian bell <-> t=0 猫+6 / 犬-6 pixel-value axis)",
+        "c1_mse_setup / c1_mse_calc: Reveal 1/2(x̂-6)² + 1/2(x̂+6)² = x̂² + 36 quadratic strip and red mean-collapse line at x̂ = 0",
+        "c1_small_steps / c1_to_ch2: Dim red failure and trace gradual Teal denoising steps toward 猫 +6"
+      ],
+      "snapshot_cues": [
+        "c1_three_views",
+        "c1_mse_calc",
+        "c1_small_steps"
+      ],
+      "phase_transitions": []
+    },
+    {
+      "id": "ch02_forward_closed_form",
+      "layout": "default",
+      "has_tsumugi_cutin": false,
+      "difficulty": "heavy",
+      "recommended_worker": "antigravity/gemini-4-hydrogen (high)",
+      "visual_plan": "2-PHASE (A Forward Process & Compute Bottleneck -> B Closed-Form Algebraic Proof & 3-4-5 Numeric Verification). NO 3-second countdown ring! Phase A (#c2-phase-a, c2_fwd_why..c2_loop_cost): Shared (t,x) SVG showing progressive Gaussian noise addition q(x_t|x_{t-1}) over small discrete hops from 猫 +6 (t=0) left toward N(0,I) (t=1), highlighting why small steps are needed yet looping 1000 times per training step is slow; ends at c2_direct_preview sweeping a clean Teal closed-form bridge directly from t=0 to arbitrary t. Phase B (#c2-phase-b, switchPhase at c2_phase2_proof): Calm spacious 2-part Proof Stage! Top Hero KaTeX Card (.c2-eq-card, overflow:visible, padding-top:40px for strikeOut badges) with 4 swapEq steps: (1) c2_phase2_proof -> x_1 formula & variance check (√α₁)² + (√(1-α₁))² = 1; (2) c2_sub_step2 -> x_2 formula with x_1 substituted; (3) c2_expand_var -> c2_strike_a2 -> independent variance sum α₂(1-α₁) + (1-α₂) = +α₂ - α₂α₁ + 1 - α₂ with simultaneous dgMotion.strikeOut cancelling #c2-p-a2 (+α₂) and #c2-m-a2 (-α₂) ('打消し') -> 1 - α₂α₁; (4) c2_generalize -> closed form x_t = √(ᾱ_t) x₀ + √(1-ᾱ_t) ε. Bottom spacious SVG: energy-bar / Gaussian sum visual crossfading at c2_num_345 to clean 0.8-0.6-1.0 right triangle + 1D number line check 0.8×6 + 0.6×(-3) = +3.",
+      "motion_beats": [
+        "c2_fwd_why / c2_forward_steps: Reveal shared (t,x) map + 10-step noisy forward diffusion path from 猫 +6 to N(0,I)",
+        "c2_loop_cost / c2_direct_preview: Highlight 1000-loop bottleneck tag -> sweep glowing Teal direct closed-form arc from t=0 to t",
+        "c2_phase2_proof: switchPhase A -> B cleanly (no blank frames), show 1-step equation & (√α₁)² + (√(1-α₁))² = 1",
+        "c2_sub_step2 / c2_expand_var / c2_strike_a2: swapEq substitution -> expand variance sum -> strikeOut +α₂ and -α₂",
+        "c2_generalize: swapEq cumulative closed-form formula x_t = √(ᾱ_t) x₀ + √(1-ᾱ_t) ε",
+        "c2_num_345 / c2_num_pos: Crossfade to 0.8/0.6 right-triangle check & 1D number line arithmetic 4.8 - 1.8 = +3"
+      ],
+      "snapshot_cues": [
+        "c2_forward_steps",
+        "c2_direct_preview",
+        "c2_sub_step2",
+        { "cue": "c2_strike_a2", "offset": 1.6 },
+        "c2_num_pos"
+      ],
+      "phase_transitions": [
+        { "fade_out": "#c2-phase-a", "fade_in": "#c2-phase-b", "at_cue": "c2_phase2_proof" }
+      ]
+    },
+    {
+      "id": "ch03_noise_prediction",
+      "layout": "wide",
+      "has_tsumugi_cutin": true,
+      "difficulty": "heavy",
+      "recommended_worker": "antigravity/gemini-4-hydrogen (high)",
+      "visual_plan": "2-PHASE (A Full-Width Bayes Posterior Proof -> B Shared (t,x) Reverse Generation + Tsumugi Cutin + Core 1 Summary). NOTE: Tsumugi ONLY appears in Phase B! Phase A (#c3-phase-a, c3_elbo_target..c3_only_eps) uses FULL WIDTH: Top compact Bayes chain SVG (x_0 -> x_{t-1} -> x_t) + inverse x_0 formula pill appearing at c3_inv_x0 ('x₀ = (x_t - √(1-ᾱ_t) ε)/√ᾱ_t'); Middle giant spacious Hero KaTeX Card (padding-top:44px, overflow:visible): Step1 (c3_bayes_setup) Bayes completing-the-square posterior mean μ̃_t(x_t, x_0) as weighted blend of x_0 and x_t; Step2 (c3_sub_mu) substitute inverse x_0 into μ̃_t; Step3 (c3_expand_num -> c3_strike_cancel) coefficient of x_t: '(1/√α_t) · [(1 - α_t) + α_t - ᾱ_t] / (1-ᾱ_t)' with simultaneous dgMotion.strikeOut cancelling -α_t and +α_t ('打消し') then cancelling (1-ᾱ_t)/(1-ᾱ_t) ('約分'); Step4 (c3_only_eps) μ̃_t = (1/√α_t)(x_t - [β_t/√(1-ᾱ_t)] ε) with glowing highlight on ONLY unknown ε. Phase B (#c3-phase-b, switchPhase at c3_phase2_gen): Tsumugi Safe Zone ON (.c3-head-b padding-right: 380px, 猫+6 label placed at x=1225 y=195 clear of cutin box). Shared (t,x) SVG: ε_θ prediction aligns with ε to compute 1-step μ̃_t -> at c3_tsumugi_q1 Tsumugi asks why not plug predicted ε into the inverse x_0 formula for 1-step generation -> c3_blur_avg shows red 1-step x̂_0 arrow collapsing to mean 0 ✕ -> c3_step_branch / c3_lane_lock animate small steps + Gaussian stochastic noise +σ_t z branching toward 猫 +6 and 犬 -6 -> c3_core1_card dims background to 0.2 and reveals centered Core 1 summary card.",
+      "motion_beats": [
+        "c3_elbo_target / c3_bayes_setup: Reveal Bayes 3-node Markov chain + completing-the-square posterior mean formula",
+        "c3_inv_x0 / c3_sub_mu: Reveal inverse x_0 closed form pill + swapEq substituted expression",
+        "c3_expand_num / c3_strike_cancel: swapEq (1-α_t)+α_t -> strikeOut -α_t & +α_t -> cancel (1-ᾱ_t)",
+        "c3_only_eps: swapEq clean reverse mean formula depending only on ε, pulse ε",
+        "c3_phase2_gen: switchPhase A -> B cleanly; align AI ε_θ with ε on shared (t,x) map",
+        "c3_tsumugi_q1 / c3_blur_avg: Tsumugi asks inverse-x₀ question; red 1-step arrow lands on mean 0 ✕",
+        "c3_step_branch / c3_lane_lock: Stochastic +σ_t z particles branch cleanly to 猫 +6 & 犬 -6",
+        "c3_core1_card: Dim map and reveal centered CORE 1 summary card"
+      ],
+      "snapshot_cues": [
+        "c3_inv_x0",
+        { "cue": "c3_strike_cancel", "offset": 1.6 },
+        "c3_only_eps",
+        "c3_tsumugi_q1",
+        "c3_blur_avg",
+        "c3_lane_lock",
+        "c3_core1_card"
+      ],
+      "phase_transitions": [
+        { "fade_out": "#c3-phase-a", "fade_in": "#c3-phase-b", "at_cue": "c3_phase2_gen" }
+      ]
+    },
+    {
+      "id": "ch04_elbo_and_simple_loss",
+      "layout": "default",
+      "has_tsumugi_cutin": false,
+      "difficulty": "heavy",
+      "recommended_worker": "antigravity/gemini-4-hydrogen (high)",
+      "visual_plan": "2-PHASE (A ELBO KL Simplification -> w_t Derivation -> B Time Weight Bars & L_simple Uniform Weighting). NO 3-second countdown ring! Phase A (#c4-phase-a, c4_elbo_why..c4_wt_factor): Top compact twin-Gaussian shift SVG (matched variance σ_t² I, shifted means μ̃_t vs μ_θ) + Hero KaTeX Proof Card (padding-top:42px, overflow:visible): Step1 (c4_kl_means / c4_norm_explain) L_{t-1} = (1 / 2σ_t²) || μ̃_t - μ_θ ||² (+ vector squared-norm explanation chip); Step2 (c4_sub_mu -> c4_strike_xt) substitute Ch3 μ̃_t and μ_θ -> simultaneous dgMotion.strikeOut on #c4-xt-a and #c4-xt-b ('x_t - x_t = 0', badge '打消し'); Step3 (c4_wt_factor) factor scalar square outside squared norm: L_{t-1} = [ β_t² / (2σ_t² α_t (1-ᾱ_t)) ] || ε - ε_θ ||², highlighting denominator (1-ᾱ_t) and σ_t² in danger amber/red. Phase B (#c4-phase-b, switchPhase at c4_phase2_wt): Floating formula card (#c4-b-eq-card, height:126px, padding:40px 32px 12px for strikeOut clearance) showing L_ELBO = E[ w_t ||ε - ε_θ||² ] with w_t denominator formula chip + open SVG across Left (t=1) -> Right (t=0) 9 weight bars: raise towering Red right-end bars at c4_wt_spike ('t→0 で分母が極小化') and compare mid-t outline role vs right-end fine detail role at c4_role_diff -> at c4_strike_wt strikeOut #c4-wt ('重みを均等化 w_t = 1') + swapEq to L_simple = E[ ||ε - ε_θ||² ] + flatten bars smoothly to uniform Teal w_t=1 -> reveal crisp 猫 trajectory at c4_cat_crisp -> dim & show centered Core 2 summary card at c4_core2_card.",
+      "motion_beats": [
+        "c4_elbo_why / c4_kl_start / c4_kl_meaning: Show ELBO decomposition badge & twin-Gaussian SVG",
+        "c4_kl_means / c4_norm_explain: Reveal matched-variance KL squared norm L_{t-1} & vector length chip",
+        "c4_sub_mu / c4_strike_xt: swapEq substituted difference -> strikeOut both x_t terms",
+        "c4_wt_factor: swapEq factored w_t weight + highlight (1-ᾱ_t) and σ_t² in denominator",
+        "c4_phase2_wt / c4_wt_spike / c4_role_diff: switchPhase A -> B; show t=1..t=0 axis, raise Red bars near t=0, highlight mid-t outline vs t=0 detail zones",
+        "c4_strike_wt / c4_lsimple_eq: strikeOut w_t -> swapEq L_simple -> flatten all bars to uniform Teal 1",
+        "c4_cat_crisp / c4_core2_card: Reveal balanced mid-t structure + crisp 猫 +6, then centered CORE 2 card"
+      ],
+      "snapshot_cues": [
+        { "cue": "c4_strike_xt", "offset": 1.6 },
+        "c4_wt_factor",
+        "c4_wt_spike",
+        { "cue": "c4_strike_wt", "offset": 1.6 },
+        "c4_cat_crisp",
+        "c4_core2_card"
+      ],
+      "phase_transitions": [
+        { "fade_out": "#c4-phase-a", "fade_in": "#c4-phase-b", "at_cue": "c4_phase2_wt" }
+      ]
+    },
+    {
+      "id": "ch05_summary",
+      "layout": "default",
+      "has_tsumugi_cutin": false,
+      "difficulty": "light",
+      "recommended_worker": "antigravity/gemini-4-hydrogen (medium)",
+      "visual_plan": "Clean Variational Perspective Wrap-Up & Ep2 Bridge. Subtle ghost (t,x) coordinate silhouette (opacity:0.12). Top: clean chapter title + horizontal 4-step logical chain bar (① 平均ボケ回避 → ② 前向き閉形式 → ③ 逆遷移ノイズ予測 → ④ L_simple均等化). Middle: TWO spacious glass cards side by side (Core 1: Inverse-x₀ substitution -> μ̃_t(x_t, ε) + σ_t z branching; Core 2: KL norm -> w_t t→0 explosion -> L_simple uniform weights), focused sequentially via dgMotion.focus(tl, active, group, ...). Bottom (strictly above y=804): Cheatsheet badge + Episode 2 Cyan (#0ea5e9) Score-Based Perspective teaser chip (∇_x log p_t(x) & SDE/ODE).",
+      "motion_beats": [
+        "c5_intro / c5_flow: Reveal title, 4-step derivation chain, and both Core panels",
+        "c5_flow_step2 / c5_core1 / c5_core2: Sequential focus between Core 1 and Core 2 panels",
+        "c5_cheatsheet / c5_next_ep2: Unfocus panels + highlight Cheatsheet & Ep2 Cyan Score SDE teaser chip"
+      ],
+      "snapshot_cues": [
+        "c5_flow",
+        "c5_core1",
+        "c5_core2",
+        "c5_next_ep2"
+      ],
+      "phase_transitions": []
+    }
+  ]
+}

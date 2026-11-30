@@ -1,0 +1,129 @@
+{
+  "theme": "tech-dark",
+  "accent_color": "#0ea5e9",
+  "theme_palette_note": "徹底解剖！ The Principles of Diffusion Models (v2) 第2回: スコアベース視点（Score SDE）。共有 (t,x) SVG (viewBox='0 0 1440 520', 左 t=1 Amber ガウスノイズ -> 右 t=0 Emerald 猫+6 / Indigo 犬-6) と Cyan (#0ea5e9) スコアベクトル場・PF-ODE軌道を配置。strikeOut バッジを使うカードは padding-top >= 38px かつ overflow: visible を維持する。Ch2・Ch4 は Phase A 全幅、Phase B のみ右上つむぎ安全領域（.dg-cutin-head / .dg-cutin-banner）を適用。",
+  "chapters": [
+    {
+      "id": "ch01_intro",
+      "layout": "default",
+      "has_tsumugi_cutin": false,
+      "difficulty": "light",
+      "recommended_worker": "antigravity/gemini-4-hydrogen (medium)",
+      "visual_plan": "1-Canvas Opening: Partition Function Z_theta Barrier -> Score Function via Log-Derivative & 1D Cat (+6) Numerical Check. Top: title + 3-perspective pill strip highlighting [2. スコアベース視点（今回）] in Cyan (#0ea5e9) beside Variational / Flow. Upper-Middle Hero KaTeX Card (.c1-eq-card, overflow:visible, padding-top:40px for strikeOut): swapEq from p_theta = e^{-E_theta}/Z_theta (with intractable high-D integral Z_theta badge) -> log p_theta = -E_theta - log Z_theta -> apply gradient operator ∇_x with dgMotion.strikeOut cancelling ∇_x log Z_theta ('定数微分 = 0') -> score s_theta = ∇_x log p_theta = -∇_x E_theta. Bottom spacious 1D SVG (viewBox='0 0 1440 340'): Gaussian density curve centered at 猫 +6 (Emerald #10b981) with σ=2 (σ²=4), showing cyan score arrows at x=+2 (+1 ->), x=+6 (0 peak), and x=+10 (<- -1) pointing consistently toward the peak.",
+      "motion_beats": [
+        "c1_series_title / c1_score_theme: Reveal title and 3-perspective pill strip (Score-Based highlighted in Cyan #0ea5e9)",
+        "c1_ebm_def / c1_z_intractable: Show p_theta = e^{-E_theta}/Z_theta and highlight Z_theta multi-dimensional integral wall",
+        "c1_log_split / c1_grad_bridge / c1_strike_z: swapEq log split -> reveal ∇_x bridge chip -> strikeOut ∇_x log Z_theta (= 0)",
+        "c1_toy_1d_check / c1_score_1d_calc / c1_zunda_arrows: Reveal 1D 猫 +6 Gaussian curve (σ=2) and pulse cyan score arrows (+1 at x=2, 0 at x=6, -1 at x=10)"
+      ],
+      "snapshot_cues": [
+        "c1_score_theme",
+        { "cue": "c1_strike_z", "offset": 1.6 },
+        "c1_score_1d_calc"
+      ],
+      "phase_transitions": []
+    },
+    {
+      "id": "ch02_dsm_and_multiscale",
+      "layout": "default",
+      "has_tsumugi_cutin": true,
+      "difficulty": "heavy",
+      "recommended_worker": "antigravity/gemini-4-hydrogen (high)",
+      "visual_plan": "2-PHASE (A Full-Width Conditional Score -ε/σ_t + 0.8/0.6 Check + 2-Mode Bayes DSM Proof -> B Langevin Dynamics + Tsumugi Cutin #1 + Low-Density Barrier e^-72 vs e^-0.72 & Multi-Scale Noise). Phase A (#c2-phase-a, c2_unknown_marginal..c2_dsm_integral) uses FULL WIDTH: Top Hero KaTeX Card (.c2-eq-card, padding-top:42px, overflow:visible) with swapEq: (1) c2_forward_gauss -> q(x_t|x_0) from Ep1 closed form x_t = √(ᾱ_t) x_0 + σ_t ε (defining σ_t = √(1-ᾱ_t)); (2) c2_cond_score -> -(x_t - √(ᾱ_t) x_0)/σ_t² = -(σ_t ε)/σ_t²; (3) c2_strike_sigma -> dgMotion.strikeOut reducing σ_t in numerator and σ_t² in denominator ('約分') -> -ε/σ_t and s_θ ≈ -ε_θ/σ_t bridge; (4) c2_dsm_bayes -> c2_dsm_cancel -> 2-mode mixture p_t(x) = 1/2 q(x|+6) + 1/2 q(x|-6) with Bayes posterior expansion q(±6|x) = (1/2)q(x|±6)/p_t(x) times q'(x|±6)/q(x|±6), striking out q(x|+6) and q(x|-6) ('丸ごと約分') -> p_t'(x)/p_t(x) = d/dx log p_t(x). Bottom Phase A compact split card: Left 0.8/0.6 numerical check (x_t=+3, -(3-4.8)/0.36 = +5 = -(-3)/0.6) at c2_num_0806; Right 2-mode weighted score visual at c2_dsm_mse_min. Phase B (#c2-phase-b, switchPhase at c2_phase2_langevin): Tsumugi Safe Zone ON (.c2-head-b padding-right:360px, top banner .dg-cutin-banner width:73%). Top banner shows Langevin formula x_{k+1} = x_k + η s_θ(x_k) + √(2η) z_k. Main shared (t,x) SVG: Left t=1 Amber -> Right t=0 猫 +6 / 犬 -6. At c2_tsumugi_q1 Tsumugi asks about empty gap near x=0 -> c2_low_density_05 renders sharp σ=0.5 twin peaks with red broken arrows at x=0 and badge '各正規分布ピーク比 e^{-72} ≈ 5×10^{-32}' -> c2_large_sigma_5 / c2_multiscale_ncsn expands overlapping Cyan/Amber σ=5 tails ('各正規分布ピーク比 e^{-0.72} ≈ 0.49') and draws multi-scale noise schedule left (t=1) to right (t=0).",
+      "motion_beats": [
+        "c2_unknown_marginal / c2_forward_gauss: Show marginal score block and Ep1 closed-form conditional Gaussian",
+        "c2_cond_score / c2_strike_sigma: swapEq -(σ_t ε)/σ_t² -> strikeOut σ_t ('約分') -> reveal -ε/σ_t and s_θ ≈ -ε_θ/σ_t",
+        "c2_num_0806 / c2_num_compare: Reveal and highlight 0.8/0.6 numerical verification (+5 == +5)",
+        "c2_dsm_mse_min / c2_dsm_bayes / c2_dsm_cancel: swapEq Bayes weighted average -> strikeOut q(x|±6) ('丸ごと約分') -> marginal score",
+        "c2_phase2_langevin / c2_langevin_noise: switchPhase A -> B cleanly (Tsumugi safe zone ON); show Langevin formula and particles",
+        "c2_tsumugi_q1 / c2_low_density_05 / c2_low_density_val: Tsumugi cutin asks about gap -> show σ=0.5 twin peaks and e^-72 ≈ 5e-32 broken arrow at x=0",
+        "c2_large_sigma_5 / c2_multiscale_ncsn: Smoothly widen tails to σ=5 (e^-0.72 ≈ 0.49 overlap) and animate multi-scale path t=1 -> t=0"
+      ],
+      "snapshot_cues": [
+        { "cue": "c2_strike_sigma", "offset": 1.6 },
+        "c2_num_compare",
+        { "cue": "c2_dsm_cancel", "offset": 1.6 },
+        "c2_tsumugi_q1",
+        "c2_low_density_val",
+        "c2_multiscale_ncsn"
+      ],
+      "phase_transitions": [
+        { "fade_out": "#c2-phase-a", "fade_in": "#c2-phase-b", "at_cue": "c2_phase2_langevin" }
+      ]
+    },
+    {
+      "id": "ch03_forward_sde_and_fpe",
+      "layout": "default",
+      "has_tsumugi_cutin": false,
+      "difficulty": "heavy",
+      "recommended_worker": "antigravity/gemini-4-hydrogen (high)",
+      "visual_plan": "2-PHASE (A Continuous SDE, √dt Variance Proof & VP/VE Unification -> B Fokker-Planck Equation Advection + Diffusion Concavity). Phase A (#c3-phase-a, c3_sde_intro..c3_ve_sde): Top Hero KaTeX Card showing dx = f(x,t)dt + g(t)dw with colored term chips (Drift f dt vs Brownian g dw), revealing d w ~ N(0, dt I) (標準偏差 √dt) definition badge at c3_dw_def, then swapping at c3_vp_sde / c3_vp_approx to VP-SDE dx = -1/2 β(t)x dt + √β(t) dw (via √(1-u) ≈ 1-u/2, √0.98 ≈ 0.99) and VE-SDE f=0 comparison. Bottom Phase A spacious SVG & check panel: Left N=100 (Δt=0.01) bar/variance comparison proving amplitude Δt=0.01 gives 100×0.01²=0.01 (shrinks -> vanishes as N->∞) vs √Δt=0.1 gives 100×0.1²=1 (preserved); Right discrete steps converging to continuous (t,x) forward trajectories from t=0 to t=1. Phase B (#c3-phase-b, switchPhase at c3_phase2_fpe): Top Hero KaTeX Card displaying ∂p_t/∂t = -∇·(f p_t) + 1/2 g(t)² Δ p_t revealed at c3_ensemble_idea (immediately BEFORE c3_zunda_div_lap asks about ∇· and Δ), then highlighting the 2 terms and showing dgMotion.revealBrace chips at c3_bridge_ops / c3_fpe_eq translating 1D equivalents (∇· = ∂/∂x 流れの出入り, Δ = ∂²/∂x² カーブの凹凸, 1/2 = 2次曲線近似の係数 1/2). Bottom spacious 1D density evolution SVG: shows 猫 +6 peak flattening (concave down p''<0 drops) and x=0 valley rising (concave up p''>0 fills in) alongside advection arrows shifting mass.",
+      "motion_beats": [
+        "c3_sde_intro / c3_sde_eq / c3_dw_def: Reveal continuous SDE card, colored drift/Brownian terms, and dw ~ N(0, dt I) (std √dt) definition chip",
+        "c3_zunda_sqrt_dt / c3_dw_check / c3_dw_numbers: Compare N=100 variance bars (100×0.01²=0.01 vs 100×0.1²=1)",
+        "c3_vp_sde / c3_vp_approx / c3_ve_sde: Reveal √0.98≈0.99 bridge and unify VP-SDE (DDPM) + VE-SDE (NCSN)",
+        "c3_phase2_fpe / c3_ensemble_idea: switchPhase A -> B cleanly; transition from single noisy particle to ensemble density p_t(x) and reveal FPE equation before Zundamon asks about ∇· and Δ",
+        "c3_bridge_ops / c3_fpe_eq: Highlight advection/diffusion terms and revealBrace 1D math bridge chips (∇·, Δ, 1/2)",
+        "c3_fpe_concavity / c3_to_ch4: Animate peak drop (p''<0) and valley rise (p''>0) on 1D density graph"
+      ],
+      "snapshot_cues": [
+        "c3_dw_numbers",
+        "c3_vp_approx",
+        "c3_fpe_eq",
+        "c3_fpe_concavity"
+      ],
+      "phase_transitions": [
+        { "fade_out": "#c3-phase-a", "fade_in": "#c3-phase-b", "at_cue": "c3_phase2_fpe" }
+      ]
+    },
+    {
+      "id": "ch04_reverse_sde_and_pfode",
+      "layout": "wide",
+      "has_tsumugi_cutin": true,
+      "difficulty": "heavy",
+      "recommended_worker": "antigravity/gemini-4-hydrogen (high)",
+      "visual_plan": "2-PHASE (A Full-Width FPE Time Reversal + Log-Derivative Identity + Reverse SDE Derivation -> B Shared (t,x) Reverse SDE + Tsumugi Cutin #2 + PF-ODE Factor 1/2 + Δτ=0.01 Variance Check + Core 2 Card). Phase A (#c4-phase-a, c4_time_reverse..c4_rev_sde_sign) uses FULL WIDTH: Top compact timeline reversal bar (τ = 1-t, ∂/∂τ = -∂/∂t) + Log-Derivative Identity pill appearing at c4_log_identity (∇ p_t = p_t ∇ log p_t -> Δ p_t = ∇·(p_t ∇ log p_t)). Middle giant Hero KaTeX Proof Card (.c4-eq-card, padding-top:42px, overflow:visible): Step1 (c4_time_reverse / c4_neg_diff_wall) ∂p_t/∂τ = +∇·(f p_t) - 1/2 g² Δ p_t with red warning pulse on negative diffusion -1/2; Step2 (c4_split_half) split -1/2 = -1 + 1/2; Step3 (c4_keep_pos_half) absorb -g² Δ p_t via log-derivative identity into drift [-f + g² ∇ log p_t] while keeping +1/2 g² Δ p_t; Step4 (c4_rev_sde_eq / c4_rev_sde_sign) Anderson Reverse SDE dx = [f - g² ∇ log p_t] dt + g d w̄ with sign check badge (dt < 0 => +g² ∇ log p_t dτ). Phase B (#c4-phase-b, switchPhase at c4_phase2_traj): Tsumugi Safe Zone ON (.c4-head-b padding-right:360px, top formula banner .dg-cutin-banner width:73%). Shared (t,x) SVG (Left t=1 Amber -> Right t=0 猫+6 / 犬-6): c4_phase2_traj draws jagged stochastic Reverse SDE lanes splitting to 猫 +6 & 犬 -6; at c4_tsumugi_q1 Tsumugi asks what happens if -1/2 is absorbed whole with zero noise left -> c4_pfode_absorb / c4_pfode_eq swaps top banner to PF-ODE dx = [f - 1/2 g² ∇ log p_t] dt and traces smooth Cyan deterministic curves on the same (t,x) SVG -> c4_check_setup / c4_zunda_check_score / c4_check_ode / c4_check_sde overlays clean VE-SDE (f=0, g=1), N(6, 1) -> score -(x-6), Δτ=0.01, target var 0.99 verification card (PF-ODE (1-0.005)=0.995 -> 0.995²=0.990025 vs Reverse SDE (1-0.01)=0.99 -> 0.99²+0.1²=0.9901, both nearly matching 0.99) -> c4_compare_2paths compares SDE vs PF-ODE badges -> c4_core2_card dims map to 0.2 and shows centered CORE 2 summary card.",
+      "motion_beats": [
+        "c4_time_reverse / c4_neg_diff_wall: Reveal τ=1-t reversal and highlight red negative diffusion -1/2 g² Δ p_t wall",
+        "c4_log_identity / c4_lap_identity: Reveal log-derivative identity pill and Laplacian-to-divergence bridge",
+        "c4_split_half / c4_keep_pos_half: swapEq -1/2 -> -1 + 1/2 split -> absorb -g² into drift and keep +1/2 diffusion",
+        "c4_rev_sde_eq / c4_rev_sde_sign: swapEq Anderson Reverse SDE + highlight dt<0 sign check chip",
+        "c4_phase2_traj: switchPhase A -> B cleanly (Tsumugi safe zone ON); animate jagged Reverse SDE trajectories to 猫 +6 & 犬 -6",
+        "c4_tsumugi_q1 / c4_pfode_absorb / c4_pfode_eq: Tsumugi asks zero-noise absorption -> swapEq PF-ODE (factor 1/2) & draw smooth Cyan ODE curves",
+        "c4_check_setup / c4_zunda_check_score / c4_check_ode / c4_check_sde: Reveal VE-SDE (f=0, g=1) N(6,1) score -(x-6) & Δτ=0.01 variance check (0.995²=0.990025 vs 0.99²+0.1²=0.9901 ≈ 0.99)",
+        "c4_compare_2paths / c4_core2_card: Highlight SDE vs PF-ODE comparison pills -> dim background and reveal centered CORE 2 card"
+      ],
+      "snapshot_cues": [
+        "c4_neg_diff_wall",
+        "c4_keep_pos_half",
+        "c4_rev_sde_sign",
+        "c4_tsumugi_q1",
+        "c4_pfode_eq",
+        "c4_check_sde",
+        "c4_core2_card"
+      ],
+      "phase_transitions": [
+        { "fade_out": "#c4-phase-a", "fade_in": "#c4-phase-b", "at_cue": "c4_phase2_traj" }
+      ]
+    },
+    {
+      "id": "ch05_summary",
+      "layout": "default",
+      "has_tsumugi_cutin": false,
+      "difficulty": "light",
+      "recommended_worker": "antigravity/gemini-4-hydrogen (medium)",
+      "visual_plan": "Clean Score-Based Perspective Wrap-Up & Ep3 Bridge. Subtle ghost (t,x) coordinate silhouette (opacity:0.12). Top: clean chapter title + horizontal 4-step logical chain bar (① Z_θ消去とスコア誕生 → ② DSM -ε/σ_t・多段階ノイズ → ③ 連続SDE・FPE → ④ 逆SDE(1) & PF-ODE(1/2)). Middle: TWO spacious glass cards side by side via .dg-card-flex (Core 1: Score s_θ = -∇E_θ, DSM -ε/σ_t Bayes cancellation, σ=0.5 vs σ=5 gap cure; Core 2: FPE + log-derivative identity -> Reverse SDE factor 1 vs PF-ODE factor 1/2 with Δτ=0.01 variance match), focused sequentially via dgMotion.focus. Bottom (strictly above y=804): Cheatsheet badge + Episode 3 Violet (#8b5cf6) Flow Matching teaser chip (PF-ODE の決定論的軌道をスコア経由せず直線速度場で直接学ぶ).",
+      "motion_beats": [
+        "c5_intro / c5_flow_core1: Reveal title, 4-step logical chain, and both Core panels; focus Core 1",
+        "c5_flow_sde / c5_core2_rev: Shift focus cleanly from Core 1 to Core 2 panel",
+        "c5_cheatsheet / c5_next_ep3 / c5_next_bridge: Unfocus panels + highlight Cheatsheet & Ep3 Violet Flow Matching teaser chip"
+      ],
+      "snapshot_cues": [
+        "c5_flow_core1",
+        "c5_core2_rev",
+        "c5_next_bridge"
+      ],
+      "phase_transitions": []
+    }
+  ]
+}

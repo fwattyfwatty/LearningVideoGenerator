@@ -1,0 +1,296 @@
+<style>
+  .c4-stage { position: relative; width: 100%; height: 100%; }
+  .c4-phase {
+    position: absolute; inset: 0; padding: 14px 36px 72px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px; box-sizing: border-box;
+  }
+  .c4-head { padding-bottom: 8px; flex-shrink: 0; }
+  .c4-heading { font-size: 29px; }
+  .c4-elbo-strip {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 8px 18px; border-radius: 14px; background: var(--bg-card);
+    border: 1px solid var(--border-subtle); flex-shrink: 0;
+  }
+  .c4-elbo-flow { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 800; color: var(--text-primary); }
+  .c4-twin-box { flex: 0 0 185px; padding: 8px 14px; }
+  .c4-a-eq-card {
+    flex: 1; min-height: 196px; overflow: visible;
+    padding: 42px 32px 18px; justify-content: space-between;
+  }
+  .c4-a-eq-stage { min-height: 112px; overflow: visible; }
+  .c4-eq-lg { font-size: 31px; font-weight: 800; color: var(--text-primary); }
+  .c4-eq-md { font-size: 25px; font-weight: 800; color: var(--text-primary); }
+  .c4-bridge-stage { position: relative; width: 100%; height: 52px; flex-shrink: 0; }
+  .c4-bridge-step { position: absolute; inset: 0; padding: 8px 18px; font-size: 17px; font-weight: 700; color: var(--text-primary); }
+  .c4-bridge-tag { font-size: 15px; font-weight: 800; color: var(--accent-secondary); white-space: nowrap; }
+  .c4-footer-row { flex-shrink: 0; gap: 12px; }
+  .c4-footer-note { padding: 8px 14px; font-size: 16px; }
+  .c4-b-bg { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; height: 100%; min-height: 0; }
+  .c4-b-eq-card {
+    height: 132px; padding: 46px 32px 12px; overflow: visible;
+    flex-direction: row; justify-content: space-between; gap: 20px; flex-shrink: 0;
+  }
+  .c4-b-eq-stage { flex: 1; min-height: 68px; height: 68px; overflow: visible; }
+  .c4-b-chip-wrap { position: relative; width: 390px; height: 54px; flex-shrink: 0; }
+  .c4-b-chip { position: absolute; inset: 0; justify-content: center; font-size: 17px; }
+  .c4-b-stage { flex: 1; min-height: 320px; padding: 10px 14px; }
+  .c4-core2-overlay {
+    position: absolute; left: 50%; top: 46%; width: 1040px; margin-left: -520px; margin-top: -190px;
+    padding: 24px 28px; gap: 16px; z-index: 20;
+  }
+  .c4-core2-item { padding: 14px 16px; gap: 8px; }
+  .c4-core2-label { font-size: 18px; font-weight: 800; color: var(--accent-primary); }
+  .c4-core2-desc { margin: 0; font-size: 15.5px; font-weight: 700; line-height: 1.5; color: var(--text-primary); }
+</style>
+
+<div class="c4-stage">
+  <div id="c4-phase-a" class="c4-phase">
+    <div class="dg-title-bar c4-head">
+      <h2 class="dg-heading c4-heading">変分下界 ELBO から <span class="dg-text-accent">単純化損失</span> への変形</h2>
+      <span class="dg-sub">Phase A：KL ダイバージェンスの展開</span>
+    </div>
+    <div id="c4-elbo-strip" class="c4-elbo-strip">
+      <div class="c4-elbo-flow">
+        <span id="c4-pill-ll" class="dg-pill-accent"><span class="dg-math-inline" data-tex="\log p_\theta(\x_0) \ge \mathrm{ELBO}" data-tex-display="inline"></span></span>
+        <span>→</span>
+        <span id="c4-pill-kl" class="dg-pill-muted">最小化対象：<span class="dg-math-inline" data-tex="\sum_t \KL\big(q(\x_{t-1}\mid\x_t,\x_0)\,\|\,p_\theta(\x_{t-1}\mid\x_t)\big)" data-tex-display="inline"></span></span>
+      </div>
+      <span class="dg-pill-ok">正の距離の和を 0 へ近づける</span>
+    </div>
+    <div id="c4-twin-box" class="dg-svg-stage c4-twin-box">
+      <svg viewBox="0 0 1200 185" width="100%" height="100%" aria-label="Matched-variance Gaussian KL shift">
+        <defs><marker id="c4-arrow-gap" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#14b8a6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+        <line x1="80" y1="142" x2="840" y2="142" stroke="#475569" stroke-width="2"/>
+        <g id="c4-gauss-q">
+          <path d="M 130 142 C 195 142, 245 30, 310 30 C 375 30, 425 142, 490 142" fill="rgba(16, 185, 129, 0.14)" stroke="#10b981" stroke-width="3.5"/>
+          <line x1="310" y1="30" x2="310" y2="142" stroke="#10b981" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="200" y="34" fill="#34d399" font-size="16" font-weight="800">正解分布 q</text>
+          <text x="303" y="156" fill="#34d399" font-size="15" font-weight="800" text-anchor="middle">~</text>
+          <text x="310" y="172" class="dg-svg-math" fill="#34d399" font-size="19" font-weight="800" text-anchor="middle">μ<tspan class="dg-svg-math-rm" font-size="13" dy="4">t</tspan></text>
+        </g>
+        <g id="c4-gauss-p">
+          <path d="M 460 142 C 525 142, 575 30, 640 30 C 705 30, 755 142, 820 142" fill="rgba(56, 189, 248, 0.14)" stroke="#38bdf8" stroke-width="3.5"/>
+          <line x1="640" y1="30" x2="640" y2="142" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="745" y="34" fill="#38bdf8" font-size="16" font-weight="800">AI 予測 p<tspan font-size="12" dy="3">θ</tspan></text>
+          <text x="640" y="172" class="dg-svg-math" fill="#38bdf8" font-size="19" font-weight="800" text-anchor="middle">μ<tspan class="dg-svg-math-rm" font-size="13" dy="4">θ</tspan></text>
+        </g>
+        <g id="c4-var-brackets">
+          <line x1="235" y1="112" x2="385" y2="112" stroke="#94a3b8" stroke-width="2"/><text x="310" y="104" fill="#cbd5e1" font-size="15" font-weight="700" text-anchor="middle">幅 = σ<tspan font-size="11" dy="3">t</tspan><tspan dy="-6" font-size="11">2</tspan><tspan dy="3">I</tspan></text>
+          <line x1="565" y1="112" x2="715" y2="112" stroke="#94a3b8" stroke-width="2"/><text x="640" y="104" fill="#cbd5e1" font-size="15" font-weight="700" text-anchor="middle">同じ分散 σ<tspan font-size="11" dy="3">t</tspan><tspan dy="-6" font-size="11">2</tspan><tspan dy="3">I</tspan></text>
+        </g>
+        <g id="c4-gap-group">
+          <path id="c4-gap-arrow" d="M 322 66 L 628 66" fill="none" stroke="#14b8a6" stroke-width="3.2" marker-start="url(#c4-arrow-gap)" marker-end="url(#c4-arrow-gap)"/>
+          <g id="c4-gap-label">
+            <rect x="392" y="34" width="166" height="30" rx="8" fill="#0f172a" stroke="#14b8a6" stroke-width="1.8"/>
+            <text x="441" y="47" fill="#5eead4" font-size="14" font-weight="800" text-anchor="middle">~</text>
+            <text x="475" y="55" class="dg-svg-math" fill="#5eead4" font-size="16" font-weight="800" text-anchor="middle">|| μ<tspan class="dg-svg-math-rm" font-size="11" dy="3">t</tspan><tspan dy="-3"> − μ</tspan><tspan class="dg-svg-math-rm" font-size="11" dy="3">θ</tspan><tspan dy="-3"> ||</tspan><tspan class="dg-svg-math-rm" font-size="11" dy="-5">2</tspan></text>
+          </g>
+        </g>
+        <g id="c4-kl-summary-box">
+          <rect x="868" y="20" width="312" height="142" rx="14" fill="rgba(20, 184, 166, 0.1)" stroke="#14b8a6" stroke-width="1.8"/>
+          <text x="890" y="54" fill="#5eead4" font-size="18" font-weight="800">分散 σ<tspan font-size="12" dy="3">t</tspan><tspan dy="-6" font-size="12">2</tspan><tspan dy="3">I が両者で一致</tspan></text>
+          <text x="890" y="92" fill="#f1f5f9" font-size="17" font-weight="700">KL 最小化 ＝ 中心どうしの</text>
+          <text x="890" y="122" fill="#f1f5f9" font-size="17" font-weight="700">二乗距離を 0 に近づけること</text>
+          <text x="890" y="148" fill="#94a3b8" font-size="15" font-weight="700">（各ステップの損失 L<tspan font-size="11" dy="3">t−1</tspan><tspan dy="-3">）</tspan></text>
+        </g>
+      </svg>
+    </div>
+    <div id="c4-a-eq-card" class="dg-eq-card c4-a-eq-card">
+      <div class="dg-eq-stage c4-a-eq-stage">
+        <div id="c4-eq-a1" class="dg-eq-step c4-eq-lg" data-tex="L_{t-1} = \frac{1}{2\sigma_t^2}\big\|\htmlClass{dg-eq-term dg-eq-term-ok}{\mutilde_t} - \htmlClass{dg-eq-term dg-eq-term-secondary}{\boldsymbol{\mu}_\theta}\big\|^2"></div>
+        <div id="c4-eq-a2" class="dg-eq-step c4-eq-md" data-tex="L_{t-1} = \frac{1}{2\sigma_t^2\alpha_t}\Big\|(\htmlId{c4-xt-a}{\htmlClass{dg-eq-term dg-eq-term-danger}{\x_t}}-\frac{\beta_t}{\sqrt{1-\abar_t}}\eps)-(\htmlId{c4-xt-b}{\htmlClass{dg-eq-term dg-eq-term-danger}{\x_t}}-\frac{\beta_t}{\sqrt{1-\abar_t}}\eps_\theta)\Big\|^2"></div>
+        <div id="c4-eq-a3" class="dg-eq-step c4-eq-lg" data-tex="L_{t-1} = \htmlId{c4-wt-expr}{\htmlClass{dg-eq-term dg-eq-term-danger}{\frac{\beta_t^2}{2\,\htmlId{c4-sig2}{\sigma_t^2}\,\alpha_t\,\htmlId{c4-one-abar}{(1-\abar_t)}}}}\|\eps - \eps_\theta\|^2"></div>
+      </div>
+      <div class="c4-bridge-stage">
+        <div id="c4-bridge-1" class="dg-review-card c4-bridge-step"><span class="c4-bridge-tag">高校数学との橋渡し</span><span>二乗ノルム <span class="dg-math-inline" data-tex="\|\mathbf{a}\|^2 = \sum_i a_i^2" data-tex-display="inline"></span>：全画素の差をそれぞれ 2 乗して合計した値</span></div>
+        <div id="c4-bridge-2" class="dg-review-card c4-bridge-step"><span class="c4-bridge-tag">第 3 章の式を代入</span><span><span class="dg-math-inline" data-tex="\mutilde_t" data-tex-display="inline"></span> と <span class="dg-math-inline" data-tex="\boldsymbol{\mu}_\theta" data-tex-display="inline"></span> の両方に同じ入力画像 <span class="dg-math-inline" data-tex="\x_t" data-tex-display="inline"></span> が現れる</span></div>
+        <div id="c4-bridge-3" class="dg-review-card c4-bridge-step"><span class="c4-bridge-tag">係数の括り出し</span><span><span class="dg-math-inline" data-tex="\x_t - \x_t = 0" data-tex-display="inline"></span> で消え、共通係数 <span class="dg-math-inline" data-tex="\beta_t/\sqrt{1-\abar_t}" data-tex-display="inline"></span> だけが外へ出せる</span></div>
+        <div id="c4-bridge-4" class="dg-review-card c4-bridge-step"><span class="c4-bridge-tag">スカラ積の法則</span><span><span class="dg-math-inline" data-tex="\|k\mathbf{a}\|^2 = k^2\|\mathbf{a}\|^2" data-tex-display="inline"></span> により 2 乗で外へ → <span class="dg-math-inline" data-tex="t \to 0" data-tex-display="inline"></span> で分母 <span class="dg-math-inline" data-tex="\sigma_t^2(1-\abar_t)" data-tex-display="inline"></span> が極小化</span></div>
+      </div>
+    </div>
+    <div id="c4-a-footer" class="dg-brace-row c4-footer-row">
+      <div id="c4-brace-var" class="dg-brace-note dg-brace-note-warn c4-footer-note">前係数：時刻ごとの重み <span class="dg-math-inline" data-tex="w_t" data-tex-display="inline"></span></div>
+      <div id="c4-brace-dist" class="dg-brace-note dg-brace-note-ok c4-footer-note">中身：正解ノイズ <span class="dg-math-inline" data-tex="\eps" data-tex-display="inline"></span> と予測 <span class="dg-math-inline" data-tex="\eps_\theta" data-tex-display="inline"></span> の二乗誤差</div>
+    </div>
+  </div>
+
+  <div id="c4-phase-b" class="c4-phase">
+    <div id="c4-b-bg" class="c4-b-bg">
+      <div class="dg-title-bar c4-head">
+        <h2 class="dg-heading c4-heading">重み <span class="dg-math-inline" data-tex="w_t" data-tex-display="inline"></span> の偏りと <span class="dg-text-accent" data-tex="L_{\mathrm{simple}}" data-tex-display="inline"></span> への単純化</h2>
+        <span class="dg-sub">Phase B：時刻ごとの重み付け比較</span>
+      </div>
+      <div id="c4-b-eq-card" class="dg-eq-card c4-b-eq-card">
+        <div class="dg-eq-stage c4-b-eq-stage">
+          <div id="c4-eq-b1" class="dg-eq-step c4-eq-lg" data-tex="L_{\mathrm{ELBO}} = \E\big[\htmlId{c4-wt}{\htmlClass{dg-eq-term dg-eq-term-danger}{w_t}}\|\eps - \eps_\theta\|^2\big]"></div>
+          <div id="c4-eq-b2" class="dg-eq-step c4-eq-lg" data-tex="L_{\mathrm{simple}} = \E\big[\|\eps - \eps_\theta\|^2\big] \quad (\htmlClass{dg-eq-term dg-eq-term-ok}{w_t = 1})"></div>
+        </div>
+        <div class="c4-b-chip-wrap">
+          <div id="c4-wt-chip" class="dg-chip dg-pill-danger c4-b-chip"><span class="dg-math-inline" data-tex="w_t = \beta_t^2 / [2\sigma_t^2\alpha_t(1-\abar_t)]" data-tex-display="inline"></span></div>
+          <div id="c4-simple-chip" class="dg-chip dg-pill-ok c4-b-chip">全時刻を均等重み 1 で 1 対 1 学習</div>
+        </div>
+      </div>
+      <div id="c4-b-stage" class="dg-svg-stage c4-b-stage">
+        <svg viewBox="0 0 1440 430" width="100%" height="100%" aria-label="Time weight bars from t=1 to t=0">
+          <defs>
+            <linearGradient id="c4-cat-grad" gradientUnits="userSpaceOnUse" x1="110" y1="200" x2="1320" y2="185"><stop offset="0%" stop-color="#f59e0b"/><stop offset="45%" stop-color="#14b8a6"/><stop offset="100%" stop-color="#10b981"/></linearGradient>
+            <marker id="c4-arrow-red" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#f87171" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+            <marker id="c4-arrow-cat" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          </defs>
+          <line x1="70" y1="365" x2="1370" y2="365" stroke="#475569" stroke-width="2.5"/>
+          <g id="c4-zone-t1"><rect x="40" y="30" width="136" height="58" rx="12" fill="rgba(245, 158, 11, 0.14)" stroke="#f59e0b" stroke-width="2"/><text x="108" y="54" fill="#fbbf24" font-size="18" font-weight="800" text-anchor="middle">t = 1</text><text x="108" y="77" fill="#fde68a" font-size="16" font-weight="700" text-anchor="middle">N(0, I)</text></g>
+          <g id="c4-zone-t0"><rect x="1250" y="30" width="146" height="58" rx="12" fill="rgba(16, 185, 129, 0.14)" stroke="#10b981" stroke-width="2"/><text x="1323" y="54" fill="#34d399" font-size="18" font-weight="800" text-anchor="middle">t = 0</text><text x="1323" y="77" fill="#a7f3d0" font-size="16" font-weight="800" text-anchor="middle">猫 (+6)</text></g>
+          <g id="c4-role-mid"><rect x="235" y="24" width="440" height="62" rx="12" fill="rgba(148, 163, 184, 0.14)" stroke="#94a3b8" stroke-width="2"/><text x="455" y="50" fill="#f1f5f9" font-size="18" font-weight="800" text-anchor="middle">中盤 (t ≈ 0.5)：全体の輪郭・構造</text><text x="455" y="75" fill="#cbd5e1" font-size="15.5" font-weight="700" text-anchor="middle">重み w<tspan font-size="11" dy="3">t</tspan><tspan dy="-3"> が極小 → 構造の学習が後回し</tspan></text></g>
+          <g id="c4-role-right"><rect x="740" y="24" width="450" height="62" rx="12" fill="rgba(239, 68, 68, 0.14)" stroke="#f87171" stroke-width="2"/><text x="965" y="50" fill="#fca5a5" font-size="18" font-weight="800" text-anchor="middle">右端 (t → 0)：細部の微調整</text><text x="965" y="75" fill="#fecaca" font-size="15.5" font-weight="700" text-anchor="middle">分母が極小化し w<tspan font-size="11" dy="3">t</tspan><tspan dy="-3"> 急騰 → 細部ばかり偏重</tspan></text></g>
+          <g id="c4-bal-badges">
+            <rect x="255" y="24" width="420" height="58" rx="12" fill="rgba(20, 184, 166, 0.16)" stroke="#14b8a6" stroke-width="2"/><text x="465" y="49" fill="#5eead4" font-size="18" font-weight="800" text-anchor="middle">中盤：全体の輪郭をしっかり構築</text><text x="465" y="72" fill="#ccfbf1" font-size="15.5" font-weight="700" text-anchor="middle">均等な重み 1.0 で安定した構造学習</text>
+            <rect x="745" y="24" width="435" height="58" rx="12" fill="rgba(16, 185, 129, 0.16)" stroke="#10b981" stroke-width="2"/><text x="962" y="49" fill="#34d399" font-size="18" font-weight="800" text-anchor="middle">右端：細部も偏らずバランスよく調整</text><text x="962" y="72" fill="#d1fae5" font-size="15.5" font-weight="700" text-anchor="middle">過剰な重み爆発なしに鮮明な輪郭を保持</text>
+          </g>
+          <rect id="c4-bar-1" x="204" y="325" width="62" height="40" rx="8" fill="#64748b"/><rect id="c4-bar-2" x="319" y="325" width="62" height="40" rx="8" fill="#64748b"/><rect id="c4-bar-3" x="434" y="325" width="62" height="40" rx="8" fill="#64748b"/>
+          <rect id="c4-bar-4" x="549" y="325" width="62" height="40" rx="8" fill="#64748b"/><rect id="c4-bar-5" x="664" y="325" width="62" height="40" rx="8" fill="#64748b"/><rect id="c4-bar-6" x="779" y="325" width="62" height="40" rx="8" fill="#64748b"/>
+          <rect id="c4-bar-7" x="894" y="325" width="62" height="40" rx="8" fill="#64748b"/><rect id="c4-bar-8" x="1009" y="325" width="62" height="40" rx="8" fill="#64748b"/><rect id="c4-bar-9" x="1124" y="325" width="62" height="40" rx="8" fill="#64748b"/>
+          <text x="108" y="396" fill="#fbbf24" font-size="16" font-weight="800" text-anchor="middle">t = 1</text><text x="235" y="396" fill="#94a3b8" font-size="16" font-weight="700" text-anchor="middle">0.9</text><text x="350" y="396" fill="#94a3b8" font-size="16" font-weight="700" text-anchor="middle">0.8</text><text x="465" y="396" fill="#94a3b8" font-size="16" font-weight="700" text-anchor="middle">0.7</text><text x="580" y="396" fill="#94a3b8" font-size="16" font-weight="700" text-anchor="middle">0.6</text><text x="695" y="396" fill="#cbd5e1" font-size="16" font-weight="800" text-anchor="middle">0.5</text><text x="810" y="396" fill="#94a3b8" font-size="16" font-weight="700" text-anchor="middle">0.4</text><text x="925" y="396" fill="#94a3b8" font-size="16" font-weight="700" text-anchor="middle">0.3</text><text x="1040" y="396" fill="#fca5a5" font-size="16" font-weight="800" text-anchor="middle">0.2</text><text x="1155" y="396" fill="#fca5a5" font-size="16" font-weight="800" text-anchor="middle">0.1</text><text x="1323" y="396" fill="#34d399" font-size="16" font-weight="800" text-anchor="middle">t = 0</text>
+          <g id="c4-spike-tag">
+            <rect x="520" y="132" width="420" height="58" rx="12" fill="rgba(239, 68, 68, 0.16)" stroke="#f87171" stroke-width="2"/>
+            <text x="730" y="157" fill="#fca5a5" font-size="18" font-weight="800" text-anchor="middle">t → 0 で分母が極小化</text>
+            <text x="730" y="180" fill="#fecaca" font-size="16" font-weight="700" text-anchor="middle">→ 右端の重み w<tspan font-size="11" dy="3">t</tspan><tspan dy="-3"> だけが急騰</tspan></text>
+            <path d="M 940 160 L 1110 142" fill="none" stroke="#f87171" stroke-width="2.6" marker-end="url(#c4-arrow-red)"/>
+          </g>
+          <g id="c4-bar-vals" fill="#5eead4" font-size="16" font-weight="800" text-anchor="middle">
+            <text x="235" y="244">1.0</text><text x="350" y="244">1.0</text><text x="465" y="244">1.0</text><text x="580" y="244">1.0</text><text x="695" y="244">1.0</text><text x="810" y="244">1.0</text><text x="925" y="244">1.0</text><text x="1040" y="244">1.0</text><text x="1155" y="244">1.0</text>
+          </g>
+          <g id="c4-cat-group">
+            <path id="c4-cat-curve" d="M 108 175 C 340 160, 560 162, 740 168 C 940 174, 1140 168, 1300 155" fill="none" stroke="url(#c4-cat-grad)" stroke-width="5" stroke-linecap="round" marker-end="url(#c4-arrow-cat)"/>
+            <circle cx="108" cy="175" r="8" fill="#f59e0b"/><circle cx="695" cy="167" r="9" fill="#14b8a6"/><circle cx="1040" cy="168" r="9" fill="#10b981"/>
+            <rect x="615" y="122" width="160" height="32" rx="8" fill="#0f172a" stroke="#14b8a6" stroke-width="1.8"/><text x="695" y="143" fill="#5eead4" font-size="15.5" font-weight="800" text-anchor="middle">輪郭・構造が確定</text>
+            <rect x="960" y="122" width="160" height="32" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.8"/><text x="1040" y="143" fill="#34d399" font-size="15.5" font-weight="800" text-anchor="middle">細部を鮮明に仕上げ</text>
+            <g id="c4-cat-node"><rect x="1248" y="122" width="150" height="66" rx="14" fill="rgba(16, 185, 129, 0.2)" stroke="#10b981" stroke-width="3"/><text x="1323" y="150" fill="#34d399" font-size="22" font-weight="900" text-anchor="middle">猫 +6</text><text x="1323" y="174" fill="#d1fae5" font-size="14.5" font-weight="800" text-anchor="middle">くっきり生成</text></g>
+          </g>
+        </svg>
+      </div>
+      <div class="dg-mini-legend-row">
+        <span class="dg-lg-item"><span class="dg-lg-dot dg-lg-dot-warn"></span>t = 1：ガウスノイズ N(0, I)</span>
+        <span class="dg-lg-item"><span class="dg-lg-dot dg-lg-dot-danger"></span>ELBO の <span class="dg-math-inline" data-tex="w_t" data-tex-display="inline"></span>：t→0 に重み集中</span>
+        <span class="dg-lg-item"><span class="dg-lg-dot"></span><span class="dg-math-inline" data-tex="L_{\mathrm{simple}}" data-tex-display="inline"></span>：全時刻 <span class="dg-math-inline" data-tex="w_t = 1" data-tex-display="inline"></span> 均等化</span>
+        <span class="dg-lg-item"><span class="dg-lg-dot dg-lg-dot-ok"></span>t = 0：鮮明な猫 (+6)</span>
+      </div>
+    </div>
+    <div id="c4-core2-card" class="dg-card-glow dg-stack c4-core2-overlay">
+      <div class="dg-card-head">
+        <div class="dg-card-title-group">
+          <svg width="28" height="28"><use href="#dg-ico-target" width="28" height="28" color="var(--accent-primary)"/></svg>
+          <h3 class="dg-card-title">CORE 2：ELBO から単純化損失 <span class="dg-math-inline" data-tex="L_{\mathrm{simple}}" data-tex-display="inline"></span> へ</h3>
+        </div>
+        <span class="dg-pill-accent">DDPM 学習目標の完成</span>
+      </div>
+      <div class="dg-grid-3">
+        <div class="dg-card dg-stack c4-core2-item"><span class="c4-core2-label">1. <span class="dg-math-inline" data-tex="\x_t" data-tex-display="inline"></span> の相殺</span><p class="c4-core2-desc"><span class="dg-math-inline" data-tex="\mutilde_t - \boldsymbol{\mu}_\theta" data-tex-display="inline"></span> から <span class="dg-math-inline" data-tex="\x_t" data-tex-display="inline"></span> が消え、<br>純粋な誤差 <span class="dg-math-inline" data-tex="\|\eps - \eps_\theta\|^2" data-tex-display="inline"></span> が残る</p></div>
+        <div class="dg-card dg-stack c4-core2-item"><span class="c4-core2-label">2. 重み <span class="dg-math-inline" data-tex="w_t" data-tex-display="inline"></span> の偏り</span><p class="c4-core2-desc">ELBO では <span class="dg-math-inline" data-tex="t \to 0" data-tex-display="inline"></span> の重みが急騰し、<br>中盤の輪郭学習が手薄になる</p></div>
+        <div class="dg-card dg-stack c4-core2-item"><span class="c4-core2-label">3. <span class="dg-math-inline" data-tex="w_t = 1" data-tex-display="inline"></span> へ均等化</span><p class="c4-core2-desc"><span class="dg-math-inline" data-tex="L_{\mathrm{simple}} = \E[\|\eps - \eps_\theta\|^2]" data-tex-display="inline"></span> により<br>全体の構造から細部まで安定学習</p></div>
+      </div>
+      <div class="dg-callout dg-callout-ok">結論：複雑な重み <span class="dg-math-inline" data-tex="w_t" data-tex-display="inline"></span> を取り払って全時刻を均等に 1 対 1 で学ぶほど、高品質な画像生成につながる</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.__diagramBuilders['ch04_elbo_and_simple_loss'] = function (tl, cues, data, rootEl) {
+    var scope = rootEl || document;
+    var elboPills = ['#c4-pill-ll', '#c4-pill-kl'];
+    var roleBadges = ['#c4-role-mid', '#c4-role-right'];
+    var barIds = ['#c4-bar-1', '#c4-bar-2', '#c4-bar-3', '#c4-bar-4', '#c4-bar-5', '#c4-bar-6', '#c4-bar-7', '#c4-bar-8', '#c4-bar-9'];
+    var spikeH = [24, 28, 32, 38, 46, 62, 108, 186, 254];
+    var baseY = 365;
+
+    gsap.set('#c4-phase-a', { opacity: 1 });
+    gsap.set('#c4-phase-b', { opacity: 0 });
+    gsap.set(['#c4-elbo-strip', '#c4-gap-group', '#c4-kl-summary-box'], { opacity: 0 });
+    gsap.set(['#c4-eq-a2', '#c4-eq-a3'], { opacity: 0 });
+    gsap.set(['#c4-eq-a1', '#c4-a-footer'], { opacity: 0.45 });
+    gsap.set(['#c4-bridge-1', '#c4-bridge-2', '#c4-bridge-3', '#c4-bridge-4'], { opacity: 0 });
+    dgMotion.standby('#c4-twin-box', { opacity: 0.45, scope: scope });
+    dgMotion.standby('#c4-a-eq-card', { opacity: 0.55, scope: scope });
+
+    gsap.set(['#c4-eq-b2', '#c4-simple-chip', '#c4-role-mid', '#c4-role-right', '#c4-bal-badges', '#c4-spike-tag', '#c4-bar-vals', '#c4-cat-group', '#c4-core2-card'], { opacity: 0 });
+    gsap.set(['#c4-eq-b1', '#c4-wt-chip'], { opacity: 1 });
+
+    dgMotion.reveal(tl, '#c4-elbo-strip', cues.c4_elbo_why, { y: 10, duration: 0.4, scope: scope });
+    dgMotion.activate(tl, '#c4-twin-box', cues.c4_elbo_why, { standbyOpacity: 0.45, glowShadow: 'none', svgGlow: 'none', scope: scope });
+
+    dgMotion.focus(tl, '#c4-pill-kl', elboPills, cues.c4_kl_start, { scope: scope });
+    dgMotion.pulse(tl, '#c4-pill-kl', cues.c4_kl_start + 0.2, cues.c4_kl_meaning - 0.3, { scope: scope, mode: 'opacity' });
+
+    dgMotion.unfocus(tl, elboPills, cues.c4_kl_meaning, { scope: scope });
+    dgMotion.pulse(tl, ['#c4-gauss-q', '#c4-gauss-p', '#c4-var-brackets'], cues.c4_kl_meaning + 0.2, cues.c4_zunda_kl - 0.3, { scope: scope, mode: 'opacity' });
+
+    dgMotion.reveal(tl, ['#c4-gap-group', '#c4-kl-summary-box'], cues.c4_zunda_kl, { y: 8, duration: 0.45, stagger: 0.14, scope: scope });
+    dgMotion.pulse(tl, '#c4-gap-label', cues.c4_zunda_kl + 0.4, cues.c4_kl_means - 0.4, { scope: scope, mode: 'opacity' });
+
+    dgMotion.activate(tl, '#c4-a-eq-card', cues.c4_kl_means, { standbyOpacity: 0.55, glowShadow: 'none', scope: scope });
+    tl.to(scope.querySelectorAll('#c4-eq-a1, #c4-a-footer'), { opacity: 1, duration: 0.4, ease: 'power2.out' }, cues.c4_kl_means);
+
+    dgMotion.reveal(tl, '#c4-bridge-1', cues.c4_norm_explain, { y: 8, duration: 0.38, scope: scope });
+    dgMotion.pulse(tl, '#c4-bridge-1', cues.c4_norm_explain + 0.4, cues.c4_zunda_xt_q - 0.4, { scope: scope, mode: 'opacity' });
+
+    dgMotion.pulse(tl, ['#c4-gauss-q', '#c4-gauss-p', '#c4-brace-dist'], cues.c4_zunda_xt_q, cues.c4_sub_mu - 0.4, { scope: scope, mode: 'opacity' });
+
+    dgMotion.swapEq(tl, '#c4-eq-a1', '#c4-eq-a2', cues.c4_sub_mu, { scope: scope });
+    dgMotion.swapEq(tl, '#c4-bridge-1', '#c4-bridge-2', cues.c4_sub_mu, { slideY: 8, scope: scope });
+
+    dgMotion.strikeOut(tl, ['#c4-xt-a', '#c4-xt-b'], cues.c4_strike_xt, { badge: '打消し', scope: scope });
+
+    dgMotion.swapEq(tl, '#c4-bridge-2', '#c4-bridge-3', cues.c4_zunda_coeff, { slideY: 8, scope: scope });
+    dgMotion.pulse(tl, '#c4-bridge-3', cues.c4_zunda_coeff + 0.3, cues.c4_wt_factor - 0.4, { scope: scope, mode: 'opacity' });
+
+    dgMotion.swapEq(tl, '#c4-eq-a2', '#c4-eq-a3', cues.c4_wt_factor, { scope: scope });
+    dgMotion.swapEq(tl, '#c4-bridge-3', '#c4-bridge-4', cues.c4_wt_factor, { slideY: 8, scope: scope });
+    dgMotion.pulse(tl, ['#c4-sig2', '#c4-one-abar', '#c4-brace-var'], cues.c4_wt_factor + 0.5, cues.c4_phase2_wt - 0.4, { scope: scope, scale: 1.02, mode: 'opacity' });
+
+    dgMotion.switchPhase(tl, '#c4-phase-a', '#c4-phase-b', cues.c4_phase2_wt, { scope: scope });
+
+    dgMotion.pulse(tl, '#c4-wt', cues.c4_zunda_where, cues.c4_denom_zero - 0.3, { scope: scope, mode: 'opacity' });
+    dgMotion.pulse(tl, '#c4-wt-chip', cues.c4_zunda_where, cues.c4_denom_zero - 0.3, { scope: scope, mode: 'opacity' });
+
+    dgMotion.pulse(tl, '#c4-zone-t0', cues.c4_denom_zero, cues.c4_wt_spike - 0.3, { scope: scope, mode: 'opacity' });
+    tl.to(scope.querySelectorAll('#c4-bar-8, #c4-bar-9'), { attr: { y: 280, height: 85 }, fill: '#f59e0b', duration: 0.6, ease: 'power2.out' }, cues.c4_denom_zero);
+
+    for (var i = 0; i < barIds.length; i++) {
+      var barEl = scope.querySelector(barIds[i]);
+      if (!barEl) continue;
+      var h = spikeH[i];
+      var col = i >= 6 ? '#ef4444' : '#64748b';
+      tl.to(barEl, { attr: { y: baseY - h, height: h }, fill: col, duration: 0.75, ease: 'power2.out' }, cues.c4_wt_spike + i * 0.04);
+    }
+    dgMotion.reveal(tl, '#c4-spike-tag', cues.c4_wt_spike + 0.25, { y: 8, duration: 0.4, scope: scope });
+
+    dgMotion.reveal(tl, roleBadges, cues.c4_role_diff, { y: 8, duration: 0.36, stagger: 0.14, scope: scope });
+    dgMotion.focus(tl, '#c4-role-mid', roleBadges, cues.c4_role_diff + 0.35, { scope: scope });
+    dgMotion.focus(tl, '#c4-role-right', roleBadges, cues.c4_role_diff + 3.8, { scope: scope });
+
+    dgMotion.unfocus(tl, roleBadges, cues.c4_zunda_bias, { scope: scope });
+    dgMotion.pulse(tl, ['#c4-bar-8', '#c4-bar-9'], cues.c4_zunda_bias + 0.2, cues.c4_strike_wt - 0.4, { scope: scope, mode: 'opacity' });
+
+    dgMotion.strikeOut(tl, '#c4-wt', cues.c4_strike_wt, { badge: '重みを均等化 w_t = 1', scope: scope });
+    tl.to(scope.querySelectorAll('#c4-spike-tag'), { opacity: 0, duration: 0.35, ease: 'power2.out' }, cues.c4_strike_wt + 0.2);
+
+    dgMotion.swapEq(tl, '#c4-eq-b1', '#c4-eq-b2', cues.c4_lsimple_eq, { scope: scope });
+    dgMotion.swapEq(tl, '#c4-wt-chip', '#c4-simple-chip', cues.c4_lsimple_eq, { slideY: 8, scope: scope });
+    for (var j = 0; j < barIds.length; j++) {
+      var uEl = scope.querySelector(barIds[j]);
+      if (!uEl) continue;
+      tl.to(uEl, { attr: { y: baseY - 108, height: 108 }, fill: '#14b8a6', duration: 0.7, ease: 'power2.inOut' }, cues.c4_lsimple_eq + j * 0.03);
+    }
+    dgMotion.reveal(tl, '#c4-bar-vals', cues.c4_lsimple_eq + 0.45, { y: 6, duration: 0.35, scope: scope });
+
+    tl.to(scope.querySelectorAll('#c4-role-mid, #c4-role-right'), { opacity: 0, duration: 0.3, ease: 'power2.out' }, cues.c4_zunda_flat);
+    tl.to(scope.querySelector('#c4-bal-badges'), { opacity: 1, duration: 0.3, ease: 'power2.out' }, cues.c4_zunda_flat);
+    dgMotion.pulse(tl, ['#c4-bar-4', '#c4-bar-5', '#c4-bar-6'], cues.c4_zunda_flat + 0.3, cues.c4_cat_crisp - 0.3, { scope: scope, mode: 'opacity' });
+
+    tl.set(scope.querySelector('#c4-cat-group'), { opacity: 1 }, cues.c4_cat_crisp);
+    dgMotion.drawPath(tl, '#c4-cat-curve', cues.c4_cat_crisp, { duration: 1.1, scope: scope });
+    dgMotion.pulse(tl, '#c4-cat-node', cues.c4_cat_crisp + 0.8, cues.c4_core2_card - 0.4, { scope: scope, mode: 'opacity' });
+
+    tl.to(scope.querySelector('#c4-b-bg'), { opacity: 0.2, duration: 0.45, ease: 'power2.out' }, cues.c4_core2_card);
+    dgMotion.reveal(tl, '#c4-core2-card', cues.c4_core2_card + 0.1, { y: 16, duration: 0.48, scope: scope });
+  };
+</script>

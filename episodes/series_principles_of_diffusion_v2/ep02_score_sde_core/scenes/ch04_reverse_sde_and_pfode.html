@@ -1,0 +1,374 @@
+<style>
+  .c4-stage { position: relative; width: 100%; height: 100%; font-family: "Noto Sans JP", sans-serif; }
+  .c4-phase {
+    position: absolute; inset: 0; padding: 14px 36px 74px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px; box-sizing: border-box;
+  }
+  .c4-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-shrink: 0; }
+  .c4-head-b { padding-right: 380px; box-sizing: border-box; }
+  .c4-head-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .c4-title { margin: 0; font-size: 27px; font-weight: 800; color: var(--text-primary); line-height: 1.25; }
+  .c4-top-row { display: grid; grid-template-columns: 1.18fr 1fr; gap: 16px; align-items: stretch; flex-shrink: 0; }
+  .c4-rev-card { height: 192px; padding: 10px 18px; justify-content: space-between; overflow: hidden; box-sizing: border-box; }
+  .c4-rev-svg { width: 100%; height: 104px; display: block; }
+  .c4-log-box { height: 192px; padding: 10px 18px; justify-content: space-between; gap: 4px; overflow: hidden; box-sizing: border-box; }
+  .c4-log-tex { font-size: 20px; font-weight: 800; color: var(--text-primary); text-align: center; } .c4-log-box .katex-display { margin: 0.1em 0; } .c4-log-box .katex { font-size: 1.06em; } .c4-log-box .dg-card-head { padding-bottom: 5px; } .c4-log-box .dg-math-note { font-size: 14.5px; line-height: 1.25; }
+  .c4-eq-card { flex: 1; min-height: 0; overflow: visible; padding: 44px 28px 14px; gap: 10px; }
+  .c4-eq-stage { flex: 1; width: 100%; min-height: 210px; overflow: visible; }
+  .c4-eq-math { font-size: 27px; font-weight: 800; color: var(--text-primary); text-align: center; }
+  .c4-b-banner {
+    width: 72%; min-height: 92px; padding: 30px 22px 10px; flex-shrink: 0; overflow: visible;
+    box-sizing: border-box; gap: 4px;
+  }
+  .c4-b-eq-stage { min-height: 54px; overflow: visible; }
+  .c4-b-eq-step { flex-direction: row; justify-content: space-between; gap: 16px; }
+  .c4-b-eq-math { font-size: 23px; font-weight: 800; color: var(--text-primary); }
+  .c4-svg-wrap { position: relative; flex: 1; min-height: 0; }
+  .c4-svg { width: 100%; height: 100%; display: block; }
+  .c4-lbl { font-family: "Noto Sans JP", sans-serif; font-weight: 800; }
+  .c4-tsumugi-callout {
+    position: absolute; top: 14px; left: 22px; width: 590px; padding: 10px 18px; border-radius: 14px;
+    background: color-mix(in srgb, var(--accent-warn) 16%, var(--bg-card));
+    border: 2px solid var(--accent-warn); color: var(--text-primary);
+    font-size: 17px; font-weight: 800; pointer-events: none;
+  }
+  .c4-check-wrap {
+    position: absolute; inset: 186px 96px 126px; display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+  }
+  .c4-check-card { width: 100%; padding: 16px 22px; gap: 12px; box-sizing: border-box; }
+  .c4-check-score { font-size: 21px; font-weight: 800; color: var(--text-primary); text-align: center; padding: 8px 16px; }
+  .c4-check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .c4-check-col { padding: 12px 16px; gap: 8px; }
+  .c4-check-tex { font-size: 19px; font-weight: 800; color: var(--text-primary); text-align: center; }
+  .c4-cmp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex-shrink: 0; }
+  .c4-cmp-pill {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 9px 16px; border-radius: 12px; background: var(--bg-card);
+    border: 2px solid var(--border-strong); font-size: 16px; font-weight: 800; color: var(--text-primary);
+  }
+  .c4-core-wrap {
+    position: absolute; inset: 74px 110px 84px; display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+  }
+  .c4-core-card {
+    width: 100%; max-width: 1140px; padding: 24px 32px; gap: 14px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+  .c4-core-math { font-size: 24px; font-weight: 800; color: var(--text-primary); }
+</style>
+
+<div class="c4-stage">
+  <div id="c4-phase-a" class="c4-phase">
+    <div class="c4-head" id="c4-a-head">
+      <div class="c4-head-left">
+        <span class="dg-hero-badge"><span class="dg-hero-dot"></span>第4章 Phase A / 時間反転 FPE と逆 SDE の導出</span>
+        <h2 class="c4-title">負の拡散を「対数微分」でプラスに書き換える</h2>
+      </div>
+      <span class="dg-pill-accent">時間反転 → 負の拡散の壁 → −1 + 1/2 分解</span>
+    </div>
+
+    <div class="c4-top-row" id="c4-a-top">
+      <div id="c4-rev-bar" class="dg-card c4-rev-card dg-stack">
+        <div class="dg-card-head">
+          <span class="dg-pill-warn">時間軸の反転</span>
+          <span class="dg-math-inline" data-tex="\tau = 1 - t,\quad \frac{\partial}{\partial\tau} = -\frac{\partial}{\partial t}" data-tex-display="inline"></span>
+        </div>
+        <svg class="c4-rev-svg" viewBox="0 0 780 100">
+          <defs>
+            <marker id="c4-arr-muted" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="c4-arr-rev" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <rect x="18" y="16" width="144" height="68" rx="12" fill="rgba(245,158,11,0.16)" stroke="#f59e0b" stroke-width="2"/>
+          <text x="90" y="46" text-anchor="middle" fill="#fbbf24" font-size="18" class="c4-lbl">t = 1 (τ = 0)</text>
+          <text x="90" y="70" text-anchor="middle" fill="#cbd5e1" font-size="14" class="c4-lbl">ガウスノイズ</text>
+          <rect x="618" y="16" width="144" height="68" rx="12" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="2"/>
+          <text x="690" y="46" text-anchor="middle" fill="#34d399" font-size="18" class="c4-lbl">t = 0 (τ = 1)</text>
+          <text x="690" y="70" text-anchor="middle" fill="#cbd5e1" font-size="14" class="c4-lbl">元データ分布</text>
+          <path d="M 606 32 L 174 32" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#c4-arr-muted)"/>
+          <text x="390" y="24" text-anchor="middle" fill="#94a3b8" font-size="14" class="c4-lbl">前向き時間 t: 0 → 1（拡散）</text>
+          <path id="c4-rev-arrow-rev" d="M 174 68 L 606 68" fill="none" stroke="#38bdf8" stroke-width="3.5" marker-end="url(#c4-arr-rev)"/>
+          <path id="c4-rev-flow" d="M 174 68 L 606 68" fill="none" stroke="#bae6fd" stroke-width="2.5" marker-end="url(#c4-arr-rev)"/>
+          <text x="390" y="92" text-anchor="middle" fill="#38bdf8" font-size="15" class="c4-lbl">逆向き時間 τ = 1 − t: 0 → 1（FPE 右辺に −1 倍）</text>
+        </svg>
+      </div>
+
+      <div id="c4-log-pill" class="dg-math-box c4-log-box">
+        <div class="dg-card-head">
+          <span class="dg-pill-accent">対数微分の恒等式（変換鍵）</span>
+          <span class="dg-pill-muted" id="c4-log-tag">拡散 ↔ 移流</span>
+        </div>
+        <div id="c4-log-f1" class="c4-log-tex" data-tex="\nabla_{\x} p_t = p_t\,\nabla_{\x}\log p_t"></div>
+        <div id="c4-log-f2" class="c4-log-tex" data-tex="\Delta_{\x} p_t = \nabla_{\x}\cdot\bigl(p_t\,\nabla_{\x}\log p_t\bigr)"></div>
+        <div class="dg-math-note">ラプラシアンを「密度 × スコアの発散」へ書き換え、移流項へ合流させる</div>
+      </div>
+    </div>
+
+    <div class="dg-eq-card c4-eq-card" id="c4-a-eqcard">
+      <div class="dg-eq-stage c4-eq-stage">
+        <div id="c4-eq-1" class="dg-eq-step">
+          <div class="c4-eq-math" data-tex="\frac{\partial p_t}{\partial \tau} = +\nabla_{\x}\cdot(\mathbf{f}\,p_t) \htmlId{c4-neg-diff}{\htmlClass{dg-eq-term dg-eq-term-danger}{-\frac{1}{2}g(t)^2\Delta_{\x} p_t}}"></div>
+          <div class="dg-brace-row">
+            <div class="dg-brace-note dg-brace-note-accent">元の FPE 全体に −1 を掛けて時間を逆回し (<span class="dg-math-inline" data-tex="\tau = 1 - t" data-tex-display="inline"></span>)</div>
+            <div id="c4-brace-neg" class="dg-brace-note dg-brace-note-danger">負の拡散 −1/2 が壁！本物のノイズは必ず +1/2 を要求する</div>
+          </div>
+        </div>
+
+        <div id="c4-eq-2" class="dg-eq-step">
+          <div class="c4-eq-math" data-tex="\frac{\partial p_t}{\partial \tau} = +\nabla_{\x}\cdot(\mathbf{f}\,p_t) \htmlId{c4-split-m1}{\htmlClass{dg-eq-term dg-eq-term-warn}{- g(t)^2\Delta_{\x} p_t}} \htmlId{c4-split-p5}{\htmlClass{dg-eq-term dg-eq-term-ok}{+\frac{1}{2}g(t)^2\Delta_{\x} p_t}}"></div>
+          <div class="dg-brace-row">
+            <div class="dg-brace-note dg-brace-note-warn">−1/2 = −1 + 1/2 に分解し、−1 分を恒等式で移流へ移す</div>
+            <div class="dg-brace-note dg-brace-note-ok">本物のノイズ用として正の拡散 +1/2 を確保！</div>
+          </div>
+        </div>
+
+        <div id="c4-eq-3" class="dg-eq-step">
+          <div class="c4-eq-math" data-tex="\frac{\partial p_t}{\partial \tau} = -\nabla_{\x}\cdot\!\Bigl(\htmlId{c4-rev-drift}{\htmlClass{dg-eq-term dg-eq-term-accent}{\bigl[-\mathbf{f} + g(t)^2\nabla_{\x}\log p_t\bigr]}}\,p_t\Bigr) \htmlId{c4-keep-pos}{\htmlClass{dg-eq-term dg-eq-term-ok}{+\frac{1}{2}g(t)^2\Delta_{\x} p_t}}"></div>
+          <div class="dg-brace-row">
+            <div class="dg-brace-note dg-brace-note-accent"><span class="dg-math-inline" data-tex="-g^2\Delta_{\x} p_t" data-tex-display="inline"></span> を逆向きの新ドリフト（スコアによる引き戻し）へ吸収</div>
+            <div class="dg-brace-note dg-brace-note-ok">残った <span class="dg-math-inline" data-tex="+\frac{1}{2}g^2\Delta_{\x} p_t" data-tex-display="inline"></span> がそのまま <span class="dg-math-inline" data-tex="g\,d\bar{\mathbf{w}}" data-tex-display="inline"></span> の拡散ノイズになる</div>
+          </div>
+        </div>
+        <div id="c4-eq-4" class="dg-eq-step">
+          <div class="c4-eq-math" data-tex="d\x = \Bigl[\mathbf{f}(\x,t) \htmlId{c4-sde-score}{\htmlClass{dg-eq-term dg-eq-term-accent}{- g(t)^2\nabla_{\x}\log p_t(\x)}}\Bigr]\,dt + \htmlId{c4-sde-noise}{\htmlClass{dg-eq-term dg-eq-term-ok}{g(t)\,d\bar{\mathbf{w}}}}"></div>
+          <div class="dg-brace-row">
+            <div id="c4-brace-sign" class="dg-brace-note dg-brace-note-accent">Anderson の逆 SDE：逆時間 <span class="dg-math-inline" data-tex="dt < 0" data-tex-display="inline"></span> のため負×負＝正のスコア向きに進む</div>
+            <div class="dg-brace-note dg-brace-note-ok">実在する正のブラウン運動ノイズ（<span class="dg-math-inline" data-tex="d\tau > 0" data-tex-display="inline"></span> 向き）</div>
+          </div>
+          <div id="c4-sign-badge" class="dg-pill-ok">
+            <span class="dg-math-inline" data-tex="dt < 0 \implies (-g^2\nabla_{\x}\log p_t)\,dt = +g^2\nabla_{\x}\log p_t\,d\tau" data-tex-display="inline"></span>
+            <span>（密度の高い方へ登る！）</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="c4-phase-b" class="c4-phase">
+    <div class="c4-head c4-head-b" id="c4-b-head">
+      <div class="c4-head-left">
+        <span class="dg-hero-badge"><span class="dg-hero-dot"></span>第4章 Phase B / 逆 SDE と PF-ODE の統一地図</span>
+        <h2 class="c4-title">確率的な「逆 SDE」と決定論的な「PF-ODE」</h2>
+      </div>
+    </div>
+
+    <div id="c4-b-banner" class="dg-eq-card dg-cutin-banner c4-b-banner">
+      <div class="dg-eq-stage c4-b-eq-stage">
+        <div id="c4-b-eq-sde" class="dg-eq-step c4-b-eq-step">
+          <div class="c4-b-eq-math" data-tex="d\x = \bigl[\mathbf{f} - \htmlId{c4-b-k1}{\htmlClass{dg-eq-term dg-eq-term-warn}{1}}\cdot g(t)^2\nabla_{\x}\log p_t\bigr]\,dt + \htmlId{c4-b-g}{\htmlClass{dg-eq-term dg-eq-term-warn}{g(t)\,d\bar{\mathbf{w}}}}"></div>
+          <span class="dg-pill-warn">逆 SDE（係数 1 ＋ ノイズ）</span>
+        </div>
+        <div id="c4-b-eq-ode" class="dg-eq-step c4-b-eq-step">
+          <div class="c4-b-eq-math" data-tex="d\x = \bigl[\mathbf{f} - \htmlId{c4-b-k5}{\htmlClass{dg-eq-term dg-eq-term-accent}{\frac{1}{2}}}\,g(t)^2\nabla_{\x}\log p_t\bigr]\,dt \quad \htmlId{c4-b-zero}{\htmlClass{dg-eq-term dg-eq-term-ok}{(+ 0)}}"></div>
+          <span class="dg-pill-accent">PF-ODE（係数 1/2・決定論）</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dg-svg-stage c4-svg-wrap" id="c4-b-svg-stage">
+      <div id="c4-tsumugi-callout" class="c4-tsumugi-callout">
+        −1/2 を分けずに丸ごと移流へ吸収し、ノイズを 0 にしたらどうなる？
+      </div>
+
+      <svg class="c4-svg" viewBox="0 0 1440 520">
+        <defs>
+          <marker id="c4-arr-sde-cat" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+            <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+          <marker id="c4-arr-sde-dog" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+            <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#818cf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+          <marker id="c4-arr-cyan" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+            <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#0ea5e9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+
+        <line x1="170" y1="74" x2="170" y2="444" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 6" opacity="0.5"/>
+        <line x1="695" y1="74" x2="695" y2="444" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 6" opacity="0.45"/>
+        <line x1="1220" y1="104" x2="1220" y2="444" stroke="#10b981" stroke-width="2" stroke-dasharray="6 6" opacity="0.5"/>
+        <line x1="110" y1="450" x2="1320" y2="450" stroke="#64748b" stroke-width="2"/>
+        <text x="170" y="484" text-anchor="middle" fill="#fbbf24" font-size="18" class="c4-lbl">t = 1 (標準ガウス)</text>
+        <text x="695" y="484" text-anchor="middle" fill="#7dd3fc" font-size="18" class="c4-lbl">t = 0.5 (同一の周辺分布 p<tspan dy="3" font-size="13">t</tspan><tspan dy="-3">)</tspan></text>
+        <text x="1220" y="484" text-anchor="middle" fill="#34d399" font-size="18" class="c4-lbl">t = 0 (データ軸)</text>
+
+        <path id="c4-p1-dist" d="M 170 124 C 110 124, 68 188, 68 265 C 68 342, 110 406, 170 406 Z" fill="rgba(245,158,11,0.2)" stroke="#f59e0b" stroke-width="2.5"/>
+        <path id="c4-p0-cat" d="M 1220 96 C 1295 96, 1345 122, 1345 150 C 1345 178, 1295 204, 1220 204 Z" fill="rgba(16,185,129,0.22)" stroke="#10b981" stroke-width="2.5"/>
+        <path id="c4-p0-dog" d="M 1220 326 C 1295 326, 1345 352, 1345 380 C 1345 408, 1295 434, 1220 434 Z" fill="rgba(129,140,248,0.22)" stroke="#818cf8" stroke-width="2.5"/>
+        <path id="c4-same-fpe-slice" d="M 695 144 C 745 144, 772 178, 772 214 C 772 246, 730 256, 712 265 C 730 274, 772 284, 772 316 C 772 352, 745 386, 695 386 Z" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 5"/>
+
+        <circle cx="170" cy="265" r="10" fill="#f59e0b"/>
+        <g id="c4-cat-target">
+          <circle cx="1220" cy="150" r="13" fill="#10b981"/>
+          <rect x="1228" y="46" width="138" height="38" rx="10" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2"/>
+          <text x="1297" y="71" text-anchor="middle" fill="#34d399" font-size="19" class="c4-lbl">猫 (+6)</text>
+        </g>
+        <g id="c4-dog-target">
+          <circle cx="1220" cy="380" r="13" fill="#818cf8"/>
+          <rect x="1228" y="276" width="138" height="38" rx="10" fill="rgba(129,140,248,0.18)" stroke="#818cf8" stroke-width="2"/>
+          <text x="1297" y="301" text-anchor="middle" fill="#a5b4fc" font-size="19" class="c4-lbl">犬 (-6)</text>
+        </g>
+
+        <g id="c4-sde-group">
+          <path id="c4-sde-cat" d="M 180 262 L 265 236 L 340 254 L 430 212 L 515 230 L 605 186 L 695 204 L 790 164 L 885 180 L 980 144 L 1085 162 L 1202 151" fill="none" stroke="#10b981" stroke-width="3.2" marker-end="url(#c4-arr-sde-cat)"/>
+          <path id="c4-sde-flow-cat" d="M 180 262 L 265 236 L 340 254 L 430 212 L 515 230 L 605 186 L 695 204 L 790 164 L 885 180 L 980 144 L 1085 162 L 1202 151" fill="none" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#c4-arr-sde-cat)"/>
+          <path id="c4-sde-dog" d="M 180 268 L 270 294 L 350 276 L 440 322 L 525 304 L 615 348 L 695 332 L 790 368 L 885 352 L 985 386 L 1090 368 L 1202 379" fill="none" stroke="#818cf8" stroke-width="3.2" marker-end="url(#c4-arr-sde-dog)"/>
+          <path id="c4-sde-flow-dog" d="M 180 268 L 270 294 L 350 276 L 440 322 L 525 304 L 615 348 L 695 332 L 790 368 L 885 352 L 985 386 L 1090 368 L 1202 379" fill="none" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#c4-arr-sde-dog)"/>
+          <circle class="c4-sde-dot" cx="430" cy="212" r="5.5" fill="#fbbf24"/>
+          <circle class="c4-sde-dot" cx="695" cy="204" r="5.5" fill="#34d399"/>
+          <circle class="c4-sde-dot" cx="980" cy="144" r="5.5" fill="#fbbf24"/>
+          <circle class="c4-sde-dot" cx="440" cy="322" r="5.5" fill="#fbbf24"/>
+          <circle class="c4-sde-dot" cx="695" cy="332" r="5.5" fill="#a5b4fc"/>
+          <circle class="c4-sde-dot" cx="985" cy="386" r="5.5" fill="#fbbf24"/>
+        </g>
+
+        <g id="c4-ode-group">
+          <path id="c4-ode-cat" d="M 182 246 C 390 226, 620 176, 1202 150" fill="none" stroke="#0ea5e9" stroke-width="4.5" marker-end="url(#c4-arr-cyan)"/>
+          <path id="c4-ode-flow-cat" d="M 182 246 C 390 226, 620 176, 1202 150" fill="none" stroke="#bae6fd" stroke-width="3" marker-end="url(#c4-arr-cyan)"/>
+          <path id="c4-ode-dog" d="M 182 284 C 390 304, 620 354, 1202 380" fill="none" stroke="#0ea5e9" stroke-width="4.5" marker-end="url(#c4-arr-cyan)"/>
+          <path id="c4-ode-flow-dog" d="M 182 284 C 390 304, 620 354, 1202 380" fill="none" stroke="#bae6fd" stroke-width="3" marker-end="url(#c4-arr-cyan)"/>
+          <g id="c4-ode-lbl">
+            <rect x="330" y="92" width="440" height="36" rx="10" fill="rgba(14,165,233,0.18)" stroke="#0ea5e9" stroke-width="2"/>
+            <text x="550" y="116" text-anchor="middle" fill="#7dd3fc" font-size="17" class="c4-lbl">PF-ODE 滑らかな決定論軌道（同一 p<tspan dy="3" font-size="12">t</tspan><tspan dy="-3"> を維持）</tspan></text>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div id="c4-check-overlay" class="c4-check-wrap">
+      <div class="dg-card-glow c4-check-card dg-stack">
+        <div class="dg-card-head">
+          <span class="dg-card-title">1ステップ検算：なぜ係数 1 と 1/2 で同じ分布になる？</span>
+          <span class="dg-pill-accent">VE-SDE (f=0, g=1) ・ N(6, 1) ・ Δτ = 0.01 ・ 目標分散 0.99</span>
+        </div>
+        <div id="c4-check-score-box" class="dg-math-box c4-check-score" data-tex="\text{スコア：}\nabla_x \log p(x) = -(x - 6)"></div>
+        <div class="c4-check-grid">
+          <div id="c4-check-ode-card" class="dg-card dg-card-accent c4-check-col dg-stack">
+            <span class="dg-pill-accent">PF-ODE（係数 1/2・ノイズ 0）</span>
+            <div class="c4-check-tex" data-tex="x_{\text{next}}-6 = (1 - 0.005)(x-6) = 0.995(x-6)"></div>
+            <div class="c4-check-tex" data-tex="\mathrm{Var} = 0.995^2 = \htmlId{c4-ode-var}{\htmlClass{dg-eq-term dg-eq-term-accent}{0.990025}} \approx 0.99"></div>
+          </div>
+          <div id="c4-check-sde-card" class="dg-card dg-card-warn c4-check-col dg-stack">
+            <span class="dg-pill-warn">逆 SDE（係数 1 ＋ ノイズ 0.1z）</span>
+            <div class="c4-check-tex" data-tex="x_{\text{next}}-6 = (1 - 0.01)(x-6) + 0.1z = 0.99(x-6) + 0.1z"></div>
+            <div class="c4-check-tex" data-tex="\mathrm{Var} = 0.99^2 + \htmlId{c4-sde-noisevar}{\htmlClass{dg-eq-term dg-eq-term-warn}{0.1^2}} = \htmlId{c4-sde-var}{\htmlClass{dg-eq-term dg-eq-term-ok}{0.9901}} \approx 0.99"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="c4-b-compare-bar" class="c4-cmp-row">
+      <div id="c4-cmp-sde" class="c4-cmp-pill">
+        <span class="dg-pill-warn">逆 SDE（確率的・係数 1）</span>
+        <span>ノイズで誤差を緩和し多様なサンプルを生成</span>
+      </div>
+      <div id="c4-cmp-ode" class="c4-cmp-pill">
+        <span class="dg-pill-accent">PF-ODE（決定論・係数 1/2）</span>
+        <span>高速計算・ノイズと画像の 1対1 対応に優れる</span>
+      </div>
+    </div>
+
+    <div id="c4-core2-overlay" class="c4-core-wrap">
+      <div class="dg-card-glow c4-core-card">
+        <span class="dg-hero-badge"><span class="dg-hero-dot"></span>CORE 2 / 逆 SDE と PF-ODE の統一原理</span>
+        <div class="c4-core-math" data-tex="d\x = \bigl[\mathbf{f} - g^2\nabla_{\x}\log p_t\bigr]\,dt + g\,d\bar{\mathbf{w}} \quad \Longleftrightarrow \quad d\x = \bigl[\mathbf{f} - \tfrac{1}{2}g^2\nabla_{\x}\log p_t\bigr]\,dt"></div>
+        <div class="dg-chip-row">
+          <span class="dg-chip dg-chip-accent">① 対数微分恒等式で負の拡散 −1/2 を移流＋正拡散へ再配分</span>
+          <span class="dg-chip dg-chip-accent">② 同一の周辺分布 <span class="dg-math-inline" data-tex="p_t(\x)" data-tex-display="inline"></span> を保ったまま SDE と ODE を選択可能</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.__diagramBuilders['ch04_reverse_sde_and_pfode'] = function (tl, cues, data, rootEl) {
+    var opt = { scope: rootEl };
+    gsap.set('#c4-phase-a', { opacity: 1 });
+    gsap.set('#c4-phase-b', { opacity: 0 });
+    gsap.set(['#c4-eq-2', '#c4-eq-3', '#c4-eq-4', '#c4-b-eq-ode'], { opacity: 0, y: 14 });
+    gsap.set(['#c4-sign-badge', '#c4-tsumugi-callout', '#c4-same-fpe-slice', '#c4-ode-group', '#c4-ode-lbl', '#c4-check-overlay', '#c4-core2-overlay'], { opacity: 0 });
+    gsap.set('#c4-log-f2', { opacity: 0.22 });
+
+    dgMotion.reveal(tl, ['#c4-a-head', '#c4-a-top', '#c4-a-eqcard'], 0.08, { y: 10, duration: 0.36, stagger: 0.06, scope: rootEl });
+    dgMotion.drawPath(tl, '#c4-rev-arrow-rev', cues.c4_time_reverse + 0.1, { duration: 0.85, scope: rootEl });
+    dgMotion.flowDash(tl, '#c4-rev-flow', cues.c4_time_reverse + 0.9, cues.c4_log_identity - 0.2, { speed: 44, dash: '8 8', initialOpacity: 0, scope: rootEl });
+    dgMotion.standby('#c4-log-pill', { opacity: 0.28, scope: rootEl });
+    dgMotion.standby('#c4-check-ode-card', { opacity: 0.32, scope: rootEl });
+    dgMotion.standby('#c4-check-sde-card', { opacity: 0.32, scope: rootEl });
+
+    dgMotion.highlightTerm(tl, '#c4-neg-diff', cues.c4_neg_diff_wall, cues.c4_zunda_neg_diff - 0.2, opt);
+    dgMotion.pulse(tl, '#c4-brace-neg', cues.c4_neg_diff_wall, cues.c4_log_identity - 0.2, { scope: rootEl, mode: 'opacity' });
+    dgMotion.pulse(tl, '#c4-neg-diff', cues.c4_zunda_neg_diff, cues.c4_noise_pos_only - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.activate(tl, '#c4-log-pill', cues.c4_log_identity, { standbyOpacity: 0.28, duration: 0.45, scope: rootEl });
+    dgMotion.pulse(tl, '#c4-log-f1', cues.c4_log_identity + 0.2, cues.c4_lap_identity - 0.2, { scope: rootEl, mode: 'opacity' });
+    tl.to('#c4-log-f2', { opacity: 1, duration: 0.38 }, cues.c4_lap_identity);
+    dgMotion.pulse(tl, '#c4-log-f2', cues.c4_lap_identity + 0.3, cues.c4_zunda_split_q - 0.2, { scope: rootEl, mode: 'opacity' });
+    dgMotion.pulse(tl, '#c4-neg-diff', cues.c4_zunda_split_q, cues.c4_split_half - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.swapEq(tl, '#c4-eq-1', '#c4-eq-2', cues.c4_split_half, opt);
+    dgMotion.highlightTerm(tl, ['#c4-split-m1', '#c4-split-p5'], cues.c4_split_half + 0.5, cues.c4_keep_pos_half - 0.2, opt);
+
+    dgMotion.swapEq(tl, '#c4-eq-2', '#c4-eq-3', cues.c4_keep_pos_half, opt);
+    dgMotion.highlightTerm(tl, '#c4-rev-drift', cues.c4_keep_pos_half + 0.5, cues.c4_rev_sde_eq - 0.2, opt);
+    dgMotion.pulse(tl, '#c4-keep-pos', cues.c4_keep_pos_half + 0.7, cues.c4_rev_sde_eq - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.swapEq(tl, '#c4-eq-3', '#c4-eq-4', cues.c4_rev_sde_eq, opt);
+    dgMotion.pulse(tl, '#c4-sde-noise', cues.c4_rev_sde_eq + 0.5, cues.c4_zunda_sign_q - 0.2, { scope: rootEl, mode: 'opacity' });
+    dgMotion.highlightTerm(tl, '#c4-sde-score', cues.c4_zunda_sign_q, cues.c4_rev_sde_sign - 0.2, opt);
+    dgMotion.reveal(tl, '#c4-sign-badge', cues.c4_rev_sde_sign, { y: 8, duration: 0.36, scope: rootEl });
+    dgMotion.pulse(tl, ['#c4-sde-score', '#c4-sign-badge', '#c4-brace-sign'], cues.c4_rev_sde_sign + 0.3, cues.c4_phase2_traj - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.switchPhase(tl, '#c4-phase-a', '#c4-phase-b', cues.c4_phase2_traj, opt);
+    dgMotion.drawPath(tl, '#c4-sde-cat', cues.c4_phase2_traj + 0.3, { duration: 1.2, scope: rootEl });
+    dgMotion.drawPath(tl, '#c4-sde-dog', cues.c4_phase2_traj + 0.5, { duration: 1.2, scope: rootEl });
+    dgMotion.reveal(tl, '.c4-sde-dot', cues.c4_phase2_traj + 0.9, { y: 5, duration: 0.24, stagger: 0.12, scope: rootEl });
+    dgMotion.flowDash(tl, '#c4-sde-flow-cat', cues.c4_phase2_traj + 1.6, cues.c4_core2_card - 0.3, { speed: 42, dash: '9 9', initialOpacity: 0, scope: rootEl });
+    dgMotion.flowDash(tl, '#c4-sde-flow-dog', cues.c4_phase2_traj + 1.6, cues.c4_core2_card - 0.3, { speed: 42, dash: '9 9', initialOpacity: 0, scope: rootEl });
+    dgMotion.pulse(tl, ['#c4-cat-target', '#c4-dog-target'], cues.c4_zunda_sde_ok, cues.c4_tsumugi_q1 - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.reveal(tl, '#c4-tsumugi-callout', cues.c4_tsumugi_q1, { y: 8, duration: 0.4, scope: rootEl });
+    dgMotion.pulse(tl, '#c4-tsumugi-callout', cues.c4_tsumugi_q2, cues.c4_pfode_absorb - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.strikeOut(tl, '#c4-b-g', cues.c4_pfode_absorb, { badge: '移流へ吸収 → 0', scope: rootEl });
+    tl.to('#c4-tsumugi-callout', { opacity: 0, duration: 0.35 }, cues.c4_pfode_absorb);
+
+    dgMotion.swapEq(tl, '#c4-b-eq-sde', '#c4-b-eq-ode', cues.c4_pfode_eq, opt);
+    tl.to('#c4-sde-group', { opacity: 0.42, duration: 0.4 }, cues.c4_pfode_eq);
+    tl.to('#c4-ode-group', { opacity: 1, duration: 0.2 }, cues.c4_pfode_eq);
+    dgMotion.drawPath(tl, '#c4-ode-cat', cues.c4_pfode_eq + 0.15, { duration: 1.0, scope: rootEl });
+    dgMotion.drawPath(tl, '#c4-ode-dog', cues.c4_pfode_eq + 0.35, { duration: 1.0, scope: rootEl });
+    dgMotion.reveal(tl, '#c4-ode-lbl', cues.c4_pfode_eq + 0.9, { y: 6, duration: 0.35, scope: rootEl });
+    dgMotion.flowDash(tl, '#c4-ode-flow-cat', cues.c4_pfode_eq + 1.2, cues.c4_core2_card - 0.3, { speed: 46, dash: '10 10', initialOpacity: 0, scope: rootEl });
+    dgMotion.flowDash(tl, '#c4-ode-flow-dog', cues.c4_pfode_eq + 1.2, cues.c4_core2_card - 0.3, { speed: 46, dash: '10 10', initialOpacity: 0, scope: rootEl });
+
+    tl.to('#c4-same-fpe-slice', { opacity: 1, duration: 0.4 }, cues.c4_same_fpe);
+    dgMotion.pulse(tl, ['#c4-p1-dist', '#c4-same-fpe-slice', '#c4-p0-cat', '#c4-p0-dog'], cues.c4_same_fpe + 0.2, cues.c4_zunda_why_half - 0.2, { scope: rootEl, mode: 'opacity' });
+    dgMotion.highlightTerm(tl, '#c4-b-k5', cues.c4_zunda_why_half, cues.c4_check_setup - 0.2, opt);
+
+    tl.to('#c4-b-svg-stage', { opacity: 0.22, duration: 0.4 }, cues.c4_check_setup);
+    tl.to('#c4-tsumugi-callout', { opacity: 0, duration: 0.3 }, cues.c4_check_setup);
+    dgMotion.reveal(tl, '#c4-check-overlay', cues.c4_check_setup + 0.1, { y: 10, duration: 0.4, scope: rootEl });
+    dgMotion.pulse(tl, '#c4-check-score-box', cues.c4_zunda_check_score, cues.c4_check_ode - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.activate(tl, '#c4-check-ode-card', cues.c4_check_ode, { standbyOpacity: 0.32, duration: 0.4, scope: rootEl });
+    dgMotion.pulse(tl, '#c4-ode-var', cues.c4_check_ode + 0.4, cues.c4_check_sde - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.activate(tl, '#c4-check-sde-card', cues.c4_check_sde, { standbyOpacity: 0.32, duration: 0.4, scope: rootEl });
+    dgMotion.pulse(tl, '#c4-sde-var', cues.c4_check_sde + 0.4, cues.c4_zunda_var_aha - 0.2, { scope: rootEl, mode: 'opacity' });
+    dgMotion.pulse(tl, ['#c4-sde-noisevar', '#c4-ode-var', '#c4-sde-var'], cues.c4_zunda_var_aha, cues.c4_compare_2paths - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    tl.to('#c4-check-overlay', { opacity: 0, duration: 0.4 }, cues.c4_compare_2paths);
+    tl.to('#c4-b-svg-stage', { opacity: 1, duration: 0.4 }, cues.c4_compare_2paths + 0.1);
+    tl.to('#c4-sde-group', { opacity: 0.88, duration: 0.4 }, cues.c4_compare_2paths + 0.1);
+    dgMotion.focus(tl, '#c4-cmp-sde', '.c4-cmp-pill', cues.c4_compare_2paths + 0.3, { until: cues.c4_compare_2paths + 5.5, scope: rootEl });
+    dgMotion.focus(tl, '#c4-cmp-ode', '.c4-cmp-pill', cues.c4_compare_2paths + 5.7, { until: cues.c4_core2_card - 0.2, scope: rootEl });
+
+    tl.to(['#c4-b-banner', '#c4-b-svg-stage', '#c4-b-compare-bar'], { opacity: 0.2, duration: 0.45 }, cues.c4_core2_card);
+    dgMotion.reveal(tl, '#c4-core2-overlay', cues.c4_core2_card + 0.1, { y: 12, duration: 0.5, scope: rootEl });
+  };
+</script>

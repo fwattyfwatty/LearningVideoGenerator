@@ -1,0 +1,722 @@
+meta:
+  title: "徹底解剖！ The Principles of Diffusion Models 第2回：スコアベース視点とSDE — 確率密度の勾配と2つの逆軌道"
+  series: "徹底解剖！ The Principles of Diffusion Models"
+  episode: "第2回（Part B・スコアベース視点）"
+  badge: "Principles of Diffusion #2"
+  theme: "tech-dark"
+  accent_color: "#0ea5e9"
+  fps: 30
+  width: 1920
+  height: 1080
+
+chapters:
+  - id: "ch01_intro"
+    title: "1. 導入：正規化定数の壁と「スコア関数」の誕生"
+    layout: "default"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "こんにちは、四国めたんです。第1回に続き、教科書『The Principles of Diffusion Models』を解剖します。"
+        voice_text: "こんにちは、四国めたんです。第1回に続き、教科書『ザ・プリンシプルズ・オブ・ディフュージョン・モデルズ』を解剖します。"
+        cue: "c1_series_title"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "ずんだもんなのだ！前回は変分的視点で DDPM を学んだのだね。第2回はどんな視点なのだ？"
+        cue: "c1_zunda_intro"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "今回は第2の柱「スコアベース視点」です。確率密度が高まる向きを頼りに画像を生成します。"
+        cue: "c1_score_theme"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "まず自然な発想として、画像データの確率密度 $p_{\\mathrm{data}}(\\mathbf{x})$ を直接モデル化できないか考えます。"
+        voice_text: "まず自然な発想として、画像データの確率密度そのものを直接モデル化できないか考えます。"
+        cue: "c1_direct_density_q"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "正の関数 $e^{-E_\\theta(\\mathbf{x})}$ を全空間の積分 $Z_\\theta$ で割れば、総和が 1 の確率分布 $p_\\theta(\\mathbf{x})$ になります。"
+        voice_text: "正の関数を全空間の積分で割れば、総和が1の確率分布になります。"
+        cue: "c1_ebm_def"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "でも画像は何十万画素もあるのだ！全通りの画素値で積分 $Z_\\theta$ を計算するのは無理なんじゃないのだ？"
+        voice_text: "でも画像は何十万画素もあるのだ！全通りの画素値でその積分を計算するのは無理なんじゃないのだ？"
+        cue: "c1_zunda_z_wall"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: serious
+        caption: "その通りです。正規化定数 $Z_\\theta$ の多重積分が計算できないことが、確率密度を直接扱う最大の壁でした。"
+        voice_text: "その通りです。正規化定数の多重積分が計算できないことが、確率密度を直接扱う最大の壁でした。"
+        cue: "c1_z_intractable"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "そこで高校の自然対数を取ります。すると $\\log p_\\theta(\\mathbf{x}) = -E_\\theta(\\mathbf{x}) - \\log Z_\\theta$ と引き算に分かれます。"
+        voice_text: "そこで高校の自然対数を取ります。すると割り算が二つの項の引き算に分かれます。"
+        cue: "c1_log_split"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "対数を取って引き算に分けただけで、どうして邪魔な定数項 $\\log Z_\\theta$ の計算が消えるのだ？"
+        voice_text: "対数を取って引き算に分けただけで、どうして邪魔な定数項の計算が消えるのだ？"
+        cue: "c1_zunda_why_log"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "各画素方向の微分を並べた勾配ベクトル $\\nabla_{\\mathbf{x}}$ を作用させます。値が最も増える向きと傾きを表す演算です。"
+        voice_text: "各画素方向の微分を並べた勾配ベクトルを作用させます。値が最も増える向きと傾きを表す演算です。"
+        cue: "c1_grad_bridge"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "定数 $\\log Z_\\theta$ は位置 $\\mathbf{x}$ に依らないため微分すると 0 になり、スコア関数 $\\nabla_{\\mathbf{x}}\\log p_\\theta(\\mathbf{x})$ から消えます！"
+        voice_text: "正規化定数の対数は位置に依らないため微分するとゼロになり、スコア関数から消えます！"
+        cue: "c1_strike_z"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "本当だ！定数項が微分で 0 になったから、もう計算不能な $Z_\\theta$ を求めなくて済むのだね！"
+        voice_text: "本当だ！定数項が微分でゼロになったから、もう計算不能な正規化定数を求めなくて済むのだね！"
+        cue: "c1_zunda_log_aha"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "第1回と同じ 1次元モデルで確かめましょう。猫 $+6$ の正規分布 $\\mathcal{N}(6,\\sigma^2)$ で対数を微分します。"
+        voice_text: "第1回と同じ1次元モデルで確かめましょう。猫プラス6の正規分布で対数を微分します。"
+        cue: "c1_toy_1d_check"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "傾きは $-(x-6)/\\sigma^2$ となり、$\\sigma=2$（$\\sigma^2=4$）なら $x=+2$ で $+1$、$x=+6$ で 0、$x=+10$ で $-1$ です。"
+        voice_text: "傾きは位置から6を引いて分散で割りマイナスを付けた値となり、分散4なら位置2でプラス1、位置6でゼロ、位置10でマイナス1です。"
+        cue: "c1_score_1d_calc"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "左ではプラス、右ではマイナスで、どの位置からでも常に猫 $+6$ のピークへ向く矢印になっているのだ！"
+        voice_text: "左ではプラス、右ではマイナスで、どの位置からでも常に猫プラス6のピークへ向く矢印になっているのだ！"
+        cue: "c1_zunda_arrows"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "その通りです。確率密度が高まる向きさえ分かれば、正規化定数なしでデータの方向へ動かせるんです。"
+        cue: "c1_score_meaning"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "でも待つのだ！本番では真の分布 $p_{\\mathrm{data}}(\\mathbf{x})$ の式なんて知らないのに、どうやって AI にスコアを教えるのだ？"
+        voice_text: "でも待つのだ！本番では真の分布の式なんて知らないのに、どうやってエーアイにスコアを教えるのだ？"
+        cue: "c1_zunda_how_learn"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "次章では未知の分布を使わず、ノイズを足した既知の正規分布から全体のスコアを学ぶ方法を証明します。"
+        cue: "c1_to_ch2"
+        pause_after: 0.45
+
+  - id: "ch02_dsm_and_multiscale"
+    title: "2. スコアの学習と多段階ノイズ：条件付きスコアと低密度領域の壁"
+    layout: "default"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "未知の真の分布 $p_{\\mathrm{data}}(\\mathbf{x})$ のスコアは手元にないため、そのままでは学習の正解を作れません。"
+        voice_text: "未知の真の分布のスコアは手元にないため、そのままでは学習の正解を作れません。"
+        cue: "c2_unknown_marginal"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "第1回の閉形式で $\\sigma_t=\\sqrt{1-\\bar{\\alpha}_t}$ をノイズ幅と置けば、$\\mathbf{x}_t=\\sqrt{\\bar{\\alpha}_t}\\mathbf{x}_0+\\sigma_t\\boldsymbol{\\epsilon}$ は元画像固定で正規分布です。"
+        voice_text: "第1回の閉形式でルート1ひく累積率をノイズ幅と置けば、元画像固定で正規分布です。"
+        cue: "c2_forward_gauss"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "1章の対数微分より条件付きスコアは $-(\\mathbf{x}_t - \\sqrt{\\bar{\\alpha}_t}\\mathbf{x}_0)/\\sigma_t^2$。分子の差はちょうど $\\sigma_t\\boldsymbol{\\epsilon}$ です。"
+        voice_text: "1章の対数微分より条件付きスコアは、現在位置と中心の差にマイナスを付けてノイズ幅の2乗で割った形になり、この分子の差はちょうどノイズ幅かける乱数です。"
+        cue: "c2_cond_score"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "分子に $\\sigma_t\\boldsymbol{\\epsilon}$ を代入して分母の $\\sigma_t^2$ と見比べると、上下に $\\sigma_t$ が共通しているのだ！"
+        voice_text: "分子にノイズ幅かける乱数を代入して分母のノイズ幅の2乗と見比べると、上下にノイズ幅が共通しているのだ！"
+        cue: "c2_zunda_sub_q"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "はい！分母分子を $\\sigma_t$ で約分すると $-\\boldsymbol{\\epsilon}/\\sigma_t$ となり、第1回のノイズ予測と $\\mathbf{s}_\\theta \\approx -\\boldsymbol{\\epsilon}_\\theta/\\sigma_t$ で繋がります。"
+        voice_text: "はい！分母分子をノイズ幅で約分するとマイナス乱数わるノイズ幅となり、第1回のノイズ予測と直接繋がります。"
+        cue: "c2_strike_sigma"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "前回と同じ数値で確認しましょう。係数 0.8 と $\\sigma_t=0.6$ で猫 $+6$ と乱数 $-3$ を混ぜると、$x_t=4.8-1.8=+3$ です。"
+        voice_text: "前回と同じ数値で確認しましょう。係数0.8とノイズ幅0.6で猫プラス6と乱数マイナス3を混ぜると、4.8ひく1.8でプラス3です。"
+        cue: "c2_num_0806"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "元の式では $-(3 - 4.8)/0.36 = +5$、約分後の式 $-(-3)/0.6$ も $+5$ でぴったり一致します。"
+        voice_text: "元の式で計算してもプラス5、約分後の式でもプラス5となり、ぴったり一致します。"
+        cue: "c2_num_compare"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "でも待つのだ！それは元画像 1枚ごとのスコアなのだよね。二乗誤差で学んで猫と犬が混ざった全体のスコアに一致するのだ？"
+        cue: "c2_zunda_dsm_doubt"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "良い疑問です。第1回1章と同じく、ある位置 $x$ で二乗誤差を最小にする解は、そこを通る候補の重み付き平均です。"
+        voice_text: "良い疑問です。第1回1章と同じく、ある位置で二乗誤差を最小にする解は、そこを通る候補の重み付き平均です。"
+        cue: "c2_dsm_mse_min"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "猫 $+6$ と犬 $-6$ の混合分布 $p_t(x)$ に対し、事後確率はベイズの定理より $(1/2)q(x\\mid\\pm 6)/p_t(x)$ になります。"
+        voice_text: "猫プラス6と犬マイナス6の混合分布に対し、事後確率はベイズの定理より分子に条件付き確率が乗る分数になります。"
+        cue: "c2_dsm_bayes"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "そこへ $(\\log q)'=q'/q$ を掛けて足すと、分母分子の $q(x\\mid\\pm 6)$ が丸ごと約分され、周辺スコア $p_t'(x)/p_t(x)$ に一致します！"
+        voice_text: "そこへ対数微分の形を掛けて足すと、分母と分子の条件付き確率が丸ごと約分され、全体の周辺スコアに一致します！"
+        cue: "c2_dsm_cancel"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "ベイズの重みと対数微分の分母が綺麗に約分されたのだ！だから 1枚ずつの計算で全体のスコアが学べるのだね！"
+        cue: "c2_zunda_dsm_ok"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "一般の連続データの積分でも同じ約分が成り立ちます。これがノイズ除去スコアマッチング、DSM の定理です。"
+        cue: "c2_dsm_integral"
+        pause_after: 0.38
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "では学んだスコアで画像を生成しましょう。現在の位置からスコア方向へ歩幅 $\\eta$ だけ進む方法を考えます。"
+        voice_text: "では学んだスコアで画像を生成しましょう。現在の位置からスコア方向へ小さな歩幅だけ進む方法を考えます。"
+        cue: "c2_phase2_langevin"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "頂点 1点に張り付かないよう微小ノイズ $\\sqrt{2\\eta}\\,\\mathbf{z}_k$ を足して進めるのがランジュバン動力学です。"
+        voice_text: "頂点1点に張り付かないよう微小な乱数ノイズを足して進めるのがランジュバン動力学です。"
+        cue: "c2_langevin_noise"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "確率が高まる向きに進みつつ少し揺らぎを混ぜれば、猫 $+6$ や犬 $-6$ の領域から綺麗に生成できそうなのだ！"
+        voice_text: "確率が高まる向きに進みつつ少し揺らぎを混ぜれば、猫プラス6や犬マイナス6の領域から綺麗に生成できそうなのだ！"
+        cue: "c2_zunda_langevin_ok"
+        pause_after: 0.45
+      - speaker: tsumugi
+        style: normal
+        emotion: sharp
+        mode: cutin
+        caption: "ねえ、学習データは猫 $+6$ と犬 $-6$ の近くにしか集まっていないわよね？"
+        voice_text: "ねえ、学習データは猫プラス6と犬マイナス6の近くにしか集まっていないわよね？"
+        cue: "c2_tsumugi_q1"
+        pause_after: 0.22
+      - speaker: tsumugi
+        style: normal
+        emotion: normal
+        mode: cutin
+        caption: "ランダムな初期点から始めたとき、データが存在しない中間の領域でもスコアの矢印は正しく向くの？"
+        cue: "c2_tsumugi_q2"
+        pause_after: 0.45
+      - speaker: metan
+        style: normal
+        emotion: serious
+        caption: "そこが落とし穴です。$\\sigma=0.5$ では各正規分布のピークに対する $x=0$ の密度比が $e^{-6^2/(2\\times 0.5^2)}=e^{-72}$ です。"
+        voice_text: "そこが落とし穴です。ノイズ幅0.5では各正規分布のピークに対する真ん中ゼロの密度比がネイピア数のマイナス72乗です。"
+        cue: "c2_low_density_05"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: serious
+        caption: "これは約 $5\\times 10^{-32}$ で、学習データが 1点も落ちない低密度領域となり、スコアの推定が破綻します。"
+        voice_text: "これはおよそ5かける10のマイナス32乗で、学習データが1点も落ちない低密度領域となり、スコアの推定が破綻します。"
+        cue: "c2_low_density_val"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "10のマイナス32乗なんて実質ゼロなのだ！何十万画素もある画像空間なら、もっと深刻なことになるんじゃないのだ！？"
+        cue: "c2_zunda_gap_shock"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "はい。高次元画像はごく薄い領域に偏るため空間のほぼ全域が低密度です。そこで大きいノイズ $\\sigma=5$ を加えます。"
+        voice_text: "はい。高次元画像はごく薄い領域に偏るため空間のほぼ全域が低密度です。そこで大きいノイズ幅5を加えます。"
+        cue: "c2_large_sigma_5"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "各正規分布のピークに対する $x=0$ の密度比が $e^{-0.72}\\approx 0.49$ へ上がり裾野が重なるため、多段階ノイズで順に減らします。"
+        voice_text: "各正規分布のピークに対する真ん中ゼロの密度比がおよそ0.49へ上がり裾野が重なるため、多段階ノイズで順に減らします。"
+        cue: "c2_multiscale_ncsn"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "多段階ノイズなら中間の低密度領域も越えられるのだね！でもノイズの段階数や歩幅はどう厳密に決めればよいのだ？"
+        cue: "c2_zunda_to_sde"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "段階を無限に細かくした連続時間の確率微分方程式（SDE）へ進むと、設計が 1本の美しい理論に統一されます。"
+        cue: "c2_to_ch3"
+        pause_after: 0.45
+
+  - id: "ch03_forward_sde_and_fpe"
+    title: "3. 連続時間SDEとフォッカー・プランク方程式：粒子から密度の時間変化へ"
+    layout: "default"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "前向きにノイズを足す過程を連続時間 $t\\in[0,1]$ の極限で表した式が、確率微分方程式（SDE）です。"
+        voice_text: "前向きにノイズを足す過程を連続時間の極限で表した式が、確率微分方程式、エスディーイーです。"
+        cue: "c3_sde_intro"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "式は $d\\mathbf{x} = \\mathbf{f}(\\mathbf{x}, t)\\,dt + g(t)\\,d\\mathbf{w}$。前半 $\\mathbf{f}\\,dt$ が確定的な押し流し、後半 $g\\,d\\mathbf{w}$ がランダムな揺らぎです。"
+        voice_text: "式は前半が確定的な押し流し、後半がランダムな揺らぎの足し算で書けます。"
+        cue: "c3_sde_eq"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ここでブラウン運動の微小増分 $d\\mathbf{w}$ は、平均 0・標準偏差 $\\sqrt{dt}$ の正規乱数として定義されます。"
+        voice_text: "ここでブラウン運動の微小増分は、平均ゼロ、標準偏差が時間幅のルートの正規乱数として定義されます。"
+        cue: "c3_dw_def"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "ちょっと不思議なのだ！時間幅は $dt$ なのに、どうしてブラウン運動の増分 $d\\mathbf{w}$ は $\\sqrt{dt}$ の大きさなのだ？"
+        voice_text: "ちょっと不思議なのだ！時間幅は微小時間なのに、どうしてブラウン運動の増分は時間幅のルートの大きさなのだ？"
+        cue: "c3_zunda_sqrt_dt"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "時間 1 を $N$ 分割（$\\Delta t=1/N$）し、独立ノイズを $N$ 回足して最終的な分散を 1 に保つ条件を調べます。"
+        voice_text: "時間1をエヌ分割して独立ノイズをエヌ回足し、最終的な分散を1に保つ条件を調べます。"
+        cue: "c3_dw_partition"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "高校の独立分散和より全分散は $N \\times (\\text{振幅})^2$ です。$N=100$（$\\Delta t=0.01$）で比べてみましょう。"
+        voice_text: "高校の独立分散和より全分散は分割数かける振幅の2乗です。分割数100、刻み幅0.01で比べてみましょう。"
+        cue: "c3_dw_check"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "振幅を $\\Delta t=0.01$ にすると $100\\times 0.01^2=0.01$ へ縮みますが、$\\sqrt{\\Delta t}=0.1$ なら $100\\times 0.1^2=1$ です！"
+        voice_text: "振幅を0.01にすると100かける0.01の2乗で0.01へ縮みますが、ルートの0.1なら100かける0.1の2乗で1に保たれます！"
+        cue: "c3_dw_numbers"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "分散は 2乗してから足すから、1歩の振幅が $\\sqrt{\\Delta t}$ でないと連続極限でノイズが消えてしまうのだね！"
+        voice_text: "分散は2乗してから足すから、1歩の振幅が時間幅のルートでないと連続極限でノイズが消えてしまうのだね！"
+        cue: "c3_zunda_dw_ok"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "第1回の 1歩式 $\\mathbf{x}_t=\\sqrt{1-\\beta_t}\\,\\mathbf{x}_{t-1}+\\sqrt{\\beta_t}\\,\\boldsymbol{\\epsilon}$ に $\\beta_t=\\beta(t)\\Delta t$ を代入します。"
+        voice_text: "第1回の1歩式に、ノイズ割合を時間幅に比例する形で代入します。"
+        cue: "c3_vp_sde"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "微小近似 $\\sqrt{1-u}\\approx 1-u/2$（例 $\\sqrt{0.98}\\approx 0.99$）より、極限は係数 $-1/2$ の VP-SDE に一致します。"
+        voice_text: "ルート0.98がおよそ0.99となる微小近似を使うと、極限は係数マイナス2分の1のブイピーエスディーイーに一致します。"
+        cue: "c3_vp_approx"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "一方、縮み項をなくしノイズだけ足す多段階手法の極限が $\\mathbf{f}=\\mathbf{0}$ の VE-SDE。両者が 1本の式に統合されます。"
+        voice_text: "一方、縮み項をなくしノイズだけ足す多段階手法の極限が、押し流しゼロのブイイーエスディーイー。両者が1本の式に統合されます。"
+        cue: "c3_ve_sde"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "2つの手法が同じ SDE になったのだ！じゃあこの式にマイナスを付けて時間を戻せば、そのまま画像が描けるのだ？"
+        cue: "c3_zunda_rev_q"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: serious
+        caption: "実は 1粒子の式には未知のランダム項 $d\\mathbf{w}$ があるため、そのまま時間を逆向きに引くことができません。"
+        voice_text: "実は1粒子の式には未知のランダム項があるため、そのまま時間を逆向きに引くことができません。"
+        cue: "c3_phase2_fpe"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "そこで無数の粒子が作る確率密度 $p_t(\\mathbf{x})$ の形の変化を追う、フォッカー・プランク方程式へ移ります。"
+        voice_text: "そこで無数の粒子が作る確率密度の形の変化を追う、フォッカー・プランク方程式へ移ります。"
+        cue: "c3_ensemble_idea"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "1章の勾配と違うドット付きの逆三角 $\\nabla\\cdot$ や、時間幅でない正三角 $\\Delta$ は初めて見るのだ！高校の微分とどう繋がるのだ？"
+        voice_text: "1章の勾配と違うドット付きの逆三角や、時間幅でない正三角は初めて見るのだ！高校の微分とどう繋がるのだ？"
+        cue: "c3_zunda_div_lap"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "1次元なら発散 $\\nabla\\cdot$ は流れの出入りを測る 1階微分、ラプラシアン $\\Delta$ はカーブの凹凸を測る 2階微分です。"
+        voice_text: "1次元なら発散は流れの出入りを測る1階微分、ラプラシアンはカーブの凹凸を測る2階微分です。"
+        cue: "c3_bridge_ops"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "方程式は移流項 $-\\nabla_{\\mathbf{x}}\\cdot(\\mathbf{f}\\,p_t)$ と拡散項 $+(1/2)g(t)^2\\Delta_{\\mathbf{x}} p_t$ の 2つの和になります。"
+        voice_text: "方程式は密度を押し流す移流項と、ノイズで平らに広げる拡散項の2つの和になります。"
+        cue: "c3_fpe_eq"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "高校の 2階微分と同じで、猫 $+6$ のピークは上に凸（$p''<0$）で下がり、谷 $x=0$ は下に凸（$p''>0$）で埋まります。"
+        voice_text: "高校の2階微分と同じで、猫プラス6のピークは上に凸で下がり、谷のゼロは下に凸で埋まります。"
+        cue: "c3_fpe_concavity"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "凹凸の向きでピークが下がって谷が埋まるのはよく分かったのだ！でも拡散項の前の $1/2$ はなぜ付いているのだ？"
+        voice_text: "凹凸の向きでピークが下がって谷が埋まるのはよく分かったのだ！でも拡散項の前の2分の1はなぜ付いているのだ？"
+        cue: "c3_zunda_fpe_half"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "ノイズの分散が $dt$ に比例し、密度の曲がりを 2次曲線で近似すると係数 $1/2$ が残ります。次章で時間を反転させます！"
+        voice_text: "ノイズの分散が時間幅に比例し、密度の曲がりを2次曲線で近似すると係数2分の1が残ります。次章で時間を反転させます！"
+        cue: "c3_to_ch4"
+        pause_after: 0.45
+
+  - id: "ch04_reverse_sde_and_pfode"
+    title: "4. 2つの逆軌道の導出：逆SDEと係数1/2のProbability Flow ODE"
+    layout: "wide"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "フォッカー・プランク方程式で時間を逆向き $\\tau = 1 - t$ に反転すると、時間微分の符号が変わり右辺全体にマイナス 1 が掛かります。"
+        voice_text: "フォッカー・プランク方程式で時間を逆向きに反転すると、時間微分の符号が変わり、右辺全体にマイナス1が掛かります。"
+        cue: "c4_time_reverse"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: serious
+        caption: "すると拡散項は $-(1/2)g(t)^2\\Delta_{\\mathbf{x}} p_t$ と負になり、このままでは逆向きの方程式に対応させられません。"
+        voice_text: "すると拡散項は係数マイナス2分の1と負になり、このままでは逆向きの方程式に対応させられません。"
+        cue: "c4_neg_diff_wall"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "どうして拡散項にマイナスが付くと困るのだ？さっきはプラスだったのに、逆向きだからマイナスじゃダメなのだ？"
+        cue: "c4_zunda_neg_diff"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "本物のノイズを足すと必ず分散が広がるため、同じ強さの逆 SDE を作るには拡散項をプラス $1/2$ にする必要があります。"
+        voice_text: "本物のノイズを足すと必ず分散が広がるため、同じ強さの逆エスディーイーを作るには拡散項をプラス2分の1にする必要があります。"
+        cue: "c4_noise_pos_only"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "そこで 1章のスコア定義を書き換えた対数微分の恒等式 $\\nabla_{\\mathbf{x}} p_t = p_t\\nabla_{\\mathbf{x}}\\log p_t$ を使います。"
+        voice_text: "そこで1章のスコア定義を書き換えた対数微分の恒等式、確率密度の勾配イコール確率密度かけるスコアを使います。"
+        cue: "c4_log_identity"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "すると 2階微分 $\\Delta_{\\mathbf{x}} p_t$ を 1階微分 $\\nabla_{\\mathbf{x}}\\cdot(p_t\\nabla_{\\mathbf{x}}\\log p_t)$ に直し、移流項へ移せるのです！"
+        voice_text: "すると2階微分の拡散項を1階微分の形に書き直し、押し流しの移流項へ移せるのです！"
+        cue: "c4_lap_identity"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "でも今の拡散項の係数は $-1/2$ なのだ！移流項へ移せても、どうやってプラスの $+1/2$ を作り出すのだ？"
+        voice_text: "でも今の拡散項の係数はマイナス2分の1なのだ！移流項へ移せても、どうやってプラスの2分の1を作り出すのだ？"
+        cue: "c4_zunda_split_q"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ここが鮮やかな点です。係数 $-1/2$ を $-1 + 1/2$ に分解し、前の $-1$ だけを移流項へ移します。"
+        voice_text: "ここが鮮やかな点です。係数マイナス2分の1をマイナス1たす2分の1に分解し、前のマイナス1だけを移流項へ移します。"
+        cue: "c4_split_half"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "すると後ろに本物のプラス拡散 $+(1/2)g(t)^2\\Delta_{\\mathbf{x}} p_t$ が残り、対応する逆向き SDE が直ちに決まります。"
+        voice_text: "すると後ろに本物のプラスの拡散項が残り、対応する逆向きエスディーイーが直ちに決まります。"
+        cue: "c4_keep_pos_half"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "元の時刻 $t$ で書くと、$d\\mathbf{x} = [\\mathbf{f} - g(t)^2\\nabla_{\\mathbf{x}}\\log p_t]\\,dt + g(t)\\,d\\bar{\\mathbf{w}}$ という逆 SDE が完成します！"
+        voice_text: "元の時刻で書くと、押し流し項から拡散係数の2乗かけるスコアを引き、揺らぎを足した逆エスディーイーが完成します！"
+        cue: "c4_rev_sde_eq"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "待つのだ！スコアの前にマイナスが付いているけど、これだと確率が低い方向へ戻っちゃわないのだ！？"
+        cue: "c4_zunda_sign_q"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "逆向き生成では時間を $t=1$ から $t=0$ へ減らすため $dt < 0$ です。マイナスどうしが掛かり、正のスコア向きへ進みます。"
+        voice_text: "逆向き生成では時間を1からゼロへ減らすため時間刻みが負になります。マイナスどうしが掛かって正のスコア向きへ進みます。"
+        cue: "c4_rev_sde_sign"
+        pause_after: 0.38
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "この逆 SDE を $(t, x)$ 図で動かすと、左端 $t=1$ からランダムに揺れながら右端の猫 $+6$ や犬 $-6$ へ進みます。"
+        voice_text: "この逆エスディーイーを図で動かすと、左端からランダムに揺れながら右端の猫プラス6や犬マイナス6へ進みます。"
+        cue: "c4_phase2_traj"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "第1回の微小ノイズ付き逆過程と同じで、揺らぎながら猫と犬の 2つのピークへ綺麗に分かれていくのだね！"
+        cue: "c4_zunda_sde_ok"
+        pause_after: 0.45
+      - speaker: tsumugi
+        style: normal
+        emotion: sharp
+        mode: cutin
+        caption: "ねえ、さっき時間反転の式で、$-1/2$ をわざわざ $-1 + 1/2$ に分けてノイズ項を残したわよね？"
+        voice_text: "ねえ、さっき時間反転の式で、マイナス2分の1をわざわざマイナス1たす2分の1に分けてノイズ項を残したわよね？"
+        cue: "c4_tsumugi_q1"
+        pause_after: 0.22
+      - speaker: tsumugi
+        style: normal
+        emotion: normal
+        mode: cutin
+        caption: "もしランダムな揺らぎを一切残さず、$-1/2$ をそのまま移流項へ吸収したらどうなるの？"
+        voice_text: "もしランダムな揺らぎを一切残さず、マイナス2分の1をそのまま移流項へ吸収したらどうなるの？"
+        cue: "c4_tsumugi_q2"
+        pause_after: 0.45
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "実はそれも完全に正しい別の方程式になります。$-1/2$ を丸ごと吸収すると拡散項が 0 になり、ノイズが消えます。"
+        voice_text: "実はそれも完全に正しい別の方程式になります。マイナス2分の1を丸ごと吸収すると拡散項がゼロになり、ノイズが消えます。"
+        cue: "c4_pfode_absorb"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "これが決定論的な係数 $1/2$ の Probability Flow ODE、$d\\mathbf{x} = [\\mathbf{f} - (1/2)g(t)^2\\nabla_{\\mathbf{x}}\\log p_t]\\,dt$ です。"
+        voice_text: "これが決定論的な係数2分の1のプロバビリティフローオーディーイーです。"
+        cue: "c4_pfode_eq"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "同じフォッカー・プランク方程式を満たすため、すべての時刻で逆 SDE と完全に同じ周辺確率分布 $p_t(\\mathbf{x})$ を辿ります！"
+        voice_text: "同じフォッカー・プランク方程式を満たすため、すべての時刻で逆エスディーイーと完全に同じ周辺確率分布を辿ります！"
+        cue: "c4_same_fpe"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "本当に同じ分布になるのだ！？ノイズを消しただけで、どうしてスコアの係数が 1 から $1/2$ の半分になるのだ？"
+        voice_text: "本当に同じ分布になるのだ！？ノイズを消しただけで、どうしてスコアの係数が1から2分の1の半分になるのだ？"
+        cue: "c4_zunda_why_half"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "単純な VE-SDE（$f=0, g=1$）で猫 $+6$・分散 1 の正規分布を歩幅 $\\Delta\\tau=0.01$ 戻し、分散 0.99 を目指します。"
+        voice_text: "単純なブイイーエスディーイー、押し流しゼロ、拡散1で猫プラス6、分散1の正規分布を歩幅0.01戻し、分散0.99を目指します。"
+        cue: "c4_check_setup"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "猫 $+6$・分散 1 の正規分布なら、1章の式でスコアはちょうど中心 $+6$ からのズレのマイナス $-(x-6)$ になるのだね！"
+        voice_text: "猫プラス6、分散1の正規分布なら、1章の式でスコアはちょうど中心プラス6からのズレのマイナスになるのだね！"
+        cue: "c4_zunda_check_score"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "係数 $1/2$ の PF-ODE は偏差 $(1-0.005)=0.995$ 倍に縮み、分散 $0.995^2=0.990025$ は 0.99 にほぼ一致します。"
+        voice_text: "係数2分の1のピーエフオーディーイーは偏差が0.995倍に縮み、分散0.995の2乗は0.99にほぼ一致します。"
+        cue: "c4_check_ode"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "逆 SDE（係数 1）は偏差が 0.99 倍に縮みノイズ分散 0.01 も加わり、独立分散和 $0.99^2+0.1^2=0.9901$ で 0.99 にほぼ一致します。"
+        voice_text: "逆エスディーイーは係数1で偏差が0.99倍に縮みノイズ分散0.01も加わり、独立分散和は0.9901で0.99にほぼ一致します。"
+        cue: "c4_check_sde"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "そうか！逆 SDE は足すノイズの分散 0.01 を打ち消す分だけ、スコアで 2倍強く引き戻す必要があったのだね！"
+        voice_text: "そうか！逆エスディーイーは足すノイズの分散0.01を打ち消す分だけ、スコアで2倍強く引き戻す必要があったのだね！"
+        cue: "c4_zunda_var_aha"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "揺れる逆 SDE は推定誤差を補正しやすく高画質、滑らかな PF-ODE は高速計算やノイズと画像の 1対1 対応に優れます。"
+        cue: "c4_compare_2paths"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "こうして 2つの逆軌道が繋がりました。最後に第2回「スコアベース視点」の全体像を整理しましょう。"
+        cue: "c4_core2_card"
+        pause_after: 0.45
+
+  - id: "ch05_summary"
+    title: "5. まとめ：スコアベース視点の全体像と次回「フロー視点」へ"
+    layout: "default"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "お疲れさまでした。今回は第2の柱「スコアベース視点」を、式変形と数値検算で順を追って導きました。"
+        cue: "c5_intro"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "対数微分で計算不能な $Z_\\theta$ を消し、条件付きスコア $-\\boldsymbol{\\epsilon}/\\sigma_t$ と多段階ノイズの必然性を示しました。"
+        voice_text: "対数微分で計算不能な正規化定数を消し、条件付きスコアと多段階ノイズの必然性を示しました。"
+        cue: "c5_flow_core1"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "1枚ずつの条件付きスコアを学ぶだけで、ベイズの定理の約分により全体の周辺スコアに一致するのが驚きだったのだ！"
+        cue: "c5_zunda_core1"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "さらに多段階を連続時間の SDE へ統合し、確率密度の形を追うフォッカー・プランク方程式を導入しました。"
+        cue: "c5_flow_sde"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "時間反転と対数微分の恒等式から、確率的な逆 SDE（係数 1）と決定論的な PF-ODE（係数 $1/2$）が導かれました。"
+        voice_text: "時間反転と対数微分の恒等式から、係数1の確率的な逆エスディーイーと、係数2分の1の決定論的なピーエフオーディーイーが導かれました。"
+        cue: "c5_core2_rev"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "ノイズを足す逆 SDE は分散を打ち消す分だけスコアが 2倍強く、揺らぎなしなら滑らかな PF-ODE になるのだね！"
+        cue: "c5_zunda_core2"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "今回導いた全数式と $0.8/0.6$・$\\Delta\\tau=0.01$ の検算は、付属の 1枚復習チートシートにまとめています。"
+        voice_text: "今回導いた全数式と0.8と0.6、歩幅0.01の検算は、付属の1枚復習チートシートにまとめています。"
+        cue: "c5_cheatsheet"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "次回第3回は、原典第3の柱「フロー視点と Flow Matching」を詳しく解剖します。"
+        cue: "c5_next_ep3"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "今回の PF-ODE のような決定論的軌道を、スコアを経由せず最初から直線的な速度場として直接学ぶ発想です。"
+        cue: "c5_next_bridge"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "ノイズと画像を直線の軌道で直接結べばもっと速く綺麗に生成できそうなのだ！第3回も楽しみなのだ！"
+        cue: "c5_zunda_next"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "ご視聴ありがとうございました。それでは次回のフロー視点でお会いしましょう。"
+        cue: "c5_closing"
+        pause_after: 0.5

@@ -1,0 +1,232 @@
+<style>
+  .c1-stage {
+    position: absolute;
+    inset: 0;
+    padding: 14px 36px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    box-sizing: border-box;
+    font-family: "Noto Sans JP", sans-serif;
+  }
+
+  .c1-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .c1-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .c1-title {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.24;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .c1-views-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+
+  .c1-view-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 800;
+    white-space: nowrap;
+    background: var(--bg-card-muted);
+    border: 1px solid var(--border-strong);
+    color: var(--text-secondary);
+  }
+
+  .c1-view-active {
+    background: color-mix(in srgb, #14b8a6 20%, var(--bg-card-muted));
+    border: 2px solid #14b8a6;
+    color: var(--text-primary);
+    box-shadow: 0 0 16px color-mix(in srgb, #14b8a6 30%, transparent);
+  }
+
+  .c1-svg-stage {
+    flex: 1;
+    min-height: 0;
+    padding: 8px 14px;
+  }
+
+  .c1-mse-strip {
+    flex-shrink: 0;
+    min-height: 118px;
+    max-height: 162px;
+    padding: 12px 24px;
+    border-radius: 18px;
+    background: radial-gradient(
+      circle at 50% 40%,
+      color-mix(in srgb, #14b8a6 12%, transparent),
+      var(--bg-card-muted) 80%
+    );
+    border: 2px solid color-mix(in srgb, #14b8a6 55%, var(--border-subtle));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    box-sizing: border-box;
+  }
+
+  .c1-mse-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .c1-mse-formula {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-primary);
+    min-width: 0;
+  }
+</style>
+
+<div class="c1-stage" id="c1-root">
+  <div class="c1-head" id="c1-head">
+    <div class="c1-title-row">
+      <h1 class="c1-title">徹底解剖！ <span class="dg-text-accent">The Principles of Diffusion Models</span> 第1回：変分的視点と DDPM</h1>
+    </div>
+    <div class="c1-views-strip">
+      <span class="c1-view-pill c1-view-active" id="c1-view-1">1. 変分的視点（今回）</span>
+      <span class="c1-view-pill" id="c1-view-2">2. スコアベース視点</span>
+      <span class="c1-view-pill" id="c1-view-3">3. フロー視点</span>
+    </div>
+  </div>
+
+  <div class="dg-svg-stage c1-svg-stage">
+    <svg viewBox="0 0 1440 440" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <marker id="c1-arr-red" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+          <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+        <marker id="c1-arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+          <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+
+      <!-- Coordinate Axes -->
+      <g id="c1-axis-base">
+        <line x1="160" y1="220" x2="1280" y2="220" stroke="#475569" stroke-width="2" stroke-dasharray="6 6"/>
+        <line x1="160" y1="60" x2="160" y2="380" stroke="#64748b" stroke-width="2"/>
+        <line x1="720" y1="210" x2="720" y2="230" stroke="#64748b" stroke-width="2"/>
+        <line x1="1280" y1="50" x2="1280" y2="390" stroke="#94a3b8" stroke-width="2.5"/>
+        <text x="160" y="412" text-anchor="middle" fill="#f59e0b" font-size="20" font-weight="800" class="dg-svg-math-rm">t = 1（純ノイズ）</text>
+        <text x="720" y="256" text-anchor="middle" fill="#94a3b8" font-size="18" font-weight="700" class="dg-svg-math-rm">t = 0.5</text>
+        <text x="1280" y="416" text-anchor="middle" fill="#e2e8f0" font-size="20" font-weight="800" class="dg-svg-math-rm">t = 0（画素値 x）</text>
+        <circle cx="1280" cy="220" r="6" fill="#94a3b8"/>
+        <text x="1300" y="227" fill="#cbd5e1" font-size="20" font-weight="800" class="dg-svg-math-rm">0</text>
+      </g>
+
+      <!-- Left t=1 Amber Gaussian N(0, I) -->
+      <g id="c1-left-gauss">
+        <path d="M 160 72 C 160 120, 252 162, 252 220 C 252 278, 160 320, 160 368 Z" fill="rgba(245, 158, 11, 0.22)" stroke="#f59e0b" stroke-width="3"/>
+        <circle cx="160" cy="220" r="8" fill="#f59e0b"/>
+        <rect x="44" y="34" width="232" height="44" rx="12" fill="rgba(245, 158, 11, 0.16)" stroke="#f59e0b" stroke-width="2"/>
+        <text x="160" y="63" text-anchor="middle" fill="#fbbf24" font-size="20" font-weight="800">ガウスノイズ N(0, I)</text>
+      </g>
+
+      <!-- Right t=0 Target Nodes -->
+      <g id="c1-right-cat">
+        <circle cx="1280" cy="120" r="14" fill="#10b981" stroke="#ecfdf5" stroke-width="3"/>
+        <rect x="1304" y="92" width="120" height="54" rx="12" fill="rgba(16, 185, 129, 0.18)" stroke="#10b981" stroke-width="2.5"/>
+        <text x="1364" y="126" text-anchor="middle" fill="#34d399" font-size="22" font-weight="900">猫 (+6)</text>
+      </g>
+      <g id="c1-right-dog">
+        <circle cx="1280" cy="320" r="14" fill="#38bdf8" stroke="#f0f9ff" stroke-width="3"/>
+        <rect x="1304" y="292" width="120" height="54" rx="12" fill="rgba(56, 189, 248, 0.18)" stroke="#38bdf8" stroke-width="2.5"/>
+        <text x="1364" y="326" text-anchor="middle" fill="#7dd3fc" font-size="22" font-weight="900">犬 (-6)</text>
+      </g>
+
+      <!-- Red 1-Step Prediction Collapse -->
+      <g id="c1-red-arrow">
+        <path d="M 176 220 L 1262 220" fill="none" stroke="#ef4444" stroke-width="5" marker-end="url(#c1-arr-red)"/>
+        <rect x="520" y="252" width="400" height="46" rx="12" fill="rgba(239, 68, 68, 0.18)" stroke="#ef4444" stroke-width="2"/>
+        <text x="720" y="282" text-anchor="middle" fill="#fca5a5" font-size="20" font-weight="900">1ステップ予測 = 0（平均ボケ ✕）</text>
+      </g>
+
+      <!-- Teal Small Steps Denoising -->
+      <g id="c1-teal-steps">
+        <path id="c1-teal-path" d="M 168 214 Q 680 154, 1262 122" fill="none" stroke="#14b8a6" stroke-width="4.5" stroke-dasharray="12 10" marker-end="url(#c1-arr-teal)"/>
+        <circle class="c1-step-dot" cx="384" cy="186" r="8" fill="#14b8a6" stroke="#ccfbf1" stroke-width="2"/>
+        <circle class="c1-step-dot" cx="608" cy="162" r="8" fill="#14b8a6" stroke="#ccfbf1" stroke-width="2"/>
+        <circle class="c1-step-dot" cx="832" cy="144" r="8" fill="#14b8a6" stroke="#ccfbf1" stroke-width="2"/>
+        <circle class="c1-step-dot" cx="1056" cy="130" r="8" fill="#14b8a6" stroke="#ccfbf1" stroke-width="2"/>
+        <rect x="490" y="72" width="440" height="44" rx="12" fill="rgba(20, 184, 166, 0.18)" stroke="#14b8a6" stroke-width="2"/>
+        <text x="710" y="101" text-anchor="middle" fill="#5eead4" font-size="20" font-weight="900">小刻みな逆遷移で猫 (+6) へ到達</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="c1-mse-strip" id="c1-mse-strip">
+    <div class="c1-mse-meta">
+      <span class="dg-pill-danger">1ステップ MSE 最小化の帰結</span>
+      <span class="dg-note">2乗誤差を最小にすると平均 0 に潰れる</span>
+    </div>
+    <div class="c1-mse-formula" data-tex="\frac{1}{2}(\xhat - 6)^2 + \frac{1}{2}(\xhat + 6)^2 = \htmlId{c1-mse-quad}{\htmlClass{dg-eq-term dg-eq-term-warn}{\xhat^2 + 36}} \;\Rightarrow\; \text{最小値 }\htmlId{c1-mse-zero}{\htmlClass{dg-eq-term dg-eq-term-danger}{\xhat = 0}}"></div>
+  </div>
+</div>
+
+<script>
+  window.__diagramBuilders = window.__diagramBuilders || {};
+  window.__diagramBuilders['ch01_intro'] = function (tl, cues) {
+    var rootEl = document.getElementById('c1-root');
+    if (window.dgMath && window.dgMath.hydrate) {
+      window.dgMath.hydrate(rootEl);
+    }
+
+    gsap.set(['#c1-head', '#c1-axis-base', '#c1-left-gauss', '#c1-right-cat', '#c1-right-dog', '#c1-red-arrow', '#c1-teal-steps'], { opacity: 0 });
+    gsap.set('.c1-step-dot', { opacity: 0, scale: 0.6 });
+    dgMotion.standby('#c1-mse-strip', { scope: rootEl, opacity: 0.35 });
+
+    dgMotion.reveal(tl, '#c1-head', 0.15, { scope: rootEl, y: 12, duration: 0.45 });
+    dgMotion.reveal(tl, '#c1-axis-base', 0.3, { scope: rootEl, y: 0, duration: 0.45 });
+
+    dgMotion.pulse(tl, '#c1-view-1', cues.c1_three_views, cues.c1_ddpm_theme, { scope: rootEl, mode: 'opacity' });
+    dgMotion.focus(tl, '#c1-view-1', '.c1-view-pill', cues.c1_ddpm_theme, { scope: rootEl, dimOpacity: 0.4, duration: 0.45 });
+
+    dgMotion.reveal(tl, '#c1-left-gauss', cues.c1_toy_setup, { scope: rootEl, y: 0, duration: 0.5 });
+    dgMotion.pulse(tl, '#c1-left-gauss', cues.c1_toy_setup, cues.c1_toy_ends, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.reveal(tl, ['#c1-right-cat', '#c1-right-dog'], cues.c1_toy_ends, { scope: rootEl, y: 0, duration: 0.5, stagger: 0.15 });
+    dgMotion.activate(tl, '#c1-mse-strip', cues.c1_mse_setup, { scope: rootEl, duration: 0.45 });
+
+    dgMotion.highlightTerm(tl, '#c1-mse-quad', cues.c1_mse_calc, cues.c1_zunda_quad, { scope: rootEl });
+    dgMotion.highlightTerm(tl, '#c1-mse-zero', cues.c1_zunda_quad, cues.c1_mean_collapse, { scope: rootEl });
+
+    dgMotion.reveal(tl, '#c1-red-arrow', cues.c1_mean_collapse, { scope: rootEl, y: 0, duration: 0.5 });
+    dgMotion.pulse(tl, '#c1-red-arrow', cues.c1_mean_collapse, cues.c1_small_steps, { scope: rootEl, mode: 'opacity' });
+
+    tl.to('#c1-red-arrow', { opacity: 0.25, duration: 0.45 }, cues.c1_small_steps);
+    tl.to('#c1-mse-strip', { opacity: 0.55, duration: 0.45 }, cues.c1_small_steps);
+    dgMotion.reveal(tl, '#c1-teal-steps', cues.c1_small_steps, { scope: rootEl, y: 0, duration: 0.45 });
+    tl.to('.c1-step-dot', { opacity: 1, scale: 1, duration: 0.35, stagger: 0.28 }, cues.c1_small_steps + 0.3);
+
+    dgMotion.flowDash(tl, '#c1-teal-path', cues.c1_to_ch2, 125.5, { scope: rootEl, speed: 60 });
+  };
+</script>

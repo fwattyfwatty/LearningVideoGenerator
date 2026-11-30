@@ -1,0 +1,312 @@
+<style>
+  .c2-stage { position: relative; width: 100%; height: 100%; font-family: "Noto Sans JP", sans-serif; }
+  .c2-phase {
+    position: absolute; inset: 0; padding: 14px 36px 72px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px; box-sizing: border-box;
+  }
+  .c2-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-shrink: 0; }
+  .c2-head-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .c2-title { margin: 0; font-size: 27px; font-weight: 800; color: var(--text-primary); line-height: 1.25; }
+  .c2-eq-card {
+    flex-shrink: 0; overflow: visible; padding: 36px 26px 12px; gap: 6px;
+  }
+  .c2-eq-stage { min-height: 156px; overflow: visible; }
+  .c2-eq-math { font-size: 25px; font-weight: 800; color: var(--text-primary); text-align: center; }
+  .c2-eq-sub { font-size: 16px; font-weight: 700; color: var(--text-secondary); text-align: center; }
+  .c2-bottom-grid {
+    display: grid; grid-template-columns: 1fr 1.12fr; gap: 18px; flex: 1; min-height: 0; align-items: stretch;
+  }
+  .c2-card { padding: 12px 18px; gap: 8px; }
+  .c2-num-eq { font-size: 19px; font-weight: 800; color: var(--text-primary); text-align: center; padding: 4px 10px; border-radius: 12px; background: var(--bg-card-muted); border: 1px solid var(--border-subtle); }
+  .c2-num-eq .katex-display { margin: 0.12em 0; }
+  .c2-num-eq-hl { border-color: var(--accent-primary); background: color-mix(in srgb, var(--accent-primary) 12%, var(--bg-card-muted)); }
+  .c2-svg { width: 100%; height: 100%; display: block; }
+  .c2-lbl { font-family: "Noto Sans JP", sans-serif; font-weight: 800; }
+  .c2-banner { padding: 12px 22px; gap: 8px; flex-shrink: 0; }
+  .c2-banner-math { font-size: 23px; font-weight: 800; color: var(--text-primary); text-align: center; }
+  .c2-svg-wrap { position: relative; flex: 1; min-height: 0; flex-direction: column; justify-content: flex-start; gap: 4px; padding: 10px 16px 6px; }
+  .c2-status-strip { position: relative; width: 100%; height: 48px; flex-shrink: 0; }
+  .c2-tsumugi-box, .c2-ratio-badge {
+    position: absolute; top: 0; left: 0; right: 0; margin: 0 auto; width: fit-content; max-width: 96%; height: 46px;
+    display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 22px; border-radius: 14px;
+    pointer-events: none; font-size: 17.5px; font-weight: 800; color: var(--text-primary); box-sizing: border-box; white-space: nowrap;
+  }
+  .c2-tsumugi-box {
+    background: color-mix(in srgb, var(--accent-warn) 16%, var(--bg-card));
+    border: 2px solid var(--accent-warn);
+  }
+  .c2-ratio-badge { background: color-mix(in srgb, var(--bg-card) 94%, transparent); }
+  .c2-b-svg { flex: 1; min-height: 0; width: 100%; display: block; }
+  .c2-ratio-danger { border: 2px solid var(--accent-danger); }
+  .c2-ratio-ok { border: 2px solid var(--accent-primary); }
+</style>
+
+<div class="c2-stage">
+  <div id="c2-phase-a" class="c2-phase">
+    <div id="c2-a-head" class="c2-head">
+      <div class="c2-head-left">
+        <span class="dg-hero-badge"><span class="dg-hero-dot"></span>第2章 Phase A / 条件付きスコアとデノイジングスコアマッチング</span>
+        <h2 class="c2-title">未知の周辺スコアを「ノイズ当て」と「ベイズ平均」で学習する</h2>
+      </div>
+      <span class="dg-pill-accent">1枚固定 → 約分 → DSM 定理</span>
+    </div>
+
+    <div id="c2-a-eqcard" class="dg-eq-card c2-eq-card">
+      <div class="dg-eq-stage c2-eq-stage">
+        <div id="c2-eq-1" class="dg-eq-step">
+          <div class="c2-eq-math" data-tex="q(\x_t\mid\x_0) = \N\bigl(\sqrt{\abar_t}\,\x_0,\; \sigma_t^2 \mathbf{I}\bigr), \qquad \x_t = \sqrt{\abar_t}\,\x_0 + \htmlId{c2-def-sig}{\htmlClass{dg-eq-term dg-eq-term-accent}{\sigma_t}}\,\eps \quad \bigl(\sigma_t=\sqrt{1-\abar_t}\bigr)"></div>
+          <div class="dg-brace-row">
+            <div id="c2-brace-unk" class="dg-brace-note dg-brace-note-warn">真の周辺スコア <span class="dg-math-inline" data-tex="\nabla_{\x_t}\log p_t(\x_t)" data-tex-display="inline"></span> は全データの積分が必要で未知</div>
+            <div class="dg-brace-note dg-brace-note-accent">1枚固定 <span class="dg-math-inline" data-tex="q(\x_t\mid\x_0)" data-tex-display="inline"></span> なら第1回の閉形式で厳密な正規分布になる</div>
+          </div>
+        </div>
+
+        <div id="c2-eq-2" class="dg-eq-step">
+          <div class="c2-eq-math" data-tex="\nabla_{\x_t}\log q(\x_t\mid\x_0) = -\frac{\x_t - \sqrt{\abar_t}\,\x_0}{\sigma_t^2} = -\frac{\htmlId{c2-num-s}{\htmlClass{dg-eq-term dg-eq-term-warn}{\sigma_t}}\,\eps}{\htmlId{c2-den-s}{\htmlClass{dg-eq-term dg-eq-term-warn}{\sigma_t^2}}}"></div>
+          <div class="dg-brace-row">
+            <div id="c2-brace-subq" class="dg-brace-note dg-brace-note-warn"><span class="dg-math-inline" data-tex="\x_t - \sqrt{\abar_t}\x_0 = \sigma_t\eps" data-tex-display="inline"></span> を代入すると分子と分母の両方に <span class="dg-math-inline" data-tex="\sigma_t" data-tex-display="inline"></span> が現れる</div>
+          </div>
+        </div>
+
+        <div id="c2-eq-3" class="dg-eq-step">
+          <div class="c2-eq-math" data-tex="\nabla_{\x_t}\log q(\x_t\mid\x_0) = -\frac{\htmlId{c2-st-top}{\htmlClass{dg-eq-term dg-eq-term-warn}{\sigma_t}}\,\eps}{\htmlId{c2-st-bot}{\htmlClass{dg-eq-term dg-eq-term-warn}{\sigma_t}}\cdot\sigma_t} = \htmlId{c2-score-res}{\htmlClass{dg-eq-term dg-eq-term-accent}{-\frac{\eps}{\sigma_t}}} \quad\Longrightarrow\quad \htmlId{c2-bridge}{\htmlClass{dg-eq-term dg-eq-term-ok}{\mathbf{s}_\theta(\x_t,t) \approx -\frac{\eps_\theta(\x_t,t)}{\sigma_t}}}"></div>
+          <div class="dg-brace-row">
+            <div class="dg-brace-note dg-brace-note-ok">上下の <span class="dg-math-inline" data-tex="\sigma_t" data-tex-display="inline"></span> を約分 → 「スコア予測」と「ノイズ予測」が1本の式で直結！</div>
+          </div>
+        </div>
+
+        <div id="c2-eq-4" class="dg-eq-step">
+          <div class="c2-eq-math" data-tex="\E\!\left[\frac{q'(x\mid x_0)}{q(x\mid x_0)}\,\Big|\,x\right] = \sum_{x_0\in\{\pm 6\}} \frac{\frac{1}{2}\htmlId{c2-q-top}{\htmlClass{dg-eq-term dg-eq-term-warn}{q(x\mid x_0)}}}{p_t(x)}\cdot\frac{q'(x\mid x_0)}{\htmlId{c2-q-bot}{\htmlClass{dg-eq-term dg-eq-term-warn}{q(x\mid x_0)}}} = \htmlId{c2-pt-res}{\htmlClass{dg-eq-term dg-eq-term-ok}{\frac{p_t'(x)}{p_t(x)} = \frac{d}{dx}\log p_t(x)}}"></div>
+          <div class="dg-brace-row">
+            <div class="dg-brace-note dg-brace-note-accent">2峰混合 <span class="dg-math-inline" data-tex="p_t(x) = \frac{1}{2}q(x\mid +6)+\frac{1}{2}q(x\mid -6)" data-tex-display="inline"></span> のベイズ事後確率 <span class="dg-math-inline" data-tex="q(x_0\mid x)" data-tex-display="inline"></span></div>
+            <div id="c2-brace-dsm" class="dg-brace-note dg-brace-note-ok">分母分子の <span class="dg-math-inline" data-tex="q(x\mid \pm 6)" data-tex-display="inline"></span> が丸ごと約分 → 周辺スコアに厳密一致！</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="c2-a-bottom" class="c2-bottom-grid">
+      <div id="c2-num-card" class="dg-card dg-card-flex c2-card">
+        <div class="dg-card-head">
+          <span class="dg-card-title">0.8 / 0.6 具体値での検算</span>
+          <span class="dg-pill-accent">猫 x₀=+6, 乱数 ε=−3</span>
+        </div>
+        <div id="c2-num-1" class="c2-num-eq" data-tex="x_t = 0.8\times(+6) + 0.6\times(-3) = 4.8 - 1.8 = \mathbf{+3}"></div>
+        <div id="c2-num-2" class="c2-num-eq c2-num-eq-hl" data-tex="-\frac{3 - 4.8}{0.6^2} = -\frac{-1.8}{0.36} = \mathbf{+5} = -\frac{-3}{0.6} = -\frac{\eps}{\sigma_t}"></div>
+        <div class="dg-svg-stage" style="padding: 4px 10px; min-height: 96px;">
+          <svg class="c2-svg" viewBox="0 0 580 96">
+            <defs>
+              <marker id="c2-arr-cyan" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+                <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#0ea5e9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+            <line x1="40" y1="54" x2="540" y2="54" stroke="#475569" stroke-width="2.5"/>
+            <circle cx="290" cy="54" r="7" fill="#0ea5e9"/>
+            <text x="290" y="82" text-anchor="middle" fill="#38bdf8" font-size="16" class="c2-lbl">x<tspan dy="3" font-size="14">t</tspan><tspan dy="-3"> = +3</tspan></text>
+            <circle cx="410" cy="54" r="6" fill="#94a3b8"/>
+            <text x="410" y="82" text-anchor="middle" fill="#cbd5e1" font-size="15" class="c2-lbl">0.8x<tspan dy="3" font-size="14">0</tspan><tspan dy="-3"> = +4.8</tspan></text>
+            <circle cx="495" cy="54" r="8" fill="#10b981"/>
+            <text x="495" y="82" text-anchor="middle" fill="#34d399" font-size="16" class="c2-lbl">猫 +6</text>
+            <path id="c2-num-arrow" d="M 302 36 L 430 36" fill="none" stroke="#0ea5e9" stroke-width="3.5" marker-end="url(#c2-arr-cyan)"/>
+            <text x="366" y="24" text-anchor="middle" fill="#38bdf8" font-size="16" class="c2-lbl">スコア +5 で猫側へ復元 ✓</text>
+          </svg>
+        </div>
+      </div>
+
+      <div id="c2-dsm-card" class="dg-card dg-card-flex c2-card">
+        <div class="dg-card-head">
+          <span class="dg-card-title">2峰混合の事後重みと一般積分 (DSM)</span>
+          <span class="dg-pill-ok">二乗誤差最小解 ＝ 事後期待値</span>
+        </div>
+        <div class="dg-svg-stage" style="padding: 6px 12px;">
+          <svg class="c2-svg" viewBox="0 0 640 190">
+            <defs>
+              <marker id="c2-arr-cat" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+                <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <marker id="c2-arr-dog" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+                <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#818cf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+            <line x1="40" y1="146" x2="600" y2="146" stroke="#475569" stroke-width="2"/>
+            <path d="M 45 146 Q 115 140 155 46 Q 195 140 275 146" fill="rgba(129,140,248,0.18)" stroke="#818cf8" stroke-width="2.5"/>
+            <path d="M 365 146 Q 445 140 485 46 Q 525 140 595 146" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2.5"/>
+            <path d="M 45 146 Q 115 138 155 54 Q 245 124 320 120 Q 395 124 485 54 Q 525 138 595 146" fill="none" stroke="#0ea5e9" stroke-width="2.5" stroke-dasharray="6 5"/>
+            <circle cx="155" cy="146" r="7" fill="#818cf8"/>
+            <text x="155" y="174" text-anchor="middle" fill="#a5b4fc" font-size="16" class="c2-lbl">犬 (-6)</text>
+            <circle cx="485" cy="146" r="7" fill="#10b981"/>
+            <text x="485" y="174" text-anchor="middle" fill="#34d399" font-size="16" class="c2-lbl">猫 (+6)</text>
+            <circle cx="370" cy="146" r="7" fill="#0ea5e9"/>
+            <text x="370" y="174" text-anchor="middle" fill="#38bdf8" font-size="16" class="c2-lbl">現在位置 x</text>
+            <g id="c2-dsm-vecs">
+              <path d="M 370 126 L 444 126" fill="none" stroke="#10b981" stroke-width="3.5" marker-end="url(#c2-arr-cat)"/>
+              <text x="418" y="114" text-anchor="middle" fill="#34d399" font-size="15" class="c2-lbl">重み大 q(+6|x)</text>
+              <path d="M 370 108 L 316 108" fill="none" stroke="#818cf8" stroke-width="2.2" marker-end="url(#c2-arr-dog)"/>
+              <text x="286" y="96" text-anchor="middle" fill="#a5b4fc" font-size="15" class="c2-lbl">重み小 q(-6|x)</text>
+              <path d="M 370 68 L 434 68" fill="none" stroke="#0ea5e9" stroke-width="4" marker-end="url(#c2-arr-cyan)"/>
+              <text x="390" y="48" text-anchor="middle" fill="#38bdf8" font-size="15" class="c2-lbl">合成 = 周辺スコア p<tspan dy="3" font-size="14">t</tspan><tspan dy="-3">'(x)/p</tspan><tspan dy="3" font-size="14">t</tspan><tspan dy="-3">(x)</tspan></text>
+            </g>
+          </svg>
+        </div>
+        <div class="dg-math-note" id="c2-dsm-gen-note">一般のデータ分布 ∫ p(x₀) dx₀ へそのまま拡張（デノイジングスコアマッチング定理）</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="c2-phase-b" class="c2-phase">
+    <div id="c2-b-head" class="c2-head dg-cutin-head">
+      <div class="c2-head-left">
+        <span class="dg-hero-badge"><span class="dg-hero-dot"></span>第2章 Phase B / ランジュバン動力学と多段階ノイズ (NCSN)</span>
+        <h2 class="c2-title">低密度ギャップの罠を「大きいノイズ」の階段で橋渡しする</h2>
+      </div>
+    </div>
+
+    <div id="c2-b-banner" class="dg-eq-card dg-cutin-banner c2-banner">
+      <div class="c2-banner-math" data-tex="\x_{k+1} = \x_k + \htmlId{c2-lang-s}{\htmlClass{dg-eq-term dg-eq-term-accent}{\eta\,\mathbf{s}_\theta(\x_k, t)}} + \htmlId{c2-lang-z}{\htmlClass{dg-eq-term dg-eq-term-warn}{\sqrt{2\eta}\,\mathbf{z}_k}} \qquad \bigl(\mathbf{z}_k \sim \N(\mathbf{0},\mathbf{I})\bigr)"></div>
+      <div class="dg-brace-row">
+        <div class="dg-brace-note dg-brace-note-accent">スコア方向へ歩幅 <span class="dg-math-inline" data-tex="\eta" data-tex-display="inline"></span> だけ登る</div>
+        <div class="dg-brace-note dg-brace-note-warn">微小ノイズ <span class="dg-math-inline" data-tex="\sqrt{2\eta}\,\mathbf{z}_k" data-tex-display="inline"></span> で山に多様に散らす</div>
+      </div>
+    </div>
+
+    <div id="c2-b-svg-stage" class="dg-svg-stage c2-svg-wrap">
+      <div class="c2-status-strip">
+        <div id="c2-tsumugi-q" class="c2-tsumugi-box">
+          学習データは「猫 (+6)」と「犬 (−6)」付近だけ… 中間の空白領域 (<span class="dg-math-inline" data-tex="x\approx 0" data-tex-display="inline"></span>) でもスコア矢印は正しいの？
+        </div>
+        <div id="c2-badge-05" class="c2-ratio-badge c2-ratio-danger">
+          <span class="dg-math-inline" data-tex="\sigma=0.5" data-tex-display="inline"></span>：各正規分布ピーク比 <span class="dg-math-inline" data-tex="e^{-72} \approx 5\times 10^{-32}" data-tex-display="inline"></span>（スコア破綻！）
+        </div>
+        <div id="c2-badge-5" class="c2-ratio-badge c2-ratio-ok">
+          <span class="dg-math-inline" data-tex="\sigma=5" data-tex-display="inline"></span>：各正規分布ピーク比 <span class="dg-math-inline" data-tex="e^{-0.72} \approx 0.49" data-tex-display="inline"></span>（多段階ノイズで空間を橋渡し ✓）
+        </div>
+      </div>
+
+      <svg class="c2-b-svg" viewBox="0 0 1440 520">
+        <defs>
+          <marker id="c2-b-arr-cyan" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+            <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+          <marker id="c2-b-arr-red" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+            <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#f87171" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+
+        <line x1="160" y1="68" x2="160" y2="452" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>
+        <line x1="1280" y1="68" x2="1280" y2="452" stroke="#10b981" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>
+        <line x1="120" y1="452" x2="1330" y2="452" stroke="#64748b" stroke-width="2"/>
+        <text x="160" y="486" text-anchor="middle" fill="#f59e0b" font-size="18" class="c2-lbl">t = 1 (標準ガウスノイズ N(0,I))</text>
+        <text x="720" y="486" text-anchor="middle" fill="#94a3b8" font-size="17" class="c2-lbl">時間 / ノイズ段階 t : 大ノイズ (左) → 小ノイズ (右)</text>
+        <text x="1280" y="486" text-anchor="middle" fill="#34d399" font-size="18" class="c2-lbl">t = 0 (データ軸)</text>
+
+        <path d="M 160 112 C 92 124, 58 190, 58 260 C 58 330, 92 396, 160 408 Z" fill="rgba(245,158,11,0.2)" stroke="#f59e0b" stroke-width="2.5"/>
+        <circle cx="160" cy="260" r="9" fill="#f59e0b"/>
+
+        <rect id="c2-gap-band" x="260" y="218" width="980" height="84" rx="12" fill="rgba(248,113,113,0.08)" stroke="#f87171" stroke-width="1.8" stroke-dasharray="7 6"/>
+        <text x="720" y="266" text-anchor="middle" fill="#fca5a5" font-size="17" class="c2-lbl">x ≈ 0 付近：学習データ不在の低密度ギャップ</text>
+
+        <g id="c2-data-modes">
+          <circle cx="1280" cy="148" r="13" fill="#10b981"/>
+          <rect x="1302" y="128" width="114" height="38" rx="10" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2"/>
+          <text x="1359" y="153" text-anchor="middle" fill="#34d399" font-size="18" class="c2-lbl">猫 (+6)</text>
+
+          <circle cx="1280" cy="372" r="13" fill="#818cf8"/>
+          <rect x="1302" y="352" width="114" height="38" rx="10" fill="rgba(129,140,248,0.18)" stroke="#818cf8" stroke-width="2"/>
+          <text x="1359" y="377" text-anchor="middle" fill="#a5b4fc" font-size="18" class="c2-lbl">犬 (-6)</text>
+        </g>
+
+        <g id="c2-lang-traj">
+          <path id="c2-lang-path" d="M 168 258 L 280 232 L 385 248 L 510 206 L 640 218 L 780 176 L 930 184 L 1090 156 L 1262 148" fill="none" stroke="#0ea5e9" stroke-width="3.8" marker-end="url(#c2-b-arr-cyan)"/>
+          <circle cx="510" cy="206" r="6" fill="#38bdf8"/><circle cx="780" cy="176" r="6" fill="#38bdf8"/><circle cx="1090" cy="156" r="6" fill="#38bdf8"/>
+        </g>
+
+        <g id="c2-low-dens-group">
+          <path d="M 1280 96 C 1272 132, 1126 138, 1126 148 C 1126 158, 1272 164, 1280 200 Z" fill="rgba(16,185,129,0.32)" stroke="#10b981" stroke-width="2.5"/>
+          <path d="M 1280 320 C 1272 356, 1126 362, 1126 372 C 1126 382, 1272 388, 1280 424 Z" fill="rgba(129,140,248,0.32)" stroke="#818cf8" stroke-width="2.5"/>
+          <path d="M 990 250 L 920 226" fill="none" stroke="#f87171" stroke-width="3" stroke-dasharray="5 5" marker-end="url(#c2-b-arr-red)"/>
+          <path d="M 1060 278 L 1110 296" fill="none" stroke="#f87171" stroke-width="3" stroke-dasharray="5 5" marker-end="url(#c2-b-arr-red)"/>
+          <path d="M 1160 252 L 1095 274" fill="none" stroke="#f87171" stroke-width="3" stroke-dasharray="5 5" marker-end="url(#c2-b-arr-red)"/>
+          <text x="1058" y="242" text-anchor="middle" fill="#fca5a5" font-size="16" class="c2-lbl">向きがランダム崩壊 ✕</text>
+        </g>
+
+        <g id="c2-multi-group">
+          <path d="M 1280 62 C 1160 88, 960 116, 960 148 C 960 202, 1100 250, 1280 266" fill="rgba(14,165,233,0.16)" stroke="#0ea5e9" stroke-width="3"/>
+          <path d="M 1280 254 C 1100 270, 960 318, 960 372 C 960 404, 1160 432, 1280 458" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="3"/>
+          <line x1="360" y1="88" x2="360" y2="444" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.5"/>
+          <line x1="600" y1="88" x2="600" y2="444" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.5"/>
+          <line x1="840" y1="88" x2="840" y2="444" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.5"/>
+          <line x1="1060" y1="88" x2="1060" y2="444" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.5"/>
+          <text x="360" y="80" text-anchor="middle" fill="#7dd3fc" font-size="15" class="c2-lbl">σ<tspan dy="3" font-size="11">1</tspan><tspan dy="-3"> (大)</tspan></text>
+          <text x="600" y="80" text-anchor="middle" fill="#7dd3fc" font-size="15" class="c2-lbl">σ<tspan dy="3" font-size="11">2</tspan></text>
+          <text x="840" y="80" text-anchor="middle" fill="#7dd3fc" font-size="15" class="c2-lbl">σ<tspan dy="3" font-size="11">3</tspan></text>
+          <text x="1060" y="80" text-anchor="middle" fill="#7dd3fc" font-size="15" class="c2-lbl">σ<tspan dy="3" font-size="11">L</tspan><tspan dy="-3"> (小)</tspan></text>
+          <path id="c2-ncsn-traj-cat" d="M 172 254 C 420 230, 740 176, 1262 148" fill="none" stroke="#0ea5e9" stroke-width="4" marker-end="url(#c2-b-arr-cyan)"/>
+          <path id="c2-ncsn-flow-cat" d="M 172 254 C 420 230, 740 176, 1262 148" fill="none" stroke="#7dd3fc" stroke-width="3" marker-end="url(#c2-b-arr-cyan)"/>
+          <path id="c2-ncsn-traj-dog" d="M 172 266 C 420 290, 740 344, 1262 372" fill="none" stroke="#0ea5e9" stroke-width="3.5" marker-end="url(#c2-b-arr-cyan)"/>
+          <path id="c2-ncsn-flow-dog" d="M 172 266 C 420 290, 740 344, 1262 372" fill="none" stroke="#7dd3fc" stroke-width="2.5" marker-end="url(#c2-b-arr-cyan)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.__diagramBuilders['ch02_dsm_and_multiscale'] = function (tl, cues, data, rootEl) {
+    var opt = { scope: rootEl };
+    gsap.set('#c2-phase-a', { opacity: 1 });
+    gsap.set('#c2-phase-b', { opacity: 0 });
+    gsap.set(['#c2-eq-2', '#c2-eq-3', '#c2-eq-4'], { opacity: 0, y: 14 });
+    gsap.set(['#c2-tsumugi-q', '#c2-badge-05', '#c2-badge-5', '#c2-low-dens-group', '#c2-multi-group', '#c2-gap-band'], { opacity: 0 });
+
+    dgMotion.reveal(tl, ['#c2-a-head', '#c2-a-eqcard', '#c2-a-bottom'], 0.08, { y: 10, duration: 0.36, stagger: 0.06, scope: rootEl });
+    dgMotion.standby('#c2-dsm-card', { opacity: 0.35, scope: rootEl });
+    dgMotion.pulse(tl, '#c2-brace-unk', cues.c2_unknown_marginal, cues.c2_forward_gauss - 0.2, { scope: rootEl, mode: 'opacity' });
+    dgMotion.highlightTerm(tl, '#c2-def-sig', cues.c2_forward_gauss, cues.c2_cond_score - 0.2, opt);
+
+    dgMotion.swapEq(tl, '#c2-eq-1', '#c2-eq-2', cues.c2_cond_score, opt);
+    dgMotion.highlightTerm(tl, ['#c2-num-s', '#c2-den-s'], cues.c2_zunda_sub_q, cues.c2_strike_sigma - 0.2, opt);
+
+    dgMotion.swapEq(tl, '#c2-eq-2', '#c2-eq-3', cues.c2_strike_sigma, opt);
+    dgMotion.strikeOut(tl, '#c2-st-top', cues.c2_strike_sigma + 0.55, { badge: '約分', scope: rootEl });
+    dgMotion.strikeOut(tl, '#c2-st-bot', cues.c2_strike_sigma + 0.75, { scope: rootEl });
+    dgMotion.pulse(tl, ['#c2-score-res', '#c2-bridge'], cues.c2_strike_sigma + 1.3, cues.c2_num_0806 - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.focus(tl, '#c2-num-card', ['#c2-num-card', '#c2-dsm-card'], cues.c2_num_0806, { until: cues.c2_zunda_dsm_doubt, scope: rootEl });
+    dgMotion.pulse(tl, '#c2-num-1', cues.c2_num_0806 + 0.4, cues.c2_num_compare - 0.2, { scope: rootEl, mode: 'opacity' });
+    dgMotion.pulse(tl, '#c2-num-2', cues.c2_num_compare, cues.c2_zunda_dsm_doubt - 0.2, { scope: rootEl, mode: 'opacity' });
+    dgMotion.drawPath(tl, '#c2-num-arrow', cues.c2_num_compare + 0.2, { duration: 0.7, scope: rootEl });
+
+    dgMotion.activate(tl, '#c2-dsm-card', cues.c2_zunda_dsm_doubt, { standbyOpacity: 0.35, duration: 0.45, scope: rootEl });
+    dgMotion.focus(tl, '#c2-dsm-card', ['#c2-num-card', '#c2-dsm-card'], cues.c2_zunda_dsm_doubt, { until: cues.c2_phase2_langevin, scope: rootEl });
+    dgMotion.pulse(tl, '#c2-dsm-vecs', cues.c2_dsm_mse_min, cues.c2_dsm_bayes - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.swapEq(tl, '#c2-eq-3', '#c2-eq-4', cues.c2_dsm_bayes, opt);
+    dgMotion.strikeOut(tl, '#c2-q-top', cues.c2_dsm_cancel + 0.45, { badge: '丸ごと約分', scope: rootEl });
+    dgMotion.strikeOut(tl, '#c2-q-bot', cues.c2_dsm_cancel + 0.65, { scope: rootEl });
+    dgMotion.highlightTerm(tl, '#c2-pt-res', cues.c2_dsm_cancel + 1.1, cues.c2_dsm_integral - 0.2, opt);
+    dgMotion.pulse(tl, '#c2-dsm-gen-note', cues.c2_dsm_integral, cues.c2_phase2_langevin - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.switchPhase(tl, '#c2-phase-a', '#c2-phase-b', cues.c2_phase2_langevin, opt);
+    dgMotion.highlightTerm(tl, '#c2-lang-s', cues.c2_phase2_langevin + 0.4, cues.c2_langevin_noise - 0.2, opt);
+    dgMotion.highlightTerm(tl, '#c2-lang-z', cues.c2_langevin_noise, cues.c2_zunda_langevin_ok - 0.2, opt);
+    dgMotion.drawPath(tl, '#c2-lang-path', cues.c2_phase2_langevin + 0.5, { duration: 1.5, scope: rootEl });
+
+    dgMotion.reveal(tl, '#c2-tsumugi-q', cues.c2_tsumugi_q1, { y: 8, duration: 0.4, scope: rootEl });
+    tl.to('#c2-gap-band', { opacity: 1, duration: 0.35 }, cues.c2_tsumugi_q1 + 0.2);
+    dgMotion.pulse(tl, '#c2-gap-band', cues.c2_tsumugi_q2, cues.c2_low_density_05 - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    tl.to('#c2-tsumugi-q', { opacity: 0, duration: 0.3 }, cues.c2_low_density_05);
+    tl.to('#c2-lang-traj', { opacity: 0.25, duration: 0.35 }, cues.c2_low_density_05);
+    tl.to(['#c2-low-dens-group', '#c2-badge-05'], { opacity: 1, duration: 0.35 }, cues.c2_low_density_05);
+    dgMotion.pulse(tl, '#c2-badge-05', cues.c2_low_density_val, cues.c2_large_sigma_5 - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    tl.to(['#c2-low-dens-group', '#c2-badge-05'], { opacity: 0, duration: 0.35 }, cues.c2_large_sigma_5);
+    tl.to('#c2-gap-band', { opacity: 0.14, duration: 0.35 }, cues.c2_large_sigma_5);
+    tl.to(['#c2-multi-group', '#c2-badge-5'], { opacity: 1, duration: 0.45 }, cues.c2_large_sigma_5);
+    dgMotion.drawPath(tl, '#c2-ncsn-traj-cat', cues.c2_multiscale_ncsn, { duration: 1.1, scope: rootEl });
+    dgMotion.drawPath(tl, '#c2-ncsn-traj-dog', cues.c2_multiscale_ncsn + 0.2, { duration: 1.1, scope: rootEl });
+    dgMotion.flowDash(tl, '#c2-ncsn-flow-cat', cues.c2_multiscale_ncsn + 1.0, cues.c2_to_ch3 + 3.0, { speed: 44, dash: '10 10', initialOpacity: 0, scope: rootEl });
+    dgMotion.flowDash(tl, '#c2-ncsn-flow-dog', cues.c2_multiscale_ncsn + 1.1, cues.c2_to_ch3 + 3.0, { speed: 44, dash: '10 10', initialOpacity: 0, scope: rootEl });
+    dgMotion.pulse(tl, '#c2-badge-5', cues.c2_zunda_to_sde, cues.c2_to_ch3 + 2.0, { scope: rootEl, mode: 'opacity' });
+  };
+</script>

@@ -1,0 +1,654 @@
+meta:
+  title: "徹底解剖！ The Principles of Diffusion Models 第1回：変分的視点とDDPM — なぜノイズ予測で画像を生成できるのか"
+  series: "徹底解剖！ The Principles of Diffusion Models"
+  episode: "第1回（Part B・変分的視点）"
+  badge: "Principles of Diffusion #1"
+  theme: "tech-dark"
+  accent_color: "#14b8a6"
+  fps: 30
+  width: 1920
+  height: 1080
+
+chapters:
+  - id: "ch01_intro"
+    title: "1. 導入：原典の全体像と、なぜ1回で画像を描けないのか"
+    layout: "default"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "こんにちは、四国めたんです。教科書『The Principles of Diffusion Models』を順に解剖します。"
+        voice_text: "こんにちは、四国めたんです。教科書『ザ・プリンシプルズ・オブ・ディフュージョン・モデルズ』を順に解剖します。"
+        cue: "c1_series_title"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "ずんだもんなのだ！拡散モデルの原典を読み解くシリーズなのだね。第1回は何から始めるのだ？"
+        cue: "c1_zunda_intro"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "原典は拡散モデルを「変分」「スコア」「フロー」の 3つの視点で整理しています。"
+        cue: "c1_three_views"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "第1回のテーマは変分的視点、すなわち DDPM がなぜノイズ予測だけで画像を生成できるのかです。"
+        cue: "c1_ddpm_theme"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "拡散モデルの理論って、なんだか難しそうな数式がたくさん出てきそうなのだ…。"
+        cue: "c1_zunda_level"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "大丈夫ですよ。見慣れない記号が出たら具体例で確かめながら、1つずつ式の意味を追っていきましょう。"
+        cue: "c1_bridge_promise"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "まず実感を掴むため、画像全体の画素値を 1次元の数値 $x$ に単純化した例を用意しました。"
+        voice_text: "まず実感を掴むため、画像全体の画素値を1次元の数値エックスに単純化した例を用意しました。"
+        cue: "c1_toy_setup"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "左端（$t=1$）の完全なガウスノイズから出発し、右端（$t=0$）で猫 $+6$ か犬 $-6$ を作ります。"
+        voice_text: "左端の完全なガウスノイズから出発し、右端で猫プラス6か犬マイナス6を作ります。"
+        cue: "c1_toy_ends"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "そもそもランダムなノイズからモデルが 1回で直接 $+6$ か $-6$ を予測して出力しないのはなぜなのだ？"
+        voice_text: "そもそもランダムなノイズからモデルが1回で直接プラス6かマイナス6を予測して出力しないのはなぜなのだ？"
+        cue: "c1_zunda_why_1shot"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "左端のノイズは情報がなく、猫 $+6$ と犬 $-6$ のどちらにも確率 $1/2$ で対応するとします。"
+        voice_text: "左端のノイズは情報がなく、猫プラス6と犬マイナス6のどちらにも確率2分の1で対応するとします。"
+        cue: "c1_mse_setup"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "予測値 $\\hat{x}$ の平均二乗誤差は $\\frac{1}{2}(\\hat{x}-6)^2 + \\frac{1}{2}(\\hat{x}+6)^2 = \\hat{x}^2 + 36$ です。"
+        voice_text: "予測値の平均二乗誤差は、予測値ひく6の2乗と予測値たす6の2乗を2分の1ずつ足し合わせると、予測値の2乗たす36です。"
+        cue: "c1_mse_calc"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "展開すると $\\hat{x}^2 + 36$ になるのだ！高校の二次関数と同じで、$\\hat{x}=0$ のとき最小になるのだ！"
+        voice_text: "展開すると2乗たす36になるのだ！高校の二次関数と同じで、予測値が0のとき最小になるのだ！"
+        cue: "c1_zunda_quad"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: serious
+        caption: "そうです。誤差を小さくしようとすると、猫と犬が重なった中間の平均 0 に潰れてしまうんです。"
+        cue: "c1_mean_collapse"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "だから 1回で直接描くのを諦め、小さなステップで少しずつノイズを取り除く道を選びます。"
+        cue: "c1_small_steps"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "1回で描くと平均に潰れるのはわかったのだ。でも、少しずつノイズを除く途中の状態はどう用意するのだ？"
+        cue: "c1_zunda_how_steps"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "まずは画像を少しずつ壊す前向き過程を作り、実は 1回で途中状態を計算できる式を導きます。"
+        cue: "c1_to_ch2"
+        pause_after: 0.45
+
+  - id: "ch02_forward_closed_form"
+    title: "2. 前向き過程の閉形式：任意の時刻のノイズ画像を直接計算する"
+    layout: "default"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "最初は元画像 $\\mathbf{x}_0$ に微小なガウスノイズを何度も足していく前向き過程 $q(\\mathbf{x}_t \\mid \\mathbf{x}_{t-1})$ です。"
+        voice_text: "最初は元の画像に微小なガウスノイズを何度も足していく前向き過程です。"
+        cue: "c2_fwd_why"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "1歩あたりの変化を小さく刻むことで、逆向きに戻す確率分布も単純な正規分布で扱いやすくなります。"
+        cue: "c2_small_step_reason"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "1000回ほど足すと、全画素が独立で平均 0・分散 1 の標準正規分布 $\\mathcal{N}(\\mathbf{0},\\mathbf{I})$ へ近づきます。"
+        voice_text: "1000回ほど足すと、全画素が独立で平均ゼロ、分散1の標準正規分布へ近づきます。"
+        cue: "c2_forward_steps"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "でも学習するたびに毎回 1000回も順番に足し算していたら、計算時間がかかりすぎるんじゃないのだ？"
+        cue: "c2_loop_cost"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "まさにそこがポイントです。独立な正規分布どうしは足しても正規分布のまま保たれます。"
+        cue: "c2_reproductive"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "この性質のおかげで、途中 1000回を順番に辿らず任意の時刻 $t$ を直接求める閉形式の式が導けます。"
+        voice_text: "この性質のおかげで、途中1000回を順番に辿らず任意の時刻の状態を直接求める閉形式の式が導けます。"
+        cue: "c2_direct_preview"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "本当に 1000回分を一気に飛び越せる計算式が作れるのだ？どうやって導くのだ？"
+        cue: "c2_zunda_closed_q"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "1歩目の式は $\\mathbf{x}_1 = \\sqrt{\\alpha_1}\\,\\mathbf{x}_0 + \\sqrt{1-\\alpha_1}\\,\\boldsymbol{\\epsilon}_1$ です。"
+        voice_text: "1歩目の式は、残存率のルートを掛けた元の画像たす、ノイズ率のルートを掛けた乱数です。"
+        cue: "c2_phase2_proof"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ルートを付けたおかげで係数の 2乗和は $\\alpha_1 + (1-\\alpha_1) = 1$、画素値の全体の散らばりが保たれます。"
+        voice_text: "ルートを付けたおかげで係数の2乗和はぴったり1になり、画素値の全体の散らばりが保たれます。"
+        cue: "c2_var_check1"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "なるほど、各画素が発散も縮小もせず混ぜられるのだね。次の 2歩目はどう書き表せるのだ？"
+        cue: "c2_zunda_1step"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "2歩目の式 $\\mathbf{x}_2 = \\sqrt{\\alpha_2}\\,\\mathbf{x}_1 + \\sqrt{1-\\alpha_2}\\,\\boldsymbol{\\epsilon}_2$ に 1歩目の $\\mathbf{x}_1$ を代入します。"
+        voice_text: "2歩目の式の中にある1歩目の位置へ、さきほどの1歩目の式をそのまま代入します。"
+        cue: "c2_sub_step2"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "独立な確率変数の分散の法則 $V(aX+bY) = a^2V(X)+b^2V(Y)$ より、2つのノイズ項を 1つに合算できます。"
+        voice_text: "高校で習う独立な確率変数の分散の和より、2つのノイズ項の分散を1つに合算できます。"
+        cue: "c2_expand_var"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "分散の和は $\\alpha_2(1-\\alpha_1) + (1-\\alpha_2)$ で、展開すると $+\\alpha_2$ と $-\\alpha_2$ が出てくるのだ！"
+        voice_text: "分散の和を計算して括弧を開くと、プラスとマイナスで同じ係数が符号違いでそっくり出てきたのだ！"
+        cue: "c2_zunda_cancel"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "はい！$+\\alpha_2$ と $-\\alpha_2$ が打ち消し合い、ノイズの分散はすっきり $1 - \\alpha_2\\alpha_1$ だけになります。"
+        voice_text: "はい！符号違いの項がうちけしあい、ノイズの分散はすっきり1ひく掛け算だけになります。"
+        cue: "c2_strike_a2"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "同じ操作を $t$ 回繰り返し累積積を $\\bar{\\alpha}_t$ と置けば、閉形式 $\\mathbf{x}_t = \\sqrt{\\bar{\\alpha}_t}\\mathbf{x}_0 + \\sqrt{1-\\bar{\\alpha}_t}\\boldsymbol{\\epsilon}$ が完成します。"
+        voice_text: "同じ操作を繰り返し残存率の累積積をひとつの記号で置けば、任意の時刻を直接求める閉形式が完成します。"
+        cue: "c2_generalize"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "分散の和の展開と打ち消しだけで綺麗にまとまったのだ！実際の数値を入れるとどんな値になるのだ？"
+        cue: "c2_zunda_wow"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "例えば $\\bar{\\alpha}_t = 0.64$ なら係数は 0.8 と 0.6。確かに $0.8^2 + 0.6^2 = 1$ を満たしています。"
+        voice_text: "例えば累積率が0.64なら、それぞれのルートは0.8と0.6。確かに2乗の和はぴったり1を満たしています。"
+        cue: "c2_num_345"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "猫 $+6$ にノイズ値 $-3$ を加えた時刻 $t$ の値は、$0.8 \\times 6 + 0.6 \\times (-3) = +3$ と 1回の計算で求まります。"
+        voice_text: "猫プラス6にノイズ値マイナス3を加えた途中時刻の値は、0.8かける6たす0.6かけるマイナス3で、プラス3と1回の計算で求まります。"
+        cue: "c2_num_pos"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "1回の足し算だけで正確な途中状態が作れるのだね！これでノイズの付け方はばっちりなのだ！"
+        cue: "c2_zunda_numok"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "では逆に、途中の $\\mathbf{x}_t$ から元の方向へ 1歩だけ戻す式もこの閉形式から導き出しましょう。"
+        voice_text: "では逆に、途中の状態から元の画像の方向へ1歩だけ戻す式も、いま導いた閉形式から作りましょう。"
+        cue: "c2_to_ch3"
+        pause_after: 0.45
+
+  - id: "ch03_noise_prediction"
+    title: "3. 逆遷移の導出：なぜ「ノイズ予測」だけで1歩戻せるのか"
+    layout: "wide"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "1歩だけノイズを除くモデル $p_\\theta(\\mathbf{x}_{t-1}\\mid\\mathbf{x}_t)$ を学習するには、正しい戻し先の手本が必要です。"
+        voice_text: "1歩だけノイズを除くモデルを学習するには、正しい戻し先の手本が必要になります。"
+        cue: "c3_elbo_target"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "元画像 $\\mathbf{x}_0$ がある学習時は、ベイズの定理で前向きの正規分布を掛け合わせて真の逆事後分布を書けます。"
+        voice_text: "元の画像がある学習時は、ベイズの定理で前向きの正規分布どうしを掛け合わせて真の逆事後分布を書けます。"
+        cue: "c3_bayes_setup"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "ベイズの定理で正規分布どうしを掛け合わせると、どうやって逆向きの平均の式が見つかるのだ？"
+        cue: "c3_zunda_bayes"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "正規分布の確率密度は指数の中が 2次式なので、高校の平方完成と同じ計算で平均 $\\tilde{\\boldsymbol{\\mu}}_t(\\mathbf{x}_t,\\mathbf{x}_0)$ が出ます。"
+        voice_text: "正規分布の確率密度は指数の中が2次式なので、高校で学ぶ平方完成と同じ計算で新しい平均が求まります。"
+        cue: "c3_complete_sq"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "その結果、理想の 1歩戻し先 $\\tilde{\\boldsymbol{\\mu}}_t$ は、元の画像 $\\mathbf{x}_0$ と今の画像 $\\mathbf{x}_t$ の重み付き和になります。"
+        voice_text: "その結果、理想の1歩戻し先の平均は、元の画像と今の画像の重み付き和、つまり内分点のような形になります。"
+        cue: "c3_blend_mean"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "でも困ったのだ！本番で新しい画像を生成するときは、肝心の元画像 $\\mathbf{x}_0$ を知らないのだ！"
+        voice_text: "でも困ったのだ！本番で新しい画像を生成するときは、肝心の元の画像を知らないのだ！"
+        cue: "c3_zunda_no_x0"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "まさにそこを解決します。先ほどの閉形式を $\\mathbf{x}_0 = (\\mathbf{x}_t - \\sqrt{1-\\bar{\\alpha}_t}\\,\\boldsymbol{\\epsilon})/\\sqrt{\\bar{\\alpha}_t}$ と解き直します。"
+        voice_text: "まさにそこを解決します。先ほどの閉形式を「元の画像イコール」の形に解き直します。"
+        cue: "c3_inv_x0"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "この $\\mathbf{x}_0$ を逆平均 $\\tilde{\\boldsymbol{\\mu}}_t$ へそのまま代入し、知っている $\\mathbf{x}_t$ の係数を 1つの分数へまとめます。"
+        voice_text: "この式を逆平均の元の画像の枠へそのまま代入し、現在の画像の係数を1つの分数へまとめます。"
+        cue: "c3_sub_mu"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "うわっ、$\\mathbf{x}_t$ に掛かる分子に $\\beta_t$ や $\\alpha_t$ が混ざって複雑そうなのだ。これ整理できるのだ？"
+        voice_text: "うわっ、現在の画像に掛かる分子に色々な係数が混ざって複雑そうなのだ。これ整理できるのだ？"
+        cue: "c3_zunda_frac"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "$\\beta_t = 1 - \\alpha_t$ と展開すると、分子は $(1 - \\alpha_t) + \\alpha_t - \\bar{\\alpha}_t$ と並びます。"
+        voice_text: "ノイズ率ベータは1ひく残存率なので、展開すると分子にマイナスとプラスの同じ文字が並びます。"
+        cue: "c3_expand_num"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "すると $-\\alpha_t$ と $+\\alpha_t$ が打ち消し合い、残った $(1-\\bar{\\alpha}_t)$ が分母と丸ごと約分されて消えます！"
+        voice_text: "すると符号違いの項がうちけしあい、残ったかたまりがぶんぼと丸ごとやくぶんされて消えます！"
+        cue: "c3_strike_cancel"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "本当だ、長い分数が一気に約分されて消えたのだ！残った式を見ると未知数はノイズ $\\boldsymbol{\\epsilon}$ だけなのだ！"
+        voice_text: "本当だ、長い分数が一気にやくぶんされて消えたのだ！残った式を見ると未知数はノイズだけなのだ！"
+        cue: "c3_zunda_clean"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "はい！現在の $\\mathbf{x}_t$ と時刻の定数は既知なので、AI がノイズ $\\boldsymbol{\\epsilon}_\\theta$ を当てれば 1歩戻す平均が決まります。"
+        voice_text: "はい！現在の状態と時刻の定数は既知なので、エーアイがノイズを当てれば1歩戻す平均が決まります。"
+        cue: "c3_only_eps"
+        pause_after: 0.38
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "これを図で確認しましょう。途中点 $\\mathbf{x}_t$ を受け取ったモデルは、混ざっているノイズ $\\boldsymbol{\\epsilon}_\\theta$ を予測します。"
+        voice_text: "これを図で確認しましょう。途中点を受け取ったモデルは、混ざっているノイズを予測します。"
+        cue: "c3_phase2_gen"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "さっき導いた通り、予測したノイズを引き算すれば 1歩ぶん右側の元の画像へ近づくのだね！"
+        cue: "c3_zunda_map"
+        pause_after: 0.45
+      - speaker: tsumugi
+        style: normal
+        emotion: sharp
+        mode: cutin
+        caption: "ねえ、さっき閉形式を逆に解いて、元の画像 $\\mathbf{x}_0$ を直接表す式も作れたわよね？"
+        voice_text: "ねえ、さっき閉形式を逆に解いて、元の画像を直接表す式も作れたわよね？"
+        cue: "c3_tsumugi_q1"
+        pause_after: 0.22
+      - speaker: tsumugi
+        style: normal
+        emotion: normal
+        mode: cutin
+        caption: "それならモデルがノイズを 1回当てた瞬間に、その式で一気に $\\mathbf{x}_0$ を計算して終わりにできないの？"
+        voice_text: "それならモデルがノイズを1回当てた瞬間に、その式で一気に元の画像を計算して終わりにできないの？"
+        cue: "c3_tsumugi_q2"
+        pause_after: 0.45
+      - speaker: metan
+        style: normal
+        emotion: serious
+        caption: "スタート地点（$t=1$）のノイズからはそれができません。元の位置を計算しても再び平均 0 になるからです。"
+        voice_text: "スタート地点のノイズからはそれができません。元の位置を計算しても、再び平均ゼロになるからです。"
+        cue: "c3_blur_avg"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "完全なノイズからは猫 $+6$ か犬 $-6$ か区別できないため、期待値としては真ん中 0 が返ってしまいます。"
+        voice_text: "完全なノイズからは猫プラス6か犬マイナス6か区別できないため、きたいちとしては真ん中ゼロが返ってしまいます。"
+        cue: "c3_why_avg"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "じゃあ 1歩ずつ小さく戻せば、どうして猫 $+6$ と犬 $-6$ のどちらかへきちんと分かれて収束できるのだ？"
+        voice_text: "じゃあ1歩ずつ小さく戻せば、どうして猫プラス6と犬マイナス6のどちらかへきちんと分かれて収束できるのだ？"
+        cue: "c3_zunda_why_step"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "逆平均の式でほんの 1歩移動し、各ステップで小さなガウスノイズ $+\\sigma_t\\mathbf{z}$ を足しながら進むからです。"
+        voice_text: "逆平均の式でほんの1歩移動し、各ステップで小さなランダムノイズを足しながら進むからです。"
+        cue: "c3_step_branch"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "微小なランダム変動が初期の対称性を割り、いったん $+6$ か $-6$ 側へ傾けば鮮明な画像へ収束します。"
+        voice_text: "微小なランダム変動が初期の対称性を割り、いったんプラス6かマイナス6側へ傾けば鮮明な画像へ収束します。"
+        cue: "c3_lane_lock"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "1歩の予測移動と少しのノイズを足す反復によって、平均に潰れず 2つの分布へ分岐できるのだね！"
+        cue: "c3_zunda_branch"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ここまでで生成手順は揃いました。最後に、このノイズ予測モデルをどう学習するか損失関数を導きます。"
+        cue: "c3_core1_card"
+        pause_after: 0.45
+
+  - id: "ch04_elbo_and_simple_loss"
+    title: "4. 変分下界の損失関数：厳密な重みの偏りと単純化の意味"
+    layout: "default"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "本来は本物の画像が出る確率を直接最大化したいのですが、途中の全経路の積分が計算できません。"
+        cue: "c4_elbo_why"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "そこで、その下限である変分下界（ELBO）を引き上げます。これは時刻ごとのズレの和に分解できます。"
+        voice_text: "そこで、その下限である変分下界エルボを引き上げます。これは時刻ごとのズレの和に分解できます。"
+        cue: "c4_kl_start"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "各時刻のズレは、真の逆事後分布 $q(\\mathbf{x}_{t-1}\\mid\\mathbf{x}_t,\\mathbf{x}_0)$ とモデル $p_\\theta$ の KLダイバージェンスで測ります。"
+        voice_text: "各時刻のズレは、真の逆事後分布とモデルのケーエルダイバージェンスで測ります。"
+        cue: "c4_kl_meaning"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "KLダイバージェンスって初めて聞くのだ！確率分布どうしのズレって、積分とかで計算が大変なんじゃないのだ？"
+        cue: "c4_zunda_kl"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "通常は積分が必要ですが、分散を全画素同じ $\\sigma_t^2\\mathbf{I}$ に揃えた正規分布どうしなら平均の差だけ残ります。"
+        voice_text: "通常は積分が必要ですが、分散を全画素同じ値に揃えた正規分布どうしなら平均の差だけ残ります。"
+        cue: "c4_kl_means"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "式は $\\frac{1}{2\\sigma_t^2}\\|\\tilde{\\boldsymbol{\\mu}}_t - \\boldsymbol{\\mu}_\\theta\\|^2$。これは全画素の差を 2乗して足すベクトルの長さの 2乗です。"
+        voice_text: "式は分散の2倍ぶんの1かける、平均の差の二乗ノルム。全画素の差を2乗して足した、ベクトルの長さの2乗です。"
+        cue: "c4_norm_explain"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "ベクトルの大きさの 2乗なら高校数学と同じなのだ！でも平均の式にはまだ $\\mathbf{x}_t$ が入っていたのだよね？"
+        voice_text: "ベクトルの大きさの2乗なら高校数学と同じなのだ！でも平均の式にはまだ現在の画像が入っていたのだよね？"
+        cue: "c4_zunda_xt_q"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "前章の $\\tilde{\\boldsymbol{\\mu}}_t$ とモデルの $\\boldsymbol{\\mu}_\\theta$ を代入すると、共通の $\\mathbf{x}_t$ が $\\mathbf{x}_t - \\mathbf{x}_t = \\mathbf{0}$ と打ち消し合います。"
+        voice_text: "前章の逆平均の式を正解とモデルの双方に代入すると、共通して含む現在の画像どうしが引き算で打ち消し合います。"
+        cue: "c4_sub_mu"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "結果として、正解ノイズ $\\boldsymbol{\\epsilon}$ と予測ノイズ $\\boldsymbol{\\epsilon}_\\theta$ の差だけが残ります。"
+        voice_text: "その結果、正解ノイズとモデルの予測ノイズの引き算だけがカッコの中に残ります。"
+        cue: "c4_strike_xt"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "ノイズの差の前に分数が付いているけど、これ長さの 2乗の外へ取り出せるのだ？"
+        cue: "c4_zunda_coeff"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "はい。高校の $|k\\vec{a}|^2 = k^2|\\vec{a}|^2$ と同じで係数が 2乗され、厳密重み $w_t = \\frac{\\beta_t^2}{2\\sigma_t^2\\alpha_t(1-\\bar{\\alpha}_t)}$ が出ます。"
+        voice_text: "はい。高校ベクトルと同じく定数倍は2乗されて外に出るため、変分下界から導かれる厳密な重みが前に付きます。"
+        cue: "c4_wt_factor"
+        pause_after: 0.38
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "次に、この重み $w_t$ の大きさが時刻 $t=1$ から $t=0$ の間でどう変化するかグラフで確認します。"
+        voice_text: "次に、導かれた重みが左側のノイズ状態から右側の完成直前の間でどう変化するか確認します。"
+        cue: "c4_phase2_wt"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "右端の $t\\approx 0$ は元画像にかなり近い場所だから、残っているノイズ量 $(1-\\bar{\\alpha}_t)$ もごく小さいのだよね？"
+        voice_text: "右端の完成直前は元の画像にかなり近い場所だから、残っているノイズの割合もごく小さいのだよね？"
+        cue: "c4_zunda_where"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: serious
+        caption: "はい。しかもステップ分散 $\\sigma_t^2$ も小さいため、右端へ行くほど重み $w_t$ の分母が 0 に近づきます。"
+        voice_text: "はい。しかもステップごとのノイズ分散も小さいため、右端へ行くほど重みの分母がゼロに近づきます。"
+        cue: "c4_denom_zero"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: serious
+        caption: "極小の分母で割り算した結果、右端（$t \\approx 0$）付近だけ重み $w_t$ が極端に跳ね上がってしまうのです。"
+        voice_text: "極めて小さい分母で割り算した結果、完成直前の右端付近だけ重みが極端に跳ね上がってしまうのです。"
+        cue: "c4_wt_spike"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "右端付近は細かい画素ノイズの微調整、中盤の時刻は物体の形や大局的な輪郭を決める段階です。"
+        cue: "c4_role_diff"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "それなのに右端の微調整ばかり重く採点されると、中盤の輪郭の学習が疎かになっちゃうのだ！？"
+        cue: "c4_zunda_bias"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "その通りです。そこで Ho 氏らは、導出された偏った重み $w_t$ を取り除いて全時刻で 1 に揃えました。"
+        voice_text: "その通りです。そこでホー氏らは、導出された偏った重みを取り除いて全時刻で一様に1へ揃えました。"
+        cue: "c4_strike_wt"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "これが単純化損失 $L_{\\mathrm{simple}} = \\mathbb{E}[\\|\\boldsymbol{\\epsilon}-\\boldsymbol{\\epsilon}_\\theta\\|^2]$ で、どのノイズ量でも均等に誤差を測ります。"
+        voice_text: "これが単純化損失で、大きなノイズから小さなノイズまでどの段階でも均等に予測誤差を測ります。"
+        cue: "c4_lsimple_eq"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "なるほど！大局的な輪郭と細かなディテールの両方をバランス良く学べるから、綺麗な絵が描けるのだね！"
+        cue: "c4_zunda_flat"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "厳密な確率の指標より見た目の画質が大きく改善する理由は、まさにこの重み均等化にあるのです。"
+        cue: "c4_cat_crisp"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "これで DDPM の 2つの柱が繋がりました。最後に第1回の変分的視点の全体像を整理しましょう。"
+        cue: "c4_core2_card"
+        pause_after: 0.45
+
+  - id: "ch05_summary"
+    title: "5. まとめ：変分的視点の全体像と次回「スコア視点」へ"
+    layout: "default"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "お疲れさまでした。今回は教科書第1の柱「変分的視点」として DDPM の原理を順を追って導きました。"
+        cue: "c5_intro"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "まず 1回の直接予測では二乗誤差の最小化が平均 0 のぼやけを生むため、微小ステップの反復を導入しました。"
+        voice_text: "まず1回の直接予測では平均二乗誤差の最小化が中間の平均へのぼやけを生むため、微小ステップの反復を導入しました。"
+        cue: "c5_flow"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "次に独立ノイズの分散の和から前向き過程の閉形式を導き、毎回ループせず途中状態を作れるようにしました。"
+        cue: "c5_flow_step2"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "そこから $\\mathbf{x}_0$ を逆解きしてベイズの逆平均に代入したら、未知数がノイズ $\\boldsymbol{\\epsilon}$ だけになったのだね！"
+        voice_text: "そこから元の画像を逆解きしてベイズの逆平均に代入したら、未知数がノイズだけになったのだね！"
+        cue: "c5_core1"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "その逆平均に微小ノイズ $+\\sigma_t\\mathbf{z}$ を添えることで、複数のピークを持つ分布でも猫と犬へ綺麗に分岐できます。"
+        voice_text: "その逆平均に微小ノイズを添えることで、複数のピークを持つ分布でも猫と犬へ綺麗に分岐できます。"
+        cue: "c5_core1_branch"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "そして変分下界の KL 損失から現れた重み $w_t$ の右端偏りを外し、単純化損失 $L_{\\mathrm{simple}}$ で大局輪郭を守りました。"
+        voice_text: "そして変分下界の損失から現れた重みの右端の偏りを外し、単純化損失で大局的な輪郭を守りました。"
+        cue: "c5_core2"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "前向き閉形式からノイズ予測と単純化損失まで、全部 1本の計算の流れで繋がっていたのだね！"
+        cue: "c5_zunda_sync"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "今回導いた全数式と 0.8・0.6 の数値検算は、付属の 1枚復習チートシートにまとめています。"
+        cue: "c5_cheatsheet"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "次回第2回は同じ具体例を使い、確率密度の勾配で高密度領域へ向かう「スコアベース視点」を解剖します。"
+        cue: "c5_next_ep2"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "ノイズ予測が確率の傾きとどう結びつくのか、第2回もとても楽しみなのだ！"
+        cue: "c5_zunda_next"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "ご視聴ありがとうございました。それでは次回のスコアベース視点でお会いしましょう。"
+        cue: "c5_closing"
+        pause_after: 0.5

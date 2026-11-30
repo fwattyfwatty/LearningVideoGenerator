@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>徹底解剖！ The Principles of Diffusion Models 第2回 復習チートシート</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: rgba(15, 23, 42, 0.88);
+      --border: rgba(148, 163, 184, 0.22);
+      --cyan: #0ea5e9;
+      --sky: #38bdf8;
+      --ice: #7dd3fc;
+      --emerald: #10b981;
+      --indigo: #818cf8;
+      --amber: #f59e0b;
+      --violet: #8b5cf6;
+      --red: #f87171;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 22px;
+      background: radial-gradient(circle at 20% 0%, rgba(14, 165, 233, 0.16), var(--bg) 54%);
+      color: var(--text);
+      font-family: "Noto Sans JP", "Yu Gothic UI", sans-serif;
+      line-height: 1.5;
+    }
+    .sheet {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .hero {
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .kicker {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(14, 165, 233, 0.58);
+      color: var(--ice);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0; font-size: 21.5px; font-weight: 900; }
+    .sub { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 15px;
+    }
+    .card-core { border-color: rgba(14, 165, 233, 0.55); }
+    .card h2 {
+      margin: 0 0 7px;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.18);
+      color: var(--ice);
+    }
+    .eq {
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(14, 165, 233, 0.28);
+      border-radius: 9px;
+      padding: 6px 9px;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 14px;
+      text-align: center;
+      color: #f0f9ff;
+      margin: 5px 0;
+    }
+    p, li { margin: 0; font-size: 12.2px; color: var(--muted); }
+    ul { padding-left: 17px; display: flex; flex-direction: column; gap: 5px; margin: 0; }
+    strong { color: var(--text); }
+    .cancel { text-decoration: line-through; color: var(--red); }
+    .ob { text-decoration: overline; }
+    .map-svg { width: 100%; height: auto; display: block; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.2px; }
+    th, td {
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { color: var(--ice); font-weight: 800; }
+    .sym th { width: 175px; }
+    .q { color: #fcd34d; font-weight: 800; }
+    .next-ep { color: #c4b5fd; font-weight: 800; }
+    @media (max-width: 960px) { .grid-4, .grid-2 { grid-template-columns: 1fr; } }
+    @media print { body { background: #0b1120; padding: 8px; } }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="hero">
+      <div class="kicker">Principles of Diffusion #2 — スコアベース視点と SDE 復習シート</div>
+      <h1>徹底解剖！ The Principles of Diffusion Models 第2回：スコアベース視点と SDE</h1>
+      <p class="sub">対数微分による Z<sub>&theta;</sub> 消去と DSM 約分、多段階ノイズ、連続 SDE / FPE、そして係数 1 の逆 SDE と係数 1/2 の PF-ODE までを 1 ページで俯瞰します。</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="card">
+        <h2><span class="tag">第1章</span> 対数微分 → Z<sub>&theta;</sub> 消滅</h2>
+        <div class="eq">&nabla;<sub>x</sub> log p<sub>&theta;</sub> = &minus;&nabla;<sub>x</sub> E<sub>&theta;</sub> &minus; <span class="cancel">&nabla;<sub>x</sub> log Z<sub>&theta;</sub></span></div>
+        <div class="eq"><b>s</b><sub>&theta;</sub>(<b>x</b>) = &minus;&nabla;<sub><b>x</b></sub> E<sub>&theta;</sub>(<b>x</b>)</div>
+        <p>1D 検算 (&sigma;=2, 猫+6): s(x)=&minus;(x&minus;6)/4 &rArr; x=+2 で <b>+1</b>、x=+6 で <b>0</b>、x=+10 で <b>&minus;1</b>。</p>
+      </div>
+      <div class="card">
+        <h2><span class="tag">第2章</span> DSM 約分 &amp; 多段階</h2>
+        <div class="eq">&nabla;log q = &minus;<span class="cancel">&sigma;<sub>t</sub></span><b>&epsilon;</b>/(<span class="cancel">&sigma;<sub>t</sub></span>&sigma;<sub>t</sub>) = &minus;<b>&epsilon;</b>/&sigma;<sub>t</sub></div>
+        <div class="eq">0.8/0.6 検算: &minus;(3&minus;4.8)/0.36 = <b>+5</b></div>
+        <p>2峰混合 q(x|x<sub>0</sub>) のベイズ約分。&sigma;=0.5 で <b>e<sup>&minus;72</sup></b> 破綻 &rarr; <b>&sigma;=5 (e<sup>&minus;0.72</sup>&approx;0.49)</b> で橋渡し。</p>
+      </div>
+      <div class="card">
+        <h2><span class="tag">第3章</span> 連続 SDE &amp; FPE</h2>
+        <div class="eq">d<b>x</b> = <b>f</b>(<b>x</b>,t)dt + g(t)d<b>w</b> &nbsp;(N=100: 100&times;0.1&sup2;=1)</div>
+        <div class="eq">&part;p<sub>t</sub>/&part;t = &minus;&nabla;&middot;(<b>f</b>p<sub>t</sub>) + &frac12;g&sup2;&Delta;p<sub>t</sub></div>
+        <p>VP-SDE (第1回 DDPM) と VE-SDE (第2章 NCSN) を統合し、FPE で密度の波 p<sub>t</sub> を追う。</p>
+      </div>
+      <div class="card">
+        <h2><span class="tag">第4章</span> 逆 SDE(1) &amp; PF-ODE(1/2)</h2>
+        <div class="eq">&Delta;p<sub>t</sub> = &nabla;&middot;(p<sub>t</sub>&nabla;log p<sub>t</sub>), &nbsp;&minus;&frac12; = &minus;1 + &frac12;</div>
+        <div class="eq">d<b>x</b> = [<b>f</b> &minus; {1 or &frac12;}g&sup2;&nabla;log p<sub>t</sub>]dt (+gd<b>w&#772;</b>)</div>
+        <p>&Delta;&tau;=0.01 で同一目標分散 0.99 へ一致 (PF-ODE: 0.990025 vs 逆 SDE: 0.9901)。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-core">
+        <h2><span class="tag">CORE 1</span> スコア関数と学習 (DSM + 多段階ノイズ)</h2>
+        <p>正規化定数 Z<sub>&theta;</sub> を対数微分で消し、第1回の閉形式 (&sigma;<sub>t</sub>=&radic;(1&minus;<span class="ob">&alpha;</span><sub>t</sub>)) とベイズ事後期待値の約分から <b>s<sub>&theta;</sub>(x<sub>t</sub>,t) &approx; &minus;&epsilon;<sub>&theta;</sub>(x<sub>t</sub>,t)/&sigma;<sub>t</sub></b> を得る。低密度空白域は &sigma;=5 などの大ノイズで裾野を繋いで克服する。</p>
+      </div>
+      <div class="card card-core">
+        <h2><span class="tag">CORE 2</span> 時間反転 FPE による逆 SDE と PF-ODE の統一</h2>
+        <p>対数微分の恒等式で負の拡散 &minus;&frac12;g&sup2;&Delta;p<sub>t</sub> を「移流（スコア向き）＋正の拡散」へ配分するか（<b>逆 SDE・係数 1</b>）、丸ごと移流へ吸収するか（<b>PF-ODE・係数 &frac12;</b>）の違いだけで、同じ周辺分布 p<sub>t</sub>(<b>x</b>) を共有する。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>共通座標系 (t, x) 統一地図（逆 SDE vs PF-ODE）</h2>
+        <svg class="map-svg" viewBox="0 0 640 175" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="cs-arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M2 2 L8 5 L2 8" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <line x1="90" y1="22" x2="90" y2="145" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+          <line x1="315" y1="22" x2="315" y2="145" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.55"/>
+          <line x1="540" y1="22" x2="540" y2="145" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+          <line x1="65" y1="145" x2="575" y2="145" stroke="rgba(148,163,184,0.45)" stroke-width="1.5"/>
+          <path d="M 90 36 C 55 44, 38 66, 38 86 C 38 106, 55 128, 90 136 Z" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="1.8"/>
+          <path d="M 540 22 C 572 24, 592 34, 592 44 C 592 54, 572 64, 540 66 Z" fill="rgba(16,185,129,0.2)" stroke="#10b981" stroke-width="1.8"/>
+          <path d="M 540 104 C 572 106, 592 116, 592 126 C 592 136, 572 146, 540 148 Z" fill="rgba(129,140,248,0.2)" stroke="#818cf8" stroke-width="1.8"/>
+          <polyline points="94,85 150,74 195,82 250,62 315,70 375,54 435,60 490,46 534,44" fill="none" stroke="#10b981" stroke-width="2" opacity="0.65"/>
+          <polyline points="94,87 155,98 205,90 260,112 315,104 380,118 440,112 495,126 534,126" fill="none" stroke="#818cf8" stroke-width="2" opacity="0.65"/>
+          <path d="M 94 82 C 210 74, 330 56, 534 44" fill="none" stroke="#0ea5e9" stroke-width="3" marker-end="url(#cs-arr-cyan)"/>
+          <path d="M 94 90 C 210 98, 330 114, 534 126" fill="none" stroke="#0ea5e9" stroke-width="3" marker-end="url(#cs-arr-cyan)"/>
+          <circle cx="90" cy="86" r="5" fill="#f59e0b"/>
+          <circle cx="540" cy="44" r="5.5" fill="#10b981"/>
+          <circle cx="540" cy="126" r="5.5" fill="#818cf8"/>
+          <text x="90" y="164" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="800">t = 1 標準ガウス (左)</text>
+          <text x="315" y="164" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="800">同一 p<tspan dy="2" font-size="9">t</tspan><tspan dy="-2"> を共有</tspan></text>
+          <text x="540" y="164" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="800">t = 0 元データ (右)</text>
+          <text x="580" y="18" text-anchor="middle" fill="#34d399" font-size="12" font-weight="800">猫 +6</text>
+          <text x="580" y="99" text-anchor="middle" fill="#a5b4fc" font-size="12" font-weight="800">犬 &minus;6</text>
+          <text x="275" y="34" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="800">PF-ODE 滑らかな決定論軌道</text>
+        </svg>
+      </div>
+
+      <div class="card">
+        <h2>&Delta;&tau; = 0.01・1ステップ分散一致検算 (VE-SDE: f=0, g=1, N(6,1))</h2>
+        <table>
+          <thead>
+            <tr><th>方式</th><th>更新式 (x<sub>next</sub>&minus;6)</th><th>1歩後分散 (目標 0.99)</th><th>特徴</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>PF-ODE</strong><br>(係数 1/2)</td>
+              <td>(1 &minus; 0.005)(x&minus;6)<br>= 0.995(x&minus;6)</td>
+              <td>0.995&sup2; = <strong>0.990025</strong><br>(&approx; 0.99)</td>
+              <td>高速計算・ノイズと画像の 1 対 1 対応に優れる</td>
+            </tr>
+            <tr>
+              <td><strong>逆 SDE</strong><br>(係数 1+0.1z)</td>
+              <td>(1 &minus; 0.01)(x&minus;6) + 0.1z<br>= 0.99(x&minus;6) + 0.1z</td>
+              <td>0.99&sup2; + 0.1&sup2; = <strong>0.9901</strong><br>(&approx; 0.99)</td>
+              <td>誤差緩和・多様なサンプル生成に強い</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>つむぎの疑問 ＆ 第3回への接続</h2>
+        <ul>
+          <li><span class="q">つむぎ（Ch2 Phase B）</span>：データがない中間ギャップ (x&approx;0) でも正しいスコア矢印を学べるの？ &rarr; <b>&sigma;=5 の大ノイズで橋渡し。</b>ピーク比を e<sup>&minus;72</sup> から e<sup>&minus;0.72</sup>&approx;0.49 へ上げ多段階ノイズで順に下げる。</li>
+          <li><span class="q">つむぎ（Ch4 Phase B）</span>：&minus;&frac12; を分けず丸ごと移流に吸収してノイズ 0 にしたら？ &rarr; <b>係数 1/2 の PF-ODE。</b>FPE 右辺が一致するため同一の周辺分布 p<sub>t</sub>(x) を保ったまま滑らかに生成できる。</li>
+          <li><span class="next-ep">次回 第3回：フロー視点 (Flow Matching)</span>：今回の PF-ODE のような決定論的軌道を、スコア経由せず最初から直線的な速度場として直接学ぶ発想を解剖します。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>記号早見表</h2>
+        <table class="sym">
+          <tr><th>t &isin; [0, 1] / &tau;=1&minus;t</th><td>左端 t=1 標準ガウスノイズ &harr; 右端 t=0 元データ（猫+6 / 犬&minus;6）、&tau; は逆時間</td></tr>
+          <tr><th><b>s</b><sub>&theta;</sub> = &nabla;<sub><b>x</b></sub> log p<sub>t</sub></th><td>スコア関数（確率密度の対数勾配）。DSM より &minus;<b>&epsilon;</b><sub>&theta;</sub>/&sigma;<sub>t</sub> に対応</td></tr>
+          <tr><th><b>f</b>, g(t), d<b>w</b></th><td>前向き SDE のドリフト・拡散係数・ブラウン運動増分 (標準偏差 &radic;dt)</td></tr>
+          <tr><th>&Delta;p<sub>t</sub> = &nabla;&middot;(p<sub>t</sub>&nabla;log p<sub>t</sub>)</th><td>拡散（凹凸）を移流（密度&times;スコアの発散）へ書き換える変換恒等式</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

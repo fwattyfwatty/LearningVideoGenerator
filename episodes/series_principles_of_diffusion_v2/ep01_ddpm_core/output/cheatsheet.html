@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>徹底解剖！ The Principles of Diffusion Models 第1回 復習チートシート</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: rgba(15, 23, 42, 0.88);
+      --border: rgba(148, 163, 184, 0.22);
+      --teal: #14b8a6;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --sky: #38bdf8;
+      --cyan: #0ea5e9;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 22px;
+      background: radial-gradient(circle at 20% 0%, rgba(20, 184, 166, 0.14), var(--bg) 52%);
+      color: var(--text);
+      font-family: "Noto Sans JP", "Yu Gothic UI", sans-serif;
+      line-height: 1.5;
+    }
+    .sheet {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero {
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .kicker {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.16);
+      border: 1px solid rgba(20, 184, 166, 0.55);
+      color: #5eead4;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0; font-size: 22px; font-weight: 900; }
+    .sub { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+    }
+    .card-core { border-color: rgba(20, 184, 166, 0.5); }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.18);
+      color: #5eead4;
+    }
+    .eq {
+      background: rgba(2, 6, 23, 0.62);
+      border: 1px solid rgba(20, 184, 166, 0.25);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 14.5px;
+      text-align: center;
+      color: #ecfdf5;
+      margin: 5px 0;
+    }
+    p, li { margin: 0; font-size: 12.5px; color: var(--muted); }
+    ul { padding-left: 17px; display: flex; flex-direction: column; gap: 5px; margin: 0; }
+    strong { color: var(--text); }
+    .cancel { text-decoration: line-through; color: #f87171; }
+    .ob { text-decoration: overline; }
+    .tm { display: inline-block; position: relative; padding-top: 0.25em; }
+    .tm::before { content: "~"; position: absolute; top: -0.22em; left: 0; right: 0; text-align: center; font-size: 0.8em; font-weight: 800; }
+    .map-svg { width: 100%; height: auto; display: block; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td {
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { color: #5eead4; font-weight: 800; width: 170px; }
+    .q { color: #fcd34d; font-weight: 800; }
+    .next-ep { color: #7dd3fc; font-weight: 800; }
+    @media (max-width: 960px) { .grid-4, .grid-2 { grid-template-columns: 1fr; } }
+    @media print { body { background: #0b1120; padding: 8px; } }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="hero">
+      <div class="kicker">Principles of Diffusion #1 — 変分的視点（DDPM）復習シート</div>
+      <h1>徹底解剖！ The Principles of Diffusion Models 第1回：変分的視点と DDPM</h1>
+      <p class="sub">1回予測の平均ボケ実証から、前向き閉形式・ベイズ逆事後平均のノイズ化・ELBO 重み w<sub>t</sub> の均等化（L<sub>simple</sub>）までを 1 ページで俯瞰します。</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="card">
+        <h2><span class="tag">第1章</span> 1回予測の平均ボケ</h2>
+        <div class="eq">&frac12;(x&#770;&minus;6)&sup2; + &frac12;(x&#770;+6)&sup2; = x&#770;&sup2; + 36</div>
+        <div class="eq">最小値：<b>x&#770; = 0</b>（平均に潰れる）</div>
+        <p>猫(+6)と犬(&minus;6)を1回で当てる2乗誤差を最小化すると真ん中 0 になり鮮明な絵にならない。</p>
+      </div>
+      <div class="card">
+        <h2><span class="tag">第2章</span> 2歩代入 → 閉形式</h2>
+        <div class="eq">&alpha;<sub>2</sub>(1&minus;&alpha;<sub>1</sub>)+(1&minus;&alpha;<sub>2</sub>) = <span class="cancel">+&alpha;<sub>2</sub></span>&minus;&alpha;<sub>2</sub>&alpha;<sub>1</sub>+1<span class="cancel">&minus;&alpha;<sub>2</sub></span></div>
+        <div class="eq"><b>x</b><sub>t</sub> = &radic;<span class="ob">&alpha;</span><sub>t</sub><b>x</b><sub>0</sub> + &radic;(1&minus;<span class="ob">&alpha;</span><sub>t</sub>)<b>&epsilon;</b></div>
+        <p>検算 (<span class="ob">&alpha;</span><sub>t</sub>=0.64): 0.8&sup2;+0.6&sup2;=1。猫(+6)・ノイズ(&minus;3) &rarr; <b>4.8&minus;1.8 = +3</b>。</p>
+      </div>
+      <div class="card">
+        <h2><span class="tag">第3章</span> 逆解き代入 → 約分</h2>
+        <div class="eq">分子: (1<span class="cancel">&minus;&alpha;<sub>t</sub></span>)<span class="cancel">+&alpha;<sub>t</sub></span>&minus;<span class="ob">&alpha;</span><sub>t</sub> = 1&minus;<span class="ob">&alpha;</span><sub>t</sub></div>
+        <div class="eq"><span class="tm">&mu;</span><sub>t</sub> = (1/&radic;&alpha;<sub>t</sub>)(<b>x</b><sub>t</sub> &minus; [&beta;<sub>t</sub>/&radic;(1&minus;<span class="ob">&alpha;</span><sub>t</sub>)]<b>&epsilon;</b>)</div>
+        <p>逆解きした <b>x</b><sub>0</sub> をベイズ逆平均へ代入して約分すると未知数は <b>&epsilon;</b> だけになる。</p>
+      </div>
+      <div class="card">
+        <h2><span class="tag">第4章</span> ELBO KL → w<sub>t</sub> = 1</h2>
+        <div class="eq">L<sub>t&minus;1</sub> &prop; &Vert;(<span class="cancel"><b>x</b><sub>t</sub></span>&minus;&hellip;<b>&epsilon;</b>)&minus;(<span class="cancel"><b>x</b><sub>t</sub></span>&minus;&hellip;<b>&epsilon;</b><sub>&theta;</sub>)&Vert;&sup2;</div>
+        <div class="eq">w<sub>t</sub> = &beta;<sub>t</sub>&sup2; / [2&sigma;<sub>t</sub>&sup2; &alpha;<sub>t</sub> (1&minus;<span class="ob">&alpha;</span><sub>t</sub>)] &rarr; 1</div>
+        <p>同じ <b>x</b><sub>t</sub> が消え、分母 (1&minus;<span class="ob">&alpha;</span><sub>t</sub>), &sigma;<sub>t</sub>&sup2; が t&rarr;0 で極小化するため <b>1 へ均等化</b>。</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-core">
+        <h2><span class="tag">CORE 1</span> 逆遷移のノイズ化 ＋ 微小ノイズ分岐</h2>
+        <p>未知の <b>x</b><sub>0</sub> を閉形式で消去すると 1 歩戻しの平均 <span class="tm">&mu;</span><sub>t</sub> はノイズ予測 <b>&epsilon;</b><sub>&theta;</sub> だけで決まる。生成時は <span class="tm">&mu;</span><sub>t</sub> に微小なゆらぎ <b>+&sigma;<sub>t</sub>z</b> を添えることで初期対称性を破り、平均 0 を回避して猫(+6)・犬(&minus;6)へ分岐する。</p>
+      </div>
+      <div class="card card-core">
+        <h2><span class="tag">CORE 2</span> 分母発散の解消と単純化損失 L<sub>simple</sub></h2>
+        <p>対数尤度の下限（ELBO）の KL 最小化から出る重み w<sub>t</sub> をそのまま使うと t&rarr;0 の細部調整ばかり重くなり、中盤（t&approx;0.5）の大局構造が手薄になる。全時刻 w<sub>t</sub>=1 に均等化した <b>L<sub>simple</sub> = E[&Vert;&epsilon;&minus;&epsilon;<sub>&theta;</sub>&Vert;&sup2;]</b> で高画質を両立する。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>共通座標系 (t, x) 全体図（シリーズ全 4 回共通）</h2>
+      <svg class="map-svg" viewBox="0 0 1000 165" xmlns="http://www.w3.org/2000/svg">
+        <line x1="110" y1="34" x2="890" y2="34" stroke="rgba(148,163,184,0.22)" stroke-dasharray="5 5" />
+        <line x1="110" y1="80" x2="890" y2="80" stroke="rgba(148,163,184,0.22)" stroke-dasharray="5 5" />
+        <line x1="110" y1="126" x2="890" y2="126" stroke="rgba(148,163,184,0.22)" stroke-dasharray="5 5" />
+        <line x1="110" y1="146" x2="890" y2="146" stroke="rgba(148,163,184,0.45)" stroke-width="1.5" />
+        <path d="M 110 36 C 106 54, 62 66, 62 80 C 62 94, 106 106, 110 124 Z" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="2" />
+        <path d="M 890 34 Q 690 8 505 56" fill="none" stroke="#14b8a6" stroke-width="3" stroke-dasharray="6 4" />
+        <path d="M 110 80 Q 500 54 890 34" fill="none" stroke="#10b981" stroke-width="2.5" />
+        <path d="M 110 80 Q 500 106 890 126" fill="none" stroke="#38bdf8" stroke-width="2.5" />
+        <line x1="110" y1="80" x2="835" y2="80" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 6" />
+        <circle cx="500" cy="56" r="6.5" fill="#14b8a6" />
+        <circle cx="890" cy="34" r="7" fill="#10b981" />
+        <circle cx="890" cy="126" r="7" fill="#38bdf8" />
+        <text x="110" y="161" text-anchor="middle" fill="#f59e0b" font-size="12" font-weight="800">t = 1 N(0, I) (左)</text>
+        <text x="500" y="161" text-anchor="middle" fill="#5eead4" font-size="12" font-weight="800">検算点 x_t = +3 (0.8&times;6 + 0.6&times;(-3))</text>
+        <text x="890" y="161" text-anchor="middle" fill="#10b981" font-size="12" font-weight="800">t = 0 元データ (右)</text>
+        <text x="908" y="38" fill="#10b981" font-size="13" font-weight="800">猫 +6</text>
+        <text x="908" y="84" fill="#ef4444" font-size="12" font-weight="700">&#10005; 平均 0 (1回予測)</text>
+        <text x="908" y="130" fill="#38bdf8" font-size="13" font-weight="800">犬 &minus;6</text>
+        <text x="705" y="17" fill="#5eead4" font-size="12" font-weight="800">前向き閉形式 q(x_t | x_0)</text>
+      </svg>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>つむぎの疑問 ＆ 第2回への接続</h2>
+        <ul>
+          <li><span class="q">つむぎ（第3章 Phase B）</span>：閉形式を逆解きした x&#770;<sub>0</sub> に予測ノイズを入れれば 1 発で戻せないの？ &rarr; <strong>平均 0 に潰れる。</strong>t=1 では猫と犬を区別できず期待値が 0 になるため、小ステップ＋ゆらぎ +&sigma;<sub>t</sub><b>z</b> が必須。</li>
+          <li><span class="next-ep">次回 第2回：スコアベース視点</span>：同じ猫(+6)・犬(&minus;6)座標を使い、確率密度が高まる勾配 &nabla;<sub>x</sub> log p<sub>t</sub>(x) と 2 つの逆軌道（逆 SDE / PF-ODE）を解剖します。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>記号早見表</h2>
+        <table>
+          <tr><th>t &isin; [0, 1]</th><td>時刻（左端 t=1 が標準ガウスノイズ・右端 t=0 が元データ）</td></tr>
+          <tr><th><b>x</b><sub>0</sub>, <b>x</b><sub>t</sub>, <b>&epsilon;</b></th><td>元データ（猫+6/犬&minus;6）、途中状態（検算+3）、ガウスノイズ（&minus;3）</td></tr>
+          <tr><th>&alpha;<sub>t</sub>, &beta;<sub>t</sub>, <span class="ob">&alpha;</span><sub>t</sub></th><td>1歩残存率・ノイズ量 (1&minus;&alpha;<sub>t</sub>)・累積積 (&alpha;<sub>1</sub>&hellip;&alpha;<sub>t</sub>)</td></tr>
+          <tr><th><span class="tm">&mu;</span><sub>t</sub>, <b>&epsilon;</b><sub>&theta;</sub></th><td>ベイズ1歩戻し平均ベクトル、AI が予測するノイズベクトル</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<style>
+  .c5-stage {
+    position: relative; width: 100%; height: 100%; padding: 14px 36px 72px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    box-sizing: border-box; font-family: "Noto Sans JP", sans-serif;
+  }
+  .c5-ghost-bg { position: absolute; inset: 0; pointer-events: none; opacity: 0.12; }
+  .c5-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-shrink: 0; }
+  .c5-head-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .c5-title { margin: 0; font-size: 27px; font-weight: 800; color: var(--text-primary); line-height: 1.25; }
+  .c5-chain-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 16px; border-radius: 14px; flex-shrink: 0;
+    background: color-mix(in srgb, var(--bg-card-muted) 92%, transparent);
+    border: 1px solid var(--border-strong);
+  }
+  .c5-chain-node {
+    flex: 1; text-align: center; padding: 8px 10px; border-radius: 10px;
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    font-size: 16px; font-weight: 800; color: var(--text-primary); white-space: nowrap;
+  }
+  .c5-chain-node-accent {
+    border-color: #0ea5e9; background: color-mix(in srgb, #0ea5e9 16%, var(--bg-card));
+  }
+  .c5-chain-arrow { font-size: 20px; font-weight: 900; color: #0ea5e9; flex-shrink: 0; }
+  .c5-cards-grid {
+    flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;
+  }
+  .c5-core-card { padding: 18px 22px; gap: 12px; }
+  .c5-math-box { padding: 12px 16px; gap: 6px; }
+  .c5-math-main { font-size: 21px; font-weight: 800; color: var(--text-primary); text-align: center; }
+  .c5-sub-item {
+    padding: 11px 16px; border-radius: 12px; background: var(--bg-card-muted);
+    border: 1px solid var(--border-subtle); font-size: 17px; font-weight: 700;
+    color: var(--text-primary); line-height: 1.45;
+  }
+  .c5-sub-label { font-size: 15px; font-weight: 800; color: #38bdf8; margin-bottom: 3px; }
+  .c5-bottom-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-shrink: 0;
+  }
+  .c5-cheatsheet {
+    display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 12px;
+    background: color-mix(in srgb, #10b981 14%, var(--bg-card));
+    border: 1px solid color-mix(in srgb, #10b981 65%, transparent);
+    font-size: 16px; font-weight: 800; color: var(--text-primary); white-space: nowrap;
+  }
+  .c5-ep3-teaser {
+    flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 10px 20px; border-radius: 12px;
+    background: color-mix(in srgb, #8b5cf6 18%, var(--bg-card));
+    border: 2px solid #8b5cf6; font-size: 17px; font-weight: 800; color: var(--text-primary);
+  }
+  .c5-ep3-pill {
+    padding: 4px 12px; border-radius: 999px; background: #8b5cf6; color: #ffffff;
+    font-size: 15px; font-weight: 800; white-space: nowrap; flex-shrink: 0;
+  }
+</style>
+
+<div class="c5-stage">
+  <svg id="c5-ghost-bg" class="c5-ghost-bg" viewBox="0 0 1440 720">
+    <line x1="160" y1="620" x2="1280" y2="620" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 8"/>
+    <line x1="160" y1="120" x2="160" y2="620" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 8"/>
+    <path d="M 160 370 C 420 350, 740 240, 1280 200" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="10 10"/>
+    <path d="M 160 370 C 420 390, 740 490, 1280 530" fill="none" stroke="#818cf8" stroke-width="3" stroke-dasharray="10 10"/>
+    <text x="1296" y="626" fill="#94a3b8" font-size="22" class="dg-svg-math">t</text>
+    <text x="150" y="106" fill="#94a3b8" font-size="22" class="dg-svg-math">x</text>
+  </svg>
+
+  <div id="c5-head" class="c5-head">
+    <div class="c5-head-left">
+      <span class="dg-hero-badge"><span class="dg-hero-dot"></span>第5章 / 第2の柱・総まとめ</span>
+      <h2 class="c5-title">スコアベース視点の全貌と第3回「フロー視点」への架け橋</h2>
+    </div>
+    <span class="dg-pill-accent">Score → DSM → SDE / FPE → PF-ODE</span>
+  </div>
+
+  <div id="c5-chain-bar" class="c5-chain-bar">
+    <div id="c5-step-1" class="c5-chain-node c5-chain-node-accent">① <span class="dg-math-inline" data-tex="Z_\theta" data-tex-display="inline"></span> 消去とスコア誕生</div>
+    <span class="c5-chain-arrow">→</span>
+    <div id="c5-step-2" class="c5-chain-node">② DSM <span class="dg-math-inline" data-tex="-\eps/\sigma_t" data-tex-display="inline"></span>・多段階ノイズ</div>
+    <span class="c5-chain-arrow">→</span>
+    <div id="c5-step-3" class="c5-chain-node">③ 連続 SDE・FPE</div>
+    <span class="c5-chain-arrow">→</span>
+    <div id="c5-step-4" class="c5-chain-node">④ 逆 SDE (1) &amp; PF-ODE (1/2)</div>
+  </div>
+
+  <div id="c5-cards-grid" class="c5-cards-grid">
+    <div id="c5-core-1" class="dg-card-glow dg-card-flex c5-core-card">
+      <div class="dg-card-head">
+        <div class="dg-card-title-group">
+          <svg width="24" height="24"><use href="#dg-ico-compass" x="0" y="0" width="24" height="24" color="#38bdf8"/></svg>
+          <h3 class="dg-card-title">CORE 1：スコア関数と学習 (DSM)</h3>
+        </div>
+        <span class="dg-pill-accent">空間の向きを学ぶ</span>
+      </div>
+      <div class="dg-math-box c5-math-box">
+        <div class="c5-math-main" data-tex="\mathbf{s}_\theta(\x, t) = \nabla_{\x}\log p_t(\x) = -\nabla_{\x} E_\theta(\x) \;\approx\; -\frac{\eps}{\sigma_t}"></div>
+      </div>
+      <div class="dg-stack">
+        <div id="c5-c1-bayes" class="c5-sub-item">
+          <div class="c5-sub-label">ベイズの定理の約分（DSM）</div>
+          真の分布 <span class="dg-math-inline" data-tex="p_{\mathrm{data}}" data-tex-display="inline"></span> を知らなくても、条件付きスコア <span class="dg-math-inline" data-tex="-\eps/\sigma_t" data-tex-display="inline"></span> の二乗誤差最小化が周辺スコアへ一致。
+        </div>
+        <div id="c5-c1-sigma" class="c5-sub-item">
+          <div class="c5-sub-label">多段階ノイズの必然性</div>
+          小ノイズ（<span class="dg-math-inline" data-tex="\sigma=0.5" data-tex-display="inline"></span>）で生じる低密度空白域を、大ノイズ（<span class="dg-math-inline" data-tex="\sigma=5" data-tex-display="inline"></span>）で橋渡しし全空間に道を作る。
+        </div>
+      </div>
+    </div>
+
+    <div id="c5-core-2" class="dg-card dg-card-flex c5-core-card">
+      <div class="dg-card-head">
+        <div class="dg-card-title-group">
+          <svg width="24" height="24"><use href="#dg-ico-loop" x="0" y="0" width="24" height="24" color="#818cf8"/></svg>
+          <h3 class="dg-card-title">CORE 2：連続 SDE → 逆 SDE &amp; PF-ODE</h3>
+        </div>
+        <span class="dg-pill-ok">時間反転の統一</span>
+      </div>
+      <div class="dg-math-box c5-math-box">
+        <div class="c5-math-main" data-tex="\text{逆 SDE: } 1\cdot g^2 \nabla_{\x}\log p_t \quad\text{vs}\quad \text{PF-ODE: } \tfrac{1}{2}\,g^2 \nabla_{\x}\log p_t"></div>
+      </div>
+      <div class="dg-stack">
+        <div id="c5-c2-fpe" class="c5-sub-item">
+          <div class="c5-sub-label">FPE + 対数微分恒等式</div>
+          確率密度の時間発展から、拡散項を打ち消して時間反転させる逆向きドリフトを厳密に導出。
+        </div>
+        <div id="c5-c2-match" class="c5-sub-item">
+          <div class="c5-sub-label">係数 1 vs 1/2（<span class="dg-math-inline" data-tex="\Delta\tau=0.01" data-tex-display="inline"></span> 分散検算）</div>
+          逆 SDE は注入ノイズ分散を相殺するため係数 2 倍（<span class="dg-math-inline" data-tex="1" data-tex-display="inline"></span>）、揺らぎゼロの PF-ODE は係数 <span class="dg-math-inline" data-tex="1/2" data-tex-display="inline"></span> で同一分布に一致。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="c5-bottom-bar" class="c5-bottom-bar">
+    <div id="c5-cheatsheet-badge" class="c5-cheatsheet">
+      <span>1枚復習チートシート収録</span>
+      <span class="dg-pill-ok"><span class="dg-math-inline" data-tex="0.8/0.6" data-tex-display="inline"></span>・<span class="dg-math-inline" data-tex="\Delta\tau=0.01" data-tex-display="inline"></span> 検算つき</span>
+    </div>
+    <div id="c5-ep3-teaser" class="c5-ep3-teaser">
+      <span class="c5-ep3-pill">次回 第3回：フロー視点と Flow Matching</span>
+      <span id="c5-ep3-bridge">PF-ODE の決定論的軌道を、スコア経由せず「直線速度場」で直接学ぶ！</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.__diagramBuilders['ch05_summary'] = function (tl, cues, data, rootEl) {
+    var opt = { scope: rootEl };
+    dgMotion.reveal(tl, ['#c5-head', '#c5-chain-bar', '#c5-cards-grid', '#c5-bottom-bar'], 0.08, { y: 10, duration: 0.4, stagger: 0.07, scope: rootEl });
+    dgMotion.standby('#c5-ep3-teaser', { opacity: 0.45, scope: rootEl });
+
+    dgMotion.pulse(tl, '#c5-head', cues.c5_intro, cues.c5_flow_core1 - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.focus(tl, '#c5-core-1', ['#c5-core-1', '#c5-core-2'], cues.c5_flow_core1, opt);
+    dgMotion.pulse(tl, ['#c5-step-1', '#c5-step-2'], cues.c5_flow_core1, cues.c5_zunda_core1 - 0.2, { scope: rootEl, mode: 'opacity' });
+    dgMotion.pulse(tl, ['#c5-c1-bayes', '#c5-c1-sigma'], cues.c5_zunda_core1, cues.c5_flow_sde - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.unfocus(tl, ['#c5-core-1', '#c5-core-2'], cues.c5_flow_sde, opt);
+    dgMotion.pulse(tl, '#c5-step-3', cues.c5_flow_sde, cues.c5_core2_rev - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.focus(tl, '#c5-core-2', ['#c5-core-1', '#c5-core-2'], cues.c5_core2_rev, opt);
+    dgMotion.pulse(tl, '#c5-step-4', cues.c5_core2_rev, cues.c5_zunda_core2 - 0.2, { scope: rootEl, mode: 'opacity' });
+    dgMotion.pulse(tl, ['#c5-c2-fpe', '#c5-c2-match'], cues.c5_zunda_core2, cues.c5_cheatsheet - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.unfocus(tl, ['#c5-core-1', '#c5-core-2'], cues.c5_cheatsheet, opt);
+    dgMotion.pulse(tl, '#c5-cheatsheet-badge', cues.c5_cheatsheet, cues.c5_next_ep3 - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.activate(tl, '#c5-ep3-teaser', cues.c5_next_ep3, { standbyOpacity: 0.45, duration: 0.45, scope: rootEl });
+    dgMotion.pulse(tl, '#c5-ep3-teaser', cues.c5_next_ep3 + 0.4, cues.c5_next_bridge - 0.2, { scope: rootEl, mode: 'opacity' });
+    dgMotion.pulse(tl, '#c5-ep3-bridge', cues.c5_next_bridge, cues.c5_zunda_next - 0.2, { scope: rootEl, mode: 'opacity' });
+    dgMotion.pulse(tl, '#c5-ep3-teaser', cues.c5_zunda_next, cues.c5_closing + 2.0, { scope: rootEl, mode: 'opacity' });
+  };
+</script>

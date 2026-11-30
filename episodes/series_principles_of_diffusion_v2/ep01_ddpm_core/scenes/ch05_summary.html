@@ -1,0 +1,239 @@
+<style>
+  .c5-stage {
+    position: absolute;
+    inset: 0;
+    padding: 14px 36px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    box-sizing: border-box;
+    font-family: "Noto Sans JP", sans-serif;
+  }
+
+  .c5-bg-silhouette {
+    position: absolute;
+    inset: 0;
+    padding: 60px 36px 100px;
+    pointer-events: none;
+    opacity: 0.12;
+  }
+
+  .c5-head {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .c5-title {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1.24;
+    color: var(--text-primary);
+  }
+
+  .c5-chain {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .c5-step-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--bg-card-muted);
+    border: 1px solid var(--border-strong);
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text-primary);
+    text-align: center;
+  }
+
+  .c5-cards-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .c5-core-card {
+    padding: 18px 22px;
+  }
+
+  .c5-mini-svg {
+    flex: 1;
+    min-height: 0;
+    padding: 6px 10px;
+  }
+
+  .c5-bottom-row {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .c5-bottom-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: var(--bg-card-muted);
+    border: 2px solid var(--border-strong);
+    box-sizing: border-box;
+  }
+
+  .c5-ep2-chip {
+    background: color-mix(in srgb, #0ea5e9 14%, var(--bg-card-muted));
+    border-color: #0ea5e9;
+    box-shadow: 0 0 20px color-mix(in srgb, #0ea5e9 22%, transparent);
+  }
+
+  .c5-chip-text {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+</style>
+
+<div class="c5-stage" id="c5-root">
+  <div class="c5-bg-silhouette">
+    <svg viewBox="0 0 1440 440" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+      <line x1="160" y1="220" x2="1280" y2="220" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 6"/>
+      <path d="M 160 72 C 160 120, 252 162, 252 220 C 252 278, 160 320, 160 368 Z" fill="rgba(245, 158, 11, 0.3)" stroke="#f59e0b" stroke-width="3"/>
+      <circle cx="1280" cy="120" r="14" fill="#10b981"/>
+      <circle cx="1280" cy="320" r="14" fill="#38bdf8"/>
+    </svg>
+  </div>
+
+  <div class="c5-head" id="c5-head">
+    <h1 class="c5-title">第1回まとめ：<span class="dg-text-accent">変分的視点（DDPM）</span>の全体像</h1>
+    <div class="c5-chain">
+      <div class="c5-step-pill" id="c5-step-1">① 平均ボケ回避</div>
+      <div class="c5-step-pill" id="c5-step-2">② 前向き閉形式</div>
+      <div class="c5-step-pill" id="c5-step-3">③ 逆遷移ノイズ予測</div>
+      <div class="c5-step-pill" id="c5-step-4">④ <span class="dg-math-inline">L<sub>simple</sub></span> 均等化</div>
+    </div>
+  </div>
+
+  <div class="c5-cards-grid">
+    <div class="dg-card-glow dg-card-flex c5-core-card" id="c5-card-core1">
+      <div class="dg-card-head">
+        <span class="dg-card-title">CORE 1：逆平均のノイズ化 &amp; 分岐</span>
+        <span class="dg-pill-accent">Ch3</span>
+      </div>
+      <div class="dg-math-box">
+        <div class="dg-math-formula" data-tex="\mutilde_t(\x_t, \eps) = \frac{1}{\sqrt{\alpha_t}}\!\left(\x_t - \frac{\beta_t}{\sqrt{1-\abar_t}}\eps_\theta\right)"></div>
+      </div>
+      <div class="dg-svg-stage c5-mini-svg" id="c5-branch-svg">
+        <svg viewBox="0 0 560 150" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <marker id="c5-arr-ok" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="c5-arr-sky" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <circle cx="70" cy="75" r="10" fill="#f59e0b"/>
+          <text x="70" y="108" text-anchor="middle" fill="#fbbf24" font-size="16" font-weight="800">N(0, I)</text>
+          <path d="M 86 75 Q 240 40, 440 34" fill="none" stroke="#10b981" stroke-width="3.5" marker-end="url(#c5-arr-ok)"/>
+          <path d="M 86 75 Q 240 110, 440 116" fill="none" stroke="#38bdf8" stroke-width="3.5" marker-end="url(#c5-arr-sky)"/>
+          <rect x="150" y="57" width="220" height="34" rx="10" fill="rgba(20, 184, 166, 0.2)" stroke="#14b8a6" stroke-width="1.8"/>
+          <text x="260" y="80" text-anchor="middle" fill="#5eead4" font-size="17" font-weight="800" class="dg-svg-math-rm">+ σ<tspan dy="4" font-size="13">t</tspan><tspan dy="-4"> z 対称性の破れ</tspan></text>
+          <text x="498" y="40" text-anchor="middle" fill="#34d399" font-size="18" font-weight="900">猫 (+6)</text>
+          <text x="498" y="122" text-anchor="middle" fill="#7dd3fc" font-size="18" font-weight="900">犬 (-6)</text>
+        </svg>
+      </div>
+      <div class="dg-callout dg-callout-ok" style="font-size: 17px; padding: 10px 14px;">
+        逆平均のノイズ化＋確率揺らぎで平均ボケを回避
+      </div>
+    </div>
+
+    <div class="dg-card-glow dg-card-flex c5-core-card" id="c5-card-core2">
+      <div class="dg-card-head">
+        <span class="dg-card-title">CORE 2：重み均等化 <span class="dg-math-inline">L<sub>simple</sub></span></span>
+        <span class="dg-pill-ok">Ch4</span>
+      </div>
+      <div class="dg-math-box">
+        <div class="dg-math-formula" data-tex="L_{t-1} = w_t \|\eps - \eps_\theta\|^2 \;\Rightarrow\; L_{\mathrm{simple}} = \E\!\left[\|\eps - \eps_\theta\|^2\right]"></div>
+      </div>
+      <div class="dg-svg-stage c5-mini-svg" id="c5-wt-svg">
+        <svg viewBox="0 0 560 150" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <line x1="40" y1="120" x2="520" y2="120" stroke="#64748b" stroke-width="2"/>
+          <rect x="65" y="96" width="38" height="24" rx="4" fill="#ef4444" opacity="0.5"/>
+          <rect x="125" y="92" width="38" height="28" rx="4" fill="#ef4444" opacity="0.6"/>
+          <rect x="185" y="84" width="38" height="36" rx="4" fill="#ef4444" opacity="0.7"/>
+          <rect x="245" y="68" width="38" height="52" rx="4" fill="#ef4444" opacity="0.8"/>
+          <rect x="305" y="34" width="38" height="86" rx="4" fill="#ef4444"/>
+          <line x1="50" y1="74" x2="510" y2="74" stroke="#14b8a6" stroke-width="4" stroke-dasharray="8 6"/>
+          <text x="435" y="54" text-anchor="middle" fill="#fca5a5" font-size="16" font-weight="800">w<tspan dy="4" font-size="12">t</tspan><tspan dy="-4"> 急増 (t → 0)</tspan></text>
+          <text x="435" y="98" text-anchor="middle" fill="#5eead4" font-size="17" font-weight="900">均等重み w<tspan dy="4" font-size="13">t</tspan><tspan dy="-4"> = 1</tspan></text>
+        </svg>
+      </div>
+      <div class="dg-callout" style="font-size: 17px; padding: 10px 14px;">
+        全時刻でノイズ誤差を均等に学び、大局と細部を両立
+      </div>
+    </div>
+  </div>
+
+  <div class="c5-bottom-row">
+    <div class="c5-bottom-chip" id="c5-cheatsheet-chip">
+      <span class="dg-pill-accent">1-Page Cheatsheet</span>
+      <span class="c5-chip-text">閉形式 → 逆平均のノイズ化 → <span class="dg-math-inline">L<sub>simple</sub></span></span>
+    </div>
+    <div class="c5-bottom-chip c5-ep2-chip" id="c5-ep2-chip">
+      <span class="dg-pill-accent" style="border-color: #0ea5e9;">次回：第2回 スコアベース視点</span>
+      <span class="c5-chip-text" data-tex="\nabla_{\x}\log p_t(\x)\;\text{＆ 逆 SDE / PF-ODE}"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.__diagramBuilders = window.__diagramBuilders || {};
+  window.__diagramBuilders['ch05_summary'] = function (tl, cues) {
+    var rootEl = document.getElementById('c5-root');
+    if (window.dgMath && window.dgMath.hydrate) {
+      window.dgMath.hydrate(rootEl);
+    }
+
+    gsap.set(['#c5-head', '#c5-card-core1', '#c5-card-core2'], { opacity: 0 });
+    dgMotion.standby(['#c5-cheatsheet-chip', '#c5-ep2-chip'], { scope: rootEl, opacity: 0.45 });
+
+    dgMotion.reveal(tl, '#c5-head', 0.15, { scope: rootEl, y: 12, duration: 0.45 });
+    dgMotion.reveal(tl, ['#c5-card-core1', '#c5-card-core2'], 0.35, { scope: rootEl, y: 14, duration: 0.45, stagger: 0.15 });
+
+    dgMotion.focus(tl, '#c5-step-1', '.c5-step-pill', cues.c5_flow, { scope: rootEl, dimOpacity: 0.45, duration: 0.4 });
+    dgMotion.pulse(tl, ['#c5-step-1', '#c5-step-2'], cues.c5_flow, cues.c5_flow_step2, { scope: rootEl, mode: 'opacity' });
+    dgMotion.focus(tl, ['#c5-step-3', '#c5-step-4'], '.c5-step-pill', cues.c5_flow_step2, { scope: rootEl, dimOpacity: 0.45, duration: 0.4 });
+
+    dgMotion.unfocus(tl, '.c5-step-pill', cues.c5_core1, { scope: rootEl, duration: 0.35 });
+    dgMotion.focus(tl, '#c5-card-core1', '.c5-core-card', cues.c5_core1, { scope: rootEl, dimOpacity: 0.4, duration: 0.45 });
+    dgMotion.pulse(tl, '#c5-branch-svg', cues.c5_core1_branch, cues.c5_core2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.focus(tl, '#c5-card-core2', '.c5-core-card', cues.c5_core2, { scope: rootEl, dimOpacity: 0.4, duration: 0.45 });
+    dgMotion.pulse(tl, '#c5-wt-svg', cues.c5_zunda_sync, cues.c5_cheatsheet, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.unfocus(tl, '.c5-core-card', cues.c5_cheatsheet, { scope: rootEl, duration: 0.45 });
+    dgMotion.activate(tl, '#c5-cheatsheet-chip', cues.c5_cheatsheet, { scope: rootEl, duration: 0.45 });
+    dgMotion.pulse(tl, '#c5-cheatsheet-chip', cues.c5_cheatsheet, cues.c5_next_ep2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.activate(tl, '#c5-ep2-chip', cues.c5_next_ep2, { scope: rootEl, duration: 0.45 });
+    dgMotion.pulse(tl, '#c5-ep2-chip', cues.c5_next_ep2, 88.5, { scope: rootEl, mode: 'opacity' });
+  };
+</script>

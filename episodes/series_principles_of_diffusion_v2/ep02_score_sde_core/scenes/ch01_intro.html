@@ -1,0 +1,175 @@
+<style>
+  .c1-stage {
+    position: relative; width: 100%; height: 100%; padding: 14px 36px 72px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    box-sizing: border-box; font-family: "Noto Sans JP", sans-serif;
+  }
+  .c1-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
+  .c1-head-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .c1-title { margin: 0; font-size: 24px; font-weight: 800; color: var(--text-primary); line-height: 1.25; white-space: nowrap; }
+  .c1-pill-strip { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .c1-pill-strip > span { padding: 4px 11px; font-size: 14.5px; }
+  .c1-pill-active {
+    background: color-mix(in srgb, #0ea5e9 22%, var(--bg-card-muted));
+    border: 2px solid #0ea5e9; color: #e0f2fe;
+    box-shadow: 0 0 18px rgba(14, 165, 233, 0.35);
+  }
+  .c1-eq-card {
+    flex: 0 0 auto; overflow: visible; padding: 42px 28px 16px; gap: 10px;
+    border-color: color-mix(in srgb, #0ea5e9 58%, var(--border-subtle));
+  }
+  .c1-eq-stage { min-height: 142px; overflow: visible; }
+  .c1-eq-math { font-size: 27px; font-weight: 800; color: var(--text-primary); text-align: center; }
+  .c1-svg-stage { flex: 1; min-height: 0; padding: 10px 18px; }
+  .c1-svg { width: 100%; height: 100%; display: block; }
+  .c1-lbl { font-family: "Noto Sans JP", sans-serif; font-weight: 800; }
+</style>
+
+<div class="c1-stage">
+  <div id="c1-head" class="c1-head">
+    <div class="c1-head-left">
+      <span class="dg-hero-badge"><span class="dg-hero-dot"></span>第1章 / スコアベース視点の導入</span>
+      <h2 class="c1-title">正規化定数 <span class="dg-math-inline" data-tex="Z_\theta" data-tex-display="inline"></span> の壁を「対数微分」で突破する</h2>
+    </div>
+    <div class="c1-pill-strip">
+      <span class="dg-pill-muted">1. 変分的視点（前回・DDPM）</span>
+      <span id="c1-pill-score" class="dg-pill-accent c1-pill-active">2. スコアベース視点（今回）</span>
+      <span class="dg-pill-muted">3. フロー視点（次回）</span>
+    </div>
+  </div>
+
+  <div id="c1-eq-card" class="dg-eq-card c1-eq-card">
+    <div class="dg-eq-stage c1-eq-stage">
+      <div id="c1-eq-1" class="dg-eq-step">
+        <div class="c1-eq-math" data-tex="p_\theta(\x) = \frac{e^{-E_\theta(\x)}}{\htmlId{c1-z-denom}{\htmlClass{dg-eq-term dg-eq-term-warn}{Z_\theta}}},\qquad Z_\theta = \int e^{-E_\theta(\x)}\,d\x"></div>
+        <div class="dg-brace-row">
+          <div class="dg-brace-note dg-brace-note-accent"><span class="dg-math-inline" data-tex="E_\theta(\x)" data-tex-display="inline"></span>：エネルギー関数（相対的な尤もらしさ）</div>
+          <div id="c1-brace-z-wall" class="dg-brace-note dg-brace-note-warn"><span class="dg-math-inline" data-tex="Z_\theta" data-tex-display="inline"></span>：全画素空間の多重積分（高次元で計算不能！）</div>
+        </div>
+      </div>
+
+      <div id="c1-eq-2" class="dg-eq-step">
+        <div class="c1-eq-math" data-tex="\log p_\theta(\x) = -E_\theta(\x) - \htmlId{c1-log-z}{\htmlClass{dg-eq-term dg-eq-term-warn}{\log Z_\theta}}"></div>
+        <div class="dg-brace-row">
+          <div class="dg-brace-note dg-brace-note-accent">自然対数をとると「割り算」が「引き算」へ分解される（まだ定数項 <span class="dg-math-inline" data-tex="\log Z_\theta" data-tex-display="inline"></span> が残る）</div>
+        </div>
+      </div>
+
+      <div id="c1-eq-3" class="dg-eq-step">
+        <div class="c1-eq-math" data-tex="\nabla_{\x}\log p_\theta(\x) = -\nabla_{\x} E_\theta(\x) - \htmlId{c1-grad-z}{\htmlClass{dg-eq-term dg-eq-term-danger}{\nabla_{\x}\log Z_\theta}}"></div>
+        <div class="dg-brace-row">
+          <div class="dg-brace-note dg-brace-note-accent"><span class="dg-math-inline" data-tex="\nabla_{\x}" data-tex-display="inline"></span>：空間座標 <span class="dg-math-inline" data-tex="\x" data-tex-display="inline"></span> で微分（値が増える向きと傾き）</div>
+          <div id="c1-brace-z-zero" class="dg-brace-note dg-brace-note-danger"><span class="dg-math-inline" data-tex="\log Z_\theta" data-tex-display="inline"></span> は <span class="dg-math-inline" data-tex="\x" data-tex-display="inline"></span> に無関係な定数 → 微分すると 0 に消滅！</div>
+        </div>
+      </div>
+
+      <div id="c1-eq-4" class="dg-eq-step">
+        <div class="c1-eq-math" data-tex="\htmlId{c1-score-lhs}{\htmlClass{dg-eq-term dg-eq-term-accent}{\mathbf{s}_\theta(\x)}} = \nabla_{\x}\log p_\theta(\x) = -\nabla_{\x} E_\theta(\x)"></div>
+        <div class="dg-brace-row">
+          <div class="dg-brace-note dg-brace-note-ok">スコア関数 <span class="dg-math-inline" data-tex="\mathbf{s}_\theta(\x)" data-tex-display="inline"></span>：<span class="dg-math-inline" data-tex="Z_\theta" data-tex-display="inline"></span> なしで「確率密度が高まる向き」を直接指し示すベクトル場</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="c1-svg-stage" class="dg-svg-stage c1-svg-stage">
+    <svg class="c1-svg" viewBox="0 0 1440 340">
+      <defs>
+        <marker id="c1-arr-cyan" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+          <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#0ea5e9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+        <marker id="c1-arr-axis" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+          <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+
+      <rect x="24" y="18" width="494" height="54" rx="12" fill="rgba(14,165,233,0.12)" stroke="#0ea5e9" stroke-width="2"/>
+      <text x="271" y="51" text-anchor="middle" fill="#7dd3fc" font-size="18.5" class="c1-lbl">
+        1次元検算：
+        <tspan class="dg-svg-math">s</tspan><tspan class="dg-svg-math-rm">(</tspan><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm">) = −(</tspan><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm"> − 6) / </tspan><tspan class="dg-svg-math">σ</tspan><tspan dy="-6" font-size="14" class="dg-svg-math-rm">2</tspan><tspan dy="6" class="dg-svg-math-rm">　(</tspan><tspan class="dg-svg-math">σ</tspan><tspan class="dg-svg-math-rm">=2, </tspan><tspan class="dg-svg-math">σ</tspan><tspan dy="-6" font-size="14" class="dg-svg-math-rm">2</tspan><tspan dy="6" class="dg-svg-math-rm">=4)</tspan>
+      </text>
+
+      <g id="c1-next-chip">
+        <rect x="1030" y="18" width="370" height="54" rx="12" fill="rgba(129,140,248,0.12)" stroke="#818cf8" stroke-width="2"/>
+        <text x="1215" y="50" text-anchor="middle" fill="#c7d2fe" font-size="18" class="c1-lbl">次章：真の分布なしでどう学ぶ？</text>
+      </g>
+
+      <line x1="150" y1="265" x2="1290" y2="265" stroke="#64748b" stroke-width="2.5" marker-end="url(#c1-arr-axis)"/>
+      <text x="1318" y="271" text-anchor="start" fill="#94a3b8" font-size="20" class="dg-svg-math">x</text>
+      <line x1="720" y1="76" x2="720" y2="265" stroke="#10b981" stroke-width="2" stroke-dasharray="6 6" opacity="0.65"/>
+
+      <path d="M 180 265 C 315 265, 382 260, 450 240 C 517 220, 551 182, 585 153 C 628 116, 668 80, 720 80 C 772 80, 812 116, 855 153 C 889 182, 923 220, 990 240 C 1058 260, 1125 265, 1260 265 Z" fill="rgba(16,185,129,0.15)" stroke="none"/>
+      <path id="c1-gauss-curve" d="M 180 265 C 315 265, 382 260, 450 240 C 517 220, 551 182, 585 153 C 628 116, 668 80, 720 80 C 772 80, 812 116, 855 153 C 889 182, 923 220, 990 240 C 1058 260, 1125 265, 1260 265" fill="none" stroke="#10b981" stroke-width="4"/>
+
+      <g id="c1-cat-peak">
+        <circle cx="720" cy="80" r="10" fill="#10b981" stroke="#ecfdf5" stroke-width="2.5"/>
+        <rect x="615" y="20" width="210" height="44" rx="12" fill="rgba(16,185,129,0.2)" stroke="#10b981" stroke-width="2.2"/>
+        <text x="720" y="48" text-anchor="middle" fill="#6ee7b7" font-size="20" class="c1-lbl">猫 (+6) ピーク</text>
+      </g>
+
+      <g id="c1-arrows-group">
+        <g id="c1-pt-left">
+          <circle cx="450" cy="240" r="9" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2"/>
+          <path id="c1-arr-left" d="M 462 214 L 610 214" fill="none" stroke="#0ea5e9" stroke-width="4.5" marker-end="url(#c1-arr-cyan)"/>
+          <path id="c1-arr-left-flow" d="M 462 214 L 610 214" fill="none" stroke="#bae6fd" stroke-width="3" marker-end="url(#c1-arr-cyan)"/>
+          <rect x="330" y="152" width="236" height="44" rx="10" fill="rgba(14,165,233,0.18)" stroke="#0ea5e9" stroke-width="2"/>
+          <text x="448" y="180" text-anchor="middle" fill="#7dd3fc" font-size="18" class="c1-lbl">x = +2 → スコア +1 (右へ)</text>
+          <text x="450" y="298" text-anchor="middle" fill="#cbd5e1" font-size="18" class="c1-lbl">+2</text>
+        </g>
+
+        <g id="c1-pt-peak">
+          <rect x="612" y="282" width="216" height="42" rx="10" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="2"/>
+          <text x="720" y="309" text-anchor="middle" fill="#6ee7b7" font-size="18" class="c1-lbl">x = +6 → スコア 0 (頂上)</text>
+        </g>
+
+        <g id="c1-pt-right">
+          <circle cx="990" cy="240" r="9" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2"/>
+          <path id="c1-arr-right" d="M 978 214 L 830 214" fill="none" stroke="#0ea5e9" stroke-width="4.5" marker-end="url(#c1-arr-cyan)"/>
+          <path id="c1-arr-right-flow" d="M 978 214 L 830 214" fill="none" stroke="#bae6fd" stroke-width="3" marker-end="url(#c1-arr-cyan)"/>
+          <rect x="874" y="152" width="236" height="44" rx="10" fill="rgba(14,165,233,0.18)" stroke="#0ea5e9" stroke-width="2"/>
+          <text x="992" y="180" text-anchor="middle" fill="#7dd3fc" font-size="18" class="c1-lbl">x = +10 → スコア -1 (左へ)</text>
+          <text x="990" y="298" text-anchor="middle" fill="#cbd5e1" font-size="18" class="c1-lbl">+10</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<script>
+  window.__diagramBuilders['ch01_intro'] = function (tl, cues, data, rootEl) {
+    var opt = { scope: rootEl };
+    gsap.set(['#c1-eq-2', '#c1-eq-3', '#c1-eq-4'], { opacity: 0, y: 14 });
+    gsap.set(['#c1-cat-peak', '#c1-pt-left', '#c1-pt-peak', '#c1-pt-right', '#c1-next-chip'], { opacity: 0 });
+
+    dgMotion.reveal(tl, ['#c1-head', '#c1-eq-card', '#c1-svg-stage'], 0.08, { y: 10, duration: 0.4, stagger: 0.07, scope: rootEl });
+    dgMotion.standby('#c1-svg-stage', { opacity: 0.36, scope: rootEl });
+
+    dgMotion.pulse(tl, '#c1-pill-score', cues.c1_score_theme, cues.c1_ebm_def - 0.2, { scope: rootEl, mode: 'opacity' });
+    dgMotion.highlightTerm(tl, '#c1-z-denom', cues.c1_ebm_def, cues.c1_z_intractable + 3.0, opt);
+    dgMotion.pulse(tl, '#c1-brace-z-wall', cues.c1_z_intractable, cues.c1_log_split - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.swapEq(tl, '#c1-eq-1', '#c1-eq-2', cues.c1_log_split, opt);
+    dgMotion.highlightTerm(tl, '#c1-log-z', cues.c1_log_split + 0.4, cues.c1_grad_bridge - 0.2, opt);
+
+    dgMotion.swapEq(tl, '#c1-eq-2', '#c1-eq-3', cues.c1_grad_bridge, opt);
+    dgMotion.strikeOut(tl, '#c1-grad-z', cues.c1_strike_z + 0.3, { badge: '定数微分 = 0', scope: rootEl });
+    dgMotion.pulse(tl, '#c1-brace-z-zero', cues.c1_strike_z + 0.4, cues.c1_zunda_log_aha - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.swapEq(tl, '#c1-eq-3', '#c1-eq-4', cues.c1_zunda_log_aha, opt);
+    dgMotion.pulse(tl, '#c1-score-lhs', cues.c1_zunda_log_aha + 0.4, cues.c1_toy_1d_check - 0.2, { scope: rootEl, mode: 'opacity' });
+
+    dgMotion.activate(tl, '#c1-svg-stage', cues.c1_toy_1d_check, { standbyOpacity: 0.36, duration: 0.45, scope: rootEl });
+    dgMotion.drawPath(tl, '#c1-gauss-curve', cues.c1_toy_1d_check + 0.1, { duration: 1.0, scope: rootEl });
+    dgMotion.reveal(tl, '#c1-cat-peak', cues.c1_toy_1d_check + 0.6, { y: 8, duration: 0.35, scope: rootEl });
+
+    dgMotion.reveal(tl, ['#c1-pt-left', '#c1-pt-peak', '#c1-pt-right'], cues.c1_score_1d_calc, { y: 8, duration: 0.35, stagger: 0.4, scope: rootEl });
+    dgMotion.drawPath(tl, '#c1-arr-left', cues.c1_score_1d_calc + 0.2, { duration: 0.7, scope: rootEl });
+    dgMotion.drawPath(tl, '#c1-arr-right', cues.c1_score_1d_calc + 0.8, { duration: 0.7, scope: rootEl });
+    dgMotion.flowDash(tl, '#c1-arr-left-flow', cues.c1_zunda_arrows, cues.c1_to_ch2 - 0.2, { speed: 44, dash: '10 10', initialOpacity: 0, scope: rootEl });
+    dgMotion.flowDash(tl, '#c1-arr-right-flow', cues.c1_zunda_arrows, cues.c1_to_ch2 - 0.2, { speed: 44, dash: '10 10', initialOpacity: 0, scope: rootEl });
+
+    dgMotion.syncColorPulse(tl, '#c1-score-lhs', '#c1-arrows-group', cues.c1_score_meaning, cues.c1_zunda_how_learn - 0.2, opt);
+    dgMotion.reveal(tl, '#c1-next-chip', cues.c1_zunda_how_learn, { y: 8, duration: 0.4, scope: rootEl });
+    dgMotion.pulse(tl, '#c1-next-chip', cues.c1_to_ch2, cues.c1_to_ch2 + 5.0, { scope: rootEl, mode: 'opacity' });
+  };
+</script>
