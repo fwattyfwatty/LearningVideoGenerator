@@ -7,16 +7,32 @@ VOICEVOX の 3 キャラクター（四国めたん・ずんだもん・春日�
 - **台本駆動の音声・口パク・タイムライン自動生成**: `script.yaml` と読み辞書（`config/dictionary.yaml` + エピソード固有 `dictionary.yaml`）から VOICEVOX 音声・リップシンク区間・`timeline.json`・`credits.txt` を差分キャッシュ付きで自動生成します。
 - **HyperFrames 図解ステージ ＆ 4テーマ**: `clean-light` / `tech-dark` / `editorial-warm` / `finance-navy` のテーマと、共通コンポーネント（`templates/diagram-kit.css`・`window.dgMotion`・`window.dgWidgets`・共有 SVG アイコン 26 種）により図解を統一品質で制作できます。
 - **多段階の自動品質ゲート**: 台本・字幕幅検査（`--stage script`）、Lint・headless Chrome 実行スモーク検査（`--stage pre`）、フェーズ切替・カットイン自動スナップショット（`episode:snapshot --auto`）、音声レベル・全フレーム立ち絵チラつき検査（`--stage post`）を備えています。
-- **Windows 画面ロック耐性・確認用レンダオプション**: `episode:render` は Windows 環境で既定の `--no-browser-gpu` とスリープ抑止を適用し、`--draft` / `--chapter <id>` / `--segmented` で柔軟に確認・書き出しができます。
+- **Windows 画面ロック耐性・確認用レンダオプション**: `episode:render` は Windows 環境で GPU 描画＋スリープ抑止を既定適用し、画面ロック対策が必要な場合のみ `--no-browser-gpu`（または `HYPERFRAMES_BROWSER_GPU=0`）でソフトウェア描画へ切替でき、`--draft` / `--chapter <id>` / `--segmented` で柔軟に確認・書き出しができます。
+
+## システム構成概要
+
+```mermaid
+flowchart LR
+    IN["入力・設定 (script.yaml / scenes / config / assets)"]
+    AUD["音声・口パク生成 (episode:audio / VOICEVOX)"]
+    BLD["コンポジション構築 (episode:build / dist/)"]
+    CHK["多段階検証 & 撮影 (verify --stage script/pre / snapshot)"]
+    RND["レンダリング & 事後検証 (episode:render / --stage post)"]
+
+    IN --> AUD --> BLD --> CHK --> RND
+    IN -. "Stage 1 検証" .-> CHK
+```
+
+各モジュールの詳細な全体構成図・制作シーケンス図・ビルド/レンダリング内部フローは [システムアーキテクチャ・シーケンス図](docs/architecture.md) を参照してください。
 
 ## ディレクトリ構成
 
 ```text
 LearnVideo/
 ├── config/                  # キャラ定義・辞書・テーマ CSS (4種)・エージェント役割設定 (orchestration.yaml)
-├── templates/               # HyperFrames 共通シェル・diagram-kit.css・stage-runtime.js・dgWidgets
-├── tools/                   # VOICEVOX 生成・HyperFrames ビルド/実行・多段階検証・立ち絵書出
-├── docs/                    # 制作ガイド (production-guide.md)・図解スタイルガイド (visual-style-guide.md)
+├── templates/               # HyperFrames 共通シェル・diagram-kit.css・stage-runtime.js・dgWidgets・dgMath
+├── tools/                   # VOICEVOX 生成・HyperFrames ビルド/実行・多段階検証・レビューHTML・立ち絵書出
+├── docs/                    # システム構成図 (architecture.md)・制作/スタイルガイド・独立監査ルーブリック
 ├── episodes/                # 各エピソードの outline.md / script.yaml / scene-specs.json / scenes/*.html
 ├── assets/                  # 立ち絵・BGM・SE 配置先（実素材・生成物は .gitignore で除外）
 ├── GEMINI.md / AGENTS.md    # AI エージェント向け共通制作ルール（セクション 1〜3 共通）
@@ -88,8 +104,10 @@ npm run episode:render -- episodes/006_asset_management --segmented
 
 ## ドキュメント・エージェント運用規約
 
+- [システムアーキテクチャ・シーケンス図](docs/architecture.md) — 全体構成図、マルチエージェント制作フロー、ビルド・レンダリング・品質検証シーケンス
 - [制作ガイド](docs/production-guide.md) — キャラ役割、レイアウトモード、コマンド一覧
 - [ビジュアルスタイルガイド](docs/visual-style-guide.md) — 図解密度、`window.dgMotion`、`window.dgWidgets`、共有アイコン
+- [台本独立監査ルーブリック](docs/script-audit-rubric.md) — Stage 1.5 独立 9 観点監査の固定基準
 - [役割設定 (config/orchestration.yaml)](config/orchestration.yaml) — Antigravity（親 Neon / 子 Neon・Hydrogen）、Claude Code（親 Opus / 子 Opus・Sonnet）、Codex（子 Sol・Terra）の有効状態・モデル割当定義
 - [GEMINI.md](GEMINI.md) / [AGENTS.md](AGENTS.md) / [CLAUDE.md](CLAUDE.md) — 共通制作ルール（Section 1〜3）およびオーケストレーター/ワーカー規約
 - スキル定義: [Antigravity 用](.agents/skills/produce-episode/SKILL.md) / [Claude Code 用](.claude/skills/produce-episode/SKILL.md)
