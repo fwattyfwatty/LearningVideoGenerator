@@ -9,6 +9,7 @@
     "portraits:export": "uv run --with psd-tools --with pillow python tools/export-portraits.py",
     "voice:check": "node tools/check-voicevox.mjs",
     "episode:audio": "node tools/build-audio.mjs",
+    "episode:review-html": "node tools/generate-review-html.mjs",
     "episode:build": "node tools/build-episode.mjs",
     "episode:lint": "node tools/run-hyperframes.mjs lint",
     "episode:snapshot": "node tools/run-hyperframes.mjs snapshot",
@@ -19,6 +20,7 @@
   "dependencies": {
     "gsap": "^3.15.1",
     "hyperframes": "^0.9.71",
-    "js-yaml": "^5.5.0"
+    "js-yaml": "^5.5.0",
+    "katex": "^0.19.1"
   }
 }

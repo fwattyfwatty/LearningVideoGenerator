@@ -15,10 +15,9 @@
 ユーザーが新エピソード制作や全体修正を依頼した場合、Claude Code（**Opus**）は司令塔として Stage 1〜5 を主導する。
 
 1. **利用可能ワーカーの確認**: [config/orchestration.yaml](config/orchestration.yaml) の `enabled: true` 設定を確認し、T3 Code 上で動かす場合は `orchestrator_capabilities` で利用可能な外部プロバイダも確認する（`enabled: false` のプロバイダへは委譲しない）。
-2. **Stage 1（構成・台本・図解仕様）**:
-   - `outline.md` / `script.yaml` / `scene-specs.json` / `dictionary.yaml` を作成する。
-   - 時事トピック（金融・経済・AI 等）は `outline.md` 段階で基準時点と最新ニュース反映範囲をユーザーと確定させてから Stage 2〜3 へ進む。
-   - `npm run episode:verify -- <ep> --stage script` で 0 エラー・0 警告を確認する。
+2. **Stage 1 / 1.5（構成・台本・独立監査・人間確認）**:
+   - シリーズ `README.md` Contract を確認し `outline.md` / `script.yaml` / `scene-specs.json` / `dictionary.yaml` を作成（大幅リメイク時は部分継ぎ接ぎ禁止、1エピソード＝原則新規スレッド）。時事トピックは基準時点をユーザーと確定する。
+   - `npm run episode:verify -- <ep> --stage script` で 0/0 検証後、コンテキストなしの独立 `Opus`（または別 `delegate_task`）へ一次資料（`AGENTS.md`・シリーズ `README.md`・[docs/script-audit-rubric.md](docs/script-audit-rubric.md)・対象4ファイル）のみを渡し、指摘 0 件 `PASS` まで再監査（`REVISE` 時は毎回新規委譲）。`PASS` 後に `npm run episode:review-html -- <ep>` でレビューHTMLを提示し、承認後に Stage 2 へ進む。
 3. **Stage 2（音声・タイムライン確定）**:
    - `npm run episode:audio -- <ep>` を親が直接実行する（VOICEVOX Engine 未起動時は自動起動）。
 4. **Stage 3（図解 HTML の並列生成 — 1ワーカー = 2章の 3 並列）**:
@@ -28,7 +27,7 @@
    - 全章完了後に親（Opus）が 1 回だけ `episode:build` → `episode:lint --json`（`0/0`）→ `episode:verify --stage pre`（headless Chrome スモーク含む）→ `episode:snapshot --auto -o <dir> --json` を実行する。
    - 生成された **`contact-sheet*.jpg` を親（Opus）が直接 Read ツールで目視確認**し、軽微修正は親が直接編集、大規模修正のみ子ワーカー（`sonnet` / `opus`）へ再委譲する。
 6. **Stage 5（MP4 書き出し・事後検証）**:
-   - `npm run episode:render -- <ep>`（Windows 画面ロック対策済み）→ `npm run episode:verify -- <ep> --stage post --grid <jpg>` を実行し、最終 2×2 グリッドを目視確認してからユーザーへ報告する。
+   - `npm run episode:render -- <ep>`（GPU描画＋スリープ抑止既定、必要時のみ `--no-browser-gpu`）→ `npm run episode:verify -- <ep> --stage post --grid <jpg>` を実行し、最終 2×2 グリッドを目視確認してからユーザーへ報告し、手戻り要因があればテンプレート・検証・ガイドを既存文の置換・圧縮で（肥大化禁止）自動改善する。
 
 ---
 

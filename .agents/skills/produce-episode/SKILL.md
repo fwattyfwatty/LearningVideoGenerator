@@ -12,8 +12,9 @@ description: >-
 
 このスキルは、Antigravity 上で長尺解説動画（5〜15分・複数チャプター）を最小コンテキスト＆最小クォータ消費で制作・検証するための標準手順です（プロバイダ別の役割と有効設定の正本は [config/orchestration.yaml](../../../config/orchestration.yaml)、Claude Code 利用時は [CLAUDE.md](../../../CLAUDE.md) と [.claude/skills/produce-episode/SKILL.md](../../../.claude/skills/produce-episode/SKILL.md) を参照してください）。
 
-> **省クォータ運用の前提**:
-> - **新規チャット（または `/compact` 後）で着手**し、前エピソードの重い履歴を引き継がない。
+> **省クォータ＆品質維持の前提**:
+> - **1エピソード（または大改訂1回）＝原則新規スレッドで着手**し、大幅リメイク時は前版の部分継ぎ接ぎを避け全章通しで再設計する。
+> - **Stage 1.5 独立監査はコンテキストなし `Neon medium`（固定ルーブリック・一次資料のみ）** で `PASS` を得て、`episode:review-html` の人間確認ゲート後に Stage 2 へ進む。
 > - **並列ワーカーは担当HTML編集のみ行い、個別ビルドしない**（全章完了後に親が 1 回だけ集約ビルド）。
 > - **Stage 4 コンタクトシート（`contact-sheet*.jpg`）および Stage 5 `--grid` 画像は親（Neon）が直接目視確認**し、必要に応じて `run_workflow` の Python 補助スクリプトも利用できる。
 
@@ -21,9 +22,10 @@ description: >-
 
 | Stage | 担当 | 実行内容 |
 | :--- | :--- | :--- |
-| **1. 構成＆台本** | **親 (Neon)** | 基準時点確認（時事回）→ `outline.md` → `script.yaml` → `scene-specs.json` → `episode:verify --stage script` で 0/0 検証。 |
-| **2. 音声確定** | **親 (Neon)** | `npm run episode:audio -- <ep>` で VOICEVOX 音声（未起動時は自動起動）・WAV・`timeline.json`・`cues` を生成。 |
-| **3. 図解並列実装** | **子 (`Neon` / `Hydrogen` 等)** | 1ワーカー = 2章の 3並列（T3 `delegate_task` / `invoke_subagent`、または [author_scenes.py](./scripts/author_scenes.py)）で `scenes/*.html` を生成。 |
+| **1. 構成＆台本** | **親 (Neon)** | シリーズ Contract 確認・基準時点確認（時事回）→ `outline.md` → `script.yaml` → `scene-specs.json` → `episode:verify --stage script`。 |
+| **1.5. 独立台本監査 ＆ 確認** | **独立 `Neon medium` ＋ 人間** | 誘導尋問なし・一次資料のみで [docs/script-audit-rubric.md](../../../docs/script-audit-rubric.md) 9観点を監査（`REVISE` 時は別 `delegate_task` で指摘 0 件 `PASS` まで再監査）→ `episode:review-html` で人間確認ゲート。 |
+| **2. 音声＆時間検査** | **親 (Neon)** | `npm run episode:audio -- <ep>` 実行後、`--stage timeline` で実秒数テンポを検証（大幅修正時のみ再監査）。 |
+| **3. 図解並列実装** | **子 (`Hydrogen medium/high` / `Neon medium`)** | 1ワーカー = 2章の 3並列（T3 `delegate_task` / `invoke_subagent`、または [author_scenes.py](./scripts/author_scenes.py)）で `scenes/*.html` を生成（Quota 節約のため Antigravity 子は `Hydrogen medium` / `Hydrogen high` / `Neon medium` の3枠から選び `Neon high` は原則不使用）。 |
 | **4. 事前検証＆検品** | **親 (Neon)** | 親が `episode:build` / `episode:lint --json` / `episode:verify --stage pre`（Chrome スモーク含む） / `episode:snapshot --auto` を実行し、`contact-sheet*.jpg` を直接目視して必要箇所のみ修正。 |
 | **5. 書出＆最終検証** | **親 (Neon)** | `npm run episode:render -- <ep>` 後、`npm run episode:verify -- <ep> --stage post --grid <jpg>` で仕様・音量・全フレーム立ち絵チラつきを検査。 |
 
@@ -46,7 +48,8 @@ description: >-
       "layout": "title",
       "has_tsumugi_cutin": false,
       "visual_plan": "上段タイトル、左右2カラム（スマホ→SoCズーム＆世代別個数 / ナノスケール比較バー）、下段に3目標ピル（左右立ち絵を避けて margin: 0 212px）。",
-      "phase_transitions": []
+      "phase_transitions": [],
+      "snapshot_cues": []
     }
   ]
 }
@@ -54,13 +57,17 @@ description: >-
 
 ---
 
-## Stage 2: 音声・タイムライン確定（親）
+## Stage 1.5: 独立台本監査 ＆ Stage 2: 音声・時間確定（`Neon medium` ＋ 人間確認）
 
-VOICEVOX Engine 起動確認後、以下を実行（サンドボックス失敗時は同一 `toolSummary` で `BypassSandbox: true`）：
+Stage 1 検証（`--stage script`）通過後、音声生成前に **コンテキストなしの `delegate_task`**（`antigravity/gemini-4-neon`, `thought_level: medium`, 読取専用）を起動し、親の要約や誘導表現を一切混ぜず一次資料（`AGENTS.md`・シリーズ `README.md`・[docs/script-audit-rubric.md](../../../docs/script-audit-rubric.md)・`outline.md`・`script.yaml`・`scene-specs.json`・辞書）のみを渡して 9 観点監査を実施する（`REVISE` 時は修正後に別の新規 `delegate_task` で指摘 0 件の `PASS` まで再監査）。`PASS` 後に人間レビュー用HTMLを生成・提示し、承認（または明示スキップ指示）後に Stage 2 へ進む（サンドボックス失敗時は同一 `toolSummary` で `BypassSandbox: true`）：
 
 ```powershell
-$env:PATH = 'C:\Program Files\nodejs;' + $env:PATH; npm run episode:audio -- <episodeDir>
+$env:PATH = 'C:\Program Files\nodejs;' + $env:PATH; npm run episode:review-html -- <episodeDir>
+# 人間確認ゲート承認後に Stage 2 実行:
+$env:PATH = 'C:\Program Files\nodejs;' + $env:PATH; npm run episode:audio -- <episodeDir>; if ($LASTEXITCODE -eq 0) { npm run episode:verify -- <episodeDir> --stage timeline }
 ```
+
+実秒数基準（32s/48s）をクリアしたら Stage 3 へ進む（大幅修正時のみ `Hydrogen medium` で再監査）。
 
 ---
 
@@ -109,3 +116,4 @@ $env:PATH = 'C:\Program Files\nodejs;' + $env:PATH; npm run episode:audio -- <ep
    - `ffprobe` 仕様一致、`volumedetect` 音量・クリッピングなし、全フレーム立ち絵チラつき（`alphaDipFlickers == 0`）を検証。
    - もし `alphaDipFlickers > 0` が報告された場合のみ、親（Neon）が該当時刻前後のフレームを切り出して調査する。
 3. 生成された **2×2確認グリッド画像（`<scratchDir>/<ep>_final_grid.jpg` 1枚）** を `read_file` で最終目視確認し、問題がなければユーザーへリンク付きで報告する。
+4. 完了後、手戻り要因があればテンプレート・検証ツール・ガイドを**既存文の置換・圧縮で（肥大化禁止）**自動改善し、シリーズ進捗・次回 Handover を更新する。

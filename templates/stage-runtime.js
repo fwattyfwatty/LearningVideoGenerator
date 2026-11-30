@@ -46,9 +46,15 @@
 
       const text = document.createElement('p');
       const captionStr = line.caption || '';
-      const vw = calcCaptionVisualWidth(captionStr);
+      const vw = window.dgMath && typeof window.dgMath.estimateVisualWidth === 'function'
+        ? window.dgMath.estimateVisualWidth(captionStr)
+        : calcCaptionVisualWidth(captionStr);
       text.className = vw > 82 ? 'caption-text is-xlong' : vw > 66 ? 'caption-text is-long' : 'caption-text';
-      text.textContent = captionStr;
+      if (window.dgMath && typeof window.dgMath.renderMixedText === 'function') {
+        window.dgMath.renderMixedText(text, captionStr);
+      } else {
+        text.textContent = captionStr;
+      }
 
       item.appendChild(row);
       item.appendChild(text);
@@ -402,11 +408,201 @@
       const inEls = resolveElements(inTarget, cfg.scope);
       const duration = typeof cfg.duration === 'number' ? cfg.duration : 0.18;
       const ease = cfg.ease || 'none';
-      if (outEls.length) gsap.set(outEls, { opacity: 1 });
+      const initOutEls = outEls.filter(function (el) {
+        return el.getAttribute('data-dg-phase-in') !== '1';
+      });
+      if (initOutEls.length) gsap.set(initOutEls, { opacity: 1 });
+      for (let i = 0; i < inEls.length; i++) {
+        inEls[i].setAttribute('data-dg-phase-in', '1');
+      }
       if (inEls.length) gsap.set(inEls, { opacity: 0 });
       if (inEls.length) tl.to(inEls, { opacity: 1, duration: duration, ease: ease }, atTime);
       if (outEls.length) tl.to(outEls, { opacity: 0, duration: duration, ease: ease }, atTime);
       return { outEls: outEls, inEls: inEls };
+    },
+
+    swapEq: function (tl, outTarget, inTarget, atTime, opts) {
+      const cfg = opts || {};
+      const outEls = resolveElements(outTarget, cfg.scope);
+      const inEls = resolveElements(inTarget, cfg.scope);
+      const slideY = typeof cfg.slideY === 'number' ? cfg.slideY : 14;
+      const duration = typeof cfg.duration === 'number' ? cfg.duration : 0.42;
+      const ease = cfg.ease || 'power2.out';
+      if (inEls.length) gsap.set(inEls, { opacity: 0, y: slideY });
+      if (outEls.length) tl.to(outEls, { opacity: 0, y: -slideY, duration: duration, ease: ease }, atTime);
+      if (inEls.length) tl.to(inEls, { opacity: 1, y: 0, duration: duration, ease: ease }, atTime);
+      return { outEls: outEls, inEls: inEls };
+    },
+
+    strikeOut: function (tl, termTarget, atTime, opts) {
+      const cfg = opts || {};
+      const els = resolveElements(termTarget, cfg.scope);
+      if (!els.length) return els;
+      const duration = typeof cfg.duration === 'number' ? cfg.duration : 0.45;
+      const color = cfg.color || 'var(--accent-danger, #f87171)';
+      const fadeTo = typeof cfg.fadeTo === 'number' ? cfg.fadeTo : 0.3;
+      const svgNS = 'http://www.w3.org/2000/svg';
+
+      for (let i = 0; i < els.length; i++) {
+        const el = els[i];
+        const contentChildren = [];
+        const nodes = Array.from(el.childNodes);
+        for (let n = 0; n < nodes.length; n++) {
+          const child = nodes[n];
+          if (child.nodeType === 1) {
+            if (!child.classList.contains('dg-strike-svg') && !child.classList.contains('dg-strike-badge')) {
+              contentChildren.push(child);
+            }
+          } else if (child.nodeType === 3 && child.nodeValue && child.nodeValue.trim()) {
+            const wrapper = document.createElement('span');
+            wrapper.className = 'dg-strike-text';
+            el.insertBefore(wrapper, child);
+            wrapper.appendChild(child);
+            contentChildren.push(wrapper);
+          }
+        }
+
+        el.classList.add('dg-strike-host');
+
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('class', 'dg-strike-svg');
+        svg.setAttribute('viewBox', '0 0 100 40');
+        svg.setAttribute('preserveAspectRatio', 'none');
+        svg.setAttribute('aria-hidden', 'true');
+
+        const line = document.createElementNS(svgNS, 'line');
+        line.setAttribute('class', 'dg-strike-line');
+        line.setAttribute('x1', '2');
+        line.setAttribute('y1', '36');
+        line.setAttribute('x2', '98');
+        line.setAttribute('y2', '4');
+        line.setAttribute('pathLength', '100');
+        line.setAttribute('stroke', color);
+        line.setAttribute('stroke-width', '4.5');
+        line.setAttribute('stroke-linecap', 'round');
+        svg.appendChild(line);
+        el.appendChild(svg);
+
+        gsap.set(line, { strokeDasharray: 100, strokeDashoffset: 100, opacity: 0 });
+        tl.to(line, { opacity: 1, duration: 0.01, ease: 'none' }, atTime);
+        tl.to(line, { strokeDashoffset: 0, duration: duration, ease: 'power2.out' }, atTime);
+
+        if (cfg.badge) {
+          const badge = document.createElement('span');
+          badge.className = 'dg-strike-badge';
+          badge.textContent = String(cfg.badge);
+          el.appendChild(badge);
+          gsap.set(badge, { xPercent: -50, opacity: 0, y: 6 });
+          tl.to(badge, { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out' }, atTime + 0.14);
+        }
+
+        if (contentChildren.length) {
+          tl.to(contentChildren, { opacity: fadeTo, duration: 0.3, ease: 'power2.out' }, atTime + 0.35);
+        }
+      }
+      return els;
+    },
+
+    highlightTerm: function (tl, termTarget, startTime, endTime, opts) {
+      const cfg = opts || {};
+      const els = resolveElements(termTarget, cfg.scope);
+      if (!els.length) return els;
+      const sibEls = cfg.siblings ? resolveElements(cfg.siblings, cfg.scope) : [];
+      const dimOpacity = typeof cfg.dimOpacity === 'number' ? cfg.dimOpacity : 0.36;
+      const duration = typeof cfg.duration === 'number' ? cfg.duration : 0.32;
+      const scale = typeof cfg.scale === 'number' ? cfg.scale : 1.05;
+      const glowShadow = cfg.glowShadow || 'var(--shadow-focus, 0 0 0 4px rgba(56, 189, 248, 0.25))';
+      const svgGlow = cfg.svgGlow || 'drop-shadow(0 0 8px rgba(56, 189, 248, 0.45))';
+
+      const dimEls = sibEls.filter(function (el) { return els.indexOf(el) === -1; });
+      if (dimEls.length) {
+        const dimParts = partitionElements(dimEls);
+        if (dimParts.htmlEls.length) {
+          tl.to(dimParts.htmlEls, { opacity: dimOpacity, scale: 1, boxShadow: 'none', duration: duration, ease: 'power2.out' }, startTime);
+        }
+        if (dimParts.svgEls.length) {
+          tl.to(dimParts.svgEls, { opacity: dimOpacity, filter: 'none', duration: duration, ease: 'power2.out' }, startTime);
+        }
+      }
+
+      const actParts = partitionElements(els);
+      if (actParts.htmlEls.length) {
+        tl.to(actParts.htmlEls, { opacity: 1, scale: scale, boxShadow: glowShadow, duration: duration, ease: 'power2.out' }, startTime);
+      }
+      if (actParts.svgEls.length) {
+        tl.to(actParts.svgEls, { opacity: 1, filter: svgGlow, duration: duration, ease: 'power2.out' }, startTime);
+      }
+
+      if (typeof endTime === 'number' && endTime > startTime) {
+        const restoreEls = sibEls.length ? sibEls.slice() : [];
+        for (let i = 0; i < els.length; i++) {
+          if (restoreEls.indexOf(els[i]) === -1) restoreEls.push(els[i]);
+        }
+        dgMotion.unfocus(tl, restoreEls, endTime, { duration: duration, scope: cfg.scope });
+      }
+      return els;
+    },
+
+    revealBrace: function (tl, braceTarget, atTime, opts) {
+      const cfg = opts || {};
+      return dgMotion.reveal(tl, braceTarget, atTime, Object.assign({
+        y: 10,
+        duration: 0.36,
+        stagger: typeof cfg.stagger === 'number' ? cfg.stagger : 0.12
+      }, cfg));
+    },
+
+    syncColorPulse: function (tl, eqTermTarget, diagramTarget, startTime, endTime, opts) {
+      const cfg = opts || {};
+      const eqEls = dgMotion.pulse(tl, eqTermTarget, startTime, endTime, Object.assign({
+        scale: 1.04,
+        minOpacity: 0.72
+      }, cfg));
+      const diagEls = dgMotion.pulse(tl, diagramTarget, startTime, endTime, cfg);
+      return { eqEls: eqEls, diagEls: diagEls };
+    },
+
+    standby: function (target, opts) {
+      const cfg = opts || {};
+      const els = resolveElements(target, cfg.scope);
+      if (!els.length) return els;
+      const opacity = typeof cfg.opacity === 'number' ? cfg.opacity : 0.45;
+      gsap.set(els, { opacity: opacity });
+      return els;
+    },
+
+    activate: function (tl, target, atTime, opts) {
+      const cfg = opts || {};
+      const els = resolveElements(target, cfg.scope);
+      if (!els.length) return els;
+      const standbyOpacity = typeof cfg.standbyOpacity === 'number' ? cfg.standbyOpacity : null;
+      const duration = typeof cfg.duration === 'number' ? cfg.duration : 0.36;
+      const ease = cfg.ease || 'power2.out';
+      const glowShadow = cfg.glowShadow || 'var(--shadow-focus, 0 0 0 4px rgba(56, 189, 248, 0.25))';
+      const svgGlow = cfg.svgGlow || 'drop-shadow(0 0 10px rgba(56, 189, 248, 0.45))';
+
+      if (standbyOpacity !== null) {
+        gsap.set(els, { opacity: standbyOpacity });
+      }
+
+      const parts = partitionElements(els);
+      if (parts.htmlEls.length) {
+        tl.to(parts.htmlEls, { opacity: 1, boxShadow: glowShadow, duration: duration, ease: ease }, atTime);
+      }
+      if (parts.svgEls.length) {
+        tl.to(parts.svgEls, { opacity: 1, filter: svgGlow, duration: duration, ease: ease }, atTime);
+      }
+
+      if (typeof cfg.until === 'number' && cfg.until > atTime) {
+        const afterOpacity = typeof cfg.afterOpacity === 'number' ? cfg.afterOpacity : 1;
+        if (parts.htmlEls.length) {
+          tl.to(parts.htmlEls, { opacity: afterOpacity, boxShadow: 'none', duration: duration, ease: ease }, cfg.until);
+        }
+        if (parts.svgEls.length) {
+          tl.to(parts.svgEls, { opacity: afterOpacity, filter: 'none', duration: duration, ease: ease }, cfg.until);
+        }
+      }
+      return els;
     }
   };
 
@@ -539,7 +735,10 @@
     buildPortraitTimeline(tl, zundamonActor, lines, 'zundamon', 'normal', totalChapterDuration, fps);
     buildPortraitTimeline(tl, tsumugiCutin, lines, 'tsumugi', 'sharp', totalChapterDuration, fps);
 
-    // 6. Per-chapter diagram animation builder
+    // 6. Hydrate KaTeX formulas & invoke per-chapter diagram animation builder
+    if (window.dgMath && typeof window.dgMath.hydrate === 'function') {
+      window.dgMath.hydrate(rootEl);
+    }
     const builders = window.__diagramBuilders || {};
     if (typeof builders[compId] === 'function') {
       builders[compId](tl, data.cues || {}, data, rootEl);

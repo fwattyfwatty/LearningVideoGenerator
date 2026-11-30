@@ -47,6 +47,20 @@ export function computeRecommendedSnapshots(timeline, sceneSpecs = null) {
       }
     }
 
+    // 2.5. Explicit critical animation cues (e.g., strikeOut / mid-phase swapEq) from scene-specs.json
+    const extraCues = Array.isArray(spec?.snapshot_cues) ? spec.snapshot_cues : [];
+    for (const item of extraCues) {
+      const cueName = typeof item === 'string' ? item : item?.cue;
+      const offset = typeof item === 'object' && item !== null && Number.isFinite(Number(item.offset))
+        ? Number(item.offset)
+        : 1.2;
+      if (!cueName) continue;
+      const tCue = cues[cueName];
+      if (typeof tCue === 'number' && Number.isFinite(tCue)) {
+        addLocal(Math.min(Math.max(0.5, chDur - 0.5), tCue + offset), true);
+      }
+    }
+
     // 3. Every Tsumugi cut-in line
     for (const l of lines) {
       if (l.mode === 'cutin' || l.speaker === 'tsumugi') {

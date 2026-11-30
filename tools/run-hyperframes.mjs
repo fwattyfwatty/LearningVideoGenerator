@@ -179,9 +179,9 @@ async function main() {
 
     if (process.platform === 'win32') {
       const hasGpuFlag = extraArgs.some((a) => a === '--browser-gpu' || a === '--no-browser-gpu');
-      if (!hasGpuFlag && process.env.HYPERFRAMES_BROWSER_GPU !== '1') {
+      if (!hasGpuFlag && process.env.HYPERFRAMES_BROWSER_GPU === '0') {
         extraArgs.push('--no-browser-gpu');
-        console.log('[INFO] Windows 画面ロック対策: --no-browser-gpu を既定適用します（GPU強制時は --browser-gpu または HYPERFRAMES_BROWSER_GPU=1）');
+        console.log('[INFO] HYPERFRAMES_BROWSER_GPU=0 指定のため --no-browser-gpu（ソフトウェア描画）を使用します');
       }
     }
 

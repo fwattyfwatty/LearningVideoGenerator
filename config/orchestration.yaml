@@ -19,20 +19,24 @@ providers:
           - "gemini-4-neon"
         note: "構成・台本・設計仕様・音声生成・集約ビルド/検証・コンタクトシート直接目視・MP4書き出し"
       worker_heavy:
-        tier: "neon"
+        tier: "hydrogen_high_or_neon_medium"
         models:
-          - "gemini-4-neon"
           - "gemini-4-hydrogen"
+          - "gemini-4-neon"
         options:
           thought_level: "high"
-        note: "重章（複雑SVG・数式・つむぎ回避・Phase A→B）・座標/タイムライン再設計（Hydrogen時は thought_level: high）"
+        allowed_subagent_profiles:
+          - "gemini-4-hydrogen (medium): 軽章・余白/Lint/文言修正・補助検品"
+          - "gemini-4-hydrogen (high): 重章の標準実装（推奨既定）"
+          - "gemini-4-neon (medium): Stage 1.5 独立台本監査・特に難解な座標/SVG再設計"
+        note: "Google AI Pro の Quota 節約のため、サブエージェントは Hydrogen (medium / high) または Neon (medium) の3枠から選定し、Neon (high) は原則使わない（Hydrogen時は thought_level: high、Neon時は thought_level: medium）。"
       worker_light:
         tier: "hydrogen"
         models:
           - "gemini-4-hydrogen"
         options:
           thought_level: "medium"
-        note: "軽章（Ch1/Ch6等）・余白/Lint/文言修正・明示委譲時の視覚検品"
+        note: "軽章（Ch1/Ch6等）・余白/Lint/文言修正・明示委譲時の視覚検品（Hydrogen medium）"
     dispatch:
       same_provider: "T3 Code delegate_task または Antigravity ネイティブ invoke_subagent"
       cross_provider: "T3 Code delegate_task"
@@ -105,17 +109,30 @@ pipeline:
       - "scene-specs.json"
       - "dictionary.yaml"
     notes:
+      - "着手前にシリーズ `README.md` の不変前提（Contract）を確認し、大幅リメイク時は前版の部分継ぎ接ぎを避け全章通しで再設計する。"
       - "時事性の高いトピック（金融・経済・AI等）は Stage 1 時点で基準時点と最新ニュース反映範囲をユーザーと合意してから Stage 2〜3 へ進む。"
       - "春日部つむぎはチャプター冒頭1行目の場面転換装置にせず、議論中盤の前提を突く鋭い疑問役にする。"
-      - "完了時に `npm run episode:verify -- <ep> --stage script` で字幕幅・辞書・口調を検証。"
+      - "strikeOut や中間 swapEq 等、自動確認したい重要場面は scene-specs.json の snapshot_cues へ指定可。"
+      - "完了時に `npm run episode:verify -- <ep> --stage script` と `npm run episode:review-html -- <ep>` を実行する。"
+  stage1_5_script_audit:
+    owner: "independent_auditor"
+    commands:
+      - "npm run episode:verify -- <ep> --stage script"
+      - "npm run episode:review-html -- <ep>"
+    notes:
+      - "音声生成前に決定論的チェック（--stage script）を通したうえで、コンテキストなしの独立監査役（Antigravity は `gemini-4-neon` / `thought_level: medium`、Claude は `opus`）を新規 `delegate_task` で起動する。"
+      - "親の誘導表現を禁止し、一次資料（AGENTS.md・シリーズ README Contract・docs/script-audit-rubric.md の9観点・outline/script/specs/辞書）のみ渡す。`REVISE` 時は修正後に別 `delegate_task` で指摘 0 件の `PASS` まで再監査する。"
+      - "`PASS` 後に `output/script-review.html` をユーザーへ提示して確認ゲートを挟み、承認後に Stage 2 へ進む（明示スキップ指示時のみ省略可）。"
   stage2_audio:
     owner: "orchestrator"
-    command: "npm run episode:audio -- <ep>"
+    commands:
+      - "npm run episode:audio -- <ep>"
+      - "npm run episode:verify -- <ep> --stage timeline"
     notes:
-      - "VOICEVOX Engine 未起動時はローカルエンジンを自動起動する（差分キャッシュ有効）。"
+      - "VOICEVOX Engine 未起動時はローカルエンジンを自動起動する（差分キャッシュ有効）。音声確定後は `--stage timeline` で実秒数テンポ（32s/48s）を検証し、大幅変更時のみ Hydrogen medium で追加監査してから Stage 3 へ進む。"
   stage3_scenes:
     owner: "workers"
-    batching: "標準は 1 ワーカー = 2 章の 3 並列（重章グループに worker_heavy、軽章グループに worker_light を割当）"
+    batching: "標準は 1 ワーカー = 2 章の 3 並列（Antigravity は Google AI Pro Quota 節約のため重章に Hydrogen high または Neon medium、軽章に Hydrogen medium を割当し Neon high は原則不使用）"
     worker_constraints:
       - "指定された `scenes/<chapterId>.html` の編集のみを行い、ワーカー単体で build/lint/verify/render を実行しない。"
       - "読込対象は担当章 specs・cues・docs/visual-style-guide.md・templates/diagram-kit.css・対象テーマ CSS に限定する。"
@@ -134,5 +151,6 @@ pipeline:
       - "npm run episode:render -- <ep>"
       - "npm run episode:verify -- <ep> --stage post --grid <jpg>"
     notes:
-      - "Windows では画面ロック対策の `--no-browser-gpu` とスリープ抑止が既定適用される。"
+      - "GPU 描画＋スリープ抑止が既定（画面ロック対策時のみ --no-browser-gpu）。"
       - "親が最終 2×2 確認グリッドを目視確認してからユーザーへ納品報告する。"
+      - "エピソード完了後は手戻り・詰まりを振り返り、テンプレート・検証ツール・ガイドを既存文の置換・圧縮（肥大化禁止）で自動改善してから次回引き継ぎを更新する。"

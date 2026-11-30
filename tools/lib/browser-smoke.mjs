@@ -132,6 +132,8 @@ function startDistServer(distDir) {
 <head>
   <meta charset="UTF-8" />
   <base href="/" />
+  <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="vendor/katex/katex-theme.css" />
   <style>
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; width: 1920px; height: 1080px; overflow: hidden; font-family: "Noto Sans JP", sans-serif; }
@@ -283,6 +285,7 @@ export async function runBrowserSmokeCheck(episodeDir, timeline, sceneSpecs = nu
       activeChapterId = ch.id;
       const url = `http://127.0.0.1:${serverObj.port}/__smoke/${encodeURIComponent(ch.id)}.html`;
       await page.goto(url, { waitUntil: 'load', timeout: 20000 });
+      await page.evaluate(() => (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve());
       await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 
       const jsErrs = chapterRuntimeErrors.get(ch.id) || [];
@@ -358,6 +361,9 @@ export async function runBrowserSmokeCheck(episodeDir, timeline, sceneSpecs = nu
             portraitOverlaps: [],
             cutinOverlaps: [],
             orphanTexts: [],
+            flexColSubSplits: [],
+            svgRawMath: [],
+            svgTextOverflows: [],
           };
           if (!stage) return out;
 
@@ -386,7 +392,7 @@ export async function runBrowserSmokeCheck(episodeDir, timeline, sceneSpecs = nu
             }
           }
 
-          const boxes = stage.querySelectorAll('article, .dg-card, .dg-card-glow, .dg-callout, .dg-svg-stage, .dg-node, .dg-math-box, [class*="goal"], [class*="next"]');
+          const boxes = stage.querySelectorAll('article, .dg-card, .dg-card-glow, .dg-callout, .dg-svg-stage, .dg-node, .dg-math-box, .dg-eq-card, .dg-review-card, [class*="goal"], [class*="next"]');
           for (const el of boxes) {
             if (getEffectiveOpacity(el) < 0.35) continue;
             const r = el.getBoundingClientRect();
@@ -397,7 +403,7 @@ export async function runBrowserSmokeCheck(episodeDir, timeline, sceneSpecs = nu
             const label = el.id || el.className?.toString().split(/\s+/).slice(0, 2).join('.') || el.tagName.toLowerCase();
             if (r.right > 298 && r.left < 1622 && r.bottom > 894) {
               out.captionCollisions.push(`${label}(y=${Math.round(r.bottom)})`);
-            } else if ((r.left < 284 || r.right > 1652) && r.bottom > 824) {
+            } else if ((r.left < 284 || r.right > 1652) && r.bottom > 812) {
               out.portraitOverlaps.push(`${label}(y=${Math.round(r.bottom)})`);
             }
           }
@@ -425,6 +431,20 @@ export async function runBrowserSmokeCheck(episodeDir, timeline, sceneSpecs = nu
             }
           }
 
+          if (kinds.includes('peak') || kinds.includes('phaseA_peak') || kinds.includes('post_switch')) {
+            for (const subEl of stage.querySelectorAll('sub, sup')) {
+              if (subEl.closest('svg, .katex')) continue;
+              if (getEffectiveOpacity(subEl) < 0.35) continue;
+              const parentEl = subEl.parentElement;
+              if (!parentEl) continue;
+              const pcs = getComputedStyle(parentEl);
+              if (pcs.display && pcs.display.includes('flex') && pcs.flexDirection && pcs.flexDirection.startsWith('column')) {
+                const snippet = (parentEl.innerText || parentEl.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 24);
+                out.flexColSubSplits.push(snippet || parentEl.tagName.toLowerCase());
+              }
+            }
+          }
+
           if (kinds.includes('peak') || kinds.includes('phaseA_peak')) {
             for (const el of stage.querySelectorAll('p, .dg-callout')) {
               if (el.closest('svg')) continue;
@@ -436,6 +456,9 @@ export async function runBrowserSmokeCheck(episodeDir, timeline, sceneSpecs = nu
               const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
               let tn;
               while ((tn = walker.nextNode())) {
+                if (tn.parentElement && tn.parentElement.closest('.katex')) continue;
+                const subSup = tn.parentElement ? tn.parentElement.closest('sub, sup') : null;
+                if (subSup && el.contains(subSup)) continue;
                 const val = tn.nodeValue || '';
                 for (let idx = 0; idx < val.length; idx++) {
                   if (/\s/.test(val[idx])) continue;
@@ -453,6 +476,45 @@ export async function runBrowserSmokeCheck(episodeDir, timeline, sceneSpecs = nu
                 const lastCount = sorted[sorted.length - 1][1];
                 if (lastCount >= 1 && lastCount <= 3) {
                   out.orphanTexts.push(`${text.slice(0, 18)}…(最終行${lastCount}文字)`);
+                }
+              }
+            }
+          }
+
+          if (kinds.includes('peak') || kinds.includes('phaseA_peak')) {
+            for (const tEl of stage.querySelectorAll('svg text')) {
+              if (getEffectiveOpacity(tEl) < 0.5) continue;
+              const txt = (tEl.textContent || '').trim();
+              if (!txt) continue;
+              if (/[A-Za-z\u0370-\u03FF]_[A-Za-z0-9]/.test(txt)) {
+                out.svgRawMath.push(txt.slice(0, 24));
+              }
+              let rectEl = null;
+              const prevEl = tEl.previousElementSibling;
+              if (prevEl && prevEl.tagName.toLowerCase() === 'rect') {
+                rectEl = prevEl;
+              } else if (tEl.parentElement && tEl.parentElement.tagName.toLowerCase() === 'g') {
+                const directRects = Array.from(tEl.parentElement.children).filter(
+                  (c) => c.tagName && c.tagName.toLowerCase() === 'rect'
+                );
+                if (directRects.length === 1) rectEl = directRects[0];
+              }
+              if (rectEl) {
+                const rRect = rectEl.getBoundingClientRect();
+                const tRect = tEl.getBoundingClientRect();
+                if (
+                  rRect.width >= 80 &&
+                  rRect.width <= 900 &&
+                  tRect.width > 4 &&
+                  tRect.top >= rRect.top - 4 &&
+                  tRect.bottom <= rRect.bottom + 4 &&
+                  tRect.left >= rRect.left - 4 &&
+                  tRect.left < rRect.right
+                ) {
+                  if (tRect.right > rRect.right + 2 || tRect.left < rRect.left - 2) {
+                    const over = Math.round(Math.max(tRect.right - rRect.right, rRect.left - tRect.left));
+                    out.svgTextOverflows.push(`${txt.slice(0, 20)}(+${over}px)`);
+                  }
                 }
               }
             }
@@ -498,6 +560,27 @@ export async function runBrowserSmokeCheck(episodeDir, timeline, sceneSpecs = nu
           if (!reportedIssues.has(key)) {
             reportedIssues.add(key);
             warnings.push(`${ch.id} @ ${pt.t}s: 孤立末尾行候補 [${item}]`);
+          }
+        }
+        for (const item of diag.svgRawMath) {
+          const key = `svgraw:${item}`;
+          if (!reportedIssues.has(key)) {
+            reportedIssues.add(key);
+            warnings.push(`${ch.id} @ ${pt.t}s: SVGテキスト内に生アンダースコア表記 ["${item}"]（<tspan>添字組版を推奨）`);
+          }
+        }
+        for (const item of diag.svgTextOverflows) {
+          const key = `svgover:${item}`;
+          if (!reportedIssues.has(key)) {
+            reportedIssues.add(key);
+            warnings.push(`${ch.id} @ ${pt.t}s: SVGテキストが枠<rect>から超過候補 [${item}]`);
+          }
+        }
+        for (const item of diag.flexColSubSplits) {
+          const key = `flexsub:${item}`;
+          if (!reportedIssues.has(key)) {
+            reportedIssues.add(key);
+            errors.push(`${ch.id} @ ${pt.t}s: flex-direction: column 直下に <sub>/<sup> があり縦割れします [${item}]（<span class="dg-math-inline"> でラップしてください）`);
           }
         }
       }

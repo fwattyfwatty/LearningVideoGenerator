@@ -1,0 +1,52 @@
+/* KaTeX テーマ追従＆数式タイポグラフィ設定（CSS transform 不使用） */
+.katex {
+  color: var(--text-primary);
+  font-size: 1.12em;
+}
+
+.dg-eq-hero .katex {
+  font-size: 1.52em;
+}
+
+.dg-eq-sub .katex {
+  font-size: 1.24em;
+}
+
+.dg-review-card .katex {
+  font-size: 1.05em;
+}
+
+.dg-math-box .katex {
+  font-size: 1.32em;
+}
+
+.dg-chip .katex {
+  font-size: 1.14em;
+}
+
+.dg-svg-math {
+  font-family: "KaTeX_Math", "KaTeX_Main", serif;
+  font-style: italic;
+}
+
+.dg-svg-math-rm {
+  font-family: "KaTeX_Main", serif;
+  font-style: normal;
+}
+
+.dg-math-formula {
+  font-family: "KaTeX_Main", "Noto Sans JP", serif;
+}
+
+.caption-text .dg-caption-math {
+  display: inline-block;
+  vertical-align: baseline;
+  margin: 0 0.1em;
+  line-height: 1;
+}
+
+.caption-text .katex {
+  font-size: 0.96em;
+  line-height: 1.1;
+  font-weight: 400;
+}

@@ -4,11 +4,23 @@
  * テンプレートを強制するものではなく、各シーンで必要なクラスだけ選んで使えます。
  */
 
+/* 最外周の 100% 縦コンテナ専用（ステージ・Phase ラッパー）。Flex 子要素のカードやバナーには .dg-stack を使うこと */
 .dg-col {
   display: flex;
   flex-direction: column;
   gap: 18px;
   height: 100%;
+}
+
+/* Flex 子要素（カード・バナー・内部ボックス）向けの安全な縦並びコンテナ（height: auto） */
+.dg-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  box-sizing: border-box;
 }
 
 .dg-row {
@@ -486,3 +498,257 @@
   overflow-wrap: anywhere;
   text-wrap: pretty;
 }
+
+/* 数式用共通補助（Unicode 結合文字 ᾱ / μ̃ / x̂ の代替・CSS transform 不使用） */
+.dg-overline {
+  display: inline-block;
+  border-top: 2px solid currentColor;
+  line-height: 0.96;
+  padding-top: 1px;
+}
+
+.dg-tilde,
+.dg-hat {
+  position: relative;
+  display: inline-block;
+  line-height: 1.05;
+  padding-top: 0.18em;
+}
+
+.dg-tilde::before,
+.dg-hat::before {
+  position: absolute;
+  top: -0.34em;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.78em;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.dg-tilde::before {
+  content: "~";
+}
+
+.dg-hat::before {
+  content: "^";
+}
+
+.dg-math-inline {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* --- 数式ヒーロー・色リンク・ブレース注釈・大学数学ミニ復習カード・斜線消去（CSS transform 不使用） --- */
+.dg-eq-card {
+  border-radius: 20px;
+  background: radial-gradient(
+    circle at 50% 35%,
+    color-mix(in srgb, var(--accent-primary) 11%, transparent),
+    var(--bg-card-muted) 80%
+  );
+  border: 2px solid color-mix(in srgb, var(--accent-primary) 55%, var(--border-subtle));
+  padding: 18px 28px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.dg-eq-stage {
+  position: relative;
+  width: 100%;
+  min-height: 112px;
+}
+
+.dg-eq-step {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dg-eq-term {
+  position: relative;
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+}
+
+.dg-eq-term-ok {
+  background: color-mix(in srgb, var(--accent-ok) 15%, transparent);
+  border-color: color-mix(in srgb, var(--accent-ok) 65%, transparent);
+}
+
+.dg-eq-term-warn {
+  background: color-mix(in srgb, var(--accent-warn) 15%, transparent);
+  border-color: color-mix(in srgb, var(--accent-warn) 65%, transparent);
+}
+
+.dg-eq-term-accent {
+  background: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+  border-color: color-mix(in srgb, var(--accent-primary) 70%, transparent);
+}
+
+.dg-eq-term-danger {
+  background: color-mix(in srgb, var(--accent-danger) 15%, transparent);
+  border-color: color-mix(in srgb, var(--accent-danger) 65%, transparent);
+}
+
+.dg-eq-term-secondary {
+  background: color-mix(in srgb, var(--accent-secondary) 16%, transparent);
+  border-color: color-mix(in srgb, var(--accent-secondary) 68%, transparent);
+}
+
+.dg-brace-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.dg-brace-note {
+  flex: 1;
+  min-width: 0;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--accent-primary);
+  padding: 10px 16px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.dg-brace-note-ok {
+  border-top-color: var(--accent-ok);
+  background: color-mix(in srgb, var(--accent-ok) 10%, var(--bg-card));
+}
+
+.dg-brace-note-warn {
+  border-top-color: var(--accent-warn);
+  background: color-mix(in srgb, var(--accent-warn) 10%, var(--bg-card));
+}
+
+.dg-brace-note-accent {
+  border-top-color: var(--accent-primary);
+  background: color-mix(in srgb, var(--accent-primary) 10%, var(--bg-card));
+}
+
+.dg-brace-note-danger {
+  border-top-color: var(--accent-danger);
+  background: color-mix(in srgb, var(--accent-danger) 10%, var(--bg-card));
+}
+
+.dg-review-card {
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--accent-secondary) 11%, var(--bg-card));
+  border: 1px solid color-mix(in srgb, var(--accent-secondary) 48%, var(--border-subtle));
+  border-left: 6px solid var(--accent-secondary);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: var(--shadow-card);
+  box-sizing: border-box;
+}
+
+.dg-strike-host {
+  position: relative;
+  display: inline-block;
+}
+
+.dg-strike-svg {
+  position: absolute;
+  inset: -4px -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 8px);
+  pointer-events: none;
+  overflow: visible;
+}
+
+.dg-strike-badge {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  width: max-content;
+  text-align: center;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--accent-danger);
+  color: #ffffff;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* --- 常駐ミニ凡例・1行チートシート（Ep3A/B 共通記号ガイド） --- */
+
+.dg-mini-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--bg-card-muted);
+  border: 1px solid var(--border-strong);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.dg-mini-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: nowrap;
+  padding: 7px 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-card-muted) 90%, transparent);
+  border: 1px solid var(--border-strong);
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.dg-lg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.dg-lg-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: var(--accent-primary);
+}
+
+.dg-lg-dot-ok { background: var(--accent-ok); }
+.dg-lg-dot-warn { background: var(--accent-warn); }
+.dg-lg-dot-danger { background: var(--accent-danger); }
+.dg-lg-dot-secondary { background: var(--accent-secondary); }

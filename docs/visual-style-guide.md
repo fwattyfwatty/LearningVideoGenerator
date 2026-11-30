@@ -55,6 +55,12 @@
    - **`dgMotion.countUp(tl, textTarget, fromVal, toVal, atTime, opts)`**: 数値・KPI・パーセントを滑らかにカウントアップ（`{ decimals: 2, suffix: '%' }`）。
    - **`dgMotion.barGrow(tl, barTarget, atTime, opts)`**: 比較バー（`.dg-bar-fill`）を左端基準で伸縮。
    - **`dgMotion.switchPhase(tl, outTarget, inTarget, atTime, opts)`**: Phase A→B を同時に切り替え、空白画面区間ゼロを保証。
+   - **`dgMotion.swapEq(tl, outTarget, inTarget, atTime, opts)`**: `.dg-eq-stage` 内で数式ステップを上下スライド切替（3段以上連結可・空白フレームゼロ）。
+   - **`dgMotion.strikeOut(tl, termTarget, atTime, opts)`**: KaTeX 数式中の特定項（`\htmlId`）へ赤斜線を `pathLength="100"` で描画し、`opts.badge`（例：`"θに無関係・定数"`）を表示しつつ元式を `fadeTo`（既定 `0.3`）へ減光。
+   - **`dgMotion.highlightTerm(tl, termTarget, startTime, endTime, opts)`**: 数式内の一部分だけを拡大・発光し、指定 `opts.siblings` を減光（`endTime` で自動復元）。
+   - **`dgMotion.revealBrace(tl, braceTarget, atTime, opts)`**: `.dg-brace-note` 等の日本語役割ラベルを順に出現。
+   - **`dgMotion.syncColorPulse(tl, eqTermTarget, diagramTarget, startTime, endTime, opts)`**: 数式内の項と図解内の対応要素を同色で同期鼓動させる。
+   - **`dgMotion.standby(target, opts)` / `dgMotion.activate(tl, target, atTime, opts)`**: 15秒以上待つ下段カードは `opacity: 0` で空洞にせず、`standby`（既定 `0.45`）で薄く待機させてから出番で `activate`（`1.0`＋発光）へ切り替え、空白フレームを防ぐ。
 2. **SVGの器と質感**:
    - SVG図解は `.dg-svg-stage` の内側に配置し、`viewBox` を明示して `width: 100%; height: 100%;` で収める。
    - **水平・垂直の直線パス（高さまたは幅が0）に `linearGradient` を `stroke` 指定しない**（デフォルト `objectBoundingBox` ではバウンディングボックスが潰れて線が消えるため、`gradientUnits="userSpaceOnUse"` または単色 `stroke` を使う）。
@@ -70,18 +76,26 @@
 | クラス | 用途 |
 | :--- | :--- |
 | `.dg-hero-badge` + `.dg-hero-dot` / `.dg-hero-title` + `.dg-text-accent` | 導入・タイトル画面の主見出し構成 |
+| `.dg-col` / `.dg-stack` | 最外周の `height: 100%` 縦コンテナ（`.dg-col`）／Flex 子要素用の `height: auto` 縦並びコンテナ（`.dg-stack`） |
 | `.dg-card` / `.dg-card-glow` / `.dg-card-flex` | 通常カード / 主役用強調カード / 縦スペース自動伸縮フレックス（Ch1・Ch6 等） |
+| `.dg-overline` / `.dg-tilde` / `.dg-hat` / `.dg-math-inline` | 上線・チルダ・ハット（Unicode 結合文字の代替）／`<sub>`/`<sup>` 縦割れ防止インラインラッパー |
 | `.dg-card-head` + `.dg-card-title` | 下線付きカード見出し行（右側にピルを配置） |
 | `.dg-card-head-left` / `.dg-card-title-group` | ピルなし時にアイコン＋見出しが左右分離しない左寄せ／グループ用クラス |
 | `.dg-pill-muted` / `.dg-pill-accent` / `.dg-pill-ok` / `.dg-pill-warn` / `.dg-pill-danger` | ステータス・比較・フェーズ用の角丸タグ |
 | `.dg-svg-stage` | SVG図解を収めるほのかな放射背景付きステージ枠 |
-| `.dg-math-box` + `.dg-math-formula` + `.dg-math-note` | 数式・漸化式・目的関数を際立たせるインセット枠 |
+| `.dg-math-box` + `.dg-math-formula` + `.dg-math-note` | 数式・漸化式・目的関数を際立たせるインセット枠（`katex-theme.css` で `"KaTeX_Main"` 適用） |
+| `.dg-eq-card` + `.dg-eq-stage` + `.dg-eq-step` | 主役 KaTeX 数式 1 本を大きく中央配置し、`dgMotion.swapEq` で式変形を見せる舞台 |
+| `.dg-eq-term`（`-ok` / `-warn` / `-accent` / `-danger` / `-secondary`） | KaTeX 内の `\htmlClass` と図解を結ぶ色リンク用ハイライト枠 |
+| `.dg-brace-row` + `.dg-brace-note`（`-ok` / `-warn` / `-accent` / `-danger`） | 数式各部の意味を日本語に翻訳する上端ライン付き役割チップ |
+| `.dg-review-card` | 高校数学 → 大学数学の知識ギャップを埋めるミニ復習ブリッジ枠 |
+| `.dg-svg-math` / `.dg-svg-math-rm` | SVG `<text>` / `<tspan>` の数式記号を HTML の KaTeX 書体（イタリック/立体）と揃える |
 | `.dg-chip-row` + `.dg-chip` / `.dg-chip-accent` | モデル名・ゴール一覧・次回テーマ候補チップ群 |
 | `.dg-bar-track` + `.dg-bar-fill`（`-warn` / `-ok`） | GSAP `scaleX` / `dgMotion.barGrow` 対応の比較バー |
 | `.dg-node` / `.dg-node-accent` / `.dg-term-hl` | フローチャート用の角丸ノードボックス / 本文中キーワード強調 |
 | `.dg-callout`（`-ok` / `-warn` / `-danger`） | 左ライン強調の要点コールアウト |
 | `.dg-cutin-head` / `.dg-cutin-body` / `.dg-cutin-banner` | つむぎカットイン（右上）自動回避用の見出し右余白・上余白・73%幅バナー |
 | `.dg-wide-safe` / `.dg-title-bottom-safe` | `layout: wide` 下端 48px 安全余白 / `layout: title` 下部左右 212px 安全余白 |
+| `.dg-mini-legend` / `.dg-mini-legend-row` / `.dg-lg-dot` | 統一記号・色・向きの常駐ミニ凡例ピルおよび全幅1行チートシートバー |
 
 - `.dg-card p` / `.dg-card-glow p` / `.dg-callout` / `.dg-node` / `.dg-note` には 1〜2文字孤立改行を抑える `word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty;` を既定適用している。見出し等の数字は半角（例：`3つの原則`）に統一すること。
 
@@ -125,7 +139,45 @@
 
 ---
 
-## 8. スタイル手本（Few-Shot）参照のルール
+## 7.5 KaTeX 数式組版（`window.dgMath`）と数式解説シーン設計原則
+
+1. **情報配分「意味の図解 8 割 ＋ 核心 1〜2 手の式変形 2 割」**
+   - 最初から 3〜5 本の長い式を並べて枠ごと点滅させるだけの画面は禁止。数式解説フェーズは**「主役の数式 1 本（`.dg-eq-card.dg-eq-hero`）＋ 対応する幾何図解（`.dg-svg-stage`）」**の 1 対 1 構成を基本とし、情報が多い章は Phase A/B/C に分割して 1 画面の密度を保つ。
+2. **KaTeX 自動ハイドレーション（`data-tex`）**
+   - HTML 要素に `data-tex="\\mutilde_t = ..."` を書くだけで、`stage-runtime.js` がチャプター初期化時に `window.dgMath.hydrate(rootEl)` を自動実行する（HTML 本体の行数消費を抑え、`output: 'html'` 固定で冗長 DOM も防ぐ）。文中のインライン数式には `data-tex-display="inline"`（または `.dg-tex-inline`）を付ける（`.dg-math-box` は `1.32em`、`.dg-chip` は `1.14em` が既定適用され、チップ内は `\frac` を避け `/` 記法を使う）。
+   - **同梱デフォルトマクロ**（[templates/diagram-math.js](../templates/diagram-math.js)）: `\R`, `\E`, `\N`, `\KL`, `\x`, `\z`, `\eps`, `\mutilde`, `\abar`, `\xhat`。
+3. **項ごとの色リンク・消去・日本語翻訳**
+   - KaTeX の `\htmlId{...}{\htmlClass{dg-eq-term dg-eq-term-ok}{...}}` で式中の特定パーツに ID と背景色を与え、`dgMotion.strikeOut`（赤斜線＋バッジ消去）、`dgMotion.swapEq`（次ステップへ変形）、`dgMotion.syncColorPulse`（式と図の同色項を同期鼓動）、`dgMotion.revealBrace`（日本語翻訳チップ表示）を組み合わせる。
+   - SVG 内テキストの数式記号には `class="dg-svg-math"`（変数）または `class="dg-svg-math-rm"`（添字・数字・演算）を指定して HTML 側 KaTeX と書体を揃える。
+4. **字幕（`script.yaml` `caption`）のインライン KaTeX 対応（`$ ... $`）**
+   - `script.yaml` の `caption` 内に `$ ... $` を記述すると、`stage-runtime.js` ＋ `window.dgMath` が自動でインライン KaTeX 組版（`.dg-caption-math`）を行う（`$100` 等の通貨表記は誤爆しないため、純数字のみの `$1$` も生表示になりやすく `$t=1$` と書く）。
+   - インライン数式を含む行には **VOICEVOX 用のカタカナ `voice_text` を必ず併記** し、字幕枠高（`174px`・2行目安）からはみ出す背の高い `\frac` は字幕では避けて `A/B` 等のインライン記法を用いること。また YAML の二重引用符 `"..."` 内では `\theta` 等を `\\theta` とバックスラッシュ2重で書くこと。
+
+---
+
+## 8. 環境固有トラップ集（必読・二度手間防止チェックリスト）
+
+本ワークスペースの HyperFrames ビルド・CSS・ブラウザ検証（`browser-smoke.mjs`）で実際に手戻り原因となりやすい固有制約です。実装完了前に必ず以下 6 項目を自己確認してください。
+
+1. **`.dg-col`（`height: 100%`）を Flex 子要素やインセット絶対配置と混用しない**
+   - `.dg-col` は `height: 100%` を持つため、**最外周ステージ・Phase ラッパー専用**です。Flex 子要素（バナー・カード等）に `.dg-col` を付けると親の 100% を占有して後続を押し出し、また絶対配置 Phase ラッパーへ `inset: 16px 30px 76px` のように上下インセットと併用すると `bottom` が無視されて下へ突き抜けます（`y > 814` 警告の原因）。
+   - **正解**: Flex 子要素の縦積みには **`.dg-stack`**（`height: auto`）を、絶対配置の Phase ラッパーには **`inset: 0; padding: 8px 24px 64px;`** を使う。
+2. **`flex-direction: column` 直下に `<sub>` / `<sup>` を生置きしない**
+   - `display: flex` / `inline-flex` かつ `flex-direction: column` の直下に数式テキストと `<sub>` / `<sup>` を直接並べると、テキストと添字が別々の Flex Item に分割され **1文字〜数文字単位で縦割れ崩壊** します（`browser-smoke.mjs` でエラー自動検出）。
+   - **正解**: 数式部分は必ず **`<span class="dg-math-inline">...</span>`**（`display: inline-block; white-space: nowrap;`）で 1 つのインライン塊に包んでから配置する。
+3. **Unicode 結合文字（`ᾱ`, `μ̃`, `ε̃`, `x̂`）の禁止と共通数式クラス活用**
+   - `Noto Sans JP` 上で結合文字は右ズレするため、HTML では **`.dg-overline` / `.dg-tilde` / `.dg-hat`** を使い、SVG `<text>` の生アンダースコア（`Δp_t` 等）も禁止し `<tspan>` で組版、枠 `<rect>` に十分な幅余白を確保する。
+4. **SVG 直線グラデーション消失 ＆ `<marker>` 巨大化防止**
+   - 水平・垂直の直線 `<path>` に `objectBoundingBox`（既定）の `linearGradient` を `stroke` 指定すると線が消えるため、`gradientUnits="userSpaceOnUse"` または単色 `stroke` を使う。すべての `<marker>` には `markerUnits="userSpaceOnUse"` を必須付与する。
+5. **4 大安全領域 ＋ 冒頭/切替の空白ゼロ**
+   - 開始 1.2 秒以内に見出し・主要枠を必ず表示し、Phase A→B 切替は `dgMotion.switchPhase` で空白区間ゼロを保つ。
+   - `default` 全幅下段バー/`wide` は `.dg-wide-safe`（`y < 805`）、`title` 下部は `.dg-title-bottom-safe`。つむぎ回避は登場フェーズのみ必須（退場後は `.dg-cutin-head` 外しフル幅可；見出し内に `.dg-mini-legend-row` を含む場合は `padding-top: ~64px` で過圧縮を防止）。
+6. **HTML 本体の行数上限とワーカー単体ビルド禁止**
+   - `</style>` 〜 `<script>` 間は **230 行未満**（推奨 180 行未満）に抑え、グラフや年表・フローは `window.dgWidgets` を優先する。ワーカー単体で `episode:build` / `episode:lint` / `episode:verify` / `episode:render` を実行しない。
+
+---
+
+## 9. スタイル手本（Few-Shot）参照のルール
 
 - 親エージェントから**スタイル手本HTML 1ファイル**（例：そのエピソードで先に作成した `ch01_intro.html`、または過去作の代表1ファイル）が明示指定された場合のみ、その1ファイルを「装飾密度・SVGの描き込み量・余白バランス」の基準として参照してよい。
 - 指定のない他章や過去エピソードの一括読み込みは引き続き禁止する。

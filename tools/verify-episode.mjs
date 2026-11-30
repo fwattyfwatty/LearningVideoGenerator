@@ -5,18 +5,10 @@ import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
 import { computeRecommendedSnapshots } from './lib/snapshot-plan.mjs';
 import { runBrowserSmokeCheck } from './lib/browser-smoke.mjs';
-import { applyDictionary, loadMergedDictionary } from './lib/text-reading.mjs';
+import { inspectScriptLine, loadMergedDictionary } from './lib/text-reading.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
-
-const BAD_METAN_TONE_RE = /ですわ|ますわ|のですわ|ますの(?!で)|ですのよ|わよ/;
-const ASCII_TOKEN_RE = /\b[A-Za-z]{2,}\b/g;
-const SAFE_ASCII_ALLOWLIST = new Set([
-  'ON', 'OFF', 'OK', 'AI', 'OS', 'PC', 'TV', 'VR', 'AR', 'IT', 'IoT', 'UI', 'UX',
-  'mm', 'cm', 'km', 'kg', 'Hz', 'GHz', 'MHz', 'GB', 'TB', 'MB', 'KB',
-  'LED', 'USB', 'CPU', 'GPU', 'RAM', 'ROM', 'SSD', 'API', 'URL', 'SQL', 'LLM',
-]);
 
 const PORTRAIT_CROPS = [
   { name: 'Metan', crop: 'crop=276:266:12:814' },
@@ -27,14 +19,6 @@ const PORTRAIT_CROPS = [
 const FLICKER_W = 32;
 const FLICKER_H = 32;
 const FLICKER_FRAME_BYTES = FLICKER_W * FLICKER_H;
-
-function calcVisualWidth(text) {
-  let w = 0;
-  for (const ch of String(text || '')) {
-    w += /[\u0020-\u007E]/.test(ch) ? 0.55 : 1.0;
-  }
-  return w;
-}
 
 function parseArgs(argv) {
   let episodeArg = null;
@@ -67,8 +51,8 @@ function parseArgs(argv) {
     }
   }
 
-  if (!episodeArg || !['script', 'pre', 'post', 'all'].includes(stage)) {
-    console.error('Usage: node tools/verify-episode.mjs <episodeDir> [--stage script|pre|post|all] [--video <mp4Path>] [--grid <jpgPath>] [--no-browser] [--json]');
+  if (!episodeArg || !['script', 'timeline', 'pre', 'post', 'all'].includes(stage)) {
+    console.error('Usage: node tools/verify-episode.mjs <episodeDir> [--stage script|timeline|pre|post|all] [--video <mp4Path>] [--grid <jpgPath>] [--no-browser] [--json]');
     process.exit(1);
   }
 
@@ -91,7 +75,163 @@ async function fileExists(targetPath) {
   }
 }
 
-async function runPreChecks(episodeDir, { scriptOnly = false, browserSmoke = true } = {}) {
+function checkDialoguePacing(chapters, timeline, { warnings, errors, info }) {
+  let totalLines = 0;
+  let zundaCount = 0;
+  let maxStreakLines = 0;
+  let maxStreakLoc = '';
+
+  for (const ch of chapters) {
+    const chId = ch.id || '(no id)';
+    const isFraming = /(intro|summary)/i.test(chId);
+    const warnThreshold = isFraming ? 5 : 4;
+    const lines = Array.isArray(ch.lines) ? ch.lines : [];
+
+    let run = 0;
+    let firstCue = '';
+    let lastCue = '';
+    const flushRun = () => {
+      if (run > maxStreakLines) {
+        maxStreakLines = run;
+        maxStreakLoc = `${chId}: ${firstCue}..${lastCue}`;
+      }
+      if (run >= 6) {
+        errors.push(`${chId}: めたん連続発話が ${run} セリフあります (${firstCue}..${lastCue}) — 6セリフ以上は禁止です`);
+      } else if (run >= warnThreshold) {
+        warnings.push(`${chId}: めたん連続発話が ${run} セリフあります (${firstCue}..${lastCue}) — 3セリフ以内を推奨`);
+      }
+      run = 0;
+      firstCue = '';
+      lastCue = '';
+    };
+
+    for (let i = 0; i < lines.length; i++) {
+      totalLines++;
+      const l = lines[i];
+      const cueLabel = l.cue || `line${i + 1}`;
+      if (l.speaker === 'zundamon') zundaCount++;
+      if (l.speaker === 'metan') {
+        if (run === 0) firstCue = cueLabel;
+        lastCue = cueLabel;
+        run++;
+      } else if (run > 0) {
+        flushRun();
+      }
+    }
+    if (run > 0) flushRun();
+  }
+
+  let maxStreakSec = 0;
+  let maxSecLoc = '';
+  const tlChapters = Array.isArray(timeline?.chapters) ? timeline.chapters : [];
+  if (timeline && tlChapters.length > 0) {
+    for (const ch of tlChapters) {
+      const chId = ch.id || '(no id)';
+      const isFraming = /(intro|summary)/i.test(chId);
+      const chDur = Number(ch.duration) || 0;
+      const lines = Array.isArray(ch.lines) ? ch.lines : [];
+
+      let run = 0;
+      let runStart = 0;
+      let firstCue = '';
+      let lastCue = '';
+      const flushTimedRun = (endSec) => {
+        if (run === 0) return;
+        const sec = Math.max(0, endSec - runStart);
+        if (sec > maxStreakSec) {
+          maxStreakSec = sec;
+          maxSecLoc = `${chId}: ${firstCue}..${lastCue}`;
+        }
+        if (sec > 48.0) {
+          errors.push(`${chId}: めたん連続発話が ${sec.toFixed(1)}s (${run}セリフ: ${firstCue}..${lastCue}) 続いています — 48s超は禁止です`);
+        } else if (sec > 32.0) {
+          warnings.push(`${chId}: めたん連続発話が ${sec.toFixed(1)}s (${run}セリフ: ${firstCue}..${lastCue}) 続いています — 32s以内を推奨`);
+        }
+        run = 0;
+        runStart = 0;
+        firstCue = '';
+        lastCue = '';
+      };
+
+      let lastZundaEnd = 0;
+      for (let i = 0; i < lines.length; i++) {
+        const l = lines[i];
+        const s = Number(l.start) || 0;
+        const e = Number(l.end) || s;
+        const cueLabel = l.cue || `line${i + 1}`;
+        if (l.speaker === 'metan') {
+          if (run === 0) {
+            runStart = s;
+            firstCue = cueLabel;
+          }
+          lastCue = cueLabel;
+          run++;
+        } else {
+          flushTimedRun(s);
+          if (l.speaker === 'zundamon') {
+            if (!isFraming && s - lastZundaEnd > 48.0) {
+              warnings.push(`${chId}: ずんだもん無発話間隔が ${(s - lastZundaEnd).toFixed(1)}s あります (${cueLabel} の直前)`);
+            }
+            lastZundaEnd = e;
+          }
+        }
+      }
+      flushTimedRun(chDur);
+      if (!isFraming && chDur - lastZundaEnd > 48.0) {
+        warnings.push(`${chId}: 章後半でずんだもん無発話間隔が ${(chDur - lastZundaEnd).toFixed(1)}s あります`);
+      }
+    }
+  }
+
+  const zundaRatio = totalLines > 0 ? zundaCount / totalLines : 0;
+  if (totalLines >= 20) {
+    if (zundaRatio < 0.15) {
+      errors.push(`全体のずんだもん発話比率が低すぎます (${(zundaRatio * 100).toFixed(1)}% = ${zundaCount}/${totalLines}, 15%未満は禁止)`);
+    } else if (zundaRatio < 0.20) {
+      warnings.push(`全体のずんだもん発話比率がやや低めです (${(zundaRatio * 100).toFixed(1)}% = ${zundaCount}/${totalLines}, 20〜30%推奨)`);
+    }
+  }
+
+  const streakSuffix = timeline && tlChapters.length > 0 ? ` / ${maxStreakSec.toFixed(1)}s (${maxSecLoc || 'none'})` : ` (${maxStreakLoc || 'none'})`;
+  info.push(`会話テンポ集計: ずんだもん比率 ${(zundaRatio * 100).toFixed(1)}% (${zundaCount}/${totalLines}), めたん最長連続 ${maxStreakLines}セリフ${streakSuffix}`);
+}
+
+function validateSceneSpecs(sceneSpecs, chapters, { errors, warnings }) {
+  if (!sceneSpecs || !Array.isArray(sceneSpecs.chapters)) return;
+  const scriptIds = chapters.map((c) => c?.id || '');
+  const specIds = sceneSpecs.chapters.map((c) => c?.id || '');
+  if (scriptIds.join('\n') !== specIds.join('\n')) {
+    errors.push(
+      `scene-specs.json のチャプターID配列が script.yaml と不一致です (script=[${scriptIds.join(', ')}] vs specs=[${specIds.join(', ')}])`
+    );
+  }
+  const specById = new Map();
+  for (const sc of sceneSpecs.chapters) {
+    if (sc && sc.id) specById.set(sc.id, sc);
+  }
+  for (const ch of chapters) {
+    const chId = ch.id || '(no id)';
+    const chSpec = specById.get(chId);
+    if (!chSpec) continue;
+    const cueSet = new Set(
+      (Array.isArray(ch.lines) ? ch.lines : []).map((l) => l?.cue).filter(Boolean)
+    );
+    for (const pt of Array.isArray(chSpec.phase_transitions) ? chSpec.phase_transitions : []) {
+      const cueName = typeof pt === 'string' ? pt : (pt?.at_cue || pt?.cue);
+      if (cueName && !cueSet.has(cueName)) {
+        warnings.push(`${chId}: scene-specs.json phase_transitions が存在しない cue "${cueName}" を参照しています`);
+      }
+    }
+    for (const sc of Array.isArray(chSpec.snapshot_cues) ? chSpec.snapshot_cues : []) {
+      const cueName = typeof sc === 'string' ? sc : (sc?.cue || sc?.at_cue);
+      if (cueName && !cueSet.has(cueName)) {
+        warnings.push(`${chId}: scene-specs.json snapshot_cues が存在しない cue "${cueName}" を参照しています`);
+      }
+    }
+  }
+}
+
+async function runPreChecks(episodeDir, { scriptOnly = false, requireTimeline = false, browserSmoke = true } = {}) {
   const errors = [];
   const warnings = [];
   const info = [];
@@ -102,7 +242,11 @@ async function runPreChecks(episodeDir, { scriptOnly = false, browserSmoke = tru
     return { errors, warnings, info, snapshotAt: [] };
   }
 
-  const script = yaml.load(await fs.readFile(scriptPath, 'utf8'));
+  const [rawScript, scriptStat] = await Promise.all([
+    fs.readFile(scriptPath, 'utf8'),
+    fs.stat(scriptPath),
+  ]);
+  const script = yaml.load(rawScript);
   const characters = yaml.load(await fs.readFile(path.join(rootDir, 'config', 'characters.yaml'), 'utf8'));
   const dictionary = await loadMergedDictionary(rootDir, episodeDir);
 
@@ -129,26 +273,14 @@ async function runPreChecks(episodeDir, { scriptOnly = false, browserSmoke = tru
       totalLines++;
       const line = lines[i];
       const loc = `${chId}#line${i + 1}`;
+      const lineRes = inspectScriptLine(line, { loc, lineIndex: i, characters, dictionary });
+      errors.push(...lineRes.errors);
+      warnings.push(...lineRes.warnings);
+      for (const tok of lineRes.unresolvedAscii) unresolvedAscii.add(tok);
+      if (!lineRes.charDef) continue;
+
       const speaker = line.speaker;
-      const charDef = characters?.[speaker];
-
-      if (!charDef) {
-        errors.push(`${loc}: 未定義の speaker "${speaker}"`);
-        continue;
-      }
-
-      if (line.style && line.style !== 'normal') {
-        errors.push(`${loc}: VOICEVOX style は "normal" 固定です (検出値: "${line.style}")`);
-      }
-
-      if (speaker === 'metan') {
-        for (const field of ['caption', 'voice_text']) {
-          if (line[field] && BAD_METAN_TONE_RE.test(line[field])) {
-            errors.push(`${loc}: めたんの${field}にお嬢様口調が含まれています ("${line[field]}")`);
-          }
-        }
-      }
-
+      const charDef = lineRes.charDef;
       const emotion = line.emotion || charDef.default_emotion || 'normal';
       const emoKey = `${speaker}:${emotion}`;
       if (!checkedEmotions.has(emoKey)) {
@@ -162,28 +294,6 @@ async function runPreChecks(episodeDir, { scriptOnly = false, browserSmoke = tru
       if (!checkedEmotions.get(emoKey)) {
         errors.push(`${loc}: ${speaker} の立ち絵 PNG が不足しています (emotion="${emotion}")`);
       }
-
-      const captionText = line.caption || '';
-      const visualW = calcVisualWidth(captionText);
-      if (visualW > 76) {
-        warnings.push(
-          `${loc}: 字幕が3行折り返し域です (全角換算 ${visualW.toFixed(1)}文字 / ${captionText.length}文字) — 情報を削らず2セリフへの分割を強く推奨（表示時は自動でフォント微縮小）`
-        );
-      } else if (visualW > 64) {
-        warnings.push(
-          `${loc}: 字幕が2行目安を超えています (全角換算 ${visualW.toFixed(1)}文字 / ${captionText.length}文字) — 情報を削らず2セリフへの分割を推奨`
-        );
-      }
-
-      const reading = applyDictionary(line.voice_text || line.caption || '', dictionary);
-      const matches = reading.match(ASCII_TOKEN_RE);
-      if (matches) {
-        for (const tok of matches) {
-          if (!SAFE_ASCII_ALLOWLIST.has(tok)) {
-            unresolvedAscii.add(tok);
-          }
-        }
-      }
     }
   }
 
@@ -191,6 +301,17 @@ async function runPreChecks(episodeDir, { scriptOnly = false, browserSmoke = tru
     warnings.push(
       `辞書未登録の可能性が高い英字語句: ${Array.from(unresolvedAscii).sort().join(', ')} (config/dictionary.yaml を確認)`
     );
+  }
+
+  let sceneSpecs = null;
+  const specsPath = path.join(episodeDir, 'scene-specs.json');
+  if (await fileExists(specsPath)) {
+    try {
+      sceneSpecs = JSON.parse(await fs.readFile(specsPath, 'utf8'));
+      validateSceneSpecs(sceneSpecs, chapters, { errors, warnings });
+    } catch (err) {
+      errors.push(`scene-specs.json の JSON 解析に失敗しました: ${err.message}`);
+    }
   }
 
   const distIndex = path.join(episodeDir, 'dist', 'index.html');
@@ -226,20 +347,39 @@ async function runPreChecks(episodeDir, { scriptOnly = false, browserSmoke = tru
 
   let snapshotAt = [];
   let timeline = null;
-  let sceneSpecs = null;
+  let timelineForPacing = null;
   const timelinePath = path.join(episodeDir, 'timeline.json');
-  if (!scriptOnly && await fileExists(timelinePath)) {
-    timeline = JSON.parse(await fs.readFile(timelinePath, 'utf8'));
-    const specsPath = path.join(episodeDir, 'scene-specs.json');
-    if (await fileExists(specsPath)) {
-      try {
-        sceneSpecs = JSON.parse(await fs.readFile(specsPath, 'utf8'));
-      } catch {
-        // ignore malformed scene-specs
+  if (await fileExists(timelinePath)) {
+    const [timelineRaw, timelineStat] = await Promise.all([
+      fs.readFile(timelinePath, 'utf8'),
+      fs.stat(timelinePath),
+    ]);
+    timeline = JSON.parse(timelineRaw);
+    const tlChapters = Array.isArray(timeline?.chapters) ? timeline.chapters : [];
+    const tlIds = tlChapters.map((c) => c?.id || '').join('\n');
+    const scriptIds = chapters.map((c) => c?.id || '').join('\n');
+    const tlTotalLines = tlChapters.reduce((acc, c) => acc + (Array.isArray(c?.lines) ? c.lines.length : 0), 0);
+    const isMismatch = tlIds !== scriptIds || tlTotalLines !== totalLines;
+    const isStale = timelineStat.mtimeMs + 1000 < scriptStat.mtimeMs;
+
+    if (scriptOnly && !requireTimeline && (isMismatch || isStale)) {
+      info.push('timeline.json は現行 script.yaml と不一致または古いため、実秒数テンポ集計をスキップしました（Stage 2 音声生成後に --stage timeline で計測）');
+    } else {
+      if (requireTimeline && isMismatch) {
+        errors.push('timeline.json が現行 script.yaml と構成不一致です（npm run episode:audio を再実行してください）');
+      } else if (!scriptOnly && isMismatch) {
+        warnings.push('timeline.json が現行 script.yaml と構成不一致です（npm run episode:audio の再実行を推奨）');
+      }
+      timelineForPacing = timeline;
+      if (!scriptOnly) {
+        snapshotAt = computeRecommendedSnapshots(timeline, sceneSpecs);
       }
     }
-    snapshotAt = computeRecommendedSnapshots(timeline, sceneSpecs);
+  } else if (requireTimeline) {
+    errors.push(`timeline.json が見つかりません: ${timelinePath}（先に npm run episode:audio を実行してください）`);
   }
+
+  checkDialoguePacing(chapters, timelineForPacing, { warnings, errors, info });
 
   if (!scriptOnly && browserSmoke && await fileExists(distIndex) && timeline) {
     const smoke = await runBrowserSmokeCheck(episodeDir, timeline, sceneSpecs);
@@ -248,7 +388,10 @@ async function runPreChecks(episodeDir, { scriptOnly = false, browserSmoke = tru
     if (smoke.errors?.length) errors.push(...smoke.errors);
   }
 
-  info.unshift(`台本検査完了: ${chapters.length}チャプター / ${totalLines}セリフ`);
+  info.unshift(
+    `台本検査完了: ${chapters.length}チャプター / ${totalLines}セリフ`,
+    `メタ情報: title="${script?.meta?.title || '(未設定)'}" | series="${script?.meta?.series || '(なし)'}" | badge="${script?.meta?.badge || '(なし)'}" | theme="${script?.meta?.theme || 'clean-light'}"`
+  );
   return { errors, warnings, info, snapshotAt, lintSummary };
 }
 
@@ -569,7 +712,9 @@ async function main() {
   };
 
   if (stage === 'script') {
-    result.pre = await runPreChecks(episodeDir, { scriptOnly: true, browserSmoke: false });
+    result.pre = await runPreChecks(episodeDir, { scriptOnly: true, requireTimeline: false, browserSmoke: false });
+  } else if (stage === 'timeline') {
+    result.pre = await runPreChecks(episodeDir, { scriptOnly: true, requireTimeline: true, browserSmoke: false });
   } else if (stage === 'pre' || stage === 'all') {
     result.pre = await runPreChecks(episodeDir, { browserSmoke });
   }
@@ -588,7 +733,7 @@ async function main() {
   if (jsonOutput) {
     console.log(JSON.stringify(result, null, 2));
   } else {
-    const preLabel = stage === 'script' ? 'SCRIPT' : 'PRE';
+    const preLabel = stage === 'script' ? 'SCRIPT' : stage === 'timeline' ? 'TIMELINE' : 'PRE';
     console.log(`\n=== Episode Verification: ${result.episodeDir} (stage=${stage}) ===`);
     for (const [label, block] of [[preLabel, result.pre], ['POST', result.post]]) {
       if (!block) continue;

@@ -18,7 +18,7 @@
 - **`tech-dark`**: 暗色・AI/数理向け。背景 `#0b1120`、カード `#1e293b` / `#0f172a`、主文字 `#f8fafc`、副文字 `#cbd5e1`（薄いグレー文字は避け明度差を保つ）。
 - **`editorial-warm`**: 生成り・歴史/教養/法学/生活お金向け。背景 `#faf7f2`、カード `#fffdf9`、主文字 `#1c1917`、副文字 `#57534e`。
 - **`finance-navy`**: 濃紺×金・金融/地政学向け。高コントラストの白・淡色文字を保つ。
-- **[templates/diagram-kit.css](../../../../templates/diagram-kit.css) ＆外部部品**: `.dg-title-bar`, `.dg-heading`, `.dg-card`, `.dg-card-glow`, `.dg-card-flex`, `.dg-card-title-group`, `.dg-callout`, `.dg-badge`, `.dg-cutin-head` 等に加え、`window.dgMotion` と `window.dgWidgets` を積極活用する。
+- **[templates/diagram-kit.css](../../../../templates/diagram-kit.css) ＆外部部品**: `.dg-title-bar`, `.dg-heading`, `.dg-col`（最外周専用）, `.dg-stack`（Flex 子要素用の `height: auto` 縦並び）, `.dg-card`, `.dg-card-glow`, `.dg-card-flex`, `.dg-card-title-group`, `.dg-callout`, `.dg-badge`, `.dg-cutin-head`, `.dg-overline` / `.dg-tilde` / `.dg-hat` / `.dg-math-inline`（従来式補助）, `.dg-eq-card` / `.dg-eq-stage` / `.dg-eq-step` / `.dg-eq-term-*` / `.dg-brace-row` / `.dg-brace-note-*` / `.dg-review-card`（数式解説＆大学数学ミニ復習）, `.dg-svg-math` / `.dg-svg-math-rm`（SVG内KaTeX書体統一）に加え、`window.dgMath`（`data-tex` 自動 KaTeX 組版）、`window.dgMotion`（通常モーション＋数式モーション `swapEq` / `strikeOut` / `highlightTerm` / `revealBrace` / `syncColorPulse`）、`window.dgWidgets` を積極活用する。
 
 ## 3. HTML / CSS / GSAP 実装規約（Lint Error 0 を保証）
 1. `<style>` + `<div class="...">...</div>` + `<script>...</script>` の3構成で記述する（`<html>` や `<body>` タグは不要・禁止）。
@@ -29,6 +29,10 @@
 6. Phase A → Phase B を切り替える場合、切り替わり直後に画面が空白になる区間を作らない（切替直後 `0.1〜0.2s` で次 Phase の見出し・主要カードを表示する）。
 7. `document.querySelector()` 内でテンプレートリテラル `` `${...}` `` を使わない（`+` 結合を使う）。
 8. `</style>` 〜 `<script>` 間の HTML 本体は **230行未満**（できれば 180行未満）にコンパクトに保つ（ビルド後の構造行数 300 行制限超過による `composition_file_too_large` 警告を防ぐため）。
+9. **環境固有トラップ回避（詳細は [docs/visual-style-guide.md](../../../../docs/visual-style-guide.md) Section 8「環境固有トラップ集」必読）**:
+   - `.dg-col`（`height: 100%`）は最外周コンテナ専用とし、Flex 子要素のカードやバナーの縦並びには **`.dg-stack`**（`height: auto`）を使う。
+   - `flex-direction: column` 直下に `<sub>` / `<sup>` を生置きせず、必ず **`<span class="dg-math-inline">...</span>`** で 1 つのインライン塊にラップする。
+   - Unicode 結合文字（`ᾱ`, `μ̃`, `ε̃`, `x̂`）は禁止。HTML では `.dg-overline` / `.dg-tilde` / `.dg-hat`、SVG では明示 `<line>` / `<path>` を使う。
 
 ## 4. JS 登録テンプレート
 

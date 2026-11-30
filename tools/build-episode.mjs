@@ -237,11 +237,16 @@ async function main() {
   const shellTemplate = await fs.readFile(path.join(rootDir, 'templates', 'chapter-shell.html'), 'utf8');
   const runtimeSrcPath = path.join(rootDir, 'templates', 'stage-runtime.js');
   const widgetsSrcPath = path.join(rootDir, 'templates', 'diagram-widgets.js');
+  const mathSrcPath = path.join(rootDir, 'templates', 'diagram-math.js');
+  const katexThemeSrcPath = path.join(rootDir, 'templates', 'katex-theme.css');
+  const katexDistDir = path.join(rootDir, 'node_modules', 'katex', 'dist');
   const gsapSrcPath = path.join(rootDir, 'node_modules', 'gsap', 'dist', 'gsap.min.js');
 
   const distDir = path.join(episodeDir, 'dist');
   const compDir = path.join(distDir, 'compositions');
   const vendorDir = path.join(distDir, 'vendor');
+  const katexVendorDir = path.join(vendorDir, 'katex');
+  const katexFontsVendorDir = path.join(katexVendorDir, 'fonts');
   const distAudioDir = path.join(distDir, 'assets', 'audio');
   const distCharDir = path.join(distDir, 'assets', 'characters');
   const distBgmDir = path.join(distDir, 'assets', 'bgm');
@@ -250,12 +255,26 @@ async function main() {
   await fs.rm(distDir, { recursive: true, force: true });
   await fs.mkdir(compDir, { recursive: true });
   await fs.mkdir(vendorDir, { recursive: true });
+  await fs.mkdir(katexFontsVendorDir, { recursive: true });
   await fs.mkdir(distAudioDir, { recursive: true });
   await fs.mkdir(distCharDir, { recursive: true });
 
   await fs.copyFile(gsapSrcPath, path.join(vendorDir, 'gsap.min.js'));
   await fs.copyFile(runtimeSrcPath, path.join(vendorDir, 'stage-runtime.js'));
   await fs.copyFile(widgetsSrcPath, path.join(vendorDir, 'diagram-widgets.js'));
+  await fs.copyFile(mathSrcPath, path.join(vendorDir, 'diagram-math.js'));
+  await fs.copyFile(katexThemeSrcPath, path.join(katexVendorDir, 'katex-theme.css'));
+  await fs.copyFile(path.join(katexDistDir, 'katex.min.js'), path.join(katexVendorDir, 'katex.min.js'));
+  await fs.copyFile(path.join(katexDistDir, 'katex.min.css'), path.join(katexVendorDir, 'katex.min.css'));
+  const katexFontEntries = await fs.readdir(path.join(katexDistDir, 'fonts'), { withFileTypes: true });
+  for (const entry of katexFontEntries) {
+    if (entry.isFile()) {
+      await fs.copyFile(
+        path.join(katexDistDir, 'fonts', entry.name),
+        path.join(katexFontsVendorDir, entry.name)
+      );
+    }
+  }
 
   const width = timeline.meta?.width || 1920;
   const height = timeline.meta?.height || 1080;
@@ -437,7 +456,11 @@ async function main() {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=${width}, height=${height}" />
   <title>${escapeHtml(episodeTitle)}</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="vendor/katex/katex-theme.css" />
   <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/diagram-math.js"></script>
   <script src="vendor/stage-runtime.js"></script>
   <script src="vendor/diagram-widgets.js"></script>
 ${headScriptTags.join('\n')}

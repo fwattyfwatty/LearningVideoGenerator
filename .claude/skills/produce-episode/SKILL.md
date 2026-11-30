@@ -12,7 +12,8 @@ description: >-
 このスキルは、Claude Code 上で **親（Opus）** が全体を指揮し、**子（Opus または Sonnet）** による 2章単位の並列実装と自動品質ゲート（`episode:verify` / `episode:snapshot --auto`）を組み合わせて解説動画（5〜15分）を制作するための標準手順です。役割対応・有効プロバイダの正本は [config/orchestration.yaml](../../../config/orchestration.yaml) を参照してください。
 
 > **運用上の前提**:
-> - **新規セッション（または `/compact` 後）で着手**し、前エピソードの履歴を引き継がない。
+> - **1エピソード（または大改訂1回）＝原則新規セッションで着手**し、大幅リメイク時は部分継ぎ接ぎを避け全章通しで再設計する。
+> - **Stage 1.5 独立監査（`Opus`・[docs/script-audit-rubric.md](../../../docs/script-audit-rubric.md) 9観点・一次資料のみ）** ＋ `episode:review-html` の人間確認ゲート後に Stage 2 へ進む。
 > - **子ワーカー（Agent / `delegate_task`）は担当 `scenes/<chapterId>.html` の編集のみを行い、個別ビルドしない**（全章完了後に親が 1 回だけ集約実行）。
 > - **コンタクトシート（`contact-sheet*.jpg`）および最終 `--grid` 画像は親（Opus）が直接 `Read` して目視判定する**。
 > - Antigravity 専用の `.agents/skills/produce-episode/scripts/*.py` は使わない。
@@ -21,7 +22,8 @@ description: >-
 
 | Stage | 担当 | 実行内容 |
 | :--- | :--- | :--- |
-| **1. 構成＆台本** | **親 (Opus)** | 基準時点確認（時事回）→ `outline.md` / `script.yaml` / `scene-specs.json` / 辞書作成 → `--stage script` で 0/0 検証 |
+| **1. 構成＆台本** | **親 (Opus)** | シリーズ Contract・基準時点確認（時事回）→ `outline.md` / `script.yaml` / `scene-specs.json` / 辞書作成 → `--stage script` で 0/0 検証 |
+| **1.5. 独立監査 ＆ 確認** | **独立 `Opus` ＋ 人間** | 誘導尋問なし・一次資料のみで 9観点監査（`REVISE` 時は別委譲で指摘 0 件 `PASS` まで再監査）→ `episode:review-html` で人間確認ゲート |
 | **2. 音声確定** | **親 (Opus)** | `npm run episode:audio -- <ep>` で VOICEVOX 音声生成（未起動時は自動起動）＆ `timeline.json` 確定 |
 | **3. 図解並列実装** | **子 (Sonnet / Opus)** | 1ワーカー = 2章の 3並列（`Agent` ツール、または `config/orchestration.yaml` で `enabled: true` の外部プロバイダ）で `scenes/*.html` を生成 |
 | **4. 集約検証＆検品** | **親 (Opus)** | `episode:build` → `episode:lint --json` → `episode:verify --stage pre`（Chrome スモーク含む） → `episode:snapshot --auto` → 親が `contact-sheet*.jpg` を直接目視し、必要箇所のみ修正 |
@@ -37,8 +39,10 @@ description: >-
 2. 検証コマンド（Windows PowerShell は先頭に `$env:PATH = 'C:\Program Files\nodejs;' + $env:PATH`、連結は `; if ($LASTEXITCODE -eq 0) { ... }`）：
 
 ```powershell
-$env:PATH = 'C:\Program Files\nodejs;' + $env:PATH; npm run episode:verify -- episodes/<ep> --stage script
+$env:PATH = 'C:\Program Files\nodejs;' + $env:PATH; npm run episode:verify -- episodes/<ep> --stage script; if ($LASTEXITCODE -eq 0) { npm run episode:review-html -- episodes/<ep> }
 ```
+
+- 続けて親の誘導文を入れず、一次資料（`AGENTS.md`・シリーズ `README.md`・[docs/script-audit-rubric.md](../../../docs/script-audit-rubric.md)・対象 4 ファイル）のみで新規コンテキスト独立監査（`Opus`）を回し、指摘 0 件 `PASS` ＋ `output/script-review.html` 承認後に Stage 2 へ進む（明示スキップ指示時のみゲート省略可）。
 
 ---
 
