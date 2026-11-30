@@ -1,0 +1,167 @@
+<style>
+  .s1-scene { position: relative; height: 100%; font-family: "Noto Sans JP", sans-serif; }
+  .s1-phase { position: absolute; inset: 0; padding-bottom: 18px; box-sizing: border-box; gap: 16px; }
+  .s1-review-left { display: flex; align-items: center; gap: 14px; flex-wrap: nowrap; min-width: 0; }
+  .s1-review-text { font-size: 20px; font-weight: 800; color: var(--text-primary); display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+  .s1-review-svg { width: 210px; height: 54px; flex-shrink: 0; }
+  .s1-hero-card { flex: 1; min-height: 230px; justify-content: center; gap: 10px; }
+  .s1-hero-card .dg-eq-step { gap: 32px; }
+  .s1-hero-card .katex { font-size: 1.86em; }
+  .s1-eq-stage-tall { flex: 1; min-height: 220px; }
+  .s1-step-tag { font-size: 20px; font-weight: 800; color: var(--accent-primary); letter-spacing: 0.04em; }
+  .s1-phase-b-hero { min-height: 178px; padding: 14px 24px; flex-shrink: 0; }
+  .s1-eq-stage-b { min-height: 132px; }
+  .s1-brace-stage { position: relative; min-height: 70px; flex-shrink: 0; }
+  .s1-brace-step { position: absolute; inset: 0; display: flex; align-items: stretch; gap: 16px; }
+  .s1-geo-stage { flex: 1; min-height: 210px; padding: 10px 18px; }
+  .s1-geo-stage svg { width: 100%; height: 100%; }
+  .s1-svg-txt { font-family: "Noto Sans JP", sans-serif; font-weight: 800; fill: var(--text-primary); }
+  .s1-svg-sub { font-family: "Noto Sans JP", sans-serif; font-weight: 700; fill: var(--text-secondary); font-size: 16px; }
+  #s1-phase-b { opacity: 0; }
+</style>
+<div class="s1-scene">
+  <div id="s1-phase-a" class="s1-phase dg-col">
+    <div class="dg-title-bar">
+      <h2 class="dg-heading">高校の期待値・対数から「最尤推定」へつなぐ式変形</h2>
+      <span class="dg-pill-accent">Phase 1　ミニ復習 ＋ 斜線消去モーション</span>
+    </div>
+    <div id="s1-review-box" class="dg-review-card">
+      <div class="s1-review-left">
+        <span class="dg-pill-accent">大学数学ミニ復習</span>
+        <div class="s1-review-text">
+          <span>高校：</span>
+          <span class="dg-tex-inline" data-tex="\sum_i x_i P(x_i)"></span>
+          <span>を連続分布へ拡張 ⇒</span>
+          <span class="dg-tex-inline" data-tex="\E_{\x\sim p}[\,\cdot\,]"></span>
+          <span>（分布 <i>p</i> 上の期待値）</span>
+        </div>
+      </div>
+      <svg class="s1-review-svg" viewBox="0 0 210 54" role="img" aria-label="離散の棒から連続の期待値曲線へのイメージ">
+        <rect x="10" y="34" width="12" height="14" rx="2" fill="#818cf8" opacity="0.6"/>
+        <rect x="28" y="20" width="12" height="28" rx="2" fill="#818cf8" opacity="0.8"/>
+        <rect x="46" y="10" width="12" height="38" rx="2" fill="#818cf8"/>
+        <rect x="64" y="26" width="12" height="22" rx="2" fill="#818cf8" opacity="0.7"/>
+        <path d="M90 27 H112" stroke="#14b8a6" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <path id="s1-cont-curve" d="M124 46 C140 46, 148 8, 165 8 C182 8, 190 46, 206 46" fill="rgba(20,184,166,0.22)" stroke="#14b8a6" stroke-width="2.8"/>
+      </svg>
+    </div>
+    <div id="s1-eq-hero-1" class="dg-eq-card dg-eq-hero s1-hero-card">
+      <div class="dg-eq-stage s1-eq-stage-tall">
+        <div id="s1-eq-1" class="dg-eq-step">
+          <span class="s1-step-tag">STEP 1　2つの分布の近さを測る KL ダイバージェンス</span>
+          <div data-tex="\min_{\theta}\;\KL(p_{\mathrm{data}} \,\|\, p_{\theta}) \;=\; \E_{\x\sim p_{\mathrm{data}}}\!\left[\log \frac{p_{\mathrm{data}}(\x)}{p_{\theta}(\x)}\right] \;\ge\; 0"></div>
+        </div>
+        <div id="s1-eq-2" class="dg-eq-step">
+          <span class="s1-step-tag">STEP 2　高校の対数法則 log(A / B) = log A − log B で分解</span>
+          <div data-tex="=\; \htmlId{s1-const-term}{\htmlClass{dg-eq-term dg-eq-term-danger}{\E[\log p_{\mathrm{data}}(\x)]}} \;-\; \htmlId{s1-lik-term}{\htmlClass{dg-eq-term dg-eq-term-ok}{\E_{\x\sim p_{\mathrm{data}}}\!\left[\log p_{\theta}(\x)\right]}}"></div>
+        </div>
+        <div id="s1-eq-3" class="dg-eq-step">
+          <span class="s1-step-tag">STEP 3　定数を消去 ⇒「対数尤度の最大化（最尤推定）」に完全一致！</span>
+          <div data-tex="\Longleftrightarrow\quad \max_{\theta}\; \htmlId{s1-mle-core}{\htmlClass{dg-eq-term dg-eq-term-ok}{\E_{\x\sim p_{\mathrm{data}}}\!\left[\log p_{\theta}(\x)\right]}}"></div>
+        </div>
+      </div>
+    </div>
+    <div id="s1-brace-p1" class="dg-brace-row">
+      <div id="s1-brace-l" class="dg-brace-note dg-brace-note-danger">定数項：モデル θ に依存しないため、最適化ではゼロとして消去</div>
+      <div id="s1-brace-r" class="dg-brace-note dg-brace-note-ok">対数尤度：本物データを作る確率 log p<sub>θ</sub>(x) を最大化するコア項</div>
+    </div>
+  </div>
+
+  <div id="s1-phase-b" class="s1-phase dg-col">
+    <div class="dg-title-bar">
+      <h2 class="dg-heading">逆事後平均 <span class="dg-tilde">μ</span><sub>t</sub> の意味：ベクトルの内分と「ノイズ引き算」</h2>
+      <span class="dg-pill-ok">Phase 2　数式と幾何図解の色リンク</span>
+    </div>
+    <div id="s1-eq-hero-2" class="dg-eq-card dg-eq-hero s1-phase-b-hero">
+      <div class="dg-eq-stage s1-eq-stage-b">
+        <div id="s1-mu-1" class="dg-eq-step">
+          <div data-tex="\mutilde_t(\x_t,\x_0) \;=\; \htmlId{s1-term-x0}{\htmlClass{dg-eq-term dg-eq-term-ok}{\frac{\sqrt{\abar_{t-1}}\,\beta_t}{1-\abar_t}\,\x_0}} \;+\; \htmlId{s1-term-xt}{\htmlClass{dg-eq-term dg-eq-term-warn}{\frac{\sqrt{\alpha_t}\,(1-\abar_{t-1})}{1-\abar_t}\,\x_t}}"></div>
+        </div>
+        <div id="s1-mu-2" class="dg-eq-step">
+          <div data-tex="\mutilde_t \;=\; \frac{1}{\sqrt{\alpha_t}}\!\left(\,\htmlId{s1-term-xt2}{\htmlClass{dg-eq-term dg-eq-term-warn}{\x_t}} \;-\; \htmlId{s1-term-eps}{\htmlClass{dg-eq-term dg-eq-term-accent}{\frac{\beta_t}{\sqrt{1-\abar_t}}\,\eps}}\,\right)"></div>
+        </div>
+      </div>
+    </div>
+    <div class="s1-brace-stage">
+      <div id="s1-b2-step1" class="s1-brace-step">
+        <div class="dg-brace-note dg-brace-note-ok">緑の係数：元画像 <span class="dg-svg-math">x</span><sub>0</sub>（ゴール）へ引き寄せる重み</div>
+        <div class="dg-brace-note dg-brace-note-warn">黄の係数：今の画像 <span class="dg-svg-math">x</span><sub>t</sub>（現在地）に残る重み</div>
+      </div>
+      <div id="s1-b2-step2" class="s1-brace-step">
+        <div class="dg-brace-note dg-brace-note-warn">今のノイズ画像 <span class="dg-svg-math">x</span><sub>t</sub> から出発し…</div>
+        <div class="dg-brace-note dg-brace-note-accent">ノイズ予測 <span class="dg-svg-math">ε</span> の一部を引き算すると次の一歩 <span class="dg-tilde">μ</span><sub>t</sub> が求まる！</div>
+      </div>
+    </div>
+    <div class="s1-geo-stage dg-svg-stage">
+      <svg viewBox="0 0 1120 260" role="img" aria-label="元画像x0と今の画像xtのベクトル内分点およびノイズ引き算図解">
+        <defs>
+          <marker id="s1-arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#14b8a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <line x1="224" y1="150" x2="896" y2="150" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+        <line x1="224" y1="150" x2="620" y2="150" stroke="#4ade80" stroke-width="4" opacity="0.65"/>
+        <line x1="620" y1="150" x2="896" y2="150" stroke="#fbbf24" stroke-width="4" opacity="0.65"/>
+        <g id="s1-svg-x0">
+          <rect x="64" y="102" width="160" height="96" rx="18" fill="rgba(74,222,128,0.14)" stroke="#4ade80" stroke-width="3"/>
+          <text x="144" y="140" text-anchor="middle" font-size="28" class="s1-svg-txt"><tspan class="dg-svg-math" fill="#4ade80">x</tspan><tspan class="dg-svg-math-rm" dy="5" font-size="18" fill="#4ade80">0</tspan></text>
+          <text x="144" y="176" text-anchor="middle" class="s1-svg-sub">元画像（クリーン）</text>
+        </g>
+        <g id="s1-svg-xt">
+          <rect x="896" y="102" width="160" height="96" rx="18" fill="rgba(251,191,36,0.14)" stroke="#fbbf24" stroke-width="3"/>
+          <text x="976" y="140" text-anchor="middle" font-size="28" class="s1-svg-txt"><tspan class="dg-svg-math" fill="#fbbf24">x</tspan><tspan class="dg-svg-math-rm" dy="5" font-size="18" fill="#fbbf24">t</tspan></text>
+          <text x="976" y="176" text-anchor="middle" class="s1-svg-sub">今の画像（現在地）</text>
+        </g>
+        <g id="s1-orb-mu">
+          <circle cx="800" cy="150" r="27" fill="rgba(20,184,166,0.22)" stroke="#14b8a6" stroke-width="3"/>
+          <circle cx="800" cy="150" r="10" fill="#5eead4"/>
+          <path d="M792 195 Q796 190 800 195 Q804 200 808 195" fill="none" stroke="#5eead4" stroke-width="2.2" stroke-linecap="round"/>
+          <text x="800" y="218" text-anchor="middle" font-size="24" fill="#5eead4" font-weight="800"><tspan class="dg-svg-math">μ</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="16">t</tspan></text>
+          <text x="800" y="244" text-anchor="middle" font-size="16" fill="#cbd5e1" font-weight="700">次の一歩（内分点）</text>
+        </g>
+        <path id="s1-vec-eps" d="M906 96 Q764 26 632 104" fill="none" stroke="#14b8a6" stroke-width="4" marker-end="url(#s1-arr-teal)"/>
+        <path id="s1-vec-eps-flow" d="M906 96 Q764 26 632 104" fill="none" stroke="#99f6e4" stroke-width="3"/>
+        <g id="s1-eps-tag">
+          <rect x="606" y="16" width="328" height="40" rx="12" fill="rgba(20,184,166,0.18)" stroke="#14b8a6" stroke-width="2"/>
+          <text x="770" y="43" text-anchor="middle" font-size="18" fill="#5eead4" font-weight="800">− (ノイズ予測 <tspan class="dg-svg-math">ε</tspan> 分だけ <tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="14">0</tspan><tspan dy="-3"> 側へ戻る)</tspan></text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch_sample_math'] = function (tl, cues, data) {
+    const motion = window.dgMotion;
+    const expandT = cues.s1_kl_expand;
+    const strikeT = cues.s1_kl_strike;
+    const clearT = cues.s1_zunda_clear;
+    const swap3T = Math.min(clearT - 0.15, strikeT + Math.min(2.5, Math.max(1.4, (clearT - strikeT) * 0.52)));
+
+    motion.reveal(tl, '#s1-phase-a .dg-title-bar, #s1-review-box, #s1-eq-hero-1', cues.s1_zunda_exp, { y: 12, duration: 0.36, stagger: 0.08 });
+    motion.pulse(tl, '#s1-review-box', cues.s1_review_exp, expandT - 0.25, { scale: 1.015, minOpacity: 0.85 });
+
+    motion.swapEq(tl, '#s1-eq-1', '#s1-eq-2', expandT);
+    motion.revealBrace(tl, '#s1-brace-l, #s1-brace-r', expandT + 0.25, { stagger: 0.16 });
+    motion.strikeOut(tl, '#s1-const-term', strikeT + 0.15, { badge: 'θに無関係・定数' });
+    motion.swapEq(tl, '#s1-eq-2', '#s1-eq-3', swap3T);
+    motion.highlightTerm(tl, '#s1-brace-r', swap3T + 0.1, cues.s1_phase2_mu - 0.25, { siblings: '#s1-brace-l, #s1-brace-r', dimOpacity: 0.32 });
+
+    motion.switchPhase(tl, '#s1-phase-a', '#s1-phase-b', cues.s1_phase2_mu, { duration: 0.16 });
+    gsap.set('#s1-b2-step2', { opacity: 0 });
+    gsap.set('#s1-eps-tag', { opacity: 0 });
+
+    const interpT = cues.s1_mu_interp;
+    const epsT = cues.s1_mu_eps;
+    const endT = Math.max(epsT + 1.8, (data && data.duration ? data.duration - 0.25 : cues.s1_zunda_aha + 3.0));
+    tl.to('#s1-orb-mu', { x: -180, duration: 1.4, ease: 'power2.inOut' }, interpT + 0.15);
+    motion.syncColorPulse(tl, '#s1-term-x0', '#s1-svg-x0', interpT + 0.3, Math.min(epsT - 0.2, interpT + 2.2));
+    motion.syncColorPulse(tl, '#s1-term-xt', '#s1-svg-xt', Math.min(epsT - 1.5, interpT + 2.1), epsT - 0.15);
+
+    motion.swapEq(tl, '#s1-mu-1', '#s1-mu-2', epsT);
+    motion.swapEq(tl, '#s1-b2-step1', '#s1-b2-step2', epsT, { slideY: 8 });
+    motion.drawPath(tl, '#s1-vec-eps', epsT + 0.25, { duration: 0.85 });
+    motion.reveal(tl, '#s1-eps-tag', epsT + 0.55, { y: 8, duration: 0.35 });
+    motion.flowDash(tl, '#s1-vec-eps-flow', epsT + 1.1, endT, { dash: '10 12', speed: 44, initialOpacity: 0, opacity: 0.9 });
+    motion.syncColorPulse(tl, '#s1-term-eps', '#s1-eps-tag', epsT + 0.8, endT);
+  };
+</script>

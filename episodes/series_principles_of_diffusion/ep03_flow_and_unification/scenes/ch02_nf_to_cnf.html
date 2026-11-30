@@ -1,0 +1,221 @@
+<style>
+  .c2-scene { position: relative; height: 100%; font-family: "Noto Sans JP", sans-serif; }
+  .c2-phase { position: absolute; inset: 0; box-sizing: border-box; gap: 14px; }
+  .c2-review { padding: 10px 18px; }
+  .c2-review-left { display: flex; align-items: center; gap: 12px; flex-wrap: nowrap; min-width: 0; }
+  .c2-review-txt { font-size: 19px; font-weight: 800; color: var(--text-primary); display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .c2-review-svg { width: 244px; height: 54px; flex-shrink: 0; }
+  .c2-hero-a { flex: 0 0 auto; padding: 14px 24px; gap: 10px; }
+  .c2-hero-a .katex { font-size: 1.56em; }
+  .c2-hero-b { flex: 0 0 auto; min-height: 186px; padding: 20px 24px 16px; }
+  .c2-stage-b { min-height: 142px; }
+  .c2-hero-b .dg-eq-step { gap: 34px; }
+  .c2-hero-b .katex { font-size: 1.62em; }
+  .c2-step-tag { font-size: 18px; font-weight: 800; color: var(--accent-primary); letter-spacing: 0.03em; }
+  .c2-grid-bot { flex: 1; min-height: 220px; align-items: stretch; }
+  .c2-svg-box { flex: 1; min-height: 0; padding: 8px 14px; }
+  .c2-svg-box svg { width: 100%; height: 100%; }
+  .c2-wall-card { justify-content: space-between; gap: 10px; padding: 16px 20px; }
+  .c2-wall-item { border-radius: 12px; background: var(--bg-card-muted); border: 1px solid var(--border-subtle); border-left: 5px solid var(--accent-danger); padding: 9px 14px; }
+  .c2-wall-title { font-size: 18px; font-weight: 800; color: var(--text-primary); }
+  .c2-wall-sub { font-size: 15px; font-weight: 700; color: var(--text-secondary); margin-top: 2px; }
+  .c2-bar-row { display: flex; flex-direction: column; gap: 6px; }
+  .c2-bar-lbl { display: flex; justify-content: space-between; font-size: 17px; font-weight: 800; color: var(--text-primary); }
+  .c2-warn-note { padding: 10px 16px; font-size: 18px; }
+  .c2-svg-txt { font-family: "Noto Sans JP", sans-serif; font-weight: 800; fill: var(--text-primary); }
+  .c2-svg-sub { font-family: "Noto Sans JP", sans-serif; font-weight: 700; fill: var(--text-secondary); font-size: 15px; }
+  .c2-accent-v { color: #8b5cf6; }
+  #c2-phase-b { opacity: 0; }
+</style>
+<div class="c2-scene">
+  <div id="c2-phase-a" class="c2-phase dg-col dg-wide-safe">
+    <div class="dg-title-bar">
+      <h2 class="dg-heading">正規化フロー（NF）とヤコビ行列式による確率密度の変換</h2>
+      <span class="dg-pill-accent">Phase 1　離散の可逆変換と O(D³) の壁</span>
+    </div>
+    <div id="c2-review-jac" class="dg-review-card c2-review">
+      <div class="c2-review-left">
+        <span class="dg-pill-accent">大学数学ミニ復習①</span>
+        <div class="c2-review-txt">
+          <span>高校の置換積分</span>
+          <span class="dg-tex-inline" data-tex="dx = f'(u)\,du"></span>
+          <span>⇒ 多次元の体積倍率</span>
+          <span class="dg-term-hl">ヤコビ行列式 |det J|</span>
+        </div>
+      </div>
+      <svg class="c2-review-svg" viewBox="0 0 244 54" role="img" aria-label="1次元の伸縮から2次元の面積倍率det Jへの拡張">
+        <defs>
+          <marker id="c2-rev-arr" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <rect x="8" y="14" width="32" height="28" rx="4" fill="rgba(16,185,129,0.22)" stroke="#10b981" stroke-width="2"/>
+        <text x="24" y="33" text-anchor="middle" font-size="14" class="c2-svg-txt"><tspan class="dg-svg-math">du</tspan></text>
+        <path d="M48 28 H84" fill="none" stroke="#8b5cf6" stroke-width="2.5" marker-end="url(#c2-rev-arr)"/>
+        <polygon points="94,40 122,12 162,12 134,40" fill="rgba(139,92,246,0.24)" stroke="#8b5cf6" stroke-width="2.2"/>
+        <text x="198" y="25" text-anchor="middle" font-size="15" font-weight="800" fill="#a78bfa">× |det J|</text>
+        <text x="198" y="44" text-anchor="middle" font-size="14" class="c2-svg-sub">体積伸縮</text>
+      </svg>
+    </div>
+    <div id="c2-hero-a" class="dg-eq-card dg-eq-hero c2-hero-a">
+      <div data-tex="\log p_\theta(\x) \;=\; \htmlId{c2-prior-term}{\htmlClass{dg-eq-term dg-eq-term-ok}{\log p_{\mathrm{prior}}(\z)}} \;-\; \htmlId{c2-jac-term}{\htmlClass{dg-eq-term dg-eq-term-danger}{\log|\det J_{f_\theta}(\z)|}},\quad \z = f_\theta^{-1}(\x)"></div>
+      <div id="c2-brace-a" class="dg-brace-row">
+        <div id="c2-brace-a-l" class="dg-brace-note dg-brace-note-ok">元のノイズ空間の確率密度（計算しやすい正規分布）</div>
+        <div id="c2-brace-a-r" class="dg-brace-note dg-brace-note-danger">体積伸縮の補正：D 次元で O(D³) の計算爆発！</div>
+      </div>
+    </div>
+    <div class="dg-grid-2 c2-grid-bot">
+      <div id="c2-grid-svg-wrap" class="dg-svg-stage c2-svg-box">
+        <svg viewBox="0 0 560 240" role="img" aria-label="可逆写像fによる格子空間の伸縮と確率密度の変換">
+          <defs>
+            <marker id="c2-arr-v" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <g id="c2-z-space">
+            <rect x="18" y="24" width="180" height="176" rx="16" fill="rgba(16,185,129,0.10)" stroke="#10b981" stroke-width="2.5"/>
+            <path d="M54 44 V180 M90 44 V180 M126 44 V180 M162 44 V180 M36 78 H180 M36 112 H180 M36 146 H180" stroke="#10b981" stroke-width="1.6" opacity="0.45"/>
+            <circle cx="108" cy="112" r="24" fill="rgba(16,185,129,0.28)" stroke="#10b981" stroke-width="2"/>
+            <text x="108" y="222" text-anchor="middle" font-size="17" class="c2-svg-txt"><tspan class="dg-svg-math" fill="#10b981">z</tspan><tspan class="dg-svg-math-rm" fill="#cbd5e1"> ~ N(0, I)（均等格子）</tspan></text>
+          </g>
+          <path id="c2-nf-arrow" d="M214 102 H338" fill="none" stroke="#8b5cf6" stroke-width="4" marker-end="url(#c2-arr-v)"/>
+          <path id="c2-nf-arrow-flow" d="M214 102 H338" fill="none" stroke="#ddd6fe" stroke-width="2.8"/>
+          <text x="276" y="84" text-anchor="middle" font-size="18" font-weight="800" fill="#a78bfa"><tspan class="dg-svg-math">f</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="13">θ</tspan><tspan dy="-4">（可逆）</tspan></text>
+          <text x="276" y="132" text-anchor="middle" font-size="15" font-weight="800" fill="#ef4444">体積倍率 |det J|</text>
+          <g id="c2-x-space">
+            <rect x="354" y="24" width="188" height="176" rx="16" fill="rgba(139,92,246,0.12)" stroke="#8b5cf6" stroke-width="2.5"/>
+            <path d="M388 44 Q418 112 396 180 M428 44 Q450 112 436 180 M472 44 Q468 112 484 180 M510 44 Q492 112 518 180" fill="none" stroke="#8b5cf6" stroke-width="1.6" opacity="0.55"/>
+            <path d="M372 74 Q448 56 524 82 M372 114 Q448 134 524 108 M372 152 Q448 164 524 148" fill="none" stroke="#8b5cf6" stroke-width="1.6" opacity="0.55"/>
+            <ellipse cx="448" cy="112" rx="34" ry="20" fill="rgba(239,68,68,0.24)" stroke="#ef4444" stroke-width="2.2"/>
+            <text x="448" y="222" text-anchor="middle" font-size="17" class="c2-svg-txt"><tspan class="dg-svg-math" fill="#a78bfa">x</tspan><tspan class="dg-svg-math-rm" fill="#cbd5e1"> ~ p</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="13" fill="#cbd5e1">θ</tspan><tspan dy="-3" fill="#cbd5e1">（歪んだ密度）</tspan></text>
+          </g>
+        </svg>
+      </div>
+      <div id="c2-card-wall" class="dg-card c2-wall-card dg-stack">
+        <div class="dg-card-head">
+          <div class="dg-card-title-group">
+            <svg width="24" height="24"><use href="#dg-ico-alert" color="var(--accent-danger)"/></svg>
+            <h3 class="dg-card-title">離散 NF の2大制約：RealNVP / Glow</h3>
+          </div>
+          <span class="dg-pill-danger">O(D³) の壁</span>
+        </div>
+        <div id="c2-wall-1" class="c2-wall-item">
+          <div class="c2-wall-title">① 一般のヤコビ行列式は O(D³) で計算爆発</div>
+          <div class="c2-wall-sub">高解像度画像（次元 D 大）ではそのまま計算不能</div>
+        </div>
+        <div id="c2-wall-2" class="c2-wall-item">
+          <div class="c2-wall-title">② 厳密な可逆構造の縛り（逆写像が必須）</div>
+          <div class="c2-wall-sub">自由なニューラルネット（U-Net / DiT 等）をそのまま使えない</div>
+        </div>
+        <div id="c2-wall-3" class="c2-wall-item">
+          <div class="c2-wall-title">③ 三角ヤコビアン等による表現力制限</div>
+          <div class="c2-wall-sub">計算を軽くすると1層の表現が窮屈になり多層化が必要</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="c2-phase-b" class="c2-phase dg-col dg-wide-safe">
+    <div class="dg-title-bar">
+      <h2 class="dg-heading">連続正規化フロー（CNF / Neural ODE）と瞬間変数変換公式</h2>
+      <span class="dg-pill-ok">Phase 2　O(D³) → O(D) への劇的軽量化</span>
+    </div>
+    <div id="c2-hero-b" class="dg-eq-card dg-eq-hero c2-hero-b">
+      <div class="dg-eq-stage c2-stage-b">
+        <div id="c2-eq-b1" class="dg-eq-step">
+          <span class="c2-step-tag">STEP 1　Neural ODE：連続の速度場 <span class="dg-math-inline"><span class="dg-svg-math">v</span><sub>θ</sub>(<span class="dg-svg-math">x</span><sub>t</sub>, t)</span> で状態を滑らかに流す</span>
+          <div data-tex="\frac{d\x_t}{dt} \;=\; \htmlId{c2-node-v}{\htmlClass{dg-eq-term dg-eq-term-accent}{\mathbf{v}_\theta(\x_t, t)}}\quad\text{（時間反転で自動可逆！）}"></div>
+        </div>
+        <div id="c2-eq-b2" class="dg-eq-step">
+          <span class="c2-step-tag">STEP 2　微小時間 dt のヤコビ行列式をテイラー展開</span>
+          <div data-tex="\det(I + \nabla_{\x}\mathbf{v}_\theta\,dt) \;=\; 1 + \htmlId{c2-tr-term}{\htmlClass{dg-eq-term dg-eq-term-ok}{\mathrm{tr}(\nabla_{\x}\mathbf{v}_\theta)\,dt}} + \htmlId{c2-dt2-term}{\htmlClass{dg-eq-term dg-eq-term-danger}{O(dt^2)}}"></div>
+        </div>
+        <div id="c2-eq-b3" class="dg-eq-step">
+          <span class="c2-step-tag">STEP 3　瞬間変数変換公式（Instantaneous Change of Variables）</span>
+          <div data-tex="\frac{d}{dt}\log p_t(\x_t) \;=\; \htmlId{c2-icov-div}{\htmlClass{dg-eq-term dg-eq-term-ok}{-\nabla_{\x}\cdot\mathbf{v}_\theta(\x_t, t)}}\quad\Big(\!=\,-\mathrm{tr}(\nabla_{\x}\mathbf{v}_\theta)\Big)"></div>
+        </div>
+      </div>
+    </div>
+    <div class="dg-grid-2 c2-grid-bot">
+      <div id="c2-cnf-svg-wrap" class="dg-svg-stage c2-svg-box">
+        <svg viewBox="0 0 560 250" role="img" aria-label="連続正規化フローによる滑らかな流線と発散による密度変化">
+          <defs>
+            <marker id="c2-arr-ok" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <rect x="20" y="56" width="110" height="132" rx="16" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="75" y="114" text-anchor="middle" font-size="22" class="c2-svg-txt" fill="#f59e0b"><tspan class="dg-svg-math">t</tspan><tspan class="dg-svg-math-rm"> = 1</tspan></text>
+          <text x="75" y="142" text-anchor="middle" class="c2-svg-sub">ノイズ <tspan class="dg-svg-math">ε</tspan></text>
+          <path d="M138 78 C220 56, 330 70, 422 92" fill="none" stroke="#8b5cf6" stroke-width="3"/>
+          <path id="c2-ode-f1" d="M138 78 C220 56, 330 70, 422 92" fill="none" stroke="#ddd6fe" stroke-width="2.5"/>
+          <path d="M138 122 C230 122, 326 122, 422 122" fill="none" stroke="#8b5cf6" stroke-width="3.5" marker-end="url(#c2-arr-ok)"/>
+          <path id="c2-ode-f2" d="M138 122 C230 122, 326 122, 422 122" fill="none" stroke="#ddd6fe" stroke-width="2.8"/>
+          <path d="M138 166 C220 188, 330 174, 422 152" fill="none" stroke="#8b5cf6" stroke-width="3"/>
+          <path id="c2-ode-f3" d="M138 166 C220 188, 330 174, 422 152" fill="none" stroke="#ddd6fe" stroke-width="2.5"/>
+          <rect x="206" y="20" width="148" height="32" rx="10" fill="rgba(139,92,246,0.22)" stroke="#8b5cf6" stroke-width="2"/>
+          <text x="280" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#ddd6fe">速度場 <tspan class="dg-svg-math">v</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">θ</tspan><tspan dy="-3">(x, t)</tspan></text>
+          <text x="280" y="218" text-anchor="middle" font-size="17" font-weight="800" fill="#10b981">流線の収束・発散 ＝ −∇·v<tspan class="dg-svg-math-rm" dy="3" font-size="13">θ</tspan><tspan dy="-3">（対角和のみ！）</tspan></text>
+          <rect x="430" y="56" width="110" height="132" rx="16" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="2.5"/>
+          <text x="485" y="114" text-anchor="middle" font-size="22" class="c2-svg-txt" fill="#10b981"><tspan class="dg-svg-math">t</tspan><tspan class="dg-svg-math-rm"> = 0</tspan></text>
+          <text x="485" y="142" text-anchor="middle" class="c2-svg-sub">データ <tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">0</tspan></text>
+        </svg>
+      </div>
+      <div id="c2-card-od" class="dg-card-glow c2-wall-card dg-stack">
+        <div class="dg-card-head">
+          <div class="dg-card-title-group">
+            <svg width="24" height="24"><use href="#dg-ico-zap" color="var(--accent-ok)"/></svg>
+            <h3 class="dg-card-title">行列式から「トレース / 発散」へ</h3>
+          </div>
+          <span class="dg-pill-ok">O(D) ＆ 自由設計</span>
+        </div>
+        <div class="c2-bar-row">
+          <div class="c2-bar-lbl"><span>離散 NF（全行列式 |det J|）</span><span style="color:#ef4444;">O(D³) 激重</span></div>
+          <div class="dg-bar-track"><div id="c2-bar-nf" class="dg-bar-fill dg-bar-fill-warn" style="width:92%;"></div></div>
+        </div>
+        <div class="c2-bar-row">
+          <div class="c2-bar-lbl"><span>連続 CNF（対角和 tr / 発散）</span><span style="color:#10b981;">O(D) 軽量！</span></div>
+          <div class="dg-bar-track"><div id="c2-bar-cnf" class="dg-bar-fill dg-bar-fill-ok" style="width:20%;"></div></div>
+        </div>
+        <div id="c2-cnf-warn" class="dg-callout dg-callout-warn c2-warn-note">
+          ただし学習のたびに ODE を往復積分 → 計算が超低速…
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch02_nf_to_cnf'] = function (tl, cues, data) {
+    var m = window.dgMotion;
+    var endT = (data && data.duration ? data.duration - 0.25 : cues.c2_cnf_but + 7.5);
+
+    gsap.set('#c2-eq-b2, #c2-eq-b3', { opacity: 0 });
+    gsap.set('#c2-brace-a', { opacity: 0 });
+
+    m.reveal(tl, '#c2-phase-a .dg-title-bar, #c2-review-jac, #c2-hero-a, #c2-grid-svg-wrap, #c2-card-wall', 0.1, { y: 12, duration: 0.36, stagger: 0.07 });
+    m.flowDash(tl, '#c2-nf-arrow-flow', cues.c2_nf_idea, cues.c2_phase2_cnf - 0.2, { dash: '10 12', speed: 40, initialOpacity: 0, opacity: 0.9 });
+    m.pulse(tl, '#c2-x-space', cues.c2_zunda_density, cues.c2_review_jac - 0.2, { scale: 1.02, minOpacity: 0.85 });
+    m.pulse(tl, '#c2-review-jac', cues.c2_review_jac, cues.c2_nf_eq - 0.2, { scale: 1.015, minOpacity: 0.86 });
+
+    m.reveal(tl, '#c2-brace-a', cues.c2_nf_eq + 0.15, { y: 8, duration: 0.35 });
+    m.revealBrace(tl, '#c2-brace-a-l, #c2-brace-a-r', cues.c2_nf_eq + 0.25, { stagger: 0.18 });
+    m.highlightTerm(tl, '#c2-jac-term', cues.c2_nf_eq + 0.3, cues.c2_nf_wall1 - 0.2, { siblings: '#c2-prior-term, #c2-jac-term', dimOpacity: 0.38 });
+    m.focus(tl, '#c2-card-wall', '#c2-grid-svg-wrap, #c2-card-wall', cues.c2_nf_wall1, { dimOpacity: 0.48 });
+    m.pulse(tl, '#c2-wall-1', cues.c2_nf_wall1, cues.c2_nf_wall2 - 0.15, { scale: 1.02, minOpacity: 0.85 });
+    m.pulse(tl, '#c2-wall-2', cues.c2_nf_wall2, cues.c2_nf_wall3 - 0.15, { scale: 1.02, minOpacity: 0.85 });
+    m.pulse(tl, '#c2-wall-3', cues.c2_nf_wall3, cues.c2_phase2_cnf - 0.2, { scale: 1.02, minOpacity: 0.85 });
+
+    m.switchPhase(tl, '#c2-phase-a', '#c2-phase-b', cues.c2_phase2_cnf, { duration: 0.18 });
+    m.flowDash(tl, '#c2-ode-f1, #c2-ode-f2, #c2-ode-f3', cues.c2_node_eq, endT, { dash: '10 12', speed: 44, initialOpacity: 0, opacity: 0.88 });
+    m.highlightTerm(tl, '#c2-node-v', cues.c2_node_eq + 0.2, cues.c2_dt_step - 0.2);
+
+    m.swapEq(tl, '#c2-eq-b1', '#c2-eq-b2', cues.c2_dt_step);
+    m.highlightTerm(tl, '#c2-tr-term', cues.c2_det_expand, cues.c2_strike_dt2 - 0.15, { siblings: '#c2-tr-term, #c2-dt2-term', dimOpacity: 0.38 });
+    m.strikeOut(tl, '#c2-dt2-term', cues.c2_strike_dt2 + 0.15, { badge: '微小の2乗・極限で 0' });
+
+    m.swapEq(tl, '#c2-eq-b2', '#c2-eq-b3', cues.c2_icov_eq);
+    m.barGrow(tl, '#c2-bar-nf, #c2-bar-cnf', cues.c2_cost_drop, { duration: 0.85, stagger: 0.15 });
+    m.syncColorPulse(tl, '#c2-icov-div', '#c2-card-od', cues.c2_cost_drop, cues.c2_cnf_but - 0.2);
+    m.pulse(tl, '#c2-cnf-warn', cues.c2_cnf_but, endT, { scale: 1.025, minOpacity: 0.82 });
+  };
+</script>

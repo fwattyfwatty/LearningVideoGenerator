@@ -1,0 +1,767 @@
+meta:
+  title: "徹底解剖！ The Principles of Diffusion Models 第3回（前編）：ノイズを絵に変える「流れ」を学べ — 正規化フローの壁から Flow Matching・直線軌道へ"
+  series: "徹底解剖！ The Principles of Diffusion Models"
+  episode: "第3回（前編）"
+  badge: "Principles of Diffusion #3A"
+  theme: "tech-dark"
+  accent_color: "#8b5cf6"
+  fps: 30
+  width: 1920
+  height: 1080
+
+chapters:
+  - id: "ch01_intro"
+    title: "1. 導入：砂嵐を絵に変える「流れ」を学ぶ（第3回・前編）"
+    layout: "title"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "こんにちは、四国めたんです。第3回は内容が濃いため「前編・後編」の2本立てでお届けします。"
+        voice_text: "こんにちは、四国めたんです。だいさんかいは内容が濃いため「ぜんぺん・こうへん」の2本立てでお届けします。"
+        cue: "c1_title"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "ずんだもんなのだ！今回は前編として、何をゴールに勉強するのだ？"
+        cue: "c1_zunda_goal"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "今回のゴールは1つ。ランダムな砂嵐を粘土のように滑らかに動かし、猫の絵へ変える方法です。"
+        cue: "c1_goal_clay"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "画面のどの点からどちらへ動くかという「矢印の流れ（速度場）」を AI に覚えさせるんです。"
+        voice_text: "画面のどの点からどちらへ動くかという「矢印の流れ（そくどば）」をエーアイに覚えさせるんです。"
+        cue: "c1_goal_flow"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "砂嵐を猫の絵へ押し流す矢印を覚えさせるのだ！？それなら画像生成の話だとすぐ分かるのだ！"
+        cue: "c1_zunda_clear"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "お話を3幕で進めます。第1幕は、昔の AI が「確率の採点」で計算パンクして挫折した理由。"
+        cue: "c1_act1"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "第2幕は、採点をキッパリ諦めて「お手本矢印のマネ」に切り替えた Flow Matching 革命。"
+        voice_text: "第2幕は、採点をキッパリ諦めて「お手本矢印のマネ」に切り替えたフローマッチング革命。"
+        cue: "c1_act2"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "そして第3幕が、高校の内分点そのままの直線道で SD3 や FLUX が誕生するクライマックスです。"
+        voice_text: "そして第3幕が、高校のないぶんてんそのままのちょくせんのみちでエスディースリーやフラックスが誕生するクライマックスです。"
+        cue: "c1_act3"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "でも前回の記号とか、行列式とか難しそうな記号が出たら途中で迷子になりそうなのだ…"
+        cue: "c1_zunda_worry"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "大丈夫ですよ。高校で習わない記号は、正方形の面積など具体例で何度も復習しながら進みます。"
+        cue: "c1_reassure_math"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "また前編では色と向きを統一します。左のアンバーが砂嵐 $\\eps$（$t=1$）、右の緑が猫 $\\x_0$（$t=0$）です。"
+        voice_text: "またぜんぺんでは色と向きを統一します。左のアンバーが砂嵐ノイズ（ティーイコールイチ）、右の緑が猫の画像（ティーイコールゼロ）です。"
+        cue: "c1_color_rule"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "左の砂嵐から右の猫へ流れていくのだね！分からなくなったら僕がたくさんブレーキを踏むのだ！"
+        cue: "c1_zunda_brake"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "ええ、どんどん止めてくださいね。後編では第1・2回との「大統一」を扱うので、まずは前編へ！"
+        cue: "c1_to_ch2"
+        pause_after: 0.5
+
+  - id: "ch02_nf_and_jacobian"
+    title: "2. なぜ確率計算でつまずいたか：正規化フローと det・∇"
+    layout: "default"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "まずは第1幕の「正規化フロー（Normalizing Flow）」から見ていきましょう。"
+        voice_text: "まずは第1幕の「せいきかふろー」から見ていきましょう。"
+        cue: "c2_nf_intro"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "左の砂嵐ノイズ $\\eps$ を特殊な可逆変換に通して、右の猫画像 $\\x_0$ に変形するモデルです。"
+        voice_text: "左の砂嵐ノイズを特殊な逆に戻せる変換に通して、右の猫画像に変形するモデルです。"
+        cue: "c2_nf_map"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "待ってなのだ！砂嵐を猫にしたいだけなら普通のネットに通せばよくないのだ？なぜ確率の話になるのだ？"
+        cue: "c2_zunda_why"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "そこが最大の出発点です！昔の AI 訓練は「本物の猫が生まれる確率」を最大化して採点していたんです。"
+        cue: "c2_why_score"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ところが空間をぐにゃっと曲げると、点の混み具合（確率密度）が変わって点数がズレてしまいます。"
+        cue: "c2_stretch_density"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "点の混み具合のズレを直すのに、難しそうな「ヤコビ行列」とか「$\\det$」が出てくるのだ…高校で習ってないのだ！"
+        voice_text: "点の混み具合のズレを直すのに、難しそうな「ヤコビ行列」とか「ディターミナント」が出てくるのだ…高校で習ってないのだ！"
+        cue: "c2_zunda_det_q"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "心配いりません。まずは 1次元の数直線から！長さ 1 のゴムを横に 2倍伸ばすと密度はどうなりますか？"
+        cue: "c2_1d_rubber"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "2倍の広さに散らばるから、点の混み具合（密度）は半分、2分の1 に薄まるのだ！"
+        cue: "c2_zunda_half"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "その通りです！では 2次元の正方形を「横に 2倍・縦に 3倍」伸ばした長方形を見てみましょう。"
+        cue: "c2_jac_example"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "面積は 2かける3 で 6倍になるのだ！だから混み具合（密度）は 6分の1 に薄まるのだ！"
+        cue: "c2_zunda_6x"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "大正解です！各方向の伸び率を並べた表が「ヤコビ行列 $J$」で、高校微分の多次元版です。"
+        voice_text: "大正解です！各方向の伸び率を並べた表が「ヤコビ行列ジェー」で、高校微分の多次元版です。"
+        cue: "c2_def_jac"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "そしてその表から「全体の面積・体積が何倍になったか」を出す計算が「行列式 $\\det J$」なんです。"
+        voice_text: "そしてその表から「全体の面積や体積が何倍になったか」を出す計算が「行列式、ディターミナントジェー」なんです。"
+        cue: "c2_def_det"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "なるほど！表そのものがヤコビ行列、その表から出した「面積の倍率」が $\\det$ なのだ！"
+        voice_text: "なるほど！表そのものがヤコビ行列、その表から出した「面積の倍率」がディターミナントなのだ！"
+        cue: "c2_zunda_jac_det"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "密度は「砂嵐の確率 ÷ 面積倍率」になり、対数 $\\log$ では割り算が引き算になります。"
+        voice_text: "密度は「砂嵐の確率、わる、面積倍率」になり、対数ログでは割り算が引き算になります。"
+        cue: "c2_nf_eq"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: serious
+        caption: "しかし画像はピクセル数 $D$ が何十万次元もあり、巨大な表の面積倍率 $\\det J$ は計算量が $O(D^3)$ に大爆発！"
+        voice_text: "しかし画像はピクセルすう ディーが何十万次元もあり、巨大な表の面積倍率は計算量が次元の3乗へと大爆発！"
+        cue: "c2_wall_od3"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "さらに必ず逆戻りできる特殊なネット構造しか許されず、高性能な U-Net や DiT が使えませんでした。"
+        voice_text: "さらに必ず逆戻りできる特殊なネット構造しか許されず、高性能なユーネットやディーアイティーが使えませんでした。"
+        cue: "c2_wall_invert"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "計算は次元の3乗だしネットの形もガチガチに縛られるのだ…もっと自由に計算を軽くできないのだ？"
+        cue: "c2_zunda_wall"
+        pause_after: 0.4
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "そこで一気に変形するのをやめ、砂嵐を猫へ「少しずつ滑らかに流す」連続正規化フロー（CNF）が登場します。"
+        voice_text: "そこで一気に変形するのをやめ、砂嵐を猫へ「少しずつ滑らかに流す」連続正規化フローが登場します。"
+        cue: "c2_phase2_cnf"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "時刻ごとの移動速度を AI $\\mathbf{v}_\\theta$ に決めてもらえば、時間を逆に辿るだけでどんな AI でも自動可逆です。"
+        voice_text: "時刻ごとの移動速度をエーアイの矢印に決めてもらえば、時間を逆に辿るだけでどんなエーアイでも自動可逆です。"
+        cue: "c2_node_invert"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "うわ！下の式にまた逆三角形の $\\nabla$ が出たのだ！ドット付きと無しって別物なのだ？もう忘れたのだ…"
+        voice_text: "うわ！下の式にまた逆三角形のナブラが出たのだ！ドット付きと無しって別物なのだ？もう忘れたのだ…"
+        cue: "c2_zunda_nabla_q"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "よくぞ止めてくれました！ここで超重要な「$\\nabla$（ナブラ）3兄弟」を 1つずつ整理しましょう。"
+        voice_text: "よくぞ止めてくれました！ここで超重要な「ナブラ 3兄弟」を 1つずつ整理しましょう。"
+        cue: "c2_nabla_trio"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "長男 $\\nabla f$（ドットなし）は、山の高さ地図で「一番急な上り坂の矢印（勾配）」です。第2回のスコアも同じ仲間！"
+        voice_text: "長男、ドットなしのナブラは、山の高さ地図で「一番急な上り坂の矢印、こうばい」です。第2回のスコアも同じ仲間！"
+        cue: "c2_nabla_1"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "次男 $\\nabla\\cdot\\mathbf{v}$（ドット付き）は、水の「湧き出し・吸い込み（発散）」。各軸の伸び率を足しただけです。"
+        voice_text: "次男、ドット付きのナブラは、水の「わきだし・すいこみ、はっさん」。各軸の伸び率を足しただけです。"
+        cue: "c2_nabla_2"
+        pause_after: 0.28
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "ドットが無いと「登る矢印」、ドットが付くと「湧き出しの足し算」になるのだね！3つ目は何なのだ？"
+        cue: "c2_zunda_nabla12"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "三男 $\\nabla_\\theta$（下に $\\theta$）は、AI の重みを「どっちに直せばミスが減るかという学習の向き」です。"
+        voice_text: "三男、下にシータが付いたナブラは、エーアイの重みを「どっちに直せばミスが減るかという学習の向き」です。"
+        cue: "c2_nabla_3"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "そして連続の魔法！ほんの一瞬だけの動きなら、体積変化は 2番目のドット付きナブラ（湧き出し）だけで済むんです！"
+        voice_text: "そして連続の魔法！ほんの一瞬だけの動きなら、体積変化は 2番目のドット付きナブラ（わきだし）だけで済むんです！"
+        cue: "c2_icov_eq"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "斜めのねじれが消えて「各軸の足し算だけ」になるため、計算量は $O(D^3)$ から $O(D)$ へ劇的に軽くなります。"
+        voice_text: "斜めのねじれが消えて「各軸の足し算だけ」になるため、計算量は3乗クラスから1乗クラスへ劇的に軽くなります。"
+        cue: "c2_cost_od"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "一瞬ずつ流せば行列式がいらなくなって、湧き出しの足し算だけで済むのだ！？これで完成なのだ！"
+        cue: "c2_zunda_cnf_ok"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: serious
+        caption: "ところが、この「確率を採点して訓練する方法」には、まだ実用を阻む巨大な弱点があったんです。"
+        cue: "c2_cnf_but"
+        pause_after: 0.5
+
+  - id: "ch03_flow_matching_cfm"
+    title: "3. 確率採点を捨てた革命：Flow Matching と CFM 定理"
+    layout: "wide"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: serious
+        caption: "ここからは第2幕。先ほどの連続方式（CNF）は、1回採点するたびに毎回 100歩以上も再生が必要でした。"
+        voice_text: "ここからは第2幕。先ほどの連続方式は、1回採点するたびに毎回 100歩以上も再生が必要でした。"
+        cue: "c3_sim_wall"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "左の砂嵐から右の猫まで 100歩進み、さらに全 100歩を逆に遡って AI を直すため、超低速だったんです。"
+        cue: "c3_sim_backprop"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "1枚の絵を学ぶたびに 100歩も往復するなんて大変すぎるのだ…確率を採点するのはもう諦められないのだ？"
+        cue: "c3_zunda_giveup"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "その発想こそが 2022年末の「Flow Matching」！確率の採点をスッパリ捨てて、動きの矢印だけを学びます。"
+        voice_text: "その発想こそが 2022年末の「フローマッチング」！確率の採点をスッパリ捨てて、動きの矢印だけを学びます。"
+        cue: "c3_fm_pivot"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "砂嵐を猫へ変えるお手本矢印 $\\mathbf{u}_t$ を用意できれば、AI の矢印 $\\mathbf{v}_\\theta$ で直接マネさせるだけです！"
+        voice_text: "砂嵐を猫へ変えるお手本矢印を用意できれば、エーアイの矢印で直接マネさせるだけです！"
+        cue: "c3_fm_idea"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "でも「矢印をマネしただけ」で、本当に砂嵐の雲がちゃんと猫の絵の分布に変わる保証はあるのだ？"
+        cue: "c3_zunda_cont_q"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "保証になるのが「連続の式」です。先ほど覚えた 2番目のドット付きナブラ（湧き出し）を使います。"
+        voice_text: "保証になるのが「連続の式」です。先ほど覚えた 2番目のドット付きナブラ（わきだし）を使います。"
+        cue: "c3_cont_eq"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "水の流れと同じで「箱へ入った流れと出た流れの差＝中の混み具合の変化」なので、矢印が合えば分布も必ず合います。"
+        cue: "c3_cont_intuit"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "だから二乗誤差を小さくする誤差式 $\\mathcal{L}_{\\mathrm{FM}}$ だけで済み、学習中の 100歩再生がゼロになります！"
+        voice_text: "だから2乗誤差を小さくする誤差式だけで済み、学習中の 100歩再生がゼロになります！"
+        cue: "c3_fm_loss"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "100歩再生がゼロ！？これで学習が一気に高速化するのだ！完璧な解決なのだ！"
+        cue: "c3_zunda_fm"
+        pause_after: 0.4
+      - speaker: tsumugi
+        style: normal
+        emotion: sharp
+        mode: cutin
+        caption: "少し疑問があるんだけど、そもそもその「真のお手本矢印」って計算できるの？"
+        cue: "c3_tsumugi_cutin"
+        pause_after: 0.22
+      - speaker: tsumugi
+        style: normal
+        emotion: normal
+        mode: cutin
+        caption: "無数の砂嵐全体から無数の猫の絵全体へ運ぶ正しい矢印 $\\mathbf{u}_t(\\x)$ なんて、誰も知らないよね？"
+        voice_text: "無数の砂嵐全体から無数の猫の絵全体へ運ぶ正しい矢印なんて、誰も知らないよね？"
+        cue: "c3_tsumugi_follow"
+        pause_after: 0.45
+      - speaker: metan
+        style: normal
+        emotion: serious
+        caption: "つむぎさんの鋭い指摘通りです。猫全体の分布へ運ぶ真の矢印 $\\mathbf{u}_t(\\x)$ は複雑すぎて直接計算できません。"
+        voice_text: "つむぎさんの鋭い指摘通りです。猫全体の分布へ運ぶ真の矢印は複雑すぎて直接計算できません。"
+        cue: "c3_phase2_cfm"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "そこで「全体」ではなく「手元の猫の写真 1枚 $\\x_0$」だけに的を絞った簡単なお手本 $\\mathbf{u}_t(\\x\\mid\\x_0)$ を作ります。"
+        voice_text: "そこで「全体」ではなく「手元の猫の写真 1枚」だけに的を絞った簡単なお手本を作ります。"
+        cue: "c3_cond_idea"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "記号の縦棒は「正解が、この猫の写真 1枚だと決め打ちしたときの」という条件付きの印です。"
+        cue: "c3_bar_meaning"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "ちょっと待って！途中のぼやけた絵を見たとき、それが「猫の途中」か「犬の途中」か見分けがつかないのだ！"
+        cue: "c3_zunda_catdog"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "同じぼやけた絵に対して「猫へ行け」「犬へ行け」と別々の矢印を教えたら、AI が混乱しないのだ？"
+        cue: "c3_zunda_confuse"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "実は混乱するどころか大成功します！二乗誤差で平均を取らせる「条件付き期待値」の性質のおかげです。"
+        cue: "c3_review_ce"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "同じぼやけた点を通る「猫への矢印」と「犬への矢印」の二乗誤差を最小にすると、答えは自動的にその平均になります。"
+        cue: "c3_marg_avg"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "数式で確認しましょう。全体目標の二乗誤差を展開すると、最後に「未知のお手本だけの 2乗」が余ります。"
+        cue: "c3_expand_sq"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "あっ！その末尾の項には AI の重み $\\theta$ が 1つも入ってないから、ただの定数なのだ！"
+        voice_text: "あっ！その末尾の項にはエーアイの重みシータが 1つも入ってないから、ただの定数なのだ！"
+        cue: "c3_zunda_const"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "お見事！だから学習の向きを表す 3番目のナブラ $\\nabla_\\theta$ を取ると、定数項はゼロとして完全に消えます！"
+        voice_text: "お見事！だから学習の向きを表す 3番目のナブラを取ると、定数項はゼロとして完全に消えます！"
+        cue: "c3_strike_const"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "残った内積（掛け算）も条件付き期待値の性質により、1枚のお手本に置き換えても結果が一致します。"
+        voice_text: "残った掛け算（内積）の部分もじょうけんつききたいちの性質により、1枚のお手本に置き換えても計算結果が一致します。"
+        cue: "c3_inner_swap"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "つまり「未知の全体矢印」で学ぶ勾配と「1枚の簡単な矢印」で学ぶ勾配は厳密一致！これが CFM 定理です。"
+        voice_text: "つまり「未知の全体矢印」で学ぶ勾配と「1枚の簡単な矢印」で学ぶ勾配は厳密一致！これがシーエフエム定理です。"
+        cue: "c3_cfm_theorem"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "1枚の絵に向かう簡単な矢印だけ教えてるのに、実は全体分布の正しい平均を学べてるのだ！"
+        cue: "c3_zunda_cfm_win"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "さらに第2回で見たノイズ予測（DSM）とも同じ条件付けの構造。では次に「1枚の道」をどう引くか見ましょう！"
+        voice_text: "さらに第2回で見たノイズ予測（ディーエスエム）とも同じじょうけんづけの構造。では次に「1枚の道」をどう引くか見ましょう！"
+        cue: "c3_cfm_next"
+        pause_after: 0.5
+
+  - id: "ch04_linear_rectified_flow"
+    title: "4. 半透明ブレンドから一直線へ：OT-CFM・Rectified Flow"
+    layout: "default"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "さあ第3幕です！ここからは最も具体的な「途中のぼやけた画像と矢印の作り方」に入っていきます。"
+        cue: "c4_intro"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "1枚の猫と 1枚の砂嵐から「途中の絵」を作るって、画像編集ソフトでどう混ぜるイメージなのだ？"
+        cue: "c4_zunda_mix"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "ズバリ「半透明の重ね合わせ（ブレンド）」です！右の猫 $\\x_0$ を $\\alpha_t$ 割、左の砂嵐 $\\eps$ を $\\sigma_t$ 割で混ぜます。"
+        voice_text: "ズバリ「半透明の重ね合わせ（ブレンド）」です！右の猫をアルファ割、左の砂嵐をシグマ割で混ぜます。"
+        cue: "c4_gauss_path"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "時刻 $t=0$（右）なら猫 100%・砂嵐 0%、時刻 $t=1$（左）なら猫 0%・砂嵐 100% になるよう割合を決めます。"
+        voice_text: "時刻ティーイコールゼロ（右）なら猫 100%、砂嵐 0%、時刻ティーイコールイチ（左）なら猫 0%、砂嵐 100% になるよう割合を決めます。"
+        cue: "c4_boundary"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "なるほど半透明の絵なのだ！……あれ、次の式で文字の上に小さな点 $\\dot{\\alpha}_t$ が付いてるのは何なのだ？"
+        voice_text: "なるほど半透明の絵なのだ！……あれ、次の式で文字の上に小さな点が付いてるのは何なのだ？"
+        cue: "c4_zunda_dot_q"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "ドット記法といって「時刻 $t$ で 1回微分する（＝混ざり具合の変化スピード）」という便利な略記です。"
+        voice_text: "ドット記法といって「時刻ティーで 1回微分する（＝混ざり具合の変化スピード）」という便利な略記です。"
+        cue: "c4_dot_def"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "半透明ブレンドの式を時間 $t$ で微分するだけで、お手本の移動矢印 $\\dot{\\alpha}_t\\x_0 + \\dot{\\sigma}_t\\eps$ が一瞬で出ます！"
+        voice_text: "半透明ブレンドの式を時刻ティーで微分するだけで、お手本の移動矢印が一瞬で出ます！"
+        cue: "c4_vel_diff"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ところが従来の拡散モデル（VP 拡散）では、割合が三角関数の円弧を描くため、道が大きくカーブしていました。"
+        voice_text: "ところが従来の拡散モデル（ブイピー拡散）では、割合が三角関数の円弧を描くため、道が大きくカーブしていました。"
+        cue: "c4_vp_curve"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "曲がりくねった道だと、大きく 1歩進んだだけでコースアウトするから、小刻みに何十歩も歩く羽目になるのだ！"
+        cue: "c4_zunda_curve"
+        pause_after: 0.4
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "そこで登場するのが、最も素直な直線スケジュール $\\alpha_t = 1-t,\\ \\sigma_t = t$ です！"
+        voice_text: "そこで登場するのが、最も素直な直線スケジュール！猫の割合を 1ひくティー、砂嵐の割合をティーにします！"
+        cue: "c4_phase2_linear"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "式にすると $\\x_t = (1-t)\\x_0 + t\\eps$。まさに高校で習った「2点を結ぶ内分点の公式」そのものです！"
+        voice_text: "式にすると、まさに高校で習った「2点を結ぶ内分点の公式」そのものです！"
+        cue: "c4_lerp_eq"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "時刻 $t=0.5$ ならちょうど猫 50% と砂嵐 50% の半透明画像！高校数学でそのまますっと入ってくるのだ！"
+        voice_text: "時刻 0.5 ならちょうど猫 50% と砂嵐 50% の半透明画像！高校数学でそのまますっと入ってくるのだ！"
+        cue: "c4_zunda_halfmix"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "時刻 $t$ は猫（0）から砂嵐（1）へ増える向きで、微分すると変化スピードは $-1$ と $+1$ の定数です。"
+        voice_text: "時刻ティーは猫のゼロから砂嵐のイチへ増える向きで、微分すると変化スピードはマイナス1とプラス1の定数です。"
+        cue: "c4_const_speed"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "そのためお手本矢印も、常に一定の「猫から砂嵐へ向かう引き算（$\\eps - \\x_0$）」だけになります！"
+        voice_text: "そのためお手本矢印も、常に一定の「猫から砂嵐へ向かう引き算、砂嵐ひく猫」だけになります！"
+        cue: "c4_const_vel"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "道の曲がり具合がゼロで矢印もずっと一定！？それって AI の訓練手順はどうなるのだ？"
+        cue: "c4_zunda_train_q"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "訓練はたった 3ステップ！①猫 1枚・砂嵐 1枚・時刻 $t$ をランダムに選び、②半透明に混ぜた途中画像を作ります。"
+        voice_text: "訓練はたった 3ステップ！1つ目、猫 1枚・砂嵐 1枚・時刻をランダムに選び、2つ目、半透明に混ぜた途中画像を作ります。"
+        cue: "c4_train_step12"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "③その途中画像を AI に見せて、出力の矢印が「砂嵐 − 猫」に近づくよう、わずか 1行の誤差式 $\\mathcal{L}_{\\mathrm{RF}}$ で更新します。"
+        voice_text: "3つ目、その途中画像をエーアイに見せて、出力の矢印が「砂嵐ひく猫」に近づくよう、わずか 1行の誤差式で更新します。"
+        cue: "c4_rf_loss"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "訓練のやり方は完璧に分かったのだ！じゃあ本番で新しい絵を生成するときはどう動かすのだ？"
+        cue: "c4_zunda_infer_q"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "生成は左の砂嵐（$t=1$）から右の猫（$t=0$）へ戻るため、矢印の逆向き $-\\mathbf{v}_\\theta\\,\\Delta t$ に進みます。"
+        voice_text: "生成は左の砂嵐から右の猫へ戻る向きなので、学習した矢印の逆向きに沿って右へ進みます。"
+        cue: "c4_gen_dir"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "道がほぼ直線なので大きな歩幅で進んでもコースを外れず、従来の何分の 1 の少ないステップで綺麗に生成できます！"
+        cue: "c4_straight_win"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "これが「OT-CFM / Rectified Flow」。Stable Diffusion 3 や FLUX など最新モデルの中核エンジンなんです。"
+        voice_text: "これが「オーティーシーエフエム、レクティファイドフロー」。エスディースリーやフラックスなど最新モデルの中核エンジンなんです。"
+        cue: "c4_real_models"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "半透明に混ぜて「引き算の矢印」を 1行で覚えさせるだけで、最新画像生成が動いてるのだ！すごすぎるのだ！"
+        cue: "c4_zunda_straight"
+        pause_after: 0.5
+
+  - id: "ch05_crossing_and_bridge"
+    title: "5. 進化の地図と「軌道交差」の謎 — 後編「大統一」へ"
+    layout: "wide"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ここで前編で見てきた「画像生成の進化 3ステップ」を 1枚の地図で振り返りましょう。"
+        cue: "c5_evo_map"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "第1世代 NF は確率採点で体積計算 $O(D^3)$ の壁。第2世代 CNF は $O(D)$ だが 100歩の往復積分が遅すぎました。"
+        voice_text: "第1世代エヌエフは確率採点で体積計算3乗の壁。第2世代シーエヌエフは軽くなったものの 100歩の往復積分が遅すぎました。"
+        cue: "c5_evo_12"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "そして第3世代 Flow Matching は確率採点を捨て、内分点の直線矢印 1行で学習する革命を起こしました！"
+        voice_text: "そして第3世代フローマッチングは確率採点を捨て、内分点の直線矢印 1行で学習する革命を起こしました！"
+        cue: "c5_evo_3"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "全部直線で結んだなら、生成するときも砂嵐から猫へ「たった 1歩のワープ」で終われるのだ？"
+        cue: "c5_zunda_1step"
+        pause_after: 0.4
+      - speaker: tsumugi
+        style: normal
+        emotion: sharp
+        mode: cutin
+        caption: "本当に 1歩で行けるかな？訓練のとき砂嵐と猫や犬をランダムにペアにして直線で結ぶよね？"
+        cue: "c5_tsumugi_cutin"
+        pause_after: 0.22
+      - speaker: tsumugi
+        style: normal
+        emotion: normal
+        mode: cutin
+        caption: "途中で「猫へ向かう直線」と「犬へ向かう直線」が交差したら、平均を取って道が少し曲がらない？"
+        cue: "c5_tsumugi_follow"
+        pause_after: 0.45
+      - speaker: metan
+        style: normal
+        emotion: serious
+        caption: "大正解のツッコミです！微分方程式の流線は途中で交差できないため、交差点で平均すると軌道は少し曲がります。"
+        voice_text: "大正解のツッコミです！微分方程式のながれのせんは途中で交差できないため、交差点で平均すると軌道は少し曲がります。"
+        cue: "c5_phase2_cross"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "最初から交差しない賢いペアを組む「最適輸送（OT）」や、曲がりを直す「Reflow」は第4回でじっくり解説しますね。"
+        voice_text: "最初から交差しない賢いペアを組む「最適輸送」や、曲がりを直す「リフロー」は第4回でじっくり解説しますね。"
+        cue: "c5_cross_curve"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "なるほどなのだ！……あれ、そういえば「ぼやけた絵から元の絵の向きを当てる」って、第1回・第2回と似てないのだ？"
+        cue: "c5_zunda_dejavu"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "素晴らしい気づきです！第1回のノイズ予測 $\\eps_\\theta$、第2回のスコア $\\mathbf{s}_\\theta$、今回の速度場 $\\mathbf{v}_\\theta$ は、"
+        voice_text: "素晴らしい気づきです！第1回のノイズ予測、第2回のスコア、今回の速度場は、"
+        cue: "c5_bridge_3views"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "実はすべて 1本の方程式で変換できる「同じ山の違う見え方（3つの視点の大統一）」なんです！"
+        cue: "c5_bridge_unify"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "全部つながってたのだ！？でも第1回や第2回の記号、ちょっと忘れかけてるからまた復習してほしいのだ！"
+        cue: "c5_zunda_review_req"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "もちろんです！次の「第3回・後編」では 1・2回の記号を丁寧に復習してから、大統一と実践の違いを完全解剖します。"
+        cue: "c5_next_ep3b"
+        pause_after: 0.5
+
+  - id: "ch06_summary"
+    title: "6. 前編まとめ：記号図鑑と後編「大統一」への予告"
+    layout: "default"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "第3回（前編）お疲れ様でした！画像生成の「流れ」の物語を 3点で整理しましょう。"
+        voice_text: "だいさんかい、ぜんぺんお疲れ様でした！画像生成の「流れ」の物語を 3点で整理しましょう。"
+        cue: "c6_intro"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "要点1：確率を採点する NF はヤコビ行列式 $O(D^3)$ で限界に。CNF で軽くなっても 100歩の往復積分が残りました。"
+        voice_text: "要点1、確率を採点する正規化フローは面積倍率の計算で限界に。連続化で軽くなっても 100歩の往復積分が残りました。"
+        cue: "c6_point1"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "要点2：Flow Matching は確率採点を捨て「矢印のマネ」に特化。CFM 定理により 1枚の猫への矢印だけで訓練可能に！"
+        voice_text: "要点2、フローマッチングは確率採点を捨て「矢印のマネ」に特化。1枚の猫への矢印だけで訓練可能になりました！"
+        cue: "c6_point2"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "要点3は高校の内分点！半透明に混ぜて「砂嵐ひく猫」を 1行で学ぶだけで、SD3 や FLUX の直線生成ができるのだ！"
+        voice_text: "要点3は高校のないぶんてん！半透明に混ぜて「砂嵐ひく猫」を 1行で学ぶだけで、エスディースリーやフラックスの直線生成ができるのだ！"
+        cue: "c6_point3_zunda"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "最後に記号のおさらいです。$J$ は伸び率の表、$\\det$ は面積倍率、そして $\\nabla$ は「坂・湧き出し・学習向き」の 3兄弟。"
+        voice_text: "最後に記号のおさらいです。ジェーは伸び率の表、ディターミナントは面積倍率、そしてナブラは「坂・わきだし・学習向き」の 3兄弟。"
+        cue: "c6_symbol_1"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "文字の上のドット $\\dot{\\alpha}_t$ は変化スピード。この記号たちは次の「後編」でも毎回言い直しながら使いますからね。"
+        voice_text: "文字の上のドットは変化スピード。この記号たちは次の「こうへん」でも毎回言い直しながら使いますからね。"
+        cue: "c6_symbol_2"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "1回きりじゃなくて後編でも復習してくれるなら安心なのだ！いよいよ 3理論が大統一される後編が楽しみなのだ！"
+        cue: "c6_zunda_bye"
+        pause_after: 0.6

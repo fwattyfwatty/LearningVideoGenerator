@@ -1,0 +1,142 @@
+{
+  "theme": "tech-dark",
+  "accent_color": "#8b5cf6",
+  "theme_palette_note": "tech-dark (#8b5cf6 violet primary for Flow/Velocity/Unification, #10b981 ok/emerald for x_0/solution, #f59e0b warn/amber for eps/VP-curve/ep4-OT-bridge, #ef4444 danger/red for O(D^3)/ODE-wall/strikeOut; #14b8a6 teal for ep1 Variational link, #0ea5e9 cyan for ep2 Score link): MANDATE KaTeX (data-tex + window.dgMath macros \\R, \\E, \\N, \\KL, \\x, \\z, \\eps, \\mutilde, \\abar, \\xhat; write \\mathbf{v}, \\mathbf{u}, \\mathbf{s}, \\mathbf{a}, \\mathbf{b}, \\dot{\\alpha}_t, \\dot{\\sigma}_t explicitly), .dg-eq-card.dg-eq-hero + .dg-svg-stage 1:1 pairing (80% geometric intuition / 20% 1-2-step animated algebra), .dg-review-card university-math bridges, .dg-svg-math / .dg-svg-math-rm SVG math typography, dgMotion math helpers (swapEq, strikeOut, highlightTerm, revealBrace, syncColorPulse). Series unified time convention: t=0 data x_0 -> t=1 noise eps. Keep generous .dg-eq-step gap (>=28px) above .dg-strike-badge. NEVER call both drawPath and flowDash on the same SVG <path>. NEVER use Unicode combining marks. HTML body MUST stay strictly < 230 lines. Reveal initial elements within 1.2s; zero blank phase-switch gaps.",
+  "chapters": [
+    {
+      "id": "ch01_intro",
+      "layout": "title",
+      "has_tsumugi_cutin": false,
+      "difficulty": "light",
+      "recommended_worker": "antigravity/gemini-4-hydrogen (medium)",
+      "visual_plan": "Theme tech-dark (#8b5cf6 violet primary). Top .dg-hero-badge (.dg-hero-dot) 'シリーズ第3回 / Part B Ch.5 & Ch.6' + .dg-hero-title '徹底解剖！The Principles of Diffusion Models 第3回：Flow Matching と「3つの視点の大統一」' (highlight 'Flow Matching' & '3つの視点の大統一' with .dg-text-accent). Middle 2-column grid (.dg-grid-2, flex:1, min-height:0): Left card (.dg-card, #c1-card-roadmap) with .dg-card-title-group (#dg-ico-book + '全6回シリーズ ロードマップ') listing 6 rows (#1 変分的視点 VAE→DDPM [done check], #2 スコアの幾何学と Score SDE [done check], #3 Flow Matching と3理論の大統一 [active violet highlight + pulse], #4 最適輸送と Guidance, #5 高次ソルバー・蒸留・Flow-Map, #6 離散拡散と統一基盤) + compact pills '#c1-time-pill' ('時刻規約：t=0 データ x₀ ⇔ t=1 ノイズ ε') & '#c1-bridge-pill' ('高校数学 → 大学数学ミニ復習 4回つき' pulsed at c1_metan_reassure). Right card (.dg-card-glow, #c1-card-unify) with .dg-card-title-group (#dg-ico-layers + '3つの視点が結ばれる「速度場」') containing .dg-svg-stage (3 colored stream paths merging into a single glowing violet velocity-transport bridge from t=1 noise eps to t=0 data x_0: teal Variational ε_θ, cyan Score s_θ, violet Flow v_θ drawn with flowDash) + bottom KaTeX formula strip (data-tex='\\mathbf{v}_\\theta(\\x_t,t) \\;\\longleftrightarrow\\; \\mathbf{s}_\\theta(\\x_t,t) \\;\\longleftrightarrow\\; \\eps_\\theta(\\x_t,t)'). Bottom 3 goal chips (.dg-title-bottom-safe, margin: 0 212px, strictly above y=805): '① CNF と瞬間変数変換公式', '② Flow Matching と直線軌道', '③ 3つの視点の大統一公式'.",
+      "motion_beats": [
+        "c1_title: Reveal hero badge, title, and both middle cards within 1.2s",
+        "c1_recap_12 / c1_third_view / c1_unify_hook: dgMotion.focus on #c1-card-unify + dgMotion.flowDash along 3-perspective merging streamlines",
+        "c1_series_map / c1_time_conv: dgMotion.focus on #c1-card-roadmap + dgMotion.pulse on #3 violet row and #c1-time-pill",
+        "c1_zunda_worry / c1_metan_reassure: dgMotion.unfocus middle cards + pulse #c1-bridge-pill ('高校数学 → 大学数学ミニ復習 4回つき')",
+        "c1_goal_1 / c1_goal_2 / c1_goal_3: Staggered reveal of 3 bottom goal chips"
+      ],
+      "phase_transitions": [],
+      "snapshot_cues": []
+    },
+    {
+      "id": "ch02_nf_to_cnf",
+      "layout": "default",
+      "has_tsumugi_cutin": false,
+      "difficulty": "heavy",
+      "recommended_worker": "antigravity/gemini-4-hydrogen (high)",
+      "visual_plan": "2-PHASE ARCHITECTURE (A -> B via dgMotion.switchPhase). Theme tech-dark (#8b5cf6). Reference _sample_math_motion/scenes/ch_sample_math.html closely. Phase A (#c2-phase-a, c2_nf_intro..c2_zunda_wall): Title bar '正規化フロー（NF）とヤコビ行列式による確率密度の変換' + .dg-pill-accent 'Phase 1　離散の可逆変換と O(D³) の壁'. Top .dg-review-card (#c2-review-jac, pulsed at c2_review_jac..c2_review_det): '大学数学ミニ復習①：高校の置換積分 dx = f′(u) du ⇒ 多次元の体積倍率「ヤコビ行列式 |det J|」' + 1D segment stretch to 2D warped grid SVG. Middle .dg-eq-card.dg-eq-hero showing Change of Variables: '\\log p_\\theta(\\x) = \\log p_{\\mathrm{prior}}(\\z) - \\htmlId{c2-jac-term}{\\htmlClass{dg-eq-term dg-eq-term-danger}{\\log|\\det J_{f_\\theta}(\\z)|}},\\quad \\z = f_\\theta^{-1}(\\x)' + .dg-brace-row (emerald '元のノイズ空間の確率密度' + red '体積伸縮の補正：D次元で O(D³) の計算爆発'). Bottom .dg-grid-2 comparing Left .dg-svg-stage (warped grid density stretching/compressing from N(0,I) to data x) vs Right .dg-card ('離散 NF の2大制約：RealNVP / Glow' listing ①厳密な可逆構造の縛り ②三角行列の表現力制限). Phase B (#c2-phase-b, starts at c2_phase2_cnf): Title bar '連続正規化フロー（CNF / Neural ODE）と瞬間変数変換公式' + .dg-pill-ok 'Phase 2　O(D³) → O(D) への劇的軽量化'. Top .dg-eq-card.dg-eq-hero (gap >= 30px above .dg-eq-step) with 3 swapEq steps: Step 1 (c2_phase2_cnf..c2_node_invert) '\\frac{d\\x_t}{dt} = \\htmlId{c2-node-v}{\\htmlClass{dg-eq-term dg-eq-term-accent}{\\mathbf{v}_\\theta(\\x_t,t)}}\\quad\\text{（時間反転で自動可逆！）}'; Step 2 (swapEq at c2_dt_step) '\\det(I + \\nabla_{\\x}\\mathbf{v}_\\theta\\,dt) = 1 + \\htmlId{c2-tr-term}{\\htmlClass{dg-eq-term dg-eq-term-ok}{\\mathrm{tr}(\\nabla_{\\x}\\mathbf{v}_\\theta)\\,dt}} + \\htmlId{c2-dt2-term}{\\htmlClass{dg-eq-term dg-eq-term-danger}{O(dt^2)}}' with red dgMotion.strikeOut on #c2-dt2-term at c2_strike_dt2 (badge: '微小の2乗・極限で 0'); Step 3 (swapEq at c2_icov_eq) '\\frac{d}{dt}\\log p_t(\\x_t) \\;=\\; \\htmlId{c2-icov-div}{\\htmlClass{dg-eq-term dg-eq-term-ok}{-\\nabla_{\\x}\\cdot\\mathbf{v}_\\theta(\\x_t,t)}}'. Bottom .dg-grid-2: Left .dg-svg-stage showing smooth continuous Neural ODE streamlines (flowDash) with trace/divergence density evolution; Right .dg-card-glow comparing O(D³) dense Jacobian determinant vs O(D) trace/divergence + warning pill at c2_cnf_but ('しかし学習時の ODE 往復積分が超低速…').",
+      "motion_beats": [
+        "c2_nf_intro / c2_nf_idea / c2_zunda_density: Reveal Phase A within 1.2s; animate warped grid compression",
+        "c2_review_jac / c2_review_det: Pulse #c2-review-jac 1D->2D volume magnification",
+        "c2_nf_eq / c2_nf_wall1 / c2_nf_wall2 / c2_nf_wall3: highlightTerm #c2-jac-term + revealBrace + focus constraint card",
+        "c2_phase2_cnf / c2_node_eq / c2_node_invert: switchPhase Phase A -> Phase B (zero blank gap); flowDash continuous streamlines",
+        "c2_dt_step / c2_det_expand: swapEq Step 1 -> Step 2",
+        "c2_strike_dt2: strikeOut #c2-dt2-term (badge '微小の2乗・極限で 0')",
+        "c2_icov_eq / c2_cost_drop: swapEq Step 2 -> Step 3 + syncColorPulse #c2-icov-div with O(D) card",
+        "c2_zunda_cnf / c2_cnf_but: Pulse simulation-cost warning pill"
+      ],
+      "phase_transitions": [
+        { "fade_out": "#c2-phase-a", "fade_in": "#c2-phase-b", "at_cue": "c2_phase2_cnf" }
+      ],
+      "snapshot_cues": [
+        { "cue": "c2_strike_dt2", "offset": 1.3 },
+        { "cue": "c2_icov_eq", "offset": 1.2 }
+      ]
+    },
+    {
+      "id": "ch03_flow_matching_cfm",
+      "layout": "wide",
+      "has_tsumugi_cutin": true,
+      "difficulty": "heavy",
+      "recommended_worker": "antigravity/gemini-4-hydrogen (high)",
+      "visual_plan": "CRITICAL WIDE + TSUMUGI SAFETY: Apply .dg-wide-safe (padding-bottom: 48px) on BOTH #c3-phase-a and #c3-phase-b so ALL cards stay strictly above y=805! Apply .dg-cutin-head (padding-right: 360px) on BOTH title bars AND .dg-cutin-body (padding-top: 86px) on Phase A so top-right x:1572..1888, y:90..254 is 100% clear during Tsumugi cutin (c3_tsumugi_cutin..c3_tsumugi_follow)! Theme tech-dark (#8b5cf6). Phase A (#c3-phase-a, c3_sim_wall..c3_tsumugi_follow): Title bar (.dg-cutin-head) 'ODE 積分不要の発想転換：連続の式と Flow Matching 損失' + .dg-pill-accent 'Phase 1　速度場の直接回帰へ'. Inside .dg-cutin-body: Top .dg-grid-2: Left danger card (#c3-card-cnf-wall) showing 'CNF の壁：毎回の ODE 往復積分＋全経路逆伝播' with heavy zigzag backprop loop SVG; Right .dg-card-glow (#c3-card-cont) showing Continuity Equation '\\partial_t p_t + \\nabla\\cdot(p_t\\mathbf{u}_t) = 0' + fluid inflow/outflow box SVG (flowDash at c3_cont_eq..c3_cont_intuit). Middle/Bottom .dg-eq-card.dg-eq-hero with 2 swapEq steps: Step 1 (c3_fm_idea) '\\text{設計した確率パス } p_t \\text{ と速度場 } \\mathbf{u}_t \\;\\Longrightarrow\\; \\text{ODE 積分なしで直接近似}'; Step 2 (swapEq at c3_fm_loss) '\\mathcal{L}_{\\mathrm{FM}}(\\theta) \\;=\\; \\E_{t,\\,\\x\\sim p_t}\\!\\Big[\\Big\\|\\htmlId{c3-fm-v}{\\htmlClass{dg-eq-term dg-eq-term-accent}{\\mathbf{v}_\\theta(\\x,t)}} - \\htmlId{c3-fm-u}{\\htmlClass{dg-eq-term dg-eq-term-danger}{\\mathbf{u}_t(\\x)}}\\Big\\|^2\\Big]' with highlightTerm on unknown #c3-fm-u during Tsumugi cutin! Safe below y=254 and above y=805! Phase B (#c3-phase-b, starts at c3_phase2_cfm): Title bar (.dg-cutin-head) '未知の u_t を消す奇跡：条件付きフローマッチング（CFM）定理' + .dg-pill-ok 'Phase 2　1枚条件付けで勾配が厳密一致'. Top .dg-review-card (#c3-review-ce, pulsed at c3_review_ce..c3_marg_avg): '大学数学ミニ復習②：重み付き平均（条件付き期待値）⇒ 交差点 x_t を通る全進路の条件付き速度 u_t(x|x₀) の平均 ＝ 真の周辺速度 u_t(x)' + multiple colored conditional vectors averaging into violet u_t at intersection SVG. Middle tall .dg-eq-card.dg-eq-hero (gap >= 30px above .dg-eq-step) with 3 swapEq steps: Step 1 (c3_phase2_cfm..c3_marg_avg) '\\mathcal{L}_{\\mathrm{FM}}(\\theta) = \\E\\!\\big[\\|\\mathbf{v}_\\theta - \\mathbf{u}_t\\|^2\\big]'; Step 2 (swapEq at c3_expand_sq) '= \\E\\!\\big[\\|\\mathbf{v}_\\theta\\|^2\\big] - 2\\,\\E\\!\\big[\\mathbf{v}_\\theta\\cdot\\mathbf{u}_t\\big] + \\htmlId{c3-const-u2}{\\htmlClass{dg-eq-term dg-eq-term-danger}{\\E\\!\\big[\\|\\mathbf{u}_t\\|^2\\big]}}' with red dgMotion.strikeOut on #c3-const-u2 at c3_strike_const (badge: 'θに無関係・定数'); Step 3 (swapEq at c3_cfm_theorem) '\\nabla_\\theta\\mathcal{L}_{\\mathrm{FM}}(\\theta) \\;=\\; \\nabla_\\theta\\mathcal{L}_{\\mathrm{CFM}}(\\theta) \\;=\\; \\nabla_\\theta\\,\\E_{t,\\x_0,\\x}\\!\\Big[\\Big\\|\\htmlClass{dg-eq-term dg-eq-term-accent}{\\mathbf{v}_\\theta(\\x,t)} - \\htmlClass{dg-eq-term dg-eq-term-ok}{\\mathbf{u}_t(\\x\\mid\\x_0)}\\Big\\|^2\\Big]'. Bottom compact .dg-card-glow comparison strip '#c3-dsm-twin' showing '第2回 DSM（未知∇log p_t → 既知 -ε/σ） ⇔ 第3回 CFM（未知 u_t → 既知 u_t(x|x₀)）' pulsed at c3_cond_trick..c3_zunda_cfm.",
+      "motion_beats": [
+        "c3_sim_wall / c3_sim_cost: Reveal Phase A within 1.2s; focus #c3-card-cnf-wall",
+        "c3_fm_pivot / c3_cont_eq / c3_cont_intuit: focus #c3-card-cont + flowDash fluid inflow/outflow",
+        "c3_fm_idea / c3_fm_loss: unfocus + swapEq Step 1 -> Step 2 (FM loss)",
+        "c3_zunda_fm / c3_tsumugi_cutin / c3_tsumugi_follow: highlightTerm #c3-fm-u (unknown u_t); keep Phase A safe below y=254 and above y=805",
+        "c3_phase2_cfm / c3_cond_idea / c3_review_ce / c3_marg_avg: switchPhase Phase A -> Phase B (zero blank gap); pulse #c3-review-ce and intersection vector average SVG",
+        "c3_expand_sq: swapEq Step 1 -> Step 2",
+        "c3_strike_const: strikeOut #c3-const-u2 (badge 'θに無関係・定数')",
+        "c3_inner_swap / c3_cfm_theorem / c3_cfm_meaning: swapEq Step 2 -> Step 3 (CFM theorem)",
+        "c3_cond_trick / c3_zunda_cfm / c3_cfm_next: reveal & pulse #c3-dsm-twin comparison bar"
+      ],
+      "phase_transitions": [
+        { "fade_out": "#c3-phase-a", "fade_in": "#c3-phase-b", "at_cue": "c3_phase2_cfm" }
+      ],
+      "snapshot_cues": [
+        { "cue": "c3_fm_loss", "offset": 1.2 },
+        { "cue": "c3_strike_const", "offset": 1.3 },
+        { "cue": "c3_cfm_theorem", "offset": 1.2 }
+      ]
+    },
+    {
+      "id": "ch04_paths_and_rectified",
+      "layout": "default",
+      "has_tsumugi_cutin": false,
+      "difficulty": "heavy",
+      "recommended_worker": "antigravity/gemini-4-hydrogen (high)",
+      "visual_plan": "2-PHASE ARCHITECTURE (A -> B). Theme tech-dark (#8b5cf6). Unified time convention: t=0 data x_0 -> t=1 noise eps. Phase A (#c4-phase-a, c4_path_intro..c4_metan_yes): Title bar '一般化ガウス確率パスと確率的補間（Stochastic Interpolants）' + .dg-pill-accent 'Phase 1　α_t x_0 + σ_t ε の一般設計'. Top .dg-review-card (#c4-review-dot, pulsed at c4_review_dot..c4_review_lerp): '大学数学ミニ復習③：時間微分ドット記法 α̇_t = dα_t/dt ＋ 高校のベクトルの内分公式 (1-t)a + t b' + segment interpolation vector SVG. Middle .dg-eq-card.dg-eq-hero with 2 swapEq steps: Step 1 (c4_path_intro..c4_review_lerp) '\\x_t \\;=\\; \\htmlId{c4-a-t}{\\htmlClass{dg-eq-term dg-eq-term-ok}{\\alpha_t\\,\\x_0}} + \\htmlId{c4-s-t}{\\htmlClass{dg-eq-term dg-eq-term-warn}{\\sigma_t\\,\\eps}},\\quad (\\alpha_0=1,\\sigma_0=0)\\to(\\alpha_1=0,\\sigma_1=1)'; Step 2 (swapEq at c4_vel_diff) '\\mathbf{u}_t(\\x_t\\mid\\x_0,\\eps) \\;=\\; \\frac{d\\x_t}{dt} \\;=\\; \\htmlId{c4-adot}{\\htmlClass{dg-eq-term dg-eq-term-ok}{\\dot{\\alpha}_t\\,\\x_0}} + \\htmlId{c4-sdot}{\\htmlClass{dg-eq-term dg-eq-term-warn}{\\dot{\\sigma}_t\\,\\eps}}'. Bottom .dg-svg-stage (viewBox='0 0 1120 225') plotting the (α_t, σ_t) schedule plane & curved VP Diffusion arc (α_t²+σ_t²=1 in amber, high curvature needing many ODE steps) vs boundary endpoints t=0 (green x_0) and t=1 (amber ε) with drawPath + separate overlay flowDash at c4_vp_curve..c4_metan_yes. Phase B (#c4-phase-b, starts at c4_phase2_linear): Title bar '線形補間 OT-CFM ＆ Rectified Flow：真っ直ぐな軌道による超高速生成' + .dg-pill-ok 'Phase 2　α_t = 1-t, σ_t = t（SD3 / FLUX 標準）'. Top .dg-eq-card.dg-eq-hero with 2 swapEq steps: Step 1 (c4_phase2_linear..c4_const_vel) '\\x_t = (1-t)\\x_0 + t\\eps \\;\\xrightarrow{\\,d/dt\\,}\\; \\mathbf{u}_t(\\x_t\\mid\\x_0,\\eps) = \\htmlClass{dg-eq-term dg-eq-term-accent}{\\eps - \\x_0}\\quad\\text{（向き・速さ一定！）}'; Step 2 (swapEq at c4_rf_loss) '\\mathcal{L}_{\\mathrm{RF}}(\\theta) \\;=\\; \\E_{t,\\,\\x_0,\\,\\eps}\\!\\Big[\\Big\\|\\htmlClass{dg-eq-term dg-eq-term-accent}{\\mathbf{v}_\\theta(\\x_t,t)} - \\htmlClass{dg-eq-term dg-eq-term-ok}{(\\eps - \\x_0)}\\Big\\|^2\\Big]'. Bottom .dg-grid-2: Left .dg-svg-stage (#c4-cmp-vp, amber warn) '従来 VP 拡散：湾曲軌道（小刻みステップ多数）' showing Euler tangent overshooting on curved trajectory; Right .dg-svg-stage.dg-card-glow (#c4-cmp-rf, violet/emerald) 'OT-CFM / Rectified Flow：直線軌道（大歩幅・少ステップ）' showing clean straight transport from t=1 noise ε to t=0 data x_0 via -v_θ Δt (flowDash) + bottom pill badges 'Stable Diffusion 3 / FLUX 採用'.",
+      "motion_beats": [
+        "c4_path_intro / c4_gauss_path / c4_boundary: Reveal Phase A within 1.2s; syncColorPulse #c4-a-t and #c4-s-t with x_0 and ε endpoints",
+        "c4_review_dot / c4_review_lerp: Pulse #c4-review-dot interpolation vector diagram",
+        "c4_vel_diff / c4_interp_univ: swapEq Step 1 -> Step 2 (time derivative)",
+        "c4_vp_curve / c4_zunda_curve / c4_metan_yes: drawPath curved VP quarter-circle arc + highlight high curvature overshooting",
+        "c4_phase2_linear / c4_lerp_eq / c4_const_vel: switchPhase Phase A -> Phase B (zero blank gap)",
+        "c4_rf_loss / c4_rf_names: swapEq Step 1 -> Step 2 (1-line Rectified Flow loss)",
+        "c4_straight_win / c4_gen_dir / c4_real_models: focus #c4-cmp-rf + flowDash reverse generation path t=1 -> t=0 (-v_θ Δt) + pulse SD3/FLUX pill"
+      ],
+      "phase_transitions": [
+        { "fade_out": "#c4-phase-a", "fade_in": "#c4-phase-b", "at_cue": "c4_phase2_linear" }
+      ],
+      "snapshot_cues": [
+        { "cue": "c4_vel_diff", "offset": 1.2 },
+        { "cue": "c4_rf_loss", "offset": 1.2 }
+      ]
+    },
+    {
+      "id": "ch05_grand_unification",
+      "layout": "wide",
+      "has_tsumugi_cutin": true,
+      "difficulty": "heavy",
+      "recommended_worker": "antigravity/gemini-4-hydrogen (high)",
+      "visual_plan": "3-PHASE ARCHITECTURE (A -> B -> C) + CRITICAL WIDE + TSUMUGI SAFETY: Apply .dg-wide-safe (padding-bottom: 48px) on ALL 3 phases so ALL cards stay strictly above y=805! Apply .dg-cutin-head (padding-right: 360px) on ALL 3 title bars AND .dg-cutin-body (padding-top: 86px) on Phase A (Tsumugi appears at c5_tsumugi_cutin..c5_tsumugi_follow)! Theme tech-dark (#8b5cf6 primary + #14b8a6 Variational teal + #0ea5e9 Score cyan + #f59e0b ep4-OT amber). Phase A (#c5-phase-a, c5_unify_intro..c5_tsumugi_follow): Title bar (.dg-cutin-head) '3つの視点の大統一：変分・スコア・フローを結ぶ1本の変換公式' + .dg-pill-accent 'Phase 1　4予測ターゲットの完全相互変換'. Inside .dg-cutin-body: Top .dg-review-card (#c5-review-lin, pulsed at c5_review_lin): '大学数学ミニ復習④：高校の連立1次方程式（2×2線形変換）と信号対雑音比 SNR(t) = α_t² / σ_t²'. Middle .dg-eq-card.dg-eq-hero (gap >= 28px) with 3 swapEq steps: Step 1 (c5_sys_eq) '\\begin{cases} \\x_t = \\alpha_t\\,\\xhat_0 + \\sigma_t\\,\\hat{\\eps} \\\\ \\mathbf{v}_t = \\dot{\\alpha}_t\\,\\xhat_0 + \\dot{\\sigma}_t\\,\\hat{\\eps} \\end{cases}'; Step 2 (swapEq at c5_subst_v) '\\mathbf{v}_t(\\x_t) \\;=\\; \\frac{\\dot{\\alpha}_t}{\\alpha_t}\\,\\x_t \\;+\\; \\Big(\\dot{\\sigma}_t - \\frac{\\dot{\\alpha}_t}{\\alpha_t}\\sigma_t\\Big)\\,\\htmlId{c5-eps-hat}{\\htmlClass{dg-eq-term dg-eq-term-secondary}{\\hat{\\eps}(\\x_t,t)}}\\quad\\big(\\hat{\\eps} = -\\sigma_t\\,\\mathbf{s}_t\\big)'; Step 3 (swapEq at c5_unify_eq) '\\mathbf{v}_t(\\x_t) \\;=\\; \\frac{\\dot{\\alpha}_t}{\\alpha_t}\\,\\x_t \\;-\\; \\sigma_t\\Big(\\dot{\\sigma}_t - \\frac{\\dot{\\alpha}_t}{\\alpha_t}\\sigma_t\\Big)\\,\\htmlId{c5-score-link}{\\htmlClass{dg-eq-term dg-eq-term-accent}{\\nabla_{\\x}\\log p_t(\\x_t)}}'. Bottom .dg-svg-stage (viewBox='0 0 1200 135') displaying the 4-target unification hub (xhat_0 emerald, eps_theta teal, s_theta cyan, v_theta violet) with bidirectional flowDash conversion edges + VP match badge ('VP拡散の係数を代入 ⇒ 第2回の係数 1/2 確率フローODE と完全一致！') pulsed at c5_pfode_match..c5_zunda_unify. Safe below y=254 and above y=805! Phase B (#c5-phase-b, starts at c5_phase2_prac): Title bar (.dg-cutin-head) '理論が等価でも実践は違う！ニューラルネット学習の3大差' + .dg-pill-warn 'Phase 2　つむぎの疑問への回答：実践面の決定的な違い'. Middle 3-column grid (.dg-grid-3, flex:1, min-height:0): Card 1 (#c5-p-w, amber/violet) '① 暗黙の重み w(t) と SNR' showing KaTeX 'w(t)\\,\\|\\hat{\\eps}-\\eps\\|^2' & '1/\\sigma_t 爆発（スコア） vs 一定スケール ε−x₀（線形CFM）' with stability bars; Card 2 (#c5-p-path, emerald) '② パスと先験分布の自由度' showing '任意パス α_t, σ_t と非ガウス先験分布まで自在設計'; Card 3 (#c5-p-infer, .dg-card-glow, cyan/violet) '③ 推論時の ODE ⇔ SDE 変換' showing 'v_θ で安定学習 → スコア s_θ を逆算して確率的 SDE 生成も可！'. Bottom .dg-callout (#c5-prac-summary) '理論の一致 ＝ どの形で「賢く学び」、どの積分器で「速く/美しく生成する」かを選べる武器！'. Phase C (#c5-phase-c, starts at c5_phase3_map): Title bar (.dg-cutin-head) 'Part B 総決算マトリクス ＆ 軌道交差の謎から第4回「最適輸送」へ' + .dg-pill-ok 'Phase 3　3つの視点の完全マップ'. Top 3-column summary matrix (.dg-grid-3, #c5-backbone-grid): Teal '変分視点（第1回）' (ELBO → ε_θ 予測) | Cyan 'スコア視点（第2回）' (Score SDE → s_θ 勾配) | Violet 'フロー視点（第3回）' (CFM / ODE → v_θ 速度場), united by bottom shared-backbone bar '共通骨格：条件付き回帰 ＋ 連続確率輸送'. Bottom .dg-grid-2: Left .dg-svg-stage (#c5-crossing-svg) showing crossing random pairs (x_0, ε) curving slightly at intersection average; Right amber-bordered card (#c5-ep4-bridge, border #f59e0b) showing '第4回（Part C）予告：交差をなくす最適輸送 OT / Reflow ＆ Guidance (CFG)' pulsed at c5_ep4_ot..c5_zunda_ep4.",
+      "motion_beats": [
+        "c5_unify_intro / c5_four_targets / c5_review_lin: Reveal Phase A within 1.2s; pulse #c5-review-lin",
+        "c5_sys_eq / c5_subst_v: swapEq Step 1 -> Step 2 (eliminate xhat_0); flowDash 4-target hub edges",
+        "c5_score_link / c5_unify_eq / c5_pfode_match: swapEq Step 2 -> Step 3 (velocity <-> score grand unification eq) + pulse VP match badge",
+        "c5_zunda_unify / c5_tsumugi_cutin / c5_tsumugi_follow: Keep Phase A safe below y=254 and above y=805",
+        "c5_phase2_prac / c5_diff1_weight / c5_diff1_snr / c5_diff1_vwin: switchPhase Phase A -> Phase B (zero blank gap); focus #c5-p-w + barGrow comparison",
+        "c5_diff2_path / c5_diff3_sde / c5_diff3_sde2 / c5_zunda_prac: focus #c5-p-path then #c5-p-infer then unfocus + pulse #c5-prac-summary",
+        "c5_phase3_map / c5_backbone: switchPhase Phase B -> Phase C; stagger reveal #c5-backbone-grid",
+        "c5_crossing_q / c5_crossing_ans / c5_ep4_ot / c5_ep4_cfg / c5_zunda_ep4: drawPath crossing trajectories curving at midpoint + reveal & pulse amber #c5-ep4-bridge"
+      ],
+      "phase_transitions": [
+        { "fade_out": "#c5-phase-a", "fade_in": "#c5-phase-b", "at_cue": "c5_phase2_prac" },
+        { "fade_out": "#c5-phase-b", "fade_in": "#c5-phase-c", "at_cue": "c5_phase3_map" }
+      ],
+      "snapshot_cues": [
+        { "cue": "c5_subst_v", "offset": 1.2 },
+        { "cue": "c5_unify_eq", "offset": 1.2 }
+      ]
+    },
+    {
+      "id": "ch06_summary",
+      "layout": "default",
+      "has_tsumugi_cutin": false,
+      "difficulty": "light",
+      "recommended_worker": "antigravity/gemini-4-hydrogen (medium)",
+      "visual_plan": "Theme tech-dark (#8b5cf6 violet primary, #f59e0b ep4-amber highlight). Use .dg-col + .dg-card-flex so 3 columns fill stage cleanly above y=805. Reveal title + 3 cards within 1.2s. Title bar '第3回まとめ：Flow Matching と3つの視点の大統一（Part B 完結）' + .dg-pill-ok 'Part B Ch.5 & Ch.6 完結'. Middle 3-column grid (.dg-grid-3, flex:1, min-height:0): Card 1 (#c6-p1, #dg-ico-rotate) 'POINT 1：CNF と瞬間変数変換' + concise meaning + KaTeX chip (data-tex='\\tfrac{d}{dt}\\log p_t = -\\nabla\\cdot\\mathbf{v}_\\theta'); Card 2 (#c6-p2, #dg-ico-trending-up) 'POINT 2：CFM 定理と直線軌道' + concise meaning + KaTeX chip (data-tex='\\nabla\\mathcal{L}_{\\mathrm{FM}} = \\nabla\\mathcal{L}_{\\mathrm{CFM}},\\;\\mathbf{u}_t = \\eps-\\x_0'); Card 3 (#c6-p3, .dg-card-glow, #dg-ico-sparkles) 'POINT 3：3理論大統一と実践差' + concise meaning + KaTeX chip (data-tex='\\mathbf{v}_\\theta \\leftrightarrow \\mathbf{s}_\\theta \\leftrightarrow \\eps_\\theta'). Compact middle-bottom strip '#c6-review-recap' summarizing today's 4 university-math bridges ('ヤコビ行列式 |det J| / 条件付き期待値 / ドット微分・内分 / 連立変換・SNR'). Bottom #c6-next-bar pulsing '#4 最適輸送と Guidance の原理（Part C 開幕・次回）' in amber (#f59e0b) alongside #5〜#6 previews.",
+      "motion_beats": [
+        "c6_intro: Reveal title and all 3 summary cards within 1.2s",
+        "c6_point1 / c6_point2 / c6_point3: dgMotion.focus sequentially on #c6-p1, #c6-p2, #c6-p3",
+        "c6_zunda_recap / c6_partb_done: dgMotion.unfocus all 3 cards + highlight #c6-review-recap",
+        "c6_next_ep4 / c6_next_hook / c6_zunda_bye: Reveal & dgMotion.pulse #c6-next-bar highlighting Episode 4 in amber"
+      ],
+      "phase_transitions": [],
+      "snapshot_cues": []
+    }
+  ]
+}

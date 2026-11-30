@@ -1,0 +1,260 @@
+<style>
+  .c1-scene {
+    font-family: "Noto Sans JP", sans-serif;
+    gap: 16px;
+    padding-bottom: 6px;
+    box-sizing: border-box;
+  }
+  .c1-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .c1-hero-title {
+    font-size: 36px;
+    line-height: 1.24;
+  }
+  .c1-mid {
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+  }
+  .c1-roadmap-list {
+    flex: 1;
+    min-height: 0;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .c1-road-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: var(--bg-card-muted);
+    border: 1px solid var(--border-subtle);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .c1-road-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .c1-road-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-secondary);
+  }
+  .c1-row-active {
+    background: color-mix(in srgb, var(--accent-primary) 16%, var(--bg-card-muted));
+    border-color: color-mix(in srgb, var(--accent-primary) 72%, transparent);
+  }
+  .c1-row-active .c1-road-num {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: var(--on-accent, #ffffff);
+  }
+  .c1-bridge-pill {
+    padding: 10px 16px;
+    flex-shrink: 0;
+  }
+  .c1-bridge-text {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+  .c1-svg-wrap {
+    padding: 8px 12px;
+  }
+  .c1-svg-wrap svg {
+    width: 100%;
+    height: 100%;
+  }
+  .c1-svg-label {
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 800;
+    fill: var(--text-primary);
+  }
+  .c1-svg-sub {
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 700;
+    fill: var(--text-secondary);
+    font-size: 16px;
+  }
+  .c1-formula-strip {
+    padding: 10px 16px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .c1-tex-strip .katex {
+    font-size: 1.18em;
+  }
+  .c1-goals-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .c1-goal-chip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--accent-primary) 12%, var(--bg-card));
+    border: 2px solid color-mix(in srgb, var(--accent-primary) 58%, var(--border-subtle));
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--text-primary);
+    box-shadow: var(--shadow-card);
+  }
+</style>
+<div class="c1-scene dg-col">
+  <div class="c1-hero">
+    <div id="c1-badge" class="dg-hero-badge">
+      <span class="dg-hero-dot"></span>
+      <span>独立シリーズ #1 / Part A &amp; B</span>
+    </div>
+    <h1 id="c1-title" class="dg-hero-title c1-hero-title">
+      徹底解剖！The Principles of Diffusion Models 第1回：生成モデルの本質と「<span class="dg-text-accent">変分的視点</span>」
+    </h1>
+  </div>
+
+  <div class="dg-grid-2 c1-mid">
+    <div id="c1-card-roadmap" class="dg-card dg-card-flex">
+      <div class="dg-card-head dg-card-head-left">
+        <div class="dg-card-title-group">
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><use href="#dg-ico-book" color="var(--accent-primary)"/></svg>
+          <h2 class="dg-card-title">全6回シリーズ ロードマップ</h2>
+        </div>
+      </div>
+      <div class="dg-stack c1-roadmap-list">
+        <div id="c1-row-1" class="c1-road-row c1-row-active">
+          <div class="c1-road-left"><span class="c1-road-num">#1</span><span>変分的視点 VAE→DDPM</span></div>
+          <span class="dg-pill-accent">今回</span>
+        </div>
+        <div class="c1-road-row"><div class="c1-road-left"><span class="c1-road-num">#2</span><span>スコアと Score SDE</span></div></div>
+        <div class="c1-road-row"><div class="c1-road-left"><span class="c1-road-num">#3</span><span>Flow Matching 大統一</span></div></div>
+        <div class="c1-road-row"><div class="c1-road-left"><span class="c1-road-num">#4</span><span>最適輸送と CFG</span></div></div>
+        <div class="c1-road-row"><div class="c1-road-left"><span class="c1-road-num">#5</span><span>高次ソルバー・蒸留・Flow-Map</span></div></div>
+        <div class="c1-road-row"><div class="c1-road-left"><span class="c1-road-num">#6</span><span>離散拡散と統一基盤</span></div></div>
+      </div>
+      <div id="c1-bridge-pill" class="dg-review-card c1-bridge-pill">
+        <span class="dg-pill-accent">安心設計</span>
+        <span class="c1-bridge-text">高校数学 → 大学数学ミニ復習つき</span>
+      </div>
+    </div>
+
+    <div id="c1-card-transport" class="dg-card-glow dg-card-flex">
+      <div class="dg-card-head dg-card-head-left">
+        <div class="dg-card-title-group">
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><use href="#dg-ico-sparkles" color="var(--accent-primary)"/></svg>
+          <h2 class="dg-card-title">未知のデータ分布 <span class="dg-tex-inline" data-tex="p_{\mathrm{data}}(\x)"></span> を描く</h2>
+        </div>
+      </div>
+      <div class="dg-svg-stage c1-svg-wrap">
+        <svg viewBox="0 0 760 270" role="img" aria-label="ガウスノイズ分布から写像f_thetaを通じてデータ分布p_data(x)へ変換する図解">
+          <defs>
+            <marker id="c1-arr" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#14b8a6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <radialGradient id="c1-noise-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#818cf8" stop-opacity="0.42"/>
+              <stop offset="100%" stop-color="#818cf8" stop-opacity="0.03"/>
+            </radialGradient>
+          </defs>
+          <circle cx="118" cy="130" r="82" fill="url(#c1-noise-glow)" stroke="#818cf8" stroke-width="2" stroke-dasharray="5 4"/>
+          <circle cx="94" cy="108" r="5" fill="#a5b4fc"/><circle cx="136" cy="96" r="4" fill="#c7d2fe"/>
+          <circle cx="114" cy="132" r="6" fill="#818cf8"/><circle cx="144" cy="144" r="5" fill="#a5b4fc"/>
+          <circle cx="92" cy="154" r="4" fill="#c7d2fe"/><circle cx="124" cy="166" r="5" fill="#818cf8"/>
+          <text x="118" y="236" text-anchor="middle" font-size="20" class="c1-svg-label"><tspan class="dg-svg-math">z</tspan> ~ <tspan class="dg-svg-math-rm">N(0, </tspan><tspan class="dg-svg-math">I</tspan><tspan class="dg-svg-math-rm">)</tspan></text>
+          <text x="118" y="258" text-anchor="middle" class="c1-svg-sub">単純なガウスノイズ</text>
+
+          <path d="M204 102 C264 96, 290 116, 336 124" fill="none" stroke="#334155" stroke-width="3"/>
+          <path d="M206 130 C264 130, 292 130, 336 130" fill="none" stroke="#334155" stroke-width="3"/>
+          <path d="M204 158 C264 164, 290 144, 336 136" fill="none" stroke="#334155" stroke-width="3"/>
+          <path class="c1-traj-flow" d="M204 102 C264 96, 290 116, 336 124" fill="none" stroke="#5eead4" stroke-width="3" marker-end="url(#c1-arr)"/>
+          <path class="c1-traj-flow" d="M206 130 C264 130, 292 130, 336 130" fill="none" stroke="#5eead4" stroke-width="3" marker-end="url(#c1-arr)"/>
+          <path class="c1-traj-flow" d="M204 158 C264 164, 290 144, 336 136" fill="none" stroke="#5eead4" stroke-width="3" marker-end="url(#c1-arr)"/>
+
+          <rect x="342" y="96" width="84" height="68" rx="16" fill="rgba(20,184,166,0.18)" stroke="#14b8a6" stroke-width="2.5"/>
+          <text x="384" y="138" text-anchor="middle" font-size="28" fill="#5eead4" font-weight="800"><tspan class="dg-svg-math">f</tspan><tspan class="dg-svg-math-rm" dy="5" font-size="18">θ</tspan></text>
+
+          <path d="M430 124 C476 116, 502 82, 558 84" fill="none" stroke="#334155" stroke-width="3"/>
+          <path d="M430 130 C476 130, 504 146, 558 148" fill="none" stroke="#334155" stroke-width="3"/>
+          <path d="M430 136 C476 144, 502 184, 558 182" fill="none" stroke="#334155" stroke-width="3"/>
+          <path class="c1-traj-flow" d="M430 124 C476 116, 502 82, 558 84" fill="none" stroke="#14b8a6" stroke-width="3" marker-end="url(#c1-arr)"/>
+          <path class="c1-traj-flow" d="M430 130 C476 130, 504 146, 558 148" fill="none" stroke="#14b8a6" stroke-width="3" marker-end="url(#c1-arr)"/>
+          <path class="c1-traj-flow" d="M430 136 C476 144, 502 184, 558 182" fill="none" stroke="#14b8a6" stroke-width="3" marker-end="url(#c1-arr)"/>
+
+          <g id="c1-peaks">
+            <path d="M566 204 C582 204, 590 56, 610 56 C630 56, 636 168, 654 168 C672 168, 680 90, 700 90 C720 90, 728 204, 744 204 Z" fill="rgba(20,184,166,0.22)" stroke="#14b8a6" stroke-width="3"/>
+            <circle cx="610" cy="56" r="6" fill="#5eead4"/><circle cx="700" cy="90" r="6" fill="#5eead4"/>
+          </g>
+          <text x="655" y="236" text-anchor="middle" font-size="20" class="c1-svg-label"><tspan class="dg-svg-math">p</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="14">data</tspan><tspan class="dg-svg-math-rm" dy="-4">(</tspan><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm">)</tspan></text>
+          <text x="655" y="258" text-anchor="middle" class="c1-svg-sub">複雑な多峰性分布</text>
+        </svg>
+      </div>
+      <div class="dg-math-box c1-formula-strip">
+        <div class="c1-tex-strip" data-tex="\z \sim \N(\mathbf{0},\mathbf{I}) \xrightarrow{\;f_\theta\;} \xhat \sim p_\theta(\x) \approx p_{\mathrm{data}}(\x)"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dg-title-bottom-safe c1-goals-row">
+    <div id="c1-goal-1" class="c1-goal-chip">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#dg-ico-layers" color="var(--accent-primary)"/></svg>
+      <span>① 積分の壁とELBO</span>
+    </div>
+    <div id="c1-goal-2" class="c1-goal-chip">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#dg-ico-zap" color="var(--accent-primary)"/></svg>
+      <span>② 階層型VAEからDDPM</span>
+    </div>
+    <div id="c1-goal-3" class="c1-goal-chip">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#dg-ico-target" color="var(--accent-primary)"/></svg>
+      <span>③ ノイズ予測への単純化</span>
+    </div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch01_intro'] = function (tl, cues, data) {
+    const motion = window.dgMotion;
+    const endT = data && data.duration ? data.duration - 0.3 : 91.9;
+
+    gsap.set('#c1-goal-1, #c1-goal-2, #c1-goal-3', { opacity: 0 });
+    motion.reveal(tl, '#c1-badge, #c1-title, #c1-card-roadmap, #c1-card-transport', 0.15, { y: 12, duration: 0.36, stagger: 0.08 });
+
+    motion.focus(tl, '#c1-card-transport', '#c1-card-roadmap, #c1-card-transport', cues.c1_dgm_goal);
+    motion.flowDash(tl, '.c1-traj-flow', cues.c1_dgm_goal + 0.15, cues.c1_book_intro - 0.15, { dash: '10 10', speed: 46, initialOpacity: 0.25, opacity: 0.95 });
+    motion.pulse(tl, '#c1-peaks', cues.c1_noise_to_data, cues.c1_book_intro - 0.15, { scale: 1.03, minOpacity: 0.85 });
+
+    motion.focus(tl, '#c1-card-roadmap', '#c1-card-roadmap, #c1-card-transport', cues.c1_book_intro);
+    motion.pulse(tl, '#c1-row-1', cues.c1_series_map, cues.c1_zunda_ready - 0.15, { scale: 1.02, minOpacity: 0.88 });
+
+    motion.unfocus(tl, '#c1-card-roadmap, #c1-card-transport', cues.c1_zunda_ready);
+    motion.pulse(tl, '#c1-bridge-pill', cues.c1_zunda_ready + 0.15, cues.c1_ep1_goals_1 - 0.15, { scale: 1.03, minOpacity: 0.85 });
+
+    motion.reveal(tl, '#c1-goal-1', cues.c1_ep1_goals_1, { y: 10, duration: 0.36 });
+    motion.pulse(tl, '#c1-goal-1', cues.c1_ep1_goals_1 + 0.38, cues.c1_ep1_goals_2 - 0.15, { scale: 1.03, minOpacity: 0.88 });
+    motion.reveal(tl, '#c1-goal-2', cues.c1_ep1_goals_2, { y: 10, duration: 0.36 });
+    motion.pulse(tl, '#c1-goal-2', cues.c1_ep1_goals_2 + 0.38, cues.c1_ep1_goals_3 - 0.15, { scale: 1.03, minOpacity: 0.88 });
+    motion.reveal(tl, '#c1-goal-3', cues.c1_ep1_goals_3, { y: 10, duration: 0.36 });
+    motion.pulse(tl, '#c1-goal-3', cues.c1_ep1_goals_3 + 0.38, cues.c1_go - 0.15, { scale: 1.03, minOpacity: 0.88 });
+    motion.pulse(tl, '#c1-goal-1, #c1-goal-2, #c1-goal-3', cues.c1_go, endT, { scale: 1.03, minOpacity: 0.88 });
+  };
+</script>

@@ -1,0 +1,787 @@
+meta:
+  title: "徹底解剖！ The Principles of Diffusion Models 第1回：生成モデルの本質と「変分的視点」— VAEからDDPMへの一本道"
+  series: "徹底解剖！ The Principles of Diffusion Models"
+  episode: "第1回"
+  badge: "Principles of Diffusion #1"
+  theme: "tech-dark"
+  accent_color: "#14b8a6"
+  fps: 30
+  width: 1920
+  height: 1080
+
+chapters:
+  - id: "ch01_intro"
+    title: "1. 導入：拡散モデルを「原理」から解剖する"
+    layout: "title"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "こんにちは、四国めたんです。今日から全6回の新シリーズが始まります。"
+        cue: "c1_title"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "ずんだもんなのだ！今回は『The Principles of Diffusion Models』を解剖するのだ？"
+        voice_text: "ずんだもんなのだ！今回は『ザ・プリンシプルズ・オブ・ディフュージョン・モデルズ』を解剖するのだ？"
+        cue: "c1_zunda_ask"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "はい。生成AIの本質は、データ丸暗記ではなく未知の確率分布 $p_{\\mathrm{data}}(\\x)$ を学ぶことです。"
+        voice_text: "はい。生成エーアイの本質は、データ丸暗記ではなく未知の確率分布ピーデータかっこエックスを学ぶことです。"
+        cue: "c1_dgm_goal"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "単純な標準正規分布のノイズから、複雑な画像分布を変換して作り出すのが目標です。"
+        cue: "c1_noise_to_data"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "原典の教科書では、ばらばらに見える拡散モデル群を統一的な視点で整理しています。"
+        cue: "c1_book_intro"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "つまり「変分的視点」「スコアベース視点」「フロー視点」の3つが実は同じ原理なのです。"
+        cue: "c1_three_views"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "全6回で基礎から最適輸送・高速化・離散拡散まで、数式と図解で順番に解き明かします。"
+        cue: "c1_series_map"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "高校の微積や対数、$\\sum$ やベクトルの内分なら分かるけど、大学数学はうろ覚えなのだ…"
+        voice_text: "高校の微積や対数、シグマやベクトルの内分なら分かるけど、大学数学はうろ覚えなのだ…"
+        cue: "c1_zunda_ready"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "大丈夫です。大学数学の記号が出るたびに、高校数学からのミニ復習を挟んで進めます。"
+        cue: "c1_metan_reassure"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "第1回の今日は、最初の柱である「変分的視点」を直感と図解中心で徹底解説します。"
+        cue: "c1_ep1_goals_1"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "①積分の壁とELBO、②階層型VAEからDDPMへの道筋、"
+        cue: "c1_ep1_goals_2"
+        pause_after: 0.2
+      - speaker: metan
+        style: normal
+        emotion: normal
+        caption: "そして③なぜノイズ予測だけで絵が描けるのか、この3本柱を一緒に見ていきましょう。"
+        cue: "c1_ep1_goals_3"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "高校数学からつながるなら安心なのだ！ノイズ予測の正体、さっそく見ていくのだ！"
+        cue: "c1_go"
+        pause_after: 0.5
+
+  - id: "ch02_dgm_and_vae"
+    title: "2. 生成モデルの壁とVAE：なぜELBOが必要か"
+    layout: "default"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "まず、モデルの分布 $p_\\theta(\\x)$ を本物の分布 $p_{\\mathrm{data}}(\\x)$ に近づける方法から考えます。"
+        voice_text: "まず、モデルの分布ピーシータかっこエックスを本物の分布ピーデータかっこエックスに近づける方法から考えます。"
+        cue: "c2_kl_intro"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "2つの分布のズレを測る指標として、KLダイバージェンスを最小化するのが出発点です。"
+        cue: "c2_kl_def"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "ちょっと待って！式にある $\\E_{\\x\\sim p}$ って記号と、KLダイバージェンスって何なのだ？"
+        voice_text: "ちょっと待って！式にあるイー、エックスチルダピーって記号と、ケーエルダイバージェンスって何なのだ？"
+        cue: "c2_zunda_exp_q"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "ここで大学数学のミニ復習です。$\\E_{\\x\\sim p}$ は高校の期待値 $\\sum x P(x)$ の連続版なんです。"
+        voice_text: "ここで大学数学のミニ復習です。イー、エックスチルダピーは高校の期待値、シグマエックスピーかっこエックスの連続版なんです。"
+        cue: "c2_review_exp"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "なめらかな確率の山の重みで平均を取る記号で、KLは2つの山のズレを測る物差しです。"
+        cue: "c2_review_kl"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "KLは常に0以上で、モデル分布と本物の分布がぴったり重なったときだけ0になります。"
+        cue: "c2_kl_nonneg"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "では高校の対数法則 $\\log(A/B) = \\log A - \\log B$ でKLを2つに分けましょう。"
+        voice_text: "では高校の対数法則、ログエーわるビーイコール、ログエーひくログビーで、ケーエルを2つに分けましょう。"
+        cue: "c2_kl_expand"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "左の項 $\\E[\\log p_{\\mathrm{data}}(\\x)]$ はモデル $\\theta$ と無関係な定数なので、スパッと消せます。"
+        voice_text: "左の項、イーのログピーデータかっこエックスは、モデルシータと無関係な定数なので、スパッと消せます。"
+        cue: "c2_kl_strike"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "すると残るのは対数尤度 $\\E[\\log p_\\theta(\\x)]$ の最大化、つまり最尤推定に一致します！"
+        voice_text: "すると残るのは対数尤度、イーのログピーシータかっこエックスの最大化、つまり最尤推定に一致します！"
+        cue: "c2_mle_equiv"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "おお！高校の対数の引き算だけで、KL最小化が最尤推定に化けたのだ！スッキリなのだ！"
+        cue: "c2_zunda_mle"
+        pause_after: 0.45
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "次に複雑な画像を表現するため、絵の設計図にあたる潜在変数 $\\z$ を導入します。"
+        voice_text: "次に複雑な画像を表現するため、絵の設計図にあたる潜在変数ゼットを導入します。"
+        cue: "c2_phase2_elbo"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "この $\\int p_\\theta(\\x,\\z)\\,d\\z$ って積分は、高校の面積計算とどう違うのだ？"
+        voice_text: "このインテグラル、ピーシータかっこエックス、ゼット、ディーゼットって積分は、高校の面積計算とどう違うのだ？"
+        cue: "c2_zunda_int_q"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "高校の「あり得る全パターンの合計 $\\sum$」を、連続な変数 $\\z$ へ広げた周辺化積分です。"
+        voice_text: "高校の「あり得る全パターンの合計シグマ」を、連続な変数ゼットへ広げた周辺化積分です。"
+        cue: "c2_review_int"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: worry
+        caption: "ところが $\\z$ が100次元だと、各軸10分割でも $10^{100}$ 通りになり計算が破綻します。"
+        voice_text: "ところがゼットが100次元だと、各軸10分割でもじゅうのひゃくじょう通りになり計算が破綻します。"
+        cue: "c2_curse_dim"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "次元の呪いで高次元の積分が計算不能なのだ！これじゃ最尤推定が止まってしまうのだ！"
+        cue: "c2_zunda_wall"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "そこで登場するのがVAEと変分下界、ELBOです。扱いやすいエンコーダ $q_\\phi(\\z\\mid\\x)$ を導入します。"
+        voice_text: "そこで登場するのがブイエーイーと変分下界、エルボです。扱いやすいエンコーダ、キューファイかっこゼットじょうけんつきエックスを導入します。"
+        cue: "c2_elbo_intro"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "すると $\\log p_\\theta(\\x)$ は「ELBO」と「近似誤差のKL」の足し算へ厳密に書き換えられます。"
+        voice_text: "するとログピーシータかっこエックスは、「エルボ」と「近似誤差のケーエル」の足し算へ厳密に書き換えられます。"
+        cue: "c2_elbo_identity"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "右端の近似誤差KLは必ず0以上なので、ELBOは常に $\\log p_\\theta(\\x)$ より下にある下界です。"
+        voice_text: "右端の近似誤差ケーエルは必ずゼロ以上なので、エルボは常にログピーシータかっこエックスより下にある下界です。"
+        cue: "c2_elbo_gap"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "なるほど！床にあたるELBOを下から押し上げれば、天井の $\\log p_\\theta(\\x)$ も一緒に上がるのだ！"
+        voice_text: "なるほど！床にあたるエルボを下から押し上げれば、天井のログピーシータかっこエックスも一緒に上がるのだ！"
+        cue: "c2_zunda_elbo"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ELBOの中身は「絵を直す復元力（緑）」と「$\\z$ を正規分布へ整える力（黄）」の綱引きです。"
+        voice_text: "エルボの中身は「絵を直す復元力」と「ゼットを正規分布へ整える力」の綱引きです。"
+        cue: "c2_elbo_terms"
+        pause_after: 0.45
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "待って！ELBOを微分したいけど、確率のサイコロ（乱数）って微分できないんじゃないのだ？"
+        cue: "c2_phase3_reparam"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "とても良い疑問です！そこで $\\z = \\boldsymbol{\\mu}_\\phi(\\x) + \\boldsymbol{\\sigma}_\\phi(\\x) \\odot \\eps$ と乱数 $\\eps$ を外出しにします。"
+        voice_text: "とても良い疑問です！そこでゼットイコール、ミューファイたすシグマファイかけるイプシロンと、乱数イプシロンを外出しにします。"
+        cue: "c2_reparam_intro"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "これなら高校の合成関数の微分（連鎖律）がそのまま $\\boldsymbol{\\mu}_\\phi$ と $\\boldsymbol{\\sigma}_\\phi$ へ流れて学習できるんです。"
+        voice_text: "これなら高校の合成関数の微分、連鎖律がそのままミューファイとシグマファイへ流れて学習できるんです。"
+        cue: "c2_reparam_grad"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "乱数を横に逃がして微分を通すのだ！でも1段のVAEだけで綺麗な写真は描けるのだ？"
+        cue: "c2_zunda_reparam"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: serious
+        caption: "そこが限界なんです。1段VAEは単純な鐘型分布から一気に写真へ飛ぶ大ジャンプになります。"
+        cue: "c2_vae_limit"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "無理に1回で変換しようとするため、細かい特徴が平均化されて画像がぼやけやすいのです。"
+        cue: "c2_vae_blur"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "1回の大ジャンプが無理なら、変換を何段階もの小さな一歩に刻めばいいんじゃないのだ？"
+        cue: "c2_zunda_bridge"
+        pause_after: 0.5
+
+  - id: "ch03_hvae_to_ddpm"
+    title: "3. 階層型VAEからDDPMへ：閉形式ワープの魔法"
+    layout: "wide"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "まさにその発想で、潜在変数を $T$ 段階つないだものがマルコフ型階層VAE（HVAE）です。"
+        voice_text: "まさにその発想で、潜在変数をティー段階つないだものがマルコフ型エイチブイエーイーです。"
+        cue: "c3_hvae_intro"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: worry
+        caption: "ただ全段階のエンコーダとデコーダを同時に学ぶと、計算が重く学習も不安定になります。"
+        cue: "c3_hvae_problem"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "そこでDDPMは、エンコーダ側に3つの思い切った制約を入れて一気にシンプルにしました。"
+        cue: "c3_ddpm_3rules"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "①各ステップの $\\x_t$ は元画像 $\\x_0$ と同じ次元を保ち、②前向き処理は固定のノイズ付加にします。"
+        voice_text: "第1に各ステップのエックスティーは元画像エックスゼロと同じ次元を保ち、第2に前向き処理は固定のノイズ付加にします。"
+        cue: "c3_rule1_dim"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "③十分なステップ $T$ を重ねた終点 $\\x_T$ が標準正規分布 $\\N(\\mathbf{0},\\mathbf{I})$ に届くよう設計します。"
+        voice_text: "第3に十分なステップティーを重ねた終点エックスティーが標準正規分布エヌかっこゼロ、アイに届くよう設計します。"
+        cue: "c3_rule3_prior"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "1ステップの前向き遷移は $q(\\x_t\\mid\\x_{t-1}) = \\N(\\sqrt{1-\\beta_t}\\,\\x_{t-1},\\, \\beta_t\\mathbf{I})$ です。"
+        voice_text: "1ステップの前向き遷移キューは、平均ルートいちひくベータティー掛けるエックスティーひくいち、分散ベータティーアイの正規分布です。"
+        cue: "c3_forward_eq"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "ちょっと待って！正規分布の後ろにある太字の「$\\mathbf{I}$」って何なのだ？高校では見なかったのだ。"
+        voice_text: "ちょっと待って！正規分布の後ろにある太字のアイって何なのだ？高校では見なかったのだ。"
+        cue: "c3_zunda_gauss_q"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "大学数学ミニ復習です。$\\mathbf{I}$ は単位行列で、全ピクセルに独立かつ同じ強さのノイズを足す印です。"
+        voice_text: "大学数学ミニ復習です。アイは単位行列で、全ピクセルに独立かつ同じ強さのノイズを足す印です。"
+        cue: "c3_review_gauss"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "1次元の鐘型カーブを多次元へ広げた、どの方向にも均等な丸いノイズの雲をイメージしてください。"
+        cue: "c3_review_sphere"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "なるほど、全画素に均等なノイズなのだ！でも平均に $\\sqrt{1-\\beta_t}$ を掛けるのはどうしてなのだ？"
+        voice_text: "なるほど、全画素に均等なノイズなのだ！でも平均にルートいちひくベータティーを掛けるのはどうしてなのだ？"
+        cue: "c3_zunda_vp"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "もし掛けずにノイズを足し続けると、ステップごとに分散が膨らみ続けて発散するからです。"
+        cue: "c3_vp_answer"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "二乗の和 $(\\sqrt{1-\\beta_t})^2 + (\\sqrt{\\beta_t})^2 = 1$ により、全体の分散を常に1へ保っています。"
+        voice_text: "二乗の和、いちひくベータティープラスベータティーイコール1により、全体の分散を常に1へ保っています。"
+        cue: "c3_vp_math"
+        pause_after: 0.45
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "さらにこの固定ルールには、学習を劇的に速くする「一発ワープ閉形式」の魔法があります。"
+        cue: "c3_phase2_warp"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "でもステップ $T$ が1000回あったら、学習のたびに1000回順番に足すのは大変そうなのだ。"
+        voice_text: "でもステップティーが1000回あったら、学習のたびに1000回順番に足すのは大変そうなのだ。"
+        cue: "c3_zunda_loop"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "そこで $\\alpha_t = 1 - \\beta_t$、さらにその累積積を $\\abar_t$ とおいて、2ステップ分を展開しましょう。"
+        voice_text: "そこでアルファティーイコールいちひくベータティー、さらにその累積積をアルファバーティーとおいて、2ステップ分を展開しましょう。"
+        cue: "c3_alpha_def"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "独立な正規乱数の和は分散が足し算になり、展開すると途中の $+\\alpha_2$ と $-\\alpha_2$ が綺麗に消えます！"
+        voice_text: "独立な正規乱数の和は分散が足し算になり、展開すると途中のプラスアルファツーとマイナスアルファツーが綺麗に消えます！"
+        cue: "c3_repro_prop"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "これを $t$ 回続けると、一発ワープ式 $\\x_t = \\sqrt{\\abar_t}\\,\\x_0 + \\sqrt{1-\\abar_t}\\,\\eps$ が得られます。"
+        voice_text: "これをティー回続けると、一発ワープ式エックスティーイコール、ルートアルファバーティー掛けるエックスゼロ、たすルートいちひくアルファバーティー掛けるイプシロンが得られます。"
+        cue: "c3_closed_form"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "うわあ！途中の $\\alpha_2$ がスパッと打ち消し合って、$\\x_0$ から任意の $\\x_t$ へ一発で飛べるのだ！"
+        voice_text: "うわあ！途中のアルファツーがスパッと打ち消し合って、エックスゼロから任意のエックスティーへ一発で飛べるのだ！"
+        cue: "c3_zunda_aha"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "この $\\abar_t$ を 1 から 0 へ滑らかに下げることで、元画像が徐々に純粋なノイズへ溶けていきます。"
+        voice_text: "このアルファバーティーを1から0へ滑らかに下げることで、元画像が徐々に純粋なノイズへ溶けていきます。"
+        cue: "c3_schedule_curve"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "前向きの破壊準備はこれで完了です。いよいよ次は「逆向きの復元」のELBOを解きましょう。"
+        cue: "c3_schedule_note"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "固定ガウスにしたおかげで一発ワープが手に入ったのだ！逆向きの復元も楽しみなのだ！"
+        cue: "c3_zunda_ready4"
+        pause_after: 0.5
+
+  - id: "ch04_elbo_breakdown"
+    title: "4. ELBOの分解と単純化：なぜ「ノイズ予測」だけで勝てるのか"
+    layout: "default"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ここが第1回の最大の山場です。DDPMのELBOを展開して3つの項に分けてみましょう。"
+        voice_text: "ここが第1回の最大の山場です。ディーディーピーエムのエルボを展開して3つの項に分けてみましょう。"
+        cue: "c4_elbo_start"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "マルコフ性で整理すると、終端項 $L_T$、各時刻のKLの和 $L_{t-1}$、最終復元 $L_0$ に分かれます。"
+        voice_text: "マルコフ性で整理すると、終端項エルティー、各時刻のケーエルの和エルティーマイナスワン、最終復元エルゼロに分かれます。"
+        cue: "c4_elbo_3terms"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "まず終端項 $L_T$ は学習パラメータ $\\theta$ を含まない定数なので、最適化からスパッと消せます。"
+        voice_text: "まず終端項エルティーは学習パラメータシータを含まない定数なので、最適化からスパッと消せます。"
+        cue: "c4_lt_drop"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "核心は中間の $L_{t-1}$、つまり真の逆遷移 $q(\\x_{t-1}\\mid\\x_t)$ とモデル $p_\\theta$ を合わせるKL項です。"
+        voice_text: "核心は中間のエルティーマイナスワン、つまり真の逆遷移キューとモデルピーシータを合わせるケーエル項です。"
+        cue: "c4_lt1_core"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "ちょっと待って！真の逆遷移 $q(\\x_{t-1}\\mid\\x_t)$ って全データ分布がないと計算できないのだ！"
+        voice_text: "ちょっと待って！真の逆遷移キューは全データ分布がないと計算できないのだ！"
+        cue: "c4_zunda_stuck"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "素晴らしい指摘です！そこで「元の正解画像 $\\x_0$ を条件に固定する」という鮮やかな手を使います。"
+        voice_text: "素晴らしい指摘です！そこで「元の正解画像エックスゼロを条件に固定する」という鮮やかな手を使います。"
+        cue: "c4_x0_trick"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "高校のベイズの定理を適用すると、未知の逆向き確率が「知っている前向き確率3つの比」に変わります。"
+        cue: "c4_bayes_post"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "前向き確率はすべてガウス分布なので、指数を平方完成すれば厳密な逆事後分布もガウスになります。"
+        cue: "c4_bayes_calc"
+        pause_after: 0.45
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "では、その厳密な逆事後分布の平均 $\\mutilde_t$ がどんな意味を持つか図解で見てみましょう。"
+        voice_text: "では、その厳密な逆事後分布の平均ミューチルダティーがどんな意味を持つか図解で見てみましょう。"
+        cue: "c4_phase2_mu"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "見た目は少し厳つい式ですが、本質は高校数学の「ベクトル内分点」とまったく同じです！"
+        cue: "c4_mu_interp"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ゴール $\\x_0$（緑）へ引く重みと、現在地 $\\x_t$（黄）に残る重みを足し合わせた点が次の一歩です。"
+        voice_text: "ゴール、エックスゼロへ引く重みと、現在地エックスティーに残る重みを足し合わせた点が次の一歩です。"
+        cue: "c4_mu_colors"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "さらに一発ワープ式で $\\x_0$ を消去すると、「今の $\\x_t$ からノイズ $\\eps$ を少し引く式」に化けます！"
+        voice_text: "さらに一発ワープ式でエックスゼロを消去すると、「今のエックスティーからノイズイプシロンを少し引く式」に化けます！"
+        cue: "c4_mu_to_eps"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "分散を固定すればガウス間のKLは平均の二乗誤差に落ち、ノイズを当てるだけで済むのです。"
+        cue: "c4_gauss_kl"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "うわあ！複雑なKLダイバージェンスが、内分点とノイズ引き算の二乗誤差に変わったのだ！"
+        cue: "c4_zunda_mse"
+        pause_after: 0.45
+      - speaker: tsumugi
+        style: normal
+        emotion: sharp
+        mode: cutin
+        caption: "ねえ、理論では平均 $\\boldsymbol{\\mu}_\\theta$ を予測してるのに、実際のDDPMはノイズ $\\eps_\\theta$ を予測するよね？"
+        voice_text: "ねえ、理論では平均ミューシータを予測してるのに、実際のディーディーピーエムはノイズイプシロンシータを予測するよね？"
+        cue: "c4_tsumugi_cutin"
+        pause_after: 0.25
+      - speaker: tsumugi
+        style: normal
+        emotion: worry
+        mode: cutin
+        caption: "しかもELBOから出た係数 $w_t$ を勝手に削って $L_{\\mathrm{simple}}$ にしちゃって、数学的に大丈夫なの？"
+        voice_text: "しかもエルボから出た係数ダブリューティーを勝手に削ってエルシンプルにしちゃって、数学的に大丈夫なの？"
+        cue: "c4_tsumugi_follow"
+        pause_after: 0.4
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "つむぎさん、核心を突く質問ですね。まず最初の疑問、予測ターゲットの違いから答えましょう。"
+        cue: "c4_phase3_simple"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "$\\x_t$ と $\\abar_t$ の関係から、平均予測 $\\boldsymbol{\\mu}_\\theta$・元画像予測 $\\xhat_0$・ノイズ予測 $\\eps_\\theta$ は完全に等価です。"
+        voice_text: "エックスティーとアルファバーティーの関係から、平均予測ミューシータ、元画像予測エックスゼロハット、ノイズ予測イプシロンシータは完全に等価です。"
+        cue: "c4_equiv_tri"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "次に係数ですが、ノイズ予測へ書き直すと二乗誤差の前に時刻ごとの重み $w_t$ が現れます。"
+        voice_text: "次に係数ですが、ノイズ予測へ書き直すと二乗誤差の前に時刻ごとの重みダブリューティーが現れます。"
+        cue: "c4_wt_formula"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: serious
+        caption: "グラフの通り、厳密な $w_t$ はノイズがほぼ無い小さい $t$ で値が極端に跳ね上がってしまいます。"
+        voice_text: "グラフの通り、厳密なダブリューティーはノイズがほぼ無い小さいティーで値が極端に跳ね上がってしまいます。"
+        cue: "c4_wt_spike"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "そのまま学ぶと、人間には見えない微細なピクセルノイズばかり気にして大枠が疎かになります。"
+        cue: "c4_wt_meaning"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "そこで Ho らの論文は思い切って $w_t$ を消し、重みを 1 に揃えた $L_{\\mathrm{simple}}$ を採用しました。"
+        voice_text: "そこでホーらの論文は思い切ってダブリューティーを消し、重みを1に揃えたエルシンプルを採用しました。"
+        cue: "c4_lsimple_win"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "大きい $t$ の大局構造を厚く学べるようになり、対数尤度より知覚品質 FID が劇的に向上したのです。"
+        voice_text: "大きいティーの大局構造を厚く学べるようになり、対数尤度より知覚品質エフアイディーが劇的に向上したのです。"
+        cue: "c4_fid_vs_nll"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "細かい画素誤差より、まず全体の構図をしっかり描くための重み調整だったのだね！納得なのだ！"
+        cue: "c4_zunda_simple"
+        pause_after: 0.5
+
+  - id: "ch05_training_sampling"
+    title: "5. 学習と生成のアルゴリズム、そして第2回への伏線"
+    layout: "wide"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "これでDDPMの学習と生成（サンプリング）の完全なアルゴリズムが揃いました。"
+        cue: "c5_train_intro"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "学習はデータ $\\x_0$・ランダムな時刻 $t$・乱数 $\\eps$ を選び、一発ワープで作った $\\x_t$ から $\\eps$ を当てます。"
+        voice_text: "学習はデータエックスゼロ、ランダムな時刻ティー、乱数イプシロンを選び、一発ワープで作ったエックスティーからイプシロンを当てます。"
+        cue: "c5_train_steps"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "1000ステップを順番に回さず、好きな時刻 $t$ を並列に学べるため計算がとても効率的です。"
+        voice_text: "1000ステップを順番に回さず、好きな時刻ティーを並列に学べるため計算がとても効率的です。"
+        cue: "c5_train_parallel"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "一方の生成時は、純粋なノイズ $\\x_T$ から始めて $t = T$ から 1 へ順番に下っていきます。"
+        voice_text: "一方の生成時は、純粋なノイズエックスティーから始めてティーイコールラージティーから1へ順番に下っていきます。"
+        cue: "c5_sample_eq"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "予測ノイズ $\\eps_\\theta$ を引いて次の一歩を求めたあと、最後にランダムなゆらぎ $+\\sigma_t\\z$ を足します。"
+        voice_text: "予測ノイズイプシロンシータを引いて次の一歩を求めたあと、最後にランダムなゆらぎシグマティーゼットを足します。"
+        cue: "c5_sample_formula"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "えっ、せっかくノイズを引いたのに、どうして最後に新しいノイズ $\\sigma_t\\z$ を足し直すのだ？"
+        voice_text: "えっ、せっかくノイズを引いたのに、どうして最後に新しいノイズシグマティーゼットを足し直すのだ？"
+        cue: "c5_zunda_noise_q"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "もしノイズを足さず平均だけ辿ると、多様性が潰れてぼやけた平均的な絵に吸い込まれてしまいます。"
+        cue: "c5_noise_reason1"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "適度なゆらぎ $+\\sigma_t\\z$ を保つことで、多峰性の山の各ピークへ綺麗に分岐して多様な絵が生まれます。"
+        voice_text: "適度なゆらぎシグマティーゼットを保つことで、多峰性の山の各ピークへ綺麗に分岐して多様な絵が生まれます。"
+        cue: "c5_noise_reason2"
+        pause_after: 0.45
+      - speaker: tsumugi
+        style: normal
+        emotion: sharp
+        mode: cutin
+        caption: "ねえ、決まった方向へ引き戻しながらランダムなゆらぎ $\\sigma_t\\z$ を足して歩くのって、"
+        voice_text: "ねえ、決まった方向へ引き戻しながらランダムなゆらぎシグマティーゼットを足して歩くのって、"
+        cue: "c5_tsumugi_cutin"
+        pause_after: 0.2
+      - speaker: tsumugi
+        style: normal
+        emotion: normal
+        mode: cutin
+        caption: "物理のブラウン運動や確率微分方程式そのものに見えない？VAE以外の見方はないの？"
+        voice_text: "物理のブラウン運動や確率微分方程式そのものに見えない？ブイエーイー以外の見方はないの？"
+        cue: "c5_tsumugi_follow"
+        pause_after: 0.4
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "つむぎさん、まさにそれが第2回へ直結する決定的な発見なんです！"
+        cue: "c5_phase2_bridge"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "実はガウス分布 $q(\\x_t\\mid\\x_0)$ の対数を $\\x_t$ で微分すると、驚くべき関係式が現れます。"
+        voice_text: "実はガウス分布キューの対数をエックスティーで微分すると、驚くべき関係式が現れます。"
+        cue: "c5_score_reveal"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "ちょっと待って！その逆三角形の記号 $\\nabla$（ナブラ）って、高校の微分とどうつながるのだ？"
+        voice_text: "ちょっと待って！その逆三角形の記号ナブラって、高校の微分とどうつながるのだ？"
+        cue: "c5_zunda_nabla_q"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "最後の大学数学ミニ復習です。$\\nabla$ は高校の傾き $f'(x)$ を多次元の山へ広げた「勾配ベクトル」です。"
+        voice_text: "最後の大学数学ミニ復習です。ナブラは高校の傾きエフダッシュエックスを多次元の山へ広げた「勾配ベクトル」です。"
+        cue: "c5_review_nabla"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "つまり $\\nabla\\log q(\\x_t)$ は、確率の高い「本物の絵の山」が一番急に登れる方向を指すコンパスなんです。"
+        voice_text: "つまりナブラログキューかっこエックスティーは、確率の高い「本物の絵の山」が一番急に登れる方向を指すコンパスなんです。"
+        cue: "c5_review_uphill"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "そしてノイズ予測 $\\eps_\\theta(\\x_t, t)$ は、このスコア関数 $\\nabla\\log q(\\x_t)$ の $-\\sqrt{1-\\abar_t}$ 倍に一致します！"
+        voice_text: "そしてノイズ予測イプシロンシータは、このスコア関数ナブラログキューのマイナスルートいちひくアルファバーティー倍に一致します！"
+        cue: "c5_score_eq"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "変分法で導いたノイズ予測が、確率の山の傾き「スコア関数」とそのままつながっていたのだ！？"
+        cue: "c5_zunda_mindblown"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "一方で、①1000回近い逐次生成の重さと、②ステップを連続にしたときの姿という問いが残ります。"
+        cue: "c5_two_questions_1"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "この確率の山のコンパスと連続極限こそ、第2回「スコアの幾何学と Score SDE」の主役です。"
+        voice_text: "この確率の山のコンパスと連続極限こそ、第2回「スコアの幾何学とスコアエスディーイー」の主役です。"
+        cue: "c5_bridge_ep2"
+        pause_after: 0.5
+
+  - id: "ch06_summary"
+    title: "6. まとめ：変分的視点が見せてくれた一本道"
+    layout: "default"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "第1回お疲れ様でした！最後に今日の本質を3つのポイントで振り返りましょう。"
+        cue: "c6_intro"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ポイント1、対数法則でKL最小化＝最尤推定を導き、高次元積分の壁を ELBO で突破しました。"
+        voice_text: "ポイント1、対数法則でケーエル最小化イコール最尤推定を導き、高次元積分の壁をエルボで突破しました。"
+        cue: "c6_point1"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ポイント2、階層型VAEを3制約で固定化し、分散保存と一発ワープの閉形式を得ました。"
+        voice_text: "ポイント2、階層型ブイエーイーを3制約で固定化し、分散保存と一発ワープの閉形式を得ました。"
+        cue: "c6_point2"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ポイント3、$\\x_0$ 条件付けの内分点と重み調整 $L_{\\mathrm{simple}}$ で大局構造を学ぶノイズ予測が完成しました。"
+        voice_text: "ポイント3、エックスゼロ条件付けの内分点と重み調整エルシンプルで大局構造を学ぶノイズ予測が完成しました。"
+        cue: "c6_point3"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "高校数学からの復習つきで、VAEとベイズの定理からノイズ予測まで一本につながってスッキリなのだ！"
+        voice_text: "高校数学からの復習つきで、ブイエーイーとベイズの定理からノイズ予測まで一本につながってスッキリなのだ！"
+        cue: "c6_zunda_recap"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "次回第2回は、今日の伏線だった「スコアの幾何学と確率微分方程式 Score SDE」を徹底解剖します。"
+        voice_text: "次回第2回は、今日の伏線だった「スコアの幾何学と確率微分方程式スコアエスディーイー」を徹底解剖します。"
+        cue: "c6_next_ep2"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "SDE と決定的な確率フローODEがなぜ一致するのかもお楽しみに。ぜひ次回もご覧ください！"
+        voice_text: "エスディーイーと決定的な確率フローオーディーイーがなぜ一致するのかもお楽しみに。ぜひ次回もご覧ください！"
+        cue: "c6_closing"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "第2回も絶対に見るのだ！また次回の動画で会おうなのだ！"
+        cue: "c6_zunda_bye"
+        pause_after: 0.6

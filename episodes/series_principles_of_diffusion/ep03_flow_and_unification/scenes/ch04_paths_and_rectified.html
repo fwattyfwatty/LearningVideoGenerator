@@ -1,0 +1,224 @@
+<style>
+  .c4-scene { position: relative; height: 100%; font-family: "Noto Sans JP", sans-serif; }
+  .c4-phase { position: absolute; inset: 0; padding-bottom: 20px; box-sizing: border-box; gap: 12px; }
+  .c4-review-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .c4-review-text { font-size: 19px; font-weight: 800; color: var(--text-primary); display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; white-space: nowrap; }
+  .c4-review-svg { width: 224px; height: 54px; flex-shrink: 0; }
+  .c4-hero { flex: 0 0 auto; min-height: 168px; padding: 14px 24px; }
+  .c4-stage { min-height: 126px; }
+  .c4-hero .dg-eq-step { gap: 16px; }
+  .c4-hero .katex { font-size: 1.50em; }
+  .c4-step-tag { font-size: 18px; font-weight: 800; color: var(--accent-primary); letter-spacing: 0.03em; }
+  .c4-svg-a { flex: 1; min-height: 220px; padding: 10px 16px; }
+  .c4-svg-a svg, .c4-cmp-svg svg { width: 100%; height: 100%; }
+  .c4-grid-b { flex: 1; min-height: 0; align-items: stretch; }
+  .c4-cmp-card { display: flex; flex-direction: column; gap: 10px; min-height: 0; padding: 16px 20px; }
+  .c4-cmp-svg { flex: 1; min-height: 180px; padding: 8px 12px; }
+  .c4-svg-txt { font-family: "Noto Sans JP", sans-serif; font-weight: 800; fill: var(--text-primary); }
+  .c4-svg-sub { font-family: "Noto Sans JP", sans-serif; font-weight: 700; fill: var(--text-secondary); font-size: 15px; }
+  .c4-box-ok { fill: color-mix(in srgb, var(--accent-ok) 15%, var(--bg-card)); stroke: var(--accent-ok); stroke-width: 2.5; }
+  .c4-box-warn { fill: color-mix(in srgb, var(--accent-warn) 15%, var(--bg-card)); stroke: var(--accent-warn); stroke-width: 2.5; }
+  .c4-box-accent { fill: color-mix(in srgb, var(--accent-primary) 16%, var(--bg-card)); stroke: var(--accent-primary); stroke-width: 2.5; }
+  .c4-box-danger { fill: color-mix(in srgb, var(--accent-danger) 14%, var(--bg-card)); stroke: var(--accent-danger); stroke-width: 2; }
+  #c4-phase-b { opacity: 0; }
+</style>
+<div class="c4-scene">
+  <div id="c4-phase-a" class="c4-phase dg-col">
+    <div class="dg-title-bar">
+      <h2 class="dg-heading">一般化ガウス確率パスと確率的補間（Stochastic Interpolants）</h2>
+      <span class="dg-pill-accent">Phase 1　<span class="dg-math-inline"><span class="dg-svg-math">α</span><sub>t</sub><span class="dg-svg-math">x</span><sub>0</sub> + <span class="dg-svg-math">σ</span><sub>t</sub><span class="dg-svg-math">ε</span></span> の一般設計</span>
+    </div>
+    <div id="c4-review-dot" class="dg-review-card">
+      <div class="c4-review-left">
+        <span class="dg-pill-accent">大学数学ミニ復習③</span>
+        <div class="c4-review-text">
+          <span>時間微分ドット記法</span>
+          <span class="dg-tex-inline" data-tex="\dot{\alpha}_t = \frac{d\alpha_t}{dt}"></span>
+          <span>＋ 高校の内分公式</span>
+          <span class="dg-tex-inline" data-tex="(1-t)\mathbf{a} + t\mathbf{b}"></span>
+        </div>
+      </div>
+      <svg class="c4-review-svg" viewBox="0 0 224 54" role="img" aria-label="ベクトル内分公式の図解">
+        <line x1="28" y1="30" x2="196" y2="30" stroke="var(--border-strong)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="28" cy="30" r="8" fill="var(--accent-ok)"/>
+        <circle id="c4-rev-pt" cx="112" cy="30" r="8" fill="var(--accent-primary)"/>
+        <circle cx="196" cy="30" r="8" fill="var(--accent-warn)"/>
+        <text x="28" y="16" text-anchor="middle" font-size="14" class="c4-svg-txt" fill="var(--accent-ok)">a (t=0)</text>
+        <text x="112" y="16" text-anchor="middle" font-size="14" class="c4-svg-txt" fill="var(--accent-primary)">内分点</text>
+        <text x="196" y="16" text-anchor="middle" font-size="14" class="c4-svg-txt" fill="var(--accent-warn)">b (t=1)</text>
+      </svg>
+    </div>
+    <div id="c4-hero-a" class="dg-eq-card dg-eq-hero c4-hero">
+      <div class="dg-eq-stage c4-stage">
+        <div id="c4-eq-a1" class="dg-eq-step">
+          <span class="c4-step-tag">STEP 1　一般化ガウス確率パス（データとノイズを連続スケジュールで結ぶ）</span>
+          <div data-tex="\x_t \;=\; \htmlId{c4-a-t}{\htmlClass{dg-eq-term dg-eq-term-ok}{\alpha_t\,\x_0}} \;+\; \htmlId{c4-s-t}{\htmlClass{dg-eq-term dg-eq-term-warn}{\sigma_t\,\eps}},\qquad (\alpha_0=1,\,\sigma_0=0) \;\longrightarrow\; (\alpha_1=0,\,\sigma_1=1)"></div>
+        </div>
+        <div id="c4-eq-a2" class="dg-eq-step">
+          <span class="c4-step-tag">STEP 2　時間 t で微分すると、条件付き速度場がそのまま得られる！</span>
+          <div data-tex="\mathbf{u}_t(\x_t \mid \x_0, \eps) \;=\; \frac{d\x_t}{dt} \;=\; \htmlId{c4-adot}{\htmlClass{dg-eq-term dg-eq-term-ok}{\dot{\alpha}_t\,\x_0}} \;+\; \htmlId{c4-sdot}{\htmlClass{dg-eq-term dg-eq-term-warn}{\dot{\sigma}_t\,\eps}}"></div>
+        </div>
+      </div>
+    </div>
+    <div id="c4-svg-a-wrap" class="dg-svg-stage c4-svg-a">
+      <svg viewBox="0 0 1120 240" role="img" aria-label="スケジュール平面と従来VP拡散の湾曲軌道">
+        <defs>
+          <marker id="c4-arr-acc" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+          <marker id="c4-arr-warn" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="var(--accent-warn)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+          <marker id="c4-arr-err" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="var(--accent-danger)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <g id="c4-plane-group">
+          <rect x="20" y="12" width="510" height="216" rx="16" fill="color-mix(in srgb, var(--bg-card) 75%, transparent)" stroke="var(--border-subtle)" stroke-width="2"/>
+          <text x="275" y="38" text-anchor="middle" font-size="18" class="c4-svg-txt">スケジュール平面 (<tspan class="dg-svg-math">α</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="13">t</tspan><tspan dy="-4">, </tspan><tspan class="dg-svg-math">σ</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="13">t</tspan><tspan dy="-4">)</tspan></text>
+          <line x1="120" y1="192" x2="330" y2="192" stroke="var(--border-strong)" stroke-width="2.5"/>
+          <line x1="120" y1="192" x2="120" y2="56" stroke="var(--border-strong)" stroke-width="2.5"/>
+          <text x="342" y="197" font-size="16" class="c4-svg-txt"><tspan class="dg-svg-math">α</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">t</tspan></text>
+          <text x="102" y="64" font-size="16" class="c4-svg-txt"><tspan class="dg-svg-math">σ</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">t</tspan></text>
+          <line x1="256" y1="192" x2="120" y2="72" stroke="var(--accent-primary)" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>
+          <path id="c4-vp-arc" d="M 120 72 A 136 120 0 0 1 256 192" fill="none" stroke="var(--accent-warn)" stroke-width="4.5"/>
+          <path id="c4-vp-arc-flow" d="M 120 72 A 136 120 0 0 1 256 192" fill="none" stroke="#fde68a" stroke-width="2.5"/>
+          <text x="278" y="88" font-size="16" font-weight="800" fill="var(--accent-warn)">VP 拡散の円弧</text>
+          <text x="278" y="110" font-size="15" class="c4-svg-sub"><tspan class="dg-svg-math">α</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">t</tspan><tspan dy="-3">² + </tspan><tspan class="dg-svg-math">σ</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">t</tspan><tspan dy="-3">² = 1</tspan></text>
+          <g id="c4-node-x0">
+            <circle cx="256" cy="192" r="9" fill="var(--accent-ok)"/>
+            <rect x="366" y="160" width="146" height="54" rx="12" class="c4-box-ok"/>
+            <text x="439" y="184" text-anchor="middle" font-size="17" class="c4-svg-txt"><tspan class="dg-svg-math">t</tspan><tspan class="dg-svg-math-rm"> = 0 : </tspan><tspan class="dg-svg-math" fill="var(--accent-ok)">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="13" fill="var(--accent-ok)">0</tspan></text>
+            <text x="439" y="205" text-anchor="middle" font-size="14" class="c4-svg-sub">元データ (1, 0)</text>
+          </g>
+          <g id="c4-node-eps">
+            <circle cx="120" cy="72" r="9" fill="var(--accent-warn)"/>
+            <rect x="366" y="100" width="146" height="52" rx="12" class="c4-box-warn"/>
+            <text x="439" y="123" text-anchor="middle" font-size="17" class="c4-svg-txt"><tspan class="dg-svg-math">t</tspan><tspan class="dg-svg-math-rm"> = 1 : </tspan><tspan class="dg-svg-math" fill="var(--accent-warn)">ε</tspan></text>
+            <text x="439" y="143" text-anchor="middle" font-size="14" class="c4-svg-sub">ノイズ (0, 1)</text>
+          </g>
+        </g>
+        <g id="c4-vp-overshoot">
+          <rect x="556" y="12" width="544" height="216" rx="16" class="c4-box-danger"/>
+          <text x="828" y="40" text-anchor="middle" font-size="18" class="c4-svg-txt" fill="var(--accent-danger)">曲率が大きい VP 軌道：接線ステップが外へ逸れる</text>
+          <path d="M 624 176 Q 740 44 1030 162" fill="none" stroke="var(--accent-warn)" stroke-width="4"/>
+          <path d="M 624 176 L 732 82" fill="none" stroke="var(--accent-danger)" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#c4-arr-err)"/>
+          <path d="M 732 82 L 844 74" fill="none" stroke="var(--accent-danger)" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#c4-arr-err)"/>
+          <circle cx="624" cy="176" r="10" fill="var(--accent-warn)"/>
+          <circle cx="1030" cy="162" r="10" fill="var(--accent-ok)"/>
+          <text x="624" y="204" text-anchor="middle" font-size="16" class="c4-svg-txt"><tspan class="dg-svg-math" fill="var(--accent-warn)">ε</tspan><tspan class="dg-svg-math-rm"> (t=1)</tspan></text>
+          <text x="1030" y="192" text-anchor="middle" font-size="16" class="c4-svg-txt"><tspan class="dg-svg-math" fill="var(--accent-ok)">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="12" fill="var(--accent-ok)">0</tspan><tspan dy="-4"> (t=0)</tspan></text>
+          <rect x="734" y="124" width="212" height="58" rx="12" fill="color-mix(in srgb, var(--accent-danger) 16%, var(--bg-card))" stroke="var(--accent-danger)" stroke-width="1.5"/>
+          <text x="840" y="149" text-anchor="middle" font-size="16" class="c4-svg-txt" fill="var(--accent-danger)">歩幅を広げると誤差増大</text>
+          <text x="840" y="171" text-anchor="middle" font-size="15" class="c4-svg-sub">数十ステップの小刻み積分が必要</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div id="c4-phase-b" class="c4-phase dg-col">
+    <div class="dg-title-bar">
+      <h2 class="dg-heading">線形補間 OT-CFM ＆ Rectified Flow：真っ直ぐな軌道による超高速生成</h2>
+      <span class="dg-pill-ok">Phase 2　<span class="dg-math-inline"><span class="dg-svg-math">α</span><sub>t</sub> = 1−<span class="dg-svg-math">t</span>, <span class="dg-svg-math">σ</span><sub>t</sub> = <span class="dg-svg-math">t</span></span>（SD3 / FLUX 標準）</span>
+    </div>
+    <div id="c4-hero-b" class="dg-eq-card dg-eq-hero c4-hero">
+      <div class="dg-eq-stage c4-stage">
+        <div id="c4-eq-b1" class="dg-eq-step">
+          <span class="c4-step-tag">STEP 1　線形補間 ⇒ 微分すると向き・速さが完全定数の速度場に！</span>
+          <div data-tex="\x_t = (1-t)\,\x_0 + t\,\eps \;\xrightarrow{\,d/dt\,}\; \mathbf{u}_t(\x_t \mid \x_0, \eps) \;=\; \htmlId{c4-const-u}{\htmlClass{dg-eq-term dg-eq-term-accent}{\eps - \x_0}} \quad\text{（t に依らず一定！）}"></div>
+        </div>
+        <div id="c4-eq-b2" class="dg-eq-step">
+          <span class="c4-step-tag">STEP 2　Rectified Flow / OT-CFM の学習損失（わずか1行！）</span>
+          <div data-tex="\mathcal{L}_{\mathrm{RF}}(\theta) \;=\; \E_{t,\,\x_0,\,\eps}\!\Big[\Big\|\htmlId{c4-rf-v}{\htmlClass{dg-eq-term dg-eq-term-accent}{\mathbf{v}_\theta(\x_t,t)}} \;-\; \htmlId{c4-rf-target}{\htmlClass{dg-eq-term dg-eq-term-ok}{(\eps - \x_0)}}\Big\|^2\Big]"></div>
+        </div>
+      </div>
+    </div>
+    <div class="dg-grid-2 c4-grid-b">
+      <div id="c4-cmp-vp" class="dg-card dg-card-warn c4-cmp-card">
+        <div class="dg-card-head">
+          <div class="dg-card-title-group">
+            <svg width="24" height="24"><use href="#dg-ico-alert" color="var(--accent-warn)"/></svg>
+            <h3 class="dg-card-title">従来 VP 拡散：湾曲軌道</h3>
+          </div>
+          <span class="dg-pill-warn">20〜50 ステップ以上</span>
+        </div>
+        <div class="dg-svg-stage c4-cmp-svg">
+          <svg viewBox="0 0 500 220" role="img" aria-label="従来VP拡散の湾曲軌道と多数ステップ">
+            <defs>
+              <marker id="c4-b-err" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="var(--accent-danger)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+            </defs>
+            <path d="M 64 166 C 145 36, 330 36, 436 154" fill="none" stroke="var(--accent-warn)" stroke-width="4.5"/>
+            <path d="M 64 166 L 160 66" fill="none" stroke="var(--accent-danger)" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#c4-b-err)"/>
+            <circle cx="64" cy="166" r="12" fill="var(--accent-warn)"/>
+            <circle cx="436" cy="154" r="12" fill="var(--accent-ok)"/>
+            <text x="64" y="198" text-anchor="middle" font-size="17" class="c4-svg-txt"><tspan class="dg-svg-math" fill="var(--accent-warn)">ε</tspan><tspan class="dg-svg-math-rm"> (t=1)</tspan></text>
+            <text x="436" y="188" text-anchor="middle" font-size="17" class="c4-svg-txt"><tspan class="dg-svg-math" fill="var(--accent-ok)">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="13" fill="var(--accent-ok)">0</tspan><tspan dy="-4"> (t=0)</tspan></text>
+            <rect x="148" y="114" width="224" height="58" rx="12" class="c4-box-danger"/>
+            <text x="260" y="139" text-anchor="middle" font-size="16" class="c4-svg-txt" fill="var(--accent-danger)">軌道が曲がり接線が逸脱</text>
+            <text x="260" y="161" text-anchor="middle" font-size="15" class="c4-svg-sub">大歩幅だとゴールを外す</text>
+          </svg>
+        </div>
+      </div>
+      <div id="c4-cmp-rf" class="dg-card-glow c4-cmp-card">
+        <div class="dg-card-head">
+          <div class="dg-card-title-group">
+            <svg width="24" height="24"><use href="#dg-ico-zap" color="var(--accent-primary)"/></svg>
+            <h3 class="dg-card-title">OT-CFM / Rectified Flow：直線軌道</h3>
+          </div>
+          <span class="dg-pill-ok">大歩幅・少ステップ</span>
+        </div>
+        <div class="dg-svg-stage c4-cmp-svg">
+          <svg viewBox="0 0 500 185" role="img" aria-label="Rectified Flow の直線軌道による高速生成">
+            <defs>
+              <marker id="c4-b-ok" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="var(--accent-primary)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+            </defs>
+            <path id="c4-rf-line" d="M 76 106 L 420 106" fill="none" stroke="var(--accent-primary)" stroke-width="5" marker-end="url(#c4-b-ok)"/>
+            <path id="c4-rf-flow" d="M 76 106 L 420 106" fill="none" stroke="#e9d5ff" stroke-width="3"/>
+            <circle cx="64" cy="106" r="14" fill="var(--accent-warn)"/>
+            <circle cx="436" cy="106" r="14" fill="var(--accent-ok)"/>
+            <text x="64" y="144" text-anchor="middle" font-size="17" class="c4-svg-txt"><tspan class="dg-svg-math" fill="var(--accent-warn)">ε</tspan><tspan class="dg-svg-math-rm"> (t=1)</tspan></text>
+            <text x="436" y="144" text-anchor="middle" font-size="17" class="c4-svg-txt"><tspan class="dg-svg-math" fill="var(--accent-ok)">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="13" fill="var(--accent-ok)">0</tspan><tspan dy="-4"> (t=0)</tspan></text>
+            <rect x="132" y="22" width="236" height="52" rx="12" class="c4-box-accent"/>
+            <text x="250" y="45" text-anchor="middle" font-size="17" class="c4-svg-txt" fill="var(--text-primary)">生成は t=1→0 の逆積分</text>
+            <text x="250" y="66" text-anchor="middle" font-size="15" class="c4-svg-sub">−<tspan class="dg-svg-math">v</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">θ</tspan><tspan dy="-3"> </tspan><tspan class="dg-svg-math">Δt</tspan> で一直線にゴールへ</text>
+          </svg>
+        </div>
+        <div id="c4-real-pills" class="dg-chip-row">
+          <span class="dg-chip dg-chip-accent">Stable Diffusion 3</span>
+          <span class="dg-chip dg-chip-accent">FLUX</span>
+          <span class="dg-chip">大歩幅でも軌道ズレなし</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch04_paths_and_rectified'] = function (tl, cues, data) {
+    var m = window.dgMotion;
+    var endT = (data && data.duration ? data.duration - 0.25 : cues.c4_next_unify + 7.5);
+
+    gsap.set('#c4-eq-a2, #c4-eq-b2', { opacity: 0 });
+    m.reveal(tl, '#c4-phase-a .dg-title-bar, #c4-review-dot, #c4-hero-a, #c4-svg-a-wrap', 0.1, { y: 12, duration: 0.36, stagger: 0.08 });
+
+    m.syncColorPulse(tl, '#c4-a-t', '#c4-node-x0', cues.c4_gauss_path, cues.c4_boundary - 0.15);
+    m.syncColorPulse(tl, '#c4-s-t', '#c4-node-eps', cues.c4_boundary, cues.c4_review_dot - 0.15);
+
+    m.pulse(tl, '#c4-review-dot', cues.c4_review_dot, cues.c4_vel_diff - 0.2, { scale: 1.015, minOpacity: 0.86 });
+    tl.to('#c4-rev-pt', { x: 42, duration: 1.4, ease: 'power1.inOut' }, cues.c4_review_lerp);
+
+    m.swapEq(tl, '#c4-eq-a1', '#c4-eq-a2', cues.c4_vel_diff);
+    m.highlightTerm(tl, '#c4-adot, #c4-sdot', cues.c4_interp_univ, cues.c4_vp_curve - 0.2);
+
+    m.drawPath(tl, '#c4-vp-arc', cues.c4_vp_curve, { duration: 1.0 });
+    m.flowDash(tl, '#c4-vp-arc-flow', cues.c4_vp_curve + 1.05, cues.c4_phase2_linear - 0.25, { dash: '10 12', speed: 40, initialOpacity: 0, opacity: 0.85 });
+    m.pulse(tl, '#c4-vp-overshoot', cues.c4_zunda_curve, cues.c4_phase2_linear - 0.25, { scale: 1.02, minOpacity: 0.85 });
+
+    m.switchPhase(tl, '#c4-phase-a', '#c4-phase-b', cues.c4_phase2_linear, { duration: 0.18 });
+    m.highlightTerm(tl, '#c4-const-u', cues.c4_const_vel, cues.c4_rf_loss - 0.2);
+
+    m.swapEq(tl, '#c4-eq-b1', '#c4-eq-b2', cues.c4_rf_loss);
+    m.focus(tl, '#c4-cmp-rf', '#c4-cmp-vp, #c4-cmp-rf', cues.c4_straight_win, { until: cues.c4_real_models });
+    m.flowDash(tl, '#c4-rf-flow', cues.c4_gen_dir, endT, { dash: '12 12', speed: 54, initialOpacity: 0, opacity: 0.92 });
+    m.pulse(tl, '#c4-real-pills', cues.c4_real_models, endT, { scale: 1.02, minOpacity: 0.88 });
+  };
+</script>

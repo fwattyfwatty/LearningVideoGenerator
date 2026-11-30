@@ -1,0 +1,235 @@
+<style>
+  .c2-scene { position: relative; height: 100%; font-family: "Noto Sans JP", sans-serif; }
+  .c2-phase { position: absolute; inset: 0; padding-bottom: 18px; box-sizing: border-box; gap: 14px; }
+  .c2-review-left { display: flex; align-items: center; gap: 14px; flex-wrap: nowrap; min-width: 0; }
+  .c2-review-text { font-size: 19px; font-weight: 800; color: var(--text-primary); display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .c2-review-svg { width: 224px; height: 54px; flex-shrink: 0; }
+  .c2-hero-card { flex: 1; min-height: 220px; justify-content: center; gap: 10px; }
+  .c2-hero-card .dg-eq-step, .c2-phase-b-hero .dg-eq-step, .c2-phase-c-hero .dg-eq-step { gap: 30px; }
+  .c2-hero-card .katex { font-size: 1.82em; }
+  .c2-eq-stage-tall { flex: 1; min-height: 205px; }
+  .c2-step-tag { font-size: 19px; font-weight: 800; color: var(--accent-primary); letter-spacing: 0.03em; }
+  .c2-phase-b-hero, .c2-phase-c-hero { padding: 14px 24px; flex-shrink: 0; gap: 12px; }
+  .c2-phase-b-hero .katex, .c2-phase-c-hero .katex { font-size: 1.56em; }
+  .c2-field-stage { flex: 1; min-height: 280px; padding: 10px 14px; }
+  .c2-field-stage svg, .c2-cmp-stage svg { width: 100%; height: 100%; }
+  .c2-cmp-stage { flex: 1; min-height: 200px; padding: 8px 12px; }
+  .c2-svg-lbl { font-family: "Noto Sans JP", sans-serif; font-weight: 800; fill: var(--text-primary); font-size: 18px; }
+  .c2-svg-sub { font-family: "Noto Sans JP", sans-serif; font-weight: 700; fill: var(--text-secondary); font-size: 15px; }
+  #c2-phase-b, #c2-phase-c { opacity: 0; }
+</style>
+<div class="c2-scene">
+  <div id="c2-phase-a" class="c2-phase dg-col">
+    <div class="dg-title-bar">
+      <h2 class="dg-heading">エネルギーベースモデル（EBM）と正規化定数 <span class="dg-math-inline"><i>Z</i><sub>θ</sub></span> の消去</h2>
+      <span class="dg-pill-accent">Phase 1　積分の壁を微分で破壊</span>
+    </div>
+    <div id="c2-review-z" class="dg-review-card">
+      <div class="c2-review-left">
+        <span class="dg-pill-accent">大学数学ミニ復習①</span>
+        <div class="c2-review-text">
+          <span>高校：</span>
+          <span class="dg-tex-inline" data-tex="\frac{e^{-E_i}}{\sum_j e^{-E_j}}"></span>
+          <span>（総和で割る）⇒ 連続：</span>
+          <span class="dg-tex-inline" data-tex="Z_\theta = \int e^{-E_\theta(\x)}\,d\x"></span>
+          <span>（全空間の面積）</span>
+        </div>
+      </div>
+      <svg class="c2-review-svg" viewBox="0 0 224 54" role="img" aria-label="離散の棒の総和から連続の積分面積Z_thetaへの拡張">
+        <rect x="8" y="30" width="12" height="18" rx="2" fill="#818cf8" opacity="0.65"/>
+        <rect x="24" y="16" width="12" height="32" rx="2" fill="#818cf8" opacity="0.9"/>
+        <rect x="40" y="24" width="12" height="24" rx="2" fill="#818cf8" opacity="0.75"/>
+        <rect x="56" y="34" width="12" height="14" rx="2" fill="#818cf8" opacity="0.55"/>
+        <path d="M78 27 H102" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <path d="M114 48 C132 48, 140 10, 162 10 C184 10, 194 48, 214 48 Z" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="2.5"/>
+        <text x="163" y="36" text-anchor="middle" font-size="16" font-weight="800" fill="#fde68a"><tspan class="dg-svg-math">Z</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">θ</tspan></text>
+      </svg>
+    </div>
+    <div id="c2-eq-hero-1" class="dg-eq-card dg-eq-hero c2-hero-card">
+      <div class="dg-eq-stage c2-eq-stage-tall">
+        <div id="c2-eq-1" class="dg-eq-step">
+          <span class="c2-step-tag">STEP 1　エネルギー <span class="dg-math-inline"><i>E</i><sub>θ</sub>(<b>x</b>)</span> から確率密度を作る（分母 <span class="dg-math-inline"><i>Z</i><sub>θ</sub></span> が計算不能！）</span>
+          <div data-tex="p_\theta(\x) \;=\; \frac{e^{-E_\theta(\x)}}{\htmlId{c2-z-denom}{\htmlClass{dg-eq-term dg-eq-term-danger}{Z_\theta}}},\qquad \htmlId{c2-z-int}{\htmlClass{dg-eq-term dg-eq-term-warn}{Z_\theta = \int e^{-E_\theta(\x)}\,d\x}}"></div>
+        </div>
+        <div id="c2-eq-2" class="dg-eq-step">
+          <span class="c2-step-tag">STEP 2　対数をとって入力 <span class="dg-math-inline"><b>x</b></span> で微分（log A/B = log A − log B）</span>
+          <div data-tex="\nabla_{\x}\log p_\theta(\x) \;=\; \htmlId{c2-neg-e}{\htmlClass{dg-eq-term dg-eq-term-ok}{-\nabla_{\x} E_\theta(\x)}} \;-\; \htmlId{c2-grad-z}{\htmlClass{dg-eq-term dg-eq-term-danger}{\nabla_{\x}\log Z_\theta}}"></div>
+        </div>
+        <div id="c2-eq-3" class="dg-eq-step">
+          <span class="c2-step-tag">STEP 3　<span class="dg-math-inline"><b>x</b></span> に無関係な <span class="dg-math-inline"><i>Z</i><sub>θ</sub></span> が消滅し、スコア関数が直接計算できる！</span>
+          <div data-tex="\mathbf{s}_\theta(\x) \;=\; \nabla_{\x}\log p_\theta(\x) \;=\; \htmlId{c2-score-clean}{\htmlClass{dg-eq-term dg-eq-term-accent}{-\nabla_{\x} E_\theta(\x)}}"></div>
+        </div>
+      </div>
+    </div>
+    <div id="c2-brace-p1" class="dg-brace-row">
+      <div id="c2-brace-ok" class="dg-brace-note dg-brace-note-ok">エネルギーの負の勾配：計算可能＆自由設計</div>
+      <div id="c2-brace-bad" class="dg-brace-note dg-brace-note-danger">正規化定数 <span class="dg-math-inline"><i>Z</i><sub>θ</sub></span>：<span class="dg-math-inline"><b>x</b></span> で微分すると完全消滅！</div>
+    </div>
+  </div>
+
+  <div id="c2-phase-b" class="c2-phase dg-col">
+    <div class="dg-title-bar">
+      <h2 class="dg-heading">スコア関数の幾何学：山の高さではなく「矢印の海」を学ぶ</h2>
+      <span class="dg-pill-accent">Phase 2　対数密度の勾配ベクトル場</span>
+    </div>
+    <div class="dg-eq-card dg-eq-hero c2-phase-b-hero">
+      <div data-tex="\mathbf{s}_\theta(\x) \;\approx\; \htmlId{c2-sc-def}{\htmlClass{dg-eq-term dg-eq-term-accent}{\nabla_{\x}\log p_{\mathrm{data}}(\x)}}"></div>
+      <div class="dg-brace-row">
+        <div id="c2-b-zero" class="dg-brace-note dg-brace-note-ok">山頂・谷底で勾配 ＝ 0（停留点）</div>
+        <div id="c2-b-slope" class="dg-brace-note dg-brace-note-accent">急斜面ほど長い矢印（確率急増の向き）</div>
+        <div id="c2-b-free" class="dg-brace-note dg-brace-note-warn"><span class="dg-math-inline"><i>Z</i><sub>θ</sub></span> 不要：ネット構造が完全に自由</div>
+      </div>
+    </div>
+    <div class="dg-svg-stage c2-field-stage">
+      <svg viewBox="0 0 1120 310" role="img" aria-label="EBMの確率の高さp(x)と2次元スコアベクトル場s_theta(x)の比較">
+        <defs>
+          <marker id="c2-arr-cyan" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+          <marker id="c2-arr-green" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <g id="c2-ebm-height-panel">
+          <rect x="16" y="14" width="388" height="282" rx="18" fill="rgba(15,23,42,0.72)" stroke="#475569" stroke-width="2"/>
+          <text x="210" y="44" text-anchor="middle" class="c2-svg-lbl">高さモデル：確率密度 <tspan class="dg-svg-math">p</tspan>(<tspan class="dg-svg-math">x</tspan>)</text>
+          <path d="M48 232 C85 232, 108 104, 148 104 C182 104, 198 188, 224 188 C252 188, 272 86, 306 86 C340 86, 355 232, 378 232 Z" fill="rgba(248,113,113,0.16)" stroke="#f87171" stroke-width="3"/>
+          <line x1="148" y1="104" x2="148" y2="232" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 4"/>
+          <line x1="306" y1="86" x2="306" y2="232" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 4"/>
+          <rect x="64" y="246" width="292" height="36" rx="10" fill="rgba(248,113,113,0.16)" stroke="#f87171" stroke-width="1.5"/>
+          <text x="210" y="270" text-anchor="middle" font-size="16" font-weight="800" fill="#fca5a5">絶対値を知るには積分 <tspan class="dg-svg-math">Z</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">θ</tspan><tspan dy="-3"> が必須</tspan></text>
+        </g>
+        <path d="M418 155 H476" stroke="#38bdf8" stroke-width="3.5" marker-end="url(#c2-arr-cyan)"/>
+        <text x="447" y="138" text-anchor="middle" font-size="15" font-weight="800" fill="#7dd3fc"><tspan class="dg-svg-math">∇</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="11">x</tspan><tspan dy="-3"> log</tspan></text>
+        <g id="c2-score-field-panel">
+          <rect x="492" y="14" width="612" height="282" rx="18" fill="rgba(15,23,42,0.88)" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="798" y="44" text-anchor="middle" class="c2-svg-lbl" fill="#7dd3fc">スコア場 <tspan class="dg-svg-math">s</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="13">θ</tspan><tspan dy="-3">(</tspan><tspan class="dg-svg-math">x</tspan>) ＝ 確率の山頂を指す「矢印の海」</text>
+          <ellipse cx="668" cy="148" rx="126" ry="88" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="1.8"/>
+          <ellipse cx="668" cy="148" rx="84" ry="58" fill="rgba(56,189,248,0.06)" stroke="rgba(56,189,248,0.4)" stroke-width="1.8"/>
+          <ellipse cx="668" cy="148" rx="42" ry="29" fill="rgba(74,222,128,0.12)" stroke="rgba(74,222,128,0.6)" stroke-width="2"/>
+          <ellipse cx="944" cy="182" rx="124" ry="84" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="1.8"/>
+          <ellipse cx="944" cy="182" rx="80" ry="54" fill="rgba(56,189,248,0.06)" stroke="rgba(56,189,248,0.4)" stroke-width="1.8"/>
+          <ellipse cx="944" cy="182" rx="38" ry="26" fill="rgba(74,222,128,0.12)" stroke="rgba(74,222,128,0.6)" stroke-width="2"/>
+          <line x1="534" y1="90" x2="582" y2="112" stroke="#38bdf8" stroke-width="2.8" marker-end="url(#c2-arr-cyan)"/>
+          <line x1="532" y1="210" x2="580" y2="188" stroke="#38bdf8" stroke-width="2.8" marker-end="url(#c2-arr-cyan)"/>
+          <line x1="668" y1="264" x2="668" y2="218" stroke="#38bdf8" stroke-width="2.8" marker-end="url(#c2-arr-cyan)"/>
+          <line x1="668" y1="62" x2="668" y2="100" stroke="#38bdf8" stroke-width="2.6" marker-end="url(#c2-arr-cyan)"/>
+          <line x1="772" y1="100" x2="732" y2="122" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#c2-arr-cyan)"/>
+          <line x1="848" y1="242" x2="886" y2="216" stroke="#38bdf8" stroke-width="2.6" marker-end="url(#c2-arr-cyan)"/>
+          <line x1="1062" y1="130" x2="1014" y2="152" stroke="#38bdf8" stroke-width="2.8" marker-end="url(#c2-arr-cyan)"/>
+          <line x1="1058" y1="244" x2="1012" y2="218" stroke="#38bdf8" stroke-width="2.8" marker-end="url(#c2-arr-cyan)"/>
+          <line x1="944" y1="86" x2="944" y2="128" stroke="#38bdf8" stroke-width="2.6" marker-end="url(#c2-arr-cyan)"/>
+          <path id="c2-stream-1" d="M524 252 Q594 218 648 164" fill="none" stroke="#7dd3fc" stroke-width="3"/>
+          <path id="c2-stream-2" d="M538 66 Q604 94 652 134" fill="none" stroke="#7dd3fc" stroke-width="3"/>
+          <path id="c2-stream-3" d="M1076 92 Q1008 124 962 166" fill="none" stroke="#7dd3fc" stroke-width="3"/>
+          <path id="c2-stream-4" d="M846 270 Q900 240 932 198" fill="none" stroke="#7dd3fc" stroke-width="3"/>
+          <circle id="c2-peak-1" cx="668" cy="148" r="10" fill="#4ade80" stroke="#0f172a" stroke-width="2"/>
+          <circle id="c2-peak-2" cx="944" cy="182" r="10" fill="#4ade80" stroke="#0f172a" stroke-width="2"/>
+          <text x="668" y="132" text-anchor="middle" font-size="15" font-weight="800" fill="#86efac">山頂 (0)</text>
+          <text x="944" y="166" text-anchor="middle" font-size="15" font-weight="800" fill="#86efac">山頂 (0)</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div id="c2-phase-c" class="c2-phase dg-col">
+    <div class="dg-title-bar">
+      <h2 class="dg-heading">ランジュバン動力学：スコアの矢印だけでデータを生成する</h2>
+      <span class="dg-pill-ok">Phase 3　勾配登坂 ＋ 熱ゆらぎ</span>
+    </div>
+    <div class="dg-eq-card dg-eq-hero c2-phase-c-hero">
+      <div data-tex="\x_{k+1} \;=\; \x_k \;+\; \htmlId{c2-lg-drift}{\htmlClass{dg-eq-term dg-eq-term-accent}{\frac{\eta}{2}\,\mathbf{s}_\theta(\x_k)}} \;+\; \htmlId{c2-lg-noise}{\htmlClass{dg-eq-term dg-eq-term-warn}{\sqrt{\eta}\,\z_k}},\qquad \z_k\sim\N(\mathbf{0},\mathbf{I})"></div>
+      <div class="dg-brace-row">
+        <div id="c2-c-drift-note" class="dg-brace-note dg-brace-note-accent">勾配登坂：確率の高い山頂へ登る</div>
+        <div id="c2-c-noise-note" class="dg-brace-note dg-brace-note-warn">熱ゆらぎ：1点崩壊を防ぎ分布全体へ広がる</div>
+      </div>
+    </div>
+    <div class="dg-grid-2" style="flex:1; min-height:0;">
+      <div id="c2-card-collapse" class="dg-card dg-stack">
+        <div class="dg-card-head">
+          <h3 class="dg-card-title">ノイズなし（勾配登坂のみ）</h3>
+          <span class="dg-pill-danger">1点崩壊</span>
+        </div>
+        <div class="dg-svg-stage c2-cmp-stage">
+          <svg viewBox="0 0 540 220" role="img" aria-label="ノイズなし勾配登坂のみで1点に崩壊する様子">
+            <ellipse cx="165" cy="112" rx="95" ry="68" fill="rgba(248,113,113,0.06)" stroke="rgba(248,113,113,0.35)" stroke-width="1.8"/>
+            <ellipse cx="165" cy="112" rx="48" ry="34" fill="rgba(248,113,113,0.12)" stroke="rgba(248,113,113,0.55)" stroke-width="1.8"/>
+            <ellipse cx="395" cy="112" rx="85" ry="62" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1.6" stroke-dasharray="5 4"/>
+            <path id="c2-col-path-1" d="M48 48 Q112 72 165 112" fill="none" stroke="#f87171" stroke-width="3.2"/>
+            <path id="c2-col-path-2" d="M56 184 Q112 152 165 112" fill="none" stroke="#f87171" stroke-width="3.2"/>
+            <path id="c2-col-path-3" d="M276 42 Q220 76 165 112" fill="none" stroke="#f87171" stroke-width="3.2"/>
+            <circle id="c2-col-dot" cx="165" cy="112" r="10" fill="#f87171"/>
+            <text x="395" y="118" text-anchor="middle" class="c2-svg-sub">もう1つの峰へ渡れない</text>
+            <text x="165" y="204" text-anchor="middle" font-size="16" font-weight="800" fill="#fca5a5">全員が1点に潰れ多様性ゼロ</text>
+          </svg>
+        </div>
+      </div>
+      <div id="c2-card-langevin" class="dg-card-glow dg-stack">
+        <div class="dg-card-head">
+          <h3 class="dg-card-title">ランジュバン動力学（<span class="dg-math-inline">+√η <b>z</b><sub>k</sub></span>）</h3>
+          <span class="dg-pill-ok">多峰収束</span>
+        </div>
+        <div class="dg-svg-stage c2-cmp-stage">
+          <svg viewBox="0 0 540 220" role="img" aria-label="ランジュバン動力学で熱ゆらぎにより2つの峰へ多様に収束する様子">
+            <ellipse cx="155" cy="112" rx="95" ry="68" fill="rgba(74,222,128,0.06)" stroke="rgba(56,189,248,0.38)" stroke-width="1.8"/>
+            <ellipse cx="385" cy="112" rx="95" ry="68" fill="rgba(74,222,128,0.06)" stroke="rgba(56,189,248,0.38)" stroke-width="1.8"/>
+            <path id="c2-lg-path-1" d="M48 168 L82 142 L106 154 L138 118 L174 128 L216 96 L264 118 L314 92 L352 114 L388 106" fill="none" stroke="#fbbf24" stroke-width="3"/>
+            <path id="c2-lg-path-2" d="M270 36 L236 64 L208 58 L178 96 L144 102" fill="none" stroke="#38bdf8" stroke-width="3"/>
+            <path id="c2-lg-flow-1" d="M48 168 L82 142 L106 154 L138 118 L174 128 L216 96 L264 118 L314 92 L352 114 L388 106" fill="none" stroke="#fde68a" stroke-width="2.5"/>
+            <g id="c2-lg-samples">
+              <circle cx="136" cy="96" r="6" fill="#4ade80"/><circle cx="164" cy="126" r="6" fill="#4ade80"/><circle cx="182" cy="92" r="6" fill="#4ade80"/>
+              <circle cx="368" cy="100" r="6" fill="#4ade80"/><circle cx="396" cy="126" r="6" fill="#4ade80"/><circle cx="412" cy="94" r="6" fill="#4ade80"/>
+            </g>
+            <text x="270" y="204" text-anchor="middle" font-size="16" font-weight="800" fill="#86efac">分布 <tspan class="dg-svg-math">p</tspan>(<tspan class="dg-svg-math">x</tspan>) 全体から多様にサンプリング！</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch02_ebm_and_score'] = function (tl, cues, data) {
+    const m = window.dgMotion;
+    const endT = (data && data.duration ? data.duration : 183.5) - 0.25;
+
+    // Phase A (0..79.6s)
+    m.reveal(tl, '#c2-phase-a .dg-title-bar, #c2-review-z, #c2-eq-hero-1', cues.c2_ebm_intro, { y: 12, duration: 0.36, stagger: 0.08 });
+    m.highlightTerm(tl, '#c2-z-denom', cues.c2_zunda_z_q, cues.c2_review_z - 0.15, { siblings: '#c2-z-denom, #c2-z-int' });
+    m.pulse(tl, '#c2-review-z', cues.c2_review_z, cues.c2_z_wall - 0.15, { scale: 1.015, minOpacity: 0.85 });
+    m.highlightTerm(tl, '#c2-z-int', cues.c2_z_wall, cues.c2_log_diff - 0.15, { siblings: '#c2-z-denom, #c2-z-int' });
+
+    m.swapEq(tl, '#c2-eq-1', '#c2-eq-2', cues.c2_log_diff);
+    m.revealBrace(tl, '#c2-brace-ok, #c2-brace-bad', cues.c2_log_diff + 0.25, { stagger: 0.16 });
+    m.strikeOut(tl, '#c2-grad-z', cues.c2_strike_z + 0.15, { badge: 'xに無関係・微分で 0' });
+    m.swapEq(tl, '#c2-eq-2', '#c2-eq-3', cues.c2_zunda_z_gone);
+    m.highlightTerm(tl, '#c2-score-clean', cues.c2_zunda_z_gone + 0.3, cues.c2_phase2_score - 0.25);
+    m.highlightTerm(tl, '#c2-brace-ok', cues.c2_zunda_z_gone + 0.3, cues.c2_phase2_score - 0.25, { siblings: '#c2-brace-ok, #c2-brace-bad', dimOpacity: 0.32 });
+
+    // Phase B (79.6..124.3s)
+    m.switchPhase(tl, '#c2-phase-a', '#c2-phase-b', cues.c2_phase2_score, { duration: 0.18 });
+    m.highlightTerm(tl, '#c2-sc-def', cues.c2_score_net, cues.c2_score_geo - 0.15);
+    m.focus(tl, '#c2-score-field-panel', '#c2-ebm-height-panel, #c2-score-field-panel', cues.c2_score_net, { until: cues.c2_score_zero - 0.15, scale: 1.01 });
+    m.flowDash(tl, '#c2-stream-1, #c2-stream-2, #c2-stream-3, #c2-stream-4', cues.c2_score_geo, cues.c2_phase3_langevin - 0.2, { dash: '10 10', speed: 46 });
+    m.pulse(tl, '#c2-b-slope', cues.c2_score_geo, cues.c2_score_zero - 0.15);
+    m.pulse(tl, '#c2-peak-1, #c2-peak-2, #c2-b-zero', cues.c2_score_zero, cues.c2_score_free - 0.15);
+    m.pulse(tl, '#c2-b-free', cues.c2_score_free, cues.c2_zunda_compass - 0.15);
+    m.pulse(tl, '#c2-score-field-panel', cues.c2_zunda_compass, cues.c2_phase3_langevin - 0.2, { scale: 1.01, minOpacity: 0.85 });
+
+    // Phase C (124.3..end)
+    m.switchPhase(tl, '#c2-phase-b', '#c2-phase-c', cues.c2_phase3_langevin, { duration: 0.18 });
+    gsap.set('#c2-lg-samples', { opacity: 0 });
+    m.revealBrace(tl, '#c2-c-drift-note, #c2-c-noise-note', cues.c2_lang_eq + 0.3, { stagger: 0.18 });
+    m.syncColorPulse(tl, '#c2-lg-drift', '#c2-c-drift-note', cues.c2_lang_drift, cues.c2_lang_noise - 0.15);
+    m.syncColorPulse(tl, '#c2-lg-noise', '#c2-c-noise-note', cues.c2_lang_noise, cues.c2_zunda_why_noise - 0.15);
+
+    m.focus(tl, '#c2-card-collapse', '#c2-card-collapse, #c2-card-langevin', cues.c2_lang_why, { until: cues.c2_lang_conv - 0.15, scale: 1.01 });
+    m.drawPath(tl, '#c2-col-path-1, #c2-col-path-2, #c2-col-path-3', cues.c2_lang_why + 0.1, { duration: 0.85, stagger: 0.14 });
+    m.pulse(tl, '#c2-col-dot', cues.c2_lang_why + 0.9, cues.c2_lang_conv - 0.15);
+
+    m.focus(tl, '#c2-card-langevin', '#c2-card-collapse, #c2-card-langevin', cues.c2_lang_conv, { until: endT, scale: 1.01 });
+    m.drawPath(tl, '#c2-lg-path-1, #c2-lg-path-2', cues.c2_lang_conv + 0.1, { duration: 1.2, stagger: 0.2 });
+    m.flowDash(tl, '#c2-lg-flow-1', cues.c2_lang_conv + 1.3, endT, { dash: '10 10', speed: 44, initialOpacity: 0, opacity: 0.95 });
+    m.reveal(tl, '#c2-lg-samples', cues.c2_lang_conv + 1.4, { y: 6, duration: 0.4 });
+    m.syncColorPulse(tl, '#c2-lg-noise', '#c2-lg-samples', cues.c2_zunda_lang, endT);
+  };
+</script>

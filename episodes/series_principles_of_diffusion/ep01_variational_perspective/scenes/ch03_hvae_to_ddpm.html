@@ -1,0 +1,217 @@
+<style>
+  .c3-scene { position: relative; height: 100%; font-family: "Noto Sans JP", sans-serif; }
+  .c3-phase { position: absolute; inset: 0; box-sizing: border-box; gap: 12px; }
+  .c3-top-strip { display: flex; align-items: stretch; gap: 16px; flex-shrink: 0; }
+  .c3-rules-col { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+  .c3-rule-pill { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 16px; border-radius: 12px; background: var(--bg-card); border: 2px solid var(--border-subtle); font-size: 18px; font-weight: 800; color: var(--text-primary); }
+  .c3-rule-sub { font-size: 15px; font-weight: 700; color: var(--text-secondary); }
+  .c3-review-gauss { flex: 1.15; min-width: 0; padding: 10px 18px; }
+  .c3-review-txt { font-size: 18px; font-weight: 800; color: var(--text-primary); line-height: 1.4; }
+  .c3-iso-svg { width: 92px; height: 92px; flex-shrink: 0; }
+  .c3-hero-a { min-height: 130px; padding: 12px 24px; flex-shrink: 0; }
+  .c3-hero-a .katex { font-size: 1.56em; }
+  .c3-eq-stage-a { min-height: 98px; }
+  .c3-chain-stage { flex: 1; min-height: 155px; padding: 8px 16px; }
+  .c3-hero-b { min-height: 164px; padding: 22px 26px 14px; flex-shrink: 0; }
+  .c3-eq-stage-b { min-height: 118px; }
+  .c3-eq-stage-b .dg-eq-step { gap: 30px; padding-top: 10px; }
+  .c3-eq-b1-math .katex { font-size: 1.38em; }
+  .c3-grid-fill { flex: 1; min-height: 0; }
+  .c3-col-card { display: flex; flex-direction: column; gap: 10px; min-height: 0; box-sizing: border-box; }
+  .c3-svg-fill { width: 100%; height: 100%; }
+  .c3-svg-txt { font-family: "Noto Sans JP", sans-serif; font-weight: 800; fill: var(--text-primary); }
+  .c3-svg-sub { font-family: "Noto Sans JP", sans-serif; font-weight: 700; fill: var(--text-secondary); font-size: 15px; }
+  .c3-sched-callout { padding: 10px 16px; font-size: 18px; }
+  #c3-phase-b { opacity: 0; }
+</style>
+<div class="c3-scene">
+  <div id="c3-phase-a" class="c3-phase dg-col dg-wide-safe">
+    <div class="dg-title-bar">
+      <h2 class="dg-heading">マルコフ型階層VAE（HVAE）から DDPM への 3制約と分散保存</h2>
+      <span class="dg-pill-accent">Phase 1　固定ガウス遷移と単位行列 I</span>
+    </div>
+    <div class="c3-top-strip">
+      <div class="c3-rules-col">
+        <div id="c3-p1" class="c3-rule-pill"><span>① 同次元維持</span><span class="c3-rule-sub">全層 <span class="dg-math-inline">x<sub>t</sub></span> が画像と同次元</span></div>
+        <div id="c3-p2" class="c3-rule-pill"><span>② 固定ガウス Forward</span><span class="c3-rule-sub">学習なしの既知ノイズ付加 q</span></div>
+        <div id="c3-p3" class="c3-rule-pill"><span>③ 終点 <span class="dg-math-inline">x<sub>T</sub> ≈ N(0, I)</span></span><span class="c3-rule-sub">純粋な等方性ガウス雑音へ収束</span></div>
+      </div>
+      <div id="c3-review-gauss" class="dg-review-card c3-review-gauss">
+        <div class="dg-stack">
+          <span class="dg-pill-accent" style="align-self: flex-start;">大学数学ミニ復習</span>
+          <div class="c3-review-txt">
+            <span class="dg-svg-math">I</span> は単位行列：全ピクセルへ均等に振る丸いノイズの雲
+            <span class="dg-tex-inline" data-tex="\beta_t \mathbf{I}"></span>
+          </div>
+        </div>
+        <svg class="c3-iso-svg" viewBox="0 0 96 96" role="img" aria-label="等方性ガウス分布の同心円イメージ">
+          <circle cx="48" cy="48" r="40" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 4"/>
+          <circle cx="48" cy="48" r="27" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="48" cy="48" r="14" fill="rgba(56,189,248,0.28)" stroke="#7dd3fc" stroke-width="2"/>
+          <text x="48" y="54" text-anchor="middle" font-size="18" fill="#e0f2fe" font-weight="800" class="dg-svg-math-rm">I</text>
+        </svg>
+      </div>
+    </div>
+    <div id="c3-eq-hero-a" class="dg-eq-card dg-eq-hero c3-hero-a">
+      <div class="dg-eq-stage c3-eq-stage-a">
+        <div id="c3-eq-a1" class="dg-eq-step">
+          <div data-tex="q(\x_t\mid\x_{t-1}) = \N\!\big(\x_t;\,\htmlId{c3-vp-s}{\htmlClass{dg-eq-term dg-eq-term-ok}{\sqrt{1-\beta_t}\,\x_{t-1}}},\;\htmlId{c3-vp-n}{\htmlClass{dg-eq-term dg-eq-term-warn}{\beta_t\mathbf{I}}}\big)"></div>
+        </div>
+        <div id="c3-eq-a2" class="dg-eq-step">
+          <div data-tex="(\htmlClass{dg-eq-term dg-eq-term-ok}{\sqrt{1-\beta_t}})^2 + (\htmlClass{dg-eq-term dg-eq-term-warn}{\sqrt{\beta_t}})^2 = \htmlClass{dg-eq-term dg-eq-term-accent}{1}\quad\text{（分散保存：発散ゼロ）}"></div>
+        </div>
+      </div>
+    </div>
+    <div id="c3-chain-stage" class="dg-svg-stage c3-chain-stage">
+      <svg class="c3-svg-fill" viewBox="0 0 1200 165" role="img" aria-label="マルコフ連鎖 Forward と Reverse">
+        <defs>
+          <marker id="c3-arr-warn" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+          <marker id="c3-arr-ok" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#14b8a6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <text x="600" y="21" text-anchor="middle" font-size="16" fill="#fde68a" font-weight="800">Forward：q(<tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">t</tspan><tspan dy="-3"> | </tspan><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">t-1</tspan><tspan dy="-3">)　固定ガウスノイズを少しずつ付加 ──▶</tspan></text>
+        <rect x="44" y="54" width="128" height="58" rx="14" fill="rgba(74,222,128,0.16)" stroke="#4ade80" stroke-width="2.5"/>
+        <text x="108" y="88" text-anchor="middle" font-size="22" fill="#86efac" font-weight="800"><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="14">0</tspan><tspan dy="-4" font-size="15"> 元画像</tspan></text>
+        <rect x="292" y="54" width="116" height="58" rx="14" fill="rgba(148,163,184,0.14)" stroke="#94a3b8" stroke-width="2"/>
+        <text x="350" y="89" text-anchor="middle" font-size="22" class="c3-svg-txt"><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="14">1</tspan></text>
+        <rect x="536" y="54" width="128" height="58" rx="14" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="2.5"/>
+        <text x="600" y="89" text-anchor="middle" font-size="22" fill="#7dd3fc" font-weight="800"><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="14">t</tspan></text>
+        <rect x="792" y="54" width="116" height="58" rx="14" fill="rgba(148,163,184,0.14)" stroke="#94a3b8" stroke-width="2"/>
+        <text x="850" y="89" text-anchor="middle" font-size="22" class="c3-svg-txt"><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="14">T-1</tspan></text>
+        <rect x="1028" y="54" width="132" height="58" rx="14" fill="rgba(251,191,36,0.16)" stroke="#fbbf24" stroke-width="2.5"/>
+        <text x="1094" y="88" text-anchor="middle" font-size="22" fill="#fde68a" font-weight="800"><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="14">T</tspan><tspan dy="-4" font-size="14"> 純ノイズ</tspan></text>
+        <path id="c3-fwd-1" d="M178 46 Q235 28 286 46" fill="none" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#c3-arr-warn)"/>
+        <path id="c3-fwd-2" d="M414 46 Q472 28 530 46" fill="none" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#c3-arr-warn)"/>
+        <path id="c3-fwd-3" d="M670 46 Q728 28 786 46" fill="none" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#c3-arr-warn)"/>
+        <path id="c3-fwd-4" d="M914 46 Q968 28 1022 46" fill="none" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#c3-arr-warn)"/>
+        <path id="c3-rev-4" d="M1022 120 Q968 138 914 120" fill="none" stroke="#14b8a6" stroke-width="2.6" marker-end="url(#c3-arr-ok)"/>
+        <path id="c3-rev-3" d="M786 120 Q728 138 670 120" fill="none" stroke="#14b8a6" stroke-width="2.6" marker-end="url(#c3-arr-ok)"/>
+        <path id="c3-rev-2" d="M530 120 Q472 138 414 120" fill="none" stroke="#14b8a6" stroke-width="2.6" marker-end="url(#c3-arr-ok)"/>
+        <path id="c3-rev-1" d="M286 120 Q235 138 178 120" fill="none" stroke="#14b8a6" stroke-width="2.6" marker-end="url(#c3-arr-ok)"/>
+        <text x="600" y="156" text-anchor="middle" font-size="16" fill="#5eead4" font-weight="800">◀── Reverse：p<tspan class="dg-svg-math-rm" dy="3" font-size="12">θ</tspan><tspan dy="-3">(</tspan><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">t-1</tspan><tspan dy="-3"> | </tspan><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">t</tspan><tspan dy="-3">)　NN でノイズを1歩ずつ除去して生成</tspan></text>
+      </svg>
+    </div>
+  </div>
+
+  <div id="c3-phase-b" class="c3-phase dg-col dg-wide-safe">
+    <div class="dg-title-bar">
+      <h2 class="dg-heading">正規分布の再生性が生む「一発ワープ閉形式」</h2>
+      <span class="dg-pill-ok">Phase 2　<span class="dg-math-inline">x<sub>0</sub> から x<sub>t</sub> へ直接ジャンプ</span></span>
+    </div>
+    <div id="c3-eq-hero-b" class="dg-eq-card dg-eq-hero c3-hero-b">
+      <div class="dg-eq-stage c3-eq-stage-b">
+        <div id="c3-eq-b1" class="dg-eq-step">
+          <div class="c3-eq-b1-math" data-tex="\text{分散和} = \alpha_2(1-\alpha_1)+(1-\alpha_2) = \htmlId{c3-cancel-p}{\htmlClass{dg-eq-term dg-eq-term-danger}{+\alpha_2}} - \alpha_2\alpha_1 + 1 \htmlId{c3-cancel-m}{\htmlClass{dg-eq-term dg-eq-term-danger}{-\alpha_2}} = \htmlClass{dg-eq-term dg-eq-term-ok}{1-\alpha_2\alpha_1}"></div>
+        </div>
+        <div id="c3-eq-b2" class="dg-eq-step">
+          <div data-tex="\x_t = \htmlId{c3-wf-sig}{\htmlClass{dg-eq-term dg-eq-term-ok}{\sqrt{\abar_t}\,\x_0}} + \htmlId{c3-wf-noi}{\htmlClass{dg-eq-term dg-eq-term-warn}{\sqrt{1-\abar_t}\,\eps}},\quad \eps \sim \N(\mathbf{0},\mathbf{I})"></div>
+        </div>
+      </div>
+    </div>
+    <div class="dg-grid-2 c3-grid-fill">
+      <div class="dg-card-glow c3-col-card">
+        <div class="dg-card-head">
+          <h3 class="dg-card-title">一発ワープ幾何図（T回ループ不要）</h3>
+          <span class="dg-pill-ok">O(1) 計算</span>
+        </div>
+        <div class="dg-svg-stage">
+          <svg class="c3-svg-fill" viewBox="0 0 600 220" role="img" aria-label="x0からxtへの一発ワープ閉形式図解">
+            <defs>
+              <marker id="c3-arr-warp" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+                <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <marker id="c3-arr-dim" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+                <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <marker id="c3-arr-eps" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+                <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+            <g id="c3-dim-chain" opacity="0.55">
+              <rect x="166" y="152" width="66" height="44" rx="10" fill="rgba(148,163,184,0.12)" stroke="#64748b" stroke-width="1.8"/>
+              <text x="199" y="180" text-anchor="middle" font-size="18" class="c3-svg-sub"><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">1</tspan></text>
+              <rect x="278" y="152" width="66" height="44" rx="10" fill="rgba(148,163,184,0.12)" stroke="#64748b" stroke-width="1.8"/>
+              <text x="311" y="180" text-anchor="middle" font-size="18" class="c3-svg-sub"><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">2</tspan></text>
+              <text x="404" y="180" text-anchor="middle" font-size="20" class="c3-svg-sub">・・・</text>
+              <path d="M126 174 H160" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#c3-arr-dim)"/>
+              <path d="M236 174 H272" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#c3-arr-dim)"/>
+              <path d="M348 174 H380" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
+              <path d="M428 174 H458" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#c3-arr-dim)"/>
+            </g>
+            <g id="c3-svg-x0">
+              <rect x="28" y="144" width="94" height="58" rx="14" fill="rgba(74,222,128,0.18)" stroke="#4ade80" stroke-width="2.6"/>
+              <text x="75" y="180" text-anchor="middle" font-size="22" fill="#86efac" font-weight="800"><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="14">0</tspan></text>
+            </g>
+            <g id="c3-svg-xt">
+              <rect x="464" y="144" width="104" height="58" rx="14" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2.6"/>
+              <text x="516" y="180" text-anchor="middle" font-size="22" fill="#7dd3fc" font-weight="800"><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="14">t</tspan></text>
+            </g>
+            <g id="c3-svg-eps">
+              <rect x="454" y="16" width="124" height="48" rx="12" fill="rgba(251,191,36,0.18)" stroke="#fbbf24" stroke-width="2.4" stroke-dasharray="5 4"/>
+              <text x="516" y="46" text-anchor="middle" font-size="18" fill="#fde68a" font-weight="800"><tspan class="dg-svg-math">ε</tspan> ~ N(0, I)</text>
+            </g>
+            <path d="M516 64 L516 138" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#c3-arr-eps)"/>
+            <path id="c3-warp-arc" d="M75 138 Q270 10 492 138" fill="none" stroke="#4ade80" stroke-width="4.4" marker-end="url(#c3-arr-warp)"/>
+            <path id="c3-warp-flow" d="M75 138 Q270 10 492 138" fill="none" stroke="#bbf7d0" stroke-width="3"/>
+            <rect x="148" y="20" width="248" height="36" rx="10" fill="rgba(74,222,128,0.16)" stroke="#4ade80" stroke-width="1.8"/>
+            <text x="272" y="44" text-anchor="middle" font-size="16" fill="#86efac" font-weight="800">一発ワープ閉形式（1回で <tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">t</tspan><tspan dy="-3">）</tspan></text>
+          </svg>
+        </div>
+      </div>
+      <div class="dg-card c3-col-card">
+        <div class="dg-card-head">
+          <h3 class="dg-card-title">ノイズスケジュール推移</h3>
+          <span class="dg-pill-accent">信号割合の変化</span>
+        </div>
+        <div id="c3-sched-box" class="dg-svg-stage"></div>
+        <div id="c3-sched-callout" class="dg-callout dg-callout-ok c3-sched-callout"><span class="dg-tex-inline" data-tex="\abar_t"></span> が 1 → 0 へ下がり滑らかにノイズへ移行</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch03_hvae_to_ddpm'] = function (tl, cues, data) {
+    const motion = window.dgMotion;
+    const widgets = window.dgWidgets;
+    const endT = Math.max(cues.c3_zunda_ready4 + 2.0, (data && data.duration ? data.duration - 0.25 : 158.5));
+
+    motion.reveal(tl, '#c3-phase-a .dg-title-bar, .c3-top-strip, #c3-eq-hero-a, #c3-chain-stage', cues.c3_hvae_intro, { y: 12, duration: 0.34, stagger: 0.08 });
+    motion.flowDash(tl, '#c3-fwd-1, #c3-fwd-2, #c3-fwd-3, #c3-fwd-4', cues.c3_hvae_intro + 0.5, cues.c3_phase2_warp - 0.25, { dash: '8 8', speed: 38, opacity: 0.88 });
+    motion.flowDash(tl, '#c3-rev-1, #c3-rev-2, #c3-rev-3, #c3-rev-4', cues.c3_hvae_intro + 0.5, cues.c3_phase2_warp - 0.25, { dash: '8 8', speed: 34, opacity: 0.85 });
+
+    motion.pulse(tl, '.c3-rules-col', cues.c3_ddpm_3rules, cues.c3_rule1_dim - 0.15, { scale: 1.015, minOpacity: 0.88 });
+    motion.focus(tl, '#c3-p1', '.c3-rule-pill', cues.c3_rule1_dim, { until: cues.c3_rule3_prior - 0.15 });
+    motion.focus(tl, '#c3-p3', '.c3-rule-pill', cues.c3_rule3_prior, { until: cues.c3_forward_eq - 0.15 });
+    motion.pulse(tl, '#c3-eq-a1', cues.c3_forward_eq, cues.c3_review_gauss - 0.15, { scale: 1.018, minOpacity: 0.88 });
+    motion.pulse(tl, '#c3-review-gauss', cues.c3_review_gauss, cues.c3_zunda_vp, { scale: 1.02, minOpacity: 0.86 });
+    motion.pulse(tl, '#c3-vp-s, #c3-vp-n', cues.c3_vp_answer, cues.c3_vp_math - 0.15, { scale: 1.04, minOpacity: 0.86 });
+    motion.swapEq(tl, '#c3-eq-a1', '#c3-eq-a2', cues.c3_vp_math);
+
+    motion.switchPhase(tl, '#c3-phase-a', '#c3-phase-b', cues.c3_phase2_warp, { duration: 0.16 });
+    motion.pulse(tl, '#c3-dim-chain', cues.c3_zunda_loop, cues.c3_repro_prop - 0.15, { scale: 1.015, minOpacity: 0.86 });
+    motion.strikeOut(tl, '#c3-cancel-p', cues.c3_repro_prop, { badge: '打消し' });
+    motion.strikeOut(tl, '#c3-cancel-m', cues.c3_repro_prop + 0.25, { badge: '打消し' });
+
+    motion.swapEq(tl, '#c3-eq-b1', '#c3-eq-b2', cues.c3_closed_form);
+    motion.drawPath(tl, '#c3-warp-arc', cues.c3_closed_form + 0.35, { duration: 0.9 });
+    motion.flowDash(tl, '#c3-warp-flow', cues.c3_closed_form + 1.3, cues.c3_schedule_curve - 0.15, { dash: '10 10', speed: 48, initialOpacity: 0, opacity: 0.92 });
+    motion.syncColorPulse(tl, '#c3-wf-sig', '#c3-svg-x0', cues.c3_closed_form + 0.4, cues.c3_closed_form + 4.8);
+    motion.syncColorPulse(tl, '#c3-wf-noi', '#c3-svg-eps', cues.c3_closed_form + 4.8, cues.c3_schedule_curve - 0.15);
+
+    widgets.lineChart('#c3-sched-box', tl, {
+      width: 540, height: 190, mode: 'line', yMin: 0, yMax: 1.0, yTicks: [0, 0.5, 1.0], yUnit: '',
+      at: cues.c3_schedule_curve, duration: 1.3,
+      points: [
+        { label: 't=0', value: 1.0, badge: '元画像 x_0' },
+        { label: '0.25T', value: 0.85 },
+        { label: '0.5T', value: 0.50, highlight: true },
+        { label: '0.75T', value: 0.15 },
+        { label: 't=T', value: 0.0, badge: '純ノイズ' }
+      ]
+    });
+    motion.pulse(tl, '#c3-sched-callout', cues.c3_schedule_note, endT, { scale: 1.02, minOpacity: 0.88 });
+  };
+</script>

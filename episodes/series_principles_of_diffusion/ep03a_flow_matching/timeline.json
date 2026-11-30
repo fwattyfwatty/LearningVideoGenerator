@@ -1,0 +1,5763 @@
+{
+  "generatedAt": "2026-11-25T12:24:31.603Z",
+  "meta": {
+    "title": "徹底解剖！ The Principles of Diffusion Models 第3回（前編）：ノイズを絵に変える「流れ」を学べ — 正規化フローの壁から Flow Matching・直線軌道へ",
+    "series": "徹底解剖！ The Principles of Diffusion Models",
+    "episode": "第3回（前編）",
+    "theme": "tech-dark",
+    "accent_color": "#8b5cf6",
+    "bgm": null,
+    "fps": 30,
+    "width": 1920,
+    "height": 1080
+  },
+  "totalDuration": 951.6788,
+  "chapters": [
+    {
+      "id": "ch01_intro",
+      "title": "1. 導入：砂嵐を絵に変える「流れ」を学ぶ（第3回・前編）",
+      "layout": "title",
+      "start": 0,
+      "end": 102.07,
+      "duration": 102.07,
+      "cues": {
+        "c1_title": 0.45,
+        "c1_zunda_goal": 8.6187,
+        "c1_goal_clay": 14.4974,
+        "c1_goal_flow": 21.6987,
+        "c1_zunda_clear": 28.6334,
+        "c1_act1": 36.3647,
+        "c1_act2": 46.0974,
+        "c1_act3": 53.1847,
+        "c1_zunda_worry": 60.8627,
+        "c1_reassure_math": 68.0427,
+        "c1_color_rule": 75.628,
+        "c1_zunda_brake": 85.8127,
+        "c1_to_ch2": 93.2347
+      },
+      "lines": [
+        {
+          "index": 1,
+          "id": "ch01_intro_001",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "こんにちは、四国めたんです。第3回は内容が濃いため「前編・後編」の2本立てでお届けします。",
+          "voiceText": "こんにちは、四国めたんです。だいさんかいは内容が濃いため「ぜんぺん・こうへん」の2本立てでお届けします。",
+          "audioFile": "audio/lines/ch01_intro_001.wav",
+          "hash": "fcf4779327bdf8d7",
+          "start": 0.45,
+          "end": 8.2687,
+          "globalStart": 0.45,
+          "globalEnd": 8.2687,
+          "duration": 7.8187,
+          "mouthSpans": [
+            {
+              "start": 0.63,
+              "end": 1.23
+            },
+            {
+              "start": 1.53,
+              "end": 2.37
+            },
+            {
+              "start": 2.79,
+              "end": 4.65
+            },
+            {
+              "start": 5.01,
+              "end": 5.49
+            },
+            {
+              "start": 5.85,
+              "end": 6.27
+            },
+            {
+              "start": 6.57,
+              "end": 8.07
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c1_title"
+        },
+        {
+          "index": 2,
+          "id": "ch01_intro_002",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "ずんだもんなのだ！今回は前編として、何をゴールに勉強するのだ？",
+          "voiceText": "ずんだもんなのだ！今回はぜんぺんとして、何をゴールに勉強するのだ？",
+          "audioFile": "audio/lines/ch01_intro_002.wav",
+          "hash": "72a143c4eaecf246",
+          "start": 8.6187,
+          "end": 14.1974,
+          "globalStart": 8.6187,
+          "globalEnd": 14.1974,
+          "duration": 5.5787,
+          "mouthSpans": [
+            {
+              "start": 8.7987,
+              "end": 9.7587
+            },
+            {
+              "start": 10.1187,
+              "end": 10.6587
+            },
+            {
+              "start": 10.8387,
+              "end": 11.6187
+            },
+            {
+              "start": 11.9787,
+              "end": 12.8187
+            },
+            {
+              "start": 12.9387,
+              "end": 14.0187
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c1_zunda_goal"
+        },
+        {
+          "index": 3,
+          "id": "ch01_intro_003",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "今回のゴールは1つ。ランダムな砂嵐を粘土のように滑らかに動かし、猫の絵へ変える方法です。",
+          "voiceText": "今回のゴールは1つ。ランダムなすなあらしを粘土のように滑らかに動かし、猫の絵へ変える方法です。",
+          "audioFile": "audio/lines/ch01_intro_003.wav",
+          "hash": "58934b820ff13357",
+          "start": 14.4974,
+          "end": 21.3987,
+          "globalStart": 14.4974,
+          "globalEnd": 21.3987,
+          "duration": 6.9013,
+          "mouthSpans": [
+            {
+              "start": 14.6774,
+              "end": 15.6374
+            },
+            {
+              "start": 15.7574,
+              "end": 15.9974
+            },
+            {
+              "start": 16.2974,
+              "end": 19.2974
+            },
+            {
+              "start": 19.7174,
+              "end": 21.2174
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c1_goal_clay"
+        },
+        {
+          "index": 4,
+          "id": "ch01_intro_004",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "画面のどの点からどちらへ動くかという「矢印の流れ（速度場）」を AI に覚えさせるんです。",
+          "voiceText": "画面のどの点からどちらへ動くかという「矢印の流れ（そくどば）」をエーアイに覚えさせるんです。",
+          "audioFile": "audio/lines/ch01_intro_004.wav",
+          "hash": "1a47e2ca9fec98da",
+          "start": 21.6987,
+          "end": 28.3334,
+          "globalStart": 21.6987,
+          "globalEnd": 28.3334,
+          "duration": 6.6347,
+          "mouthSpans": [
+            {
+              "start": 21.8187,
+              "end": 23.5587
+            },
+            {
+              "start": 23.6787,
+              "end": 24.0987
+            },
+            {
+              "start": 24.4587,
+              "end": 25.3587
+            },
+            {
+              "start": 25.7187,
+              "end": 26.1987
+            },
+            {
+              "start": 26.5587,
+              "end": 28.1787
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c1_goal_flow"
+        },
+        {
+          "index": 5,
+          "id": "ch01_intro_005",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "surprise",
+          "se": null,
+          "caption": "砂嵐を猫の絵へ押し流す矢印を覚えさせるのだ！？それなら画像生成の話だとすぐ分かるのだ！",
+          "voiceText": "すなあらしを猫の絵へ押し流す矢印を覚えさせるのだ！？それなら画像生成の話だとすぐ分かるのだ！",
+          "audioFile": "audio/lines/ch01_intro_005.wav",
+          "hash": "77caa1ff25a6245c",
+          "start": 28.6334,
+          "end": 36.0147,
+          "globalStart": 28.6334,
+          "globalEnd": 36.0147,
+          "duration": 7.3813,
+          "mouthSpans": [
+            {
+              "start": 28.8734,
+              "end": 30.1334
+            },
+            {
+              "start": 30.3134,
+              "end": 30.6134
+            },
+            {
+              "start": 30.7334,
+              "end": 31.3934
+            },
+            {
+              "start": 31.5134,
+              "end": 32.4734
+            },
+            {
+              "start": 32.8934,
+              "end": 33.3134
+            },
+            {
+              "start": 33.5534,
+              "end": 34.9334
+            },
+            {
+              "start": 35.1134,
+              "end": 35.2334
+            },
+            {
+              "start": 35.3534,
+              "end": 35.8334
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c1_zunda_clear"
+        },
+        {
+          "index": 6,
+          "id": "ch01_intro_006",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "お話を3幕で進めます。第1幕は、昔の AI が「確率の採点」で計算パンクして挫折した理由。",
+          "voiceText": "お話を3幕で進めます。第1幕は、昔の エーアイ が「確率のさいてん」で計算パンクして挫折した理由。",
+          "audioFile": "audio/lines/ch01_intro_006.wav",
+          "hash": "cd8807840d36b600",
+          "start": 36.3647,
+          "end": 45.8474,
+          "globalStart": 36.3647,
+          "globalEnd": 45.8474,
+          "duration": 9.4827,
+          "mouthSpans": [
+            {
+              "start": 36.4847,
+              "end": 38.1647
+            },
+            {
+              "start": 38.5847,
+              "end": 38.7647
+            },
+            {
+              "start": 38.8847,
+              "end": 39.3647
+            },
+            {
+              "start": 39.6647,
+              "end": 40.2047
+            },
+            {
+              "start": 40.7447,
+              "end": 41.2247
+            },
+            {
+              "start": 41.7647,
+              "end": 41.9447
+            },
+            {
+              "start": 42.3047,
+              "end": 43.3247
+            },
+            {
+              "start": 43.6847,
+              "end": 45.7247
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c1_act1"
+        },
+        {
+          "index": 7,
+          "id": "ch01_intro_007",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "第2幕は、採点をキッパリ諦めて「お手本矢印のマネ」に切り替えた Flow Matching 革命。",
+          "voiceText": "第2幕は、採点をキッパリ諦めて「お手本矢印のマネ」に切り替えたフローマッチング革命。",
+          "audioFile": "audio/lines/ch01_intro_007.wav",
+          "hash": "30579e52000bd926",
+          "start": 46.0974,
+          "end": 52.9347,
+          "globalStart": 46.0974,
+          "globalEnd": 52.9347,
+          "duration": 6.8373,
+          "mouthSpans": [
+            {
+              "start": 46.2174,
+              "end": 46.4574
+            },
+            {
+              "start": 46.5774,
+              "end": 47.0574
+            },
+            {
+              "start": 47.4174,
+              "end": 48.9174
+            },
+            {
+              "start": 49.2174,
+              "end": 50.4774
+            },
+            {
+              "start": 50.8374,
+              "end": 52.7574
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c1_act2"
+        },
+        {
+          "index": 8,
+          "id": "ch01_intro_008",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "そして第3幕が、高校の内分点そのままの直線道で SD3 や FLUX が誕生するクライマックスです。",
+          "voiceText": "そして第3幕が、高校のないぶんてんそのままのちょくせんのみちでエスディースリーやフラックスが誕生するクライマックスです。",
+          "audioFile": "audio/lines/ch01_intro_008.wav",
+          "hash": "a24bf493e5cbc177",
+          "start": 53.1847,
+          "end": 60.5127,
+          "globalStart": 53.1847,
+          "globalEnd": 60.5127,
+          "duration": 7.328,
+          "mouthSpans": [
+            {
+              "start": 53.3047,
+              "end": 54.4447
+            },
+            {
+              "start": 54.7447,
+              "end": 60.3247
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c1_act3"
+        },
+        {
+          "index": 9,
+          "id": "ch01_intro_009",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "worry",
+          "se": null,
+          "caption": "でも前回の記号とか、行列式とか難しそうな記号が出たら途中で迷子になりそうなのだ…",
+          "voiceText": "でも前回の記号とか、ぎょうれつしきとか難しそうな記号が出たら途中で迷子になりそうなのだ…",
+          "audioFile": "audio/lines/ch01_intro_009.wav",
+          "hash": "2220b99de562a3ff",
+          "start": 60.8627,
+          "end": 67.7427,
+          "globalStart": 60.8627,
+          "globalEnd": 67.7427,
+          "duration": 6.88,
+          "mouthSpans": [
+            {
+              "start": 60.9827,
+              "end": 61.4627
+            },
+            {
+              "start": 61.5827,
+              "end": 61.8827
+            },
+            {
+              "start": 62.1227,
+              "end": 62.6027
+            },
+            {
+              "start": 63.0227,
+              "end": 63.3227
+            },
+            {
+              "start": 63.7427,
+              "end": 64.0427
+            },
+            {
+              "start": 64.2227,
+              "end": 64.8227
+            },
+            {
+              "start": 65.0027,
+              "end": 65.6627
+            },
+            {
+              "start": 65.9027,
+              "end": 66.6827
+            },
+            {
+              "start": 66.8627,
+              "end": 67.5827
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c1_zunda_worry"
+        },
+        {
+          "index": 10,
+          "id": "ch01_intro_010",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "大丈夫ですよ。高校で習わない記号は、正方形の面積など具体例で何度も復習しながら進みます。",
+          "voiceText": "大丈夫ですよ。高校で習わない記号は、せいほうけいのめんせきなど具体例で何度も復習しながら進みます。",
+          "audioFile": "audio/lines/ch01_intro_010.wav",
+          "hash": "16b08e8552c871cc",
+          "start": 68.0427,
+          "end": 75.328,
+          "globalStart": 68.0427,
+          "globalEnd": 75.328,
+          "duration": 7.2853,
+          "mouthSpans": [
+            {
+              "start": 68.1627,
+              "end": 69.1227
+            },
+            {
+              "start": 69.4227,
+              "end": 70.9827
+            },
+            {
+              "start": 71.2827,
+              "end": 73.7427
+            },
+            {
+              "start": 73.8627,
+              "end": 75.1227
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c1_reassure_math"
+        },
+        {
+          "index": 11,
+          "id": "ch01_intro_011",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "また前編では色と向きを統一します。左のアンバーが砂嵐 $\\eps$（$t=1$）、右の緑が猫 $\\x_0$（$t=0$）です。",
+          "voiceText": "またぜんぺんでは色と向きを統一します。左のアンバーが砂嵐ノイズ（ティーイコールイチ）、右の緑が猫の画像（ティーイコールゼロ）です。",
+          "audioFile": "audio/lines/ch01_intro_011.wav",
+          "hash": "375009f100f95d5d",
+          "start": 75.628,
+          "end": 85.4627,
+          "globalStart": 75.628,
+          "globalEnd": 85.4627,
+          "duration": 9.8347,
+          "mouthSpans": [
+            {
+              "start": 75.748,
+              "end": 78.028
+            },
+            {
+              "start": 78.388,
+              "end": 80.188
+            },
+            {
+              "start": 80.668,
+              "end": 81.508
+            },
+            {
+              "start": 81.928,
+              "end": 83.428
+            },
+            {
+              "start": 83.848,
+              "end": 84.688
+            },
+            {
+              "start": 85.108,
+              "end": 85.288
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c1_color_rule"
+        },
+        {
+          "index": 12,
+          "id": "ch01_intro_012",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "normal",
+          "se": null,
+          "caption": "左の砂嵐から右の猫へ流れていくのだね！分からなくなったら僕がたくさんブレーキを踏むのだ！",
+          "voiceText": "左のすなあらしから右の猫へ流れていくのだね！分からなくなったら僕がたくさんブレーキを踏むのだ！",
+          "audioFile": "audio/lines/ch01_intro_012.wav",
+          "hash": "aae0737048faad2b",
+          "start": 85.8127,
+          "end": 92.8847,
+          "globalStart": 85.8127,
+          "globalEnd": 92.8847,
+          "duration": 7.072,
+          "mouthSpans": [
+            {
+              "start": 86.0527,
+              "end": 86.4727
+            },
+            {
+              "start": 86.5927,
+              "end": 86.9527
+            },
+            {
+              "start": 87.0727,
+              "end": 87.2527
+            },
+            {
+              "start": 87.4327,
+              "end": 88.0927
+            },
+            {
+              "start": 88.2127,
+              "end": 89.1727
+            },
+            {
+              "start": 89.7727,
+              "end": 91.0327
+            },
+            {
+              "start": 91.3327,
+              "end": 92.1127
+            },
+            {
+              "start": 92.2927,
+              "end": 92.7127
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c1_zunda_brake"
+        },
+        {
+          "index": 13,
+          "id": "ch01_intro_013",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "ええ、どんどん止めてくださいね。後編では第1・2回との「大統一」を扱うので、まずは前編へ！",
+          "voiceText": "ええ、どんどん止めてくださいね。こうへんでは第1・2回との「だいとういつ」を扱うので、まずはぜんぺんへ！",
+          "audioFile": "audio/lines/ch01_intro_013.wav",
+          "hash": "dbce1eaa5a5b3321",
+          "start": 93.2347,
+          "end": 101.32,
+          "globalStart": 93.2347,
+          "globalEnd": 101.32,
+          "duration": 8.0853,
+          "mouthSpans": [
+            {
+              "start": 93.4747,
+              "end": 93.5947
+            },
+            {
+              "start": 94.2547,
+              "end": 95.5747
+            },
+            {
+              "start": 95.9347,
+              "end": 96.8947
+            },
+            {
+              "start": 97.0147,
+              "end": 97.7347
+            },
+            {
+              "start": 98.0947,
+              "end": 98.7547
+            },
+            {
+              "start": 99.0547,
+              "end": 99.8347
+            },
+            {
+              "start": 100.1947,
+              "end": 101.1547
+            }
+          ],
+          "pauseAfter": 0,
+          "cue": "c1_to_ch2"
+        }
+      ]
+    },
+    {
+      "id": "ch02_nf_and_jacobian",
+      "title": "2. なぜ確率計算でつまずいたか：正規化フローと det・∇",
+      "layout": "default",
+      "start": 102.07,
+      "end": 345.1472,
+      "duration": 243.0772,
+      "cues": {
+        "c2_nf_intro": 0.45,
+        "c2_nf_map": 4.7193,
+        "c2_zunda_why": 11.462,
+        "c2_why_score": 19.9187,
+        "c2_stretch_density": 29.616,
+        "c2_zunda_det_q": 37.0413,
+        "c2_1d_rubber": 47.7913,
+        "c2_zunda_half": 57.382,
+        "c2_jac_example": 65.5113,
+        "c2_zunda_6x": 74.59,
+        "c2_def_jac": 84.6073,
+        "c2_def_det": 92.8753,
+        "c2_zunda_jac_det": 102.1246,
+        "c2_nf_eq": 110.4853,
+        "c2_wall_od3": 118.4546,
+        "c2_wall_invert": 127.2379,
+        "c2_zunda_wall": 135.0866,
+        "c2_phase2_cnf": 143.2306,
+        "c2_node_invert": 151.5626,
+        "c2_zunda_nabla_q": 159.0199,
+        "c2_nabla_trio": 167.4019,
+        "c2_nabla_1": 175.1166,
+        "c2_nabla_2": 185.0199,
+        "c2_zunda_nabla12": 192.9052,
+        "c2_nabla_3": 201.5145,
+        "c2_icov_eq": 209.6545,
+        "c2_cost_od": 218.3172,
+        "c2_zunda_cnf_ok": 227.1079,
+        "c2_cnf_but": 234.7859
+      },
+      "lines": [
+        {
+          "index": 1,
+          "id": "ch02_nf_and_jacobian_001",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "まずは第1幕の「正規化フロー（Normalizing Flow）」から見ていきましょう。",
+          "voiceText": "まずは第1幕の「せいきかふろー」から見ていきましょう。",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_001.wav",
+          "hash": "434630eeea703f41",
+          "start": 0.45,
+          "end": 4.4393,
+          "globalStart": 102.52,
+          "globalEnd": 106.5093,
+          "duration": 3.9893,
+          "mouthSpans": [
+            {
+              "start": 0.57,
+              "end": 1.71
+            },
+            {
+              "start": 2.13,
+              "end": 2.31
+            },
+            {
+              "start": 2.49,
+              "end": 2.91
+            },
+            {
+              "start": 3.33,
+              "end": 4.35
+            }
+          ],
+          "pauseAfter": 0.28,
+          "cue": "c2_nf_intro"
+        },
+        {
+          "index": 2,
+          "id": "ch02_nf_and_jacobian_002",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "左の砂嵐ノイズ $\\eps$ を特殊な可逆変換に通して、右の猫画像 $\\x_0$ に変形するモデルです。",
+          "voiceText": "左の砂嵐ノイズを特殊な逆に戻せる変換に通して、右の猫画像に変形するモデルです。",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_002.wav",
+          "hash": "87ca5297fb7b92fa",
+          "start": 4.7193,
+          "end": 11.162,
+          "globalStart": 106.7893,
+          "globalEnd": 113.232,
+          "duration": 6.4427,
+          "mouthSpans": [
+            {
+              "start": 4.8393,
+              "end": 8.4993
+            },
+            {
+              "start": 8.7993,
+              "end": 11.0193
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c2_nf_map"
+        },
+        {
+          "index": 3,
+          "id": "ch02_nf_and_jacobian_003",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "question",
+          "se": null,
+          "caption": "待ってなのだ！砂嵐を猫にしたいだけなら普通のネットに通せばよくないのだ？なぜ確率の話になるのだ？",
+          "voiceText": "待ってなのだ！すなあらしを猫にしたいだけなら普通のネットに通せばよくないのだ？なぜ確率の話になるのだ？",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_003.wav",
+          "hash": "5bf67e1f60a6a105",
+          "start": 11.462,
+          "end": 19.5687,
+          "globalStart": 113.532,
+          "globalEnd": 121.6387,
+          "duration": 8.1067,
+          "mouthSpans": [
+            {
+              "start": 11.582,
+              "end": 11.762
+            },
+            {
+              "start": 11.882,
+              "end": 12.362
+            },
+            {
+              "start": 12.782,
+              "end": 14.522
+            },
+            {
+              "start": 14.882,
+              "end": 15.542
+            },
+            {
+              "start": 15.662,
+              "end": 16.202
+            },
+            {
+              "start": 16.322,
+              "end": 16.982
+            },
+            {
+              "start": 17.342,
+              "end": 17.702
+            },
+            {
+              "start": 17.822,
+              "end": 18.002
+            },
+            {
+              "start": 18.122,
+              "end": 19.382
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c2_zunda_why"
+        },
+        {
+          "index": 4,
+          "id": "ch02_nf_and_jacobian_004",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "そこが最大の出発点です！昔の AI 訓練は「本物の猫が生まれる確率」を最大化して採点していたんです。",
+          "voiceText": "そこが最大の出発点です！昔の エーアイ 訓練は「本物の猫が生まれる確率」を最大化してさいてんしていたんです。",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_004.wav",
+          "hash": "50147f66b4d5db32",
+          "start": 19.9187,
+          "end": 29.316,
+          "globalStart": 121.9887,
+          "globalEnd": 131.386,
+          "duration": 9.3973,
+          "mouthSpans": [
+            {
+              "start": 20.0387,
+              "end": 21.7787
+            },
+            {
+              "start": 22.1387,
+              "end": 22.6787
+            },
+            {
+              "start": 23.2787,
+              "end": 23.6987
+            },
+            {
+              "start": 24.2387,
+              "end": 24.7787
+            },
+            {
+              "start": 25.1387,
+              "end": 26.8787
+            },
+            {
+              "start": 27.1787,
+              "end": 29.1587
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c2_why_score"
+        },
+        {
+          "index": 5,
+          "id": "ch02_nf_and_jacobian_005",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "ところが空間をぐにゃっと曲げると、点の混み具合（確率密度）が変わって点数がズレてしまいます。",
+          "voiceText": "ところが空間をぐにゃっと曲げると、点のこみぐあい（かくりつみつど）が変わって点数がズレてしまいます。",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_005.wav",
+          "hash": "1028bb2408b3b978",
+          "start": 29.616,
+          "end": 36.7413,
+          "globalStart": 131.686,
+          "globalEnd": 138.8113,
+          "duration": 7.1253,
+          "mouthSpans": [
+            {
+              "start": 29.736,
+              "end": 30.996
+            },
+            {
+              "start": 31.116,
+              "end": 31.716
+            },
+            {
+              "start": 32.136,
+              "end": 32.976
+            },
+            {
+              "start": 33.396,
+              "end": 34.236
+            },
+            {
+              "start": 34.596,
+              "end": 36.576
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c2_stretch_density"
+        },
+        {
+          "index": 6,
+          "id": "ch02_nf_and_jacobian_006",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "worry",
+          "se": null,
+          "caption": "点の混み具合のズレを直すのに、難しそうな「ヤコビ行列」とか「$\\det$」が出てくるのだ…高校で習ってないのだ！",
+          "voiceText": "点の混み具合のズレを直すのに、難しそうな「ヤコビ行列」とか「ディターミナント」が出てくるのだ…高校で習ってないのだ！",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_006.wav",
+          "hash": "7322f1b0b4953743",
+          "start": 37.0413,
+          "end": 47.4413,
+          "globalStart": 139.1113,
+          "globalEnd": 149.5113,
+          "duration": 10.4,
+          "mouthSpans": [
+            {
+              "start": 37.2813,
+              "end": 38.9013
+            },
+            {
+              "start": 39.0813,
+              "end": 39.3813
+            },
+            {
+              "start": 39.8013,
+              "end": 40.2213
+            },
+            {
+              "start": 40.3413,
+              "end": 40.7013
+            },
+            {
+              "start": 41.2413,
+              "end": 41.8413
+            },
+            {
+              "start": 42.3813,
+              "end": 42.7413
+            },
+            {
+              "start": 43.1613,
+              "end": 43.8213
+            },
+            {
+              "start": 44.5413,
+              "end": 45.3813
+            },
+            {
+              "start": 45.8013,
+              "end": 47.3013
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c2_zunda_det_q"
+        },
+        {
+          "index": 7,
+          "id": "ch02_nf_and_jacobian_007",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "心配いりません。まずは 1次元の数直線から！長さ 1 のゴムを横に 2倍伸ばすと密度はどうなりますか？",
+          "voiceText": "心配いりません。まずは 1次元の数直線から！長さ 1 のゴムを横に 2倍伸ばすと密度はどうなりますか？",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_007.wav",
+          "hash": "fb0aa0c614cfe6e1",
+          "start": 47.7913,
+          "end": 57.082,
+          "globalStart": 149.8613,
+          "globalEnd": 159.152,
+          "duration": 9.2907,
+          "mouthSpans": [
+            {
+              "start": 47.9113,
+              "end": 48.9313
+            },
+            {
+              "start": 49.4113,
+              "end": 49.8313
+            },
+            {
+              "start": 50.1313,
+              "end": 51.6913
+            },
+            {
+              "start": 52.0513,
+              "end": 52.4713
+            },
+            {
+              "start": 52.8913,
+              "end": 53.1913
+            },
+            {
+              "start": 53.6113,
+              "end": 54.5113
+            },
+            {
+              "start": 54.8713,
+              "end": 55.4113
+            },
+            {
+              "start": 55.5313,
+              "end": 56.9113
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c2_1d_rubber"
+        },
+        {
+          "index": 8,
+          "id": "ch02_nf_and_jacobian_008",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "normal",
+          "se": null,
+          "caption": "2倍の広さに散らばるから、点の混み具合（密度）は半分、2分の1 に薄まるのだ！",
+          "voiceText": "2倍の広さに散らばるから、点のこみぐあい（密度）は半分、2分の1 に薄まるのだ！",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_008.wav",
+          "hash": "331d4e1007db3af4",
+          "start": 57.382,
+          "end": 65.2113,
+          "globalStart": 159.452,
+          "globalEnd": 167.2813,
+          "duration": 7.8293,
+          "mouthSpans": [
+            {
+              "start": 57.502,
+              "end": 58.522
+            },
+            {
+              "start": 58.642,
+              "end": 59.302
+            },
+            {
+              "start": 59.722,
+              "end": 60.622
+            },
+            {
+              "start": 61.342,
+              "end": 61.522
+            },
+            {
+              "start": 61.942,
+              "end": 62.542
+            },
+            {
+              "start": 62.962,
+              "end": 63.562
+            },
+            {
+              "start": 64.162,
+              "end": 65.062
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c2_zunda_half"
+        },
+        {
+          "index": 9,
+          "id": "ch02_nf_and_jacobian_009",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "その通りです！では 2次元の正方形を「横に 2倍・縦に 3倍」伸ばした長方形を見てみましょう。",
+          "voiceText": "その通りです！では 2次元のせいほうけいを「横に 2倍・縦に 3倍」伸ばしたちょうほうけいを見てみましょう。",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_009.wav",
+          "hash": "652b10ea53417a49",
+          "start": 65.5113,
+          "end": 74.29,
+          "globalStart": 167.5813,
+          "globalEnd": 176.36,
+          "duration": 8.7787,
+          "mouthSpans": [
+            {
+              "start": 65.6913,
+              "end": 66.3513
+            },
+            {
+              "start": 66.8313,
+              "end": 67.1313
+            },
+            {
+              "start": 67.4313,
+              "end": 68.8713
+            },
+            {
+              "start": 69.2313,
+              "end": 69.5913
+            },
+            {
+              "start": 69.9513,
+              "end": 70.3113
+            },
+            {
+              "start": 70.7313,
+              "end": 71.0913
+            },
+            {
+              "start": 71.5713,
+              "end": 71.9913
+            },
+            {
+              "start": 72.2913,
+              "end": 74.1513
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c2_jac_example"
+        },
+        {
+          "index": 10,
+          "id": "ch02_nf_and_jacobian_010",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "面積は 2かける3 で 6倍になるのだ！だから混み具合（密度）は 6分の1 に薄まるのだ！",
+          "voiceText": "めんせきは 2かける3 で 6倍になるのだ！だからこみぐあい（密度）は ろくぶんのいち に薄まるのだ！",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_010.wav",
+          "hash": "b714249384950d14",
+          "start": 74.59,
+          "end": 84.3073,
+          "globalStart": 176.66,
+          "globalEnd": 186.3773,
+          "duration": 9.7173,
+          "mouthSpans": [
+            {
+              "start": 74.71,
+              "end": 75.43
+            },
+            {
+              "start": 75.73,
+              "end": 76.45
+            },
+            {
+              "start": 77.77,
+              "end": 78.67
+            },
+            {
+              "start": 79.03,
+              "end": 80.11
+            },
+            {
+              "start": 80.53,
+              "end": 80.65
+            },
+            {
+              "start": 80.77,
+              "end": 81.01
+            },
+            {
+              "start": 81.49,
+              "end": 81.61
+            },
+            {
+              "start": 81.97,
+              "end": 82.63
+            },
+            {
+              "start": 83.29,
+              "end": 84.13
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c2_zunda_6x"
+        },
+        {
+          "index": 11,
+          "id": "ch02_nf_and_jacobian_011",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "大正解です！各方向の伸び率を並べた表が「ヤコビ行列 $J$」で、高校微分の多次元版です。",
+          "voiceText": "大正解です！各方向の伸び率を並べた表が「ヤコビ行列ジェー」で、高校微分の多次元版です。",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_011.wav",
+          "hash": "c2d98a80e39bd001",
+          "start": 84.6073,
+          "end": 92.5753,
+          "globalStart": 186.6773,
+          "globalEnd": 194.6453,
+          "duration": 7.968,
+          "mouthSpans": [
+            {
+              "start": 84.7273,
+              "end": 85.5673
+            },
+            {
+              "start": 85.9873,
+              "end": 86.1073
+            },
+            {
+              "start": 86.2273,
+              "end": 88.1473
+            },
+            {
+              "start": 88.4473,
+              "end": 89.4673
+            },
+            {
+              "start": 90.0673,
+              "end": 90.1873
+            },
+            {
+              "start": 90.7273,
+              "end": 92.4073
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c2_def_jac"
+        },
+        {
+          "index": 12,
+          "id": "ch02_nf_and_jacobian_012",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "そしてその表から「全体の面積・体積が何倍になったか」を出す計算が「行列式 $\\det J$」なんです。",
+          "voiceText": "そしてその表から「全体の面積や体積が何倍になったか」を出す計算が「行列式、ディターミナントジェー」なんです。",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_012.wav",
+          "hash": "1784cdbd498ae057",
+          "start": 92.8753,
+          "end": 101.8246,
+          "globalStart": 194.9453,
+          "globalEnd": 203.8946,
+          "duration": 8.9493,
+          "mouthSpans": [
+            {
+              "start": 92.9953,
+              "end": 94.0753
+            },
+            {
+              "start": 94.4953,
+              "end": 97.1353
+            },
+            {
+              "start": 97.4353,
+              "end": 98.3953
+            },
+            {
+              "start": 98.6953,
+              "end": 99.4153
+            },
+            {
+              "start": 99.7753,
+              "end": 100.7953
+            },
+            {
+              "start": 101.2753,
+              "end": 101.6353
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c2_def_det"
+        },
+        {
+          "index": 13,
+          "id": "ch02_nf_and_jacobian_013",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "normal",
+          "se": null,
+          "caption": "なるほど！表そのものがヤコビ行列、その表から出した「面積の倍率」が $\\det$ なのだ！",
+          "voiceText": "なるほど！表そのものがヤコビ行列、その表から出した「面積の倍率」がディターミナントなのだ！",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_013.wav",
+          "hash": "453f5334aa251cbe",
+          "start": 102.1246,
+          "end": 110.1353,
+          "globalStart": 204.1946,
+          "globalEnd": 212.2053,
+          "duration": 8.0107,
+          "mouthSpans": [
+            {
+              "start": 102.3046,
+              "end": 102.7846
+            },
+            {
+              "start": 103.2646,
+              "end": 104.1646
+            },
+            {
+              "start": 104.3446,
+              "end": 104.9446
+            },
+            {
+              "start": 105.5446,
+              "end": 106.6246
+            },
+            {
+              "start": 106.9846,
+              "end": 107.9446
+            },
+            {
+              "start": 108.5446,
+              "end": 109.9846
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c2_zunda_jac_det"
+        },
+        {
+          "index": 14,
+          "id": "ch02_nf_and_jacobian_014",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "密度は「砂嵐の確率 ÷ 面積倍率」になり、対数 $\\log$ では割り算が引き算になります。",
+          "voiceText": "密度は「砂嵐の確率、わる、面積倍率」になり、対数ログでは割り算が引き算になります。",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_014.wav",
+          "hash": "3ca32208cf75fffa",
+          "start": 110.4853,
+          "end": 118.1546,
+          "globalStart": 212.5553,
+          "globalEnd": 220.2246,
+          "duration": 7.6693,
+          "mouthSpans": [
+            {
+              "start": 110.6053,
+              "end": 111.0853
+            },
+            {
+              "start": 111.4453,
+              "end": 112.5253
+            },
+            {
+              "start": 112.8853,
+              "end": 113.1253
+            },
+            {
+              "start": 113.5453,
+              "end": 114.4453
+            },
+            {
+              "start": 114.8053,
+              "end": 115.1653
+            },
+            {
+              "start": 115.5853,
+              "end": 117.0253
+            },
+            {
+              "start": 117.1453,
+              "end": 117.9853
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c2_nf_eq"
+        },
+        {
+          "index": 15,
+          "id": "ch02_nf_and_jacobian_015",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "serious",
+          "se": null,
+          "caption": "しかし画像はピクセル数 $D$ が何十万次元もあり、巨大な表の面積倍率 $\\det J$ は計算量が $O(D^3)$ に大爆発！",
+          "voiceText": "しかし画像はピクセルすう ディーが何十万次元もあり、巨大な表の面積倍率は計算量が次元の3乗へと大爆発！",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_015.wav",
+          "hash": "7ac7af6435965fcf",
+          "start": 118.4546,
+          "end": 126.9879,
+          "globalStart": 220.5246,
+          "globalEnd": 229.0579,
+          "duration": 8.5333,
+          "mouthSpans": [
+            {
+              "start": 118.5746,
+              "end": 120.0746
+            },
+            {
+              "start": 120.4346,
+              "end": 122.1146
+            },
+            {
+              "start": 122.5346,
+              "end": 126.7946
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c2_wall_od3"
+        },
+        {
+          "index": 16,
+          "id": "ch02_nf_and_jacobian_016",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "さらに必ず逆戻りできる特殊なネット構造しか許されず、高性能な U-Net や DiT が使えませんでした。",
+          "voiceText": "さらに必ず逆戻りできる特殊なネット構造しか許されず、高性能なユーネットやディーアイティーが使えませんでした。",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_016.wav",
+          "hash": "3a101b750fec6b9e",
+          "start": 127.2379,
+          "end": 134.7366,
+          "globalStart": 229.3079,
+          "globalEnd": 236.8066,
+          "duration": 7.4987,
+          "mouthSpans": [
+            {
+              "start": 127.3579,
+              "end": 129.0979
+            },
+            {
+              "start": 129.2179,
+              "end": 131.0179
+            },
+            {
+              "start": 131.4379,
+              "end": 134.6179
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c2_wall_invert"
+        },
+        {
+          "index": 17,
+          "id": "ch02_nf_and_jacobian_017",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "worry",
+          "se": null,
+          "caption": "計算は次元の3乗だしネットの形もガチガチに縛られるのだ…もっと自由に計算を軽くできないのだ？",
+          "voiceText": "計算は次元の3乗だしネットの形もガチガチに縛られるのだ…もっと自由に計算を軽くできないのだ？",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_017.wav",
+          "hash": "d88d9c1884cc6b62",
+          "start": 135.0866,
+          "end": 142.8306,
+          "globalStart": 237.1566,
+          "globalEnd": 244.9006,
+          "duration": 7.744,
+          "mouthSpans": [
+            {
+              "start": 135.2666,
+              "end": 135.9266
+            },
+            {
+              "start": 136.0466,
+              "end": 137.2466
+            },
+            {
+              "start": 137.3666,
+              "end": 137.5466
+            },
+            {
+              "start": 137.9066,
+              "end": 138.2066
+            },
+            {
+              "start": 138.3866,
+              "end": 139.6466
+            },
+            {
+              "start": 139.9466,
+              "end": 140.0666
+            },
+            {
+              "start": 140.1866,
+              "end": 142.6466
+            }
+          ],
+          "pauseAfter": 0.4,
+          "cue": "c2_zunda_wall"
+        },
+        {
+          "index": 18,
+          "id": "ch02_nf_and_jacobian_018",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "そこで一気に変形するのをやめ、砂嵐を猫へ「少しずつ滑らかに流す」連続正規化フロー（CNF）が登場します。",
+          "voiceText": "そこで一気に変形するのをやめ、砂嵐を猫へ「少しずつ滑らかに流す」連続正規化フローが登場します。",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_018.wav",
+          "hash": "c891e4f77fb689e5",
+          "start": 143.2306,
+          "end": 151.2626,
+          "globalStart": 245.3006,
+          "globalEnd": 253.3326,
+          "duration": 8.032,
+          "mouthSpans": [
+            {
+              "start": 143.3506,
+              "end": 145.2706
+            },
+            {
+              "start": 145.6306,
+              "end": 146.6506
+            },
+            {
+              "start": 147.1306,
+              "end": 148.5706
+            },
+            {
+              "start": 148.9906,
+              "end": 149.6506
+            },
+            {
+              "start": 149.7706,
+              "end": 151.0906
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c2_phase2_cnf"
+        },
+        {
+          "index": 19,
+          "id": "ch02_nf_and_jacobian_019",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "時刻ごとの移動速度を AI $\\mathbf{v}_\\theta$ に決めてもらえば、時間を逆に辿るだけでどんな AI でも自動可逆です。",
+          "voiceText": "時刻ごとの移動速度をエーアイの矢印に決めてもらえば、時間を逆に辿るだけでどんなエーアイでも自動可逆です。",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_019.wav",
+          "hash": "91b807735428a5bd",
+          "start": 151.5626,
+          "end": 158.7199,
+          "globalStart": 253.6326,
+          "globalEnd": 260.7899,
+          "duration": 7.1573,
+          "mouthSpans": [
+            {
+              "start": 151.6826,
+              "end": 154.9826
+            },
+            {
+              "start": 155.2826,
+              "end": 158.5226
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c2_node_invert"
+        },
+        {
+          "index": 20,
+          "id": "ch02_nf_and_jacobian_020",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "question",
+          "se": null,
+          "caption": "うわ！下の式にまた逆三角形の $\\nabla$ が出たのだ！ドット付きと無しって別物なのだ？もう忘れたのだ…",
+          "voiceText": "うわ！下の式にまた逆三角形のナブラが出たのだ！ドット付きと無しって別物なのだ？もう忘れたのだ…",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_020.wav",
+          "hash": "82ac669d7461b658",
+          "start": 159.0199,
+          "end": 167.0519,
+          "globalStart": 261.0899,
+          "globalEnd": 269.1219,
+          "duration": 8.032,
+          "mouthSpans": [
+            {
+              "start": 159.9799,
+              "end": 160.8799
+            },
+            {
+              "start": 161.1799,
+              "end": 161.5399
+            },
+            {
+              "start": 161.6599,
+              "end": 162.0799
+            },
+            {
+              "start": 162.1999,
+              "end": 162.4999
+            },
+            {
+              "start": 162.6199,
+              "end": 162.9799
+            },
+            {
+              "start": 163.5799,
+              "end": 163.6999
+            },
+            {
+              "start": 163.9399,
+              "end": 164.2399
+            },
+            {
+              "start": 164.7199,
+              "end": 165.5599
+            },
+            {
+              "start": 165.9199,
+              "end": 166.2199
+            },
+            {
+              "start": 166.3399,
+              "end": 166.8799
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c2_zunda_nabla_q"
+        },
+        {
+          "index": 21,
+          "id": "ch02_nf_and_jacobian_021",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "よくぞ止めてくれました！ここで超重要な「$\\nabla$（ナブラ）3兄弟」を 1つずつ整理しましょう。",
+          "voiceText": "よくぞ止めてくれました！ここで超重要な「ナブラ 3兄弟」を 1つずつ整理しましょう。",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_021.wav",
+          "hash": "434b8887fb43b53c",
+          "start": 167.4019,
+          "end": 174.8366,
+          "globalStart": 269.4719,
+          "globalEnd": 276.9066,
+          "duration": 7.4347,
+          "mouthSpans": [
+            {
+              "start": 167.5219,
+              "end": 168.7819
+            },
+            {
+              "start": 169.0819,
+              "end": 170.1619
+            },
+            {
+              "start": 170.5219,
+              "end": 170.8819
+            },
+            {
+              "start": 171.3019,
+              "end": 171.9619
+            },
+            {
+              "start": 172.3819,
+              "end": 172.5619
+            },
+            {
+              "start": 173.4619,
+              "end": 174.7219
+            }
+          ],
+          "pauseAfter": 0.28,
+          "cue": "c2_nabla_trio"
+        },
+        {
+          "index": 22,
+          "id": "ch02_nf_and_jacobian_022",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "長男 $\\nabla f$（ドットなし）は、山の高さ地図で「一番急な上り坂の矢印（勾配）」です。第2回のスコアも同じ仲間！",
+          "voiceText": "長男、ドットなしのナブラは、山の高さ地図で「一番急な上り坂の矢印、こうばい」です。第2回のスコアも同じ仲間！",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_022.wav",
+          "hash": "d0a76db50a708242",
+          "start": 175.1166,
+          "end": 184.7699,
+          "globalStart": 277.1866,
+          "globalEnd": 286.8399,
+          "duration": 9.6533,
+          "mouthSpans": [
+            {
+              "start": 175.2366,
+              "end": 175.6566
+            },
+            {
+              "start": 176.0166,
+              "end": 177.1566
+            },
+            {
+              "start": 177.5166,
+              "end": 178.5966
+            },
+            {
+              "start": 179.0766,
+              "end": 181.0566
+            },
+            {
+              "start": 181.4166,
+              "end": 181.8366
+            },
+            {
+              "start": 182.1966,
+              "end": 182.3766
+            },
+            {
+              "start": 182.8566,
+              "end": 184.6566
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c2_nabla_1"
+        },
+        {
+          "index": 23,
+          "id": "ch02_nf_and_jacobian_023",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "次男 $\\nabla\\cdot\\mathbf{v}$（ドット付き）は、水の「湧き出し・吸い込み（発散）」。各軸の伸び率を足しただけです。",
+          "voiceText": "次男、ドット付きのナブラは、水の「わきだし・すいこみ、はっさん」。各軸の伸び率を足しただけです。",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_023.wav",
+          "hash": "046a07d0fe0a8b25",
+          "start": 185.0199,
+          "end": 192.6252,
+          "globalStart": 287.0899,
+          "globalEnd": 294.6952,
+          "duration": 7.6053,
+          "mouthSpans": [
+            {
+              "start": 185.1399,
+              "end": 185.4399
+            },
+            {
+              "start": 185.8599,
+              "end": 186.9999
+            },
+            {
+              "start": 187.2999,
+              "end": 187.6599
+            },
+            {
+              "start": 188.0799,
+              "end": 188.5599
+            },
+            {
+              "start": 189.0399,
+              "end": 189.4599
+            },
+            {
+              "start": 189.8199,
+              "end": 190.2399
+            },
+            {
+              "start": 190.5999,
+              "end": 192.4599
+            }
+          ],
+          "pauseAfter": 0.28,
+          "cue": "c2_nabla_2"
+        },
+        {
+          "index": 24,
+          "id": "ch02_nf_and_jacobian_024",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "normal",
+          "se": null,
+          "caption": "ドットが無いと「登る矢印」、ドットが付くと「湧き出しの足し算」になるのだね！3つ目は何なのだ？",
+          "voiceText": "ドットが無いと「登る矢印」、ドットが付くと「わきだしの足し算」になるのだね！3つ目は何なのだ？",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_024.wav",
+          "hash": "a389f51f5f14aeb1",
+          "start": 192.9052,
+          "end": 201.2145,
+          "globalStart": 294.9752,
+          "globalEnd": 303.2845,
+          "duration": 8.3093,
+          "mouthSpans": [
+            {
+              "start": 193.0252,
+              "end": 193.1452
+            },
+            {
+              "start": 193.2652,
+              "end": 193.8652
+            },
+            {
+              "start": 194.3452,
+              "end": 195.1252
+            },
+            {
+              "start": 195.6652,
+              "end": 195.7852
+            },
+            {
+              "start": 195.9052,
+              "end": 196.1452
+            },
+            {
+              "start": 196.4452,
+              "end": 196.5652
+            },
+            {
+              "start": 197.1652,
+              "end": 198.0652
+            },
+            {
+              "start": 198.4852,
+              "end": 199.2052
+            },
+            {
+              "start": 199.9252,
+              "end": 201.0652
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c2_zunda_nabla12"
+        },
+        {
+          "index": 25,
+          "id": "ch02_nf_and_jacobian_025",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "三男 $\\nabla_\\theta$（下に $\\theta$）は、AI の重みを「どっちに直せばミスが減るかという学習の向き」です。",
+          "voiceText": "三男、下にシータが付いたナブラは、エーアイの重みを「どっちに直せばミスが減るかという学習の向き」です。",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_025.wav",
+          "hash": "bcdad155aac5bc8c",
+          "start": 201.5145,
+          "end": 209.3545,
+          "globalStart": 303.5845,
+          "globalEnd": 311.4245,
+          "duration": 7.84,
+          "mouthSpans": [
+            {
+              "start": 201.6945,
+              "end": 202.0545
+            },
+            {
+              "start": 202.4745,
+              "end": 204.1545
+            },
+            {
+              "start": 204.5745,
+              "end": 205.5345
+            },
+            {
+              "start": 205.8345,
+              "end": 205.9545
+            },
+            {
+              "start": 206.0745,
+              "end": 208.5345
+            },
+            {
+              "start": 209.0145,
+              "end": 209.1345
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c2_nabla_3"
+        },
+        {
+          "index": 26,
+          "id": "ch02_nf_and_jacobian_026",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "そして連続の魔法！ほんの一瞬だけの動きなら、体積変化は 2番目のドット付きナブラ（湧き出し）だけで済むんです！",
+          "voiceText": "そして連続の魔法！ほんの一瞬だけの動きなら、体積変化は 2番目のドット付きナブラ（わきだし）だけで済むんです！",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_026.wav",
+          "hash": "838565208416da40",
+          "start": 209.6545,
+          "end": 218.0172,
+          "globalStart": 311.7245,
+          "globalEnd": 320.0872,
+          "duration": 8.3627,
+          "mouthSpans": [
+            {
+              "start": 209.7745,
+              "end": 210.9745
+            },
+            {
+              "start": 211.2745,
+              "end": 212.8345
+            },
+            {
+              "start": 213.1345,
+              "end": 214.0945
+            },
+            {
+              "start": 214.3345,
+              "end": 215.7745
+            },
+            {
+              "start": 216.0745,
+              "end": 216.6145
+            },
+            {
+              "start": 217.0345,
+              "end": 217.8745
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c2_icov_eq"
+        },
+        {
+          "index": 27,
+          "id": "ch02_nf_and_jacobian_027",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "斜めのねじれが消えて「各軸の足し算だけ」になるため、計算量は $O(D^3)$ から $O(D)$ へ劇的に軽くなります。",
+          "voiceText": "斜めのねじれが消えて「各軸の足し算だけ」になるため、計算量は3乗クラスから1乗クラスへ劇的に軽くなります。",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_027.wav",
+          "hash": "7a2b65d0e86fc68a",
+          "start": 218.3172,
+          "end": 226.8079,
+          "globalStart": 320.3872,
+          "globalEnd": 328.8779,
+          "duration": 8.4907,
+          "mouthSpans": [
+            {
+              "start": 218.4372,
+              "end": 219.3372
+            },
+            {
+              "start": 219.4572,
+              "end": 219.7572
+            },
+            {
+              "start": 220.1172,
+              "end": 221.3772
+            },
+            {
+              "start": 221.7372,
+              "end": 222.3372
+            },
+            {
+              "start": 222.6972,
+              "end": 225.4572
+            },
+            {
+              "start": 225.5772,
+              "end": 226.5972
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c2_cost_od"
+        },
+        {
+          "index": 28,
+          "id": "ch02_nf_and_jacobian_028",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "surprise",
+          "se": null,
+          "caption": "一瞬ずつ流せば行列式がいらなくなって、湧き出しの足し算だけで済むのだ！？これで完成なのだ！",
+          "voiceText": "一瞬ずつ流せばぎょうれつしきがいらなくなって、わきだしの足し算だけで済むのだ！？これで完成なのだ！",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_028.wav",
+          "hash": "fc4e0d23495c9d88",
+          "start": 227.1079,
+          "end": 234.4359,
+          "globalStart": 329.1779,
+          "globalEnd": 336.5059,
+          "duration": 7.328,
+          "mouthSpans": [
+            {
+              "start": 227.4079,
+              "end": 228.4279
+            },
+            {
+              "start": 228.5479,
+              "end": 229.5079
+            },
+            {
+              "start": 229.6879,
+              "end": 229.8679
+            },
+            {
+              "start": 230.0479,
+              "end": 230.1679
+            },
+            {
+              "start": 230.7679,
+              "end": 231.1879
+            },
+            {
+              "start": 231.4879,
+              "end": 232.6279
+            },
+            {
+              "start": 233.1079,
+              "end": 234.3079
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c2_zunda_cnf_ok"
+        },
+        {
+          "index": 29,
+          "id": "ch02_nf_and_jacobian_029",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "serious",
+          "se": null,
+          "caption": "ところが、この「確率を採点して訓練する方法」には、まだ実用を阻む巨大な弱点があったんです。",
+          "voiceText": "ところが、この「確率をさいてんして訓練する方法」には、まだ実用を阻む巨大な弱点があったんです。",
+          "audioFile": "audio/lines/ch02_nf_and_jacobian_029.wav",
+          "hash": "567afa16b5414797",
+          "start": 234.7859,
+          "end": 242.3272,
+          "globalStart": 336.8559,
+          "globalEnd": 344.3972,
+          "duration": 7.5413,
+          "mouthSpans": [
+            {
+              "start": 234.9659,
+              "end": 235.3859
+            },
+            {
+              "start": 235.6859,
+              "end": 235.9259
+            },
+            {
+              "start": 236.2859,
+              "end": 238.5059
+            },
+            {
+              "start": 238.8659,
+              "end": 239.1059
+            },
+            {
+              "start": 239.4059,
+              "end": 241.1459
+            },
+            {
+              "start": 241.2659,
+              "end": 241.6859
+            },
+            {
+              "start": 241.8059,
+              "end": 242.1659
+            }
+          ],
+          "pauseAfter": 0,
+          "cue": "c2_cnf_but"
+        }
+      ]
+    },
+    {
+      "id": "ch03_flow_matching_cfm",
+      "title": "3. 確率採点を捨てた革命：Flow Matching と CFM 定理",
+      "layout": "wide",
+      "start": 345.1472,
+      "end": 565.4232,
+      "duration": 220.276,
+      "cues": {
+        "c3_sim_wall": 0.45,
+        "c3_sim_backprop": 8.9433,
+        "c3_zunda_giveup": 19.59,
+        "c3_fm_pivot": 28.6973,
+        "c3_fm_idea": 37.5946,
+        "c3_zunda_cont_q": 44.2626,
+        "c3_cont_eq": 52.9113,
+        "c3_cont_intuit": 60.9673,
+        "c3_fm_loss": 70.346,
+        "c3_zunda_fm": 77.1067,
+        "c3_tsumugi_cutin": 84.1094,
+        "c3_tsumugi_follow": 90.4627,
+        "c3_phase2_cfm": 97.0887,
+        "c3_cond_idea": 104.6207,
+        "c3_bar_meaning": 112.9847,
+        "c3_zunda_catdog": 120.876,
+        "c3_zunda_confuse": 130.3493,
+        "c3_review_ce": 140.214,
+        "c3_marg_avg": 148.3233,
+        "c3_expand_sq": 158.5646,
+        "c3_zunda_const": 167.6859,
+        "c3_strike_const": 175.2286,
+        "c3_inner_swap": 183.0059,
+        "c3_cfm_theorem": 192.0206,
+        "c3_zunda_cfm_win": 202.4613,
+        "c3_cfm_next": 210.3953
+      },
+      "lines": [
+        {
+          "index": 1,
+          "id": "ch03_flow_matching_cfm_001",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "serious",
+          "se": null,
+          "caption": "ここからは第2幕。先ほどの連続方式（CNF）は、1回採点するたびに毎回 100歩以上も再生が必要でした。",
+          "voiceText": "ここからは第2幕。先ほどの連続方式は、1回採点するたびに毎回 100歩以上も再生が必要でした。",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_001.wav",
+          "hash": "da27de4cccd5ba5c",
+          "start": 0.45,
+          "end": 8.6633,
+          "globalStart": 345.5972,
+          "globalEnd": 353.8105,
+          "duration": 8.2133,
+          "mouthSpans": [
+            {
+              "start": 0.57,
+              "end": 1.35
+            },
+            {
+              "start": 1.47,
+              "end": 1.83
+            },
+            {
+              "start": 2.25,
+              "end": 3.09
+            },
+            {
+              "start": 3.21,
+              "end": 3.75
+            },
+            {
+              "start": 4.29,
+              "end": 5.91
+            },
+            {
+              "start": 6.39,
+              "end": 6.57
+            },
+            {
+              "start": 6.69,
+              "end": 7.77
+            },
+            {
+              "start": 7.89,
+              "end": 8.55
+            }
+          ],
+          "pauseAfter": 0.28,
+          "cue": "c3_sim_wall"
+        },
+        {
+          "index": 2,
+          "id": "ch03_flow_matching_cfm_002",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "左の砂嵐から右の猫まで 100歩進み、さらに全 100歩を逆に遡って AI を直すため、超低速だったんです。",
+          "voiceText": "左のすなあらしから右の猫まで 100歩進み、さらに全 100歩を逆に遡って エーアイ を直すため、超低速だったんです。",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_002.wav",
+          "hash": "014c57f2bba3cb59",
+          "start": 8.9433,
+          "end": 19.29,
+          "globalStart": 354.0905,
+          "globalEnd": 364.4372,
+          "duration": 10.3467,
+          "mouthSpans": [
+            {
+              "start": 9.0633,
+              "end": 11.1033
+            },
+            {
+              "start": 11.5833,
+              "end": 12.3033
+            },
+            {
+              "start": 12.7833,
+              "end": 13.2633
+            },
+            {
+              "start": 13.9233,
+              "end": 14.1033
+            },
+            {
+              "start": 14.2233,
+              "end": 15.2433
+            },
+            {
+              "start": 15.3633,
+              "end": 15.4833
+            },
+            {
+              "start": 16.0233,
+              "end": 16.4433
+            },
+            {
+              "start": 16.9233,
+              "end": 17.5833
+            },
+            {
+              "start": 17.8833,
+              "end": 18.6633
+            },
+            {
+              "start": 18.7833,
+              "end": 19.1433
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c3_sim_backprop"
+        },
+        {
+          "index": 3,
+          "id": "ch03_flow_matching_cfm_003",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "worry",
+          "se": null,
+          "caption": "1枚の絵を学ぶたびに 100歩も往復するなんて大変すぎるのだ…確率を採点するのはもう諦められないのだ？",
+          "voiceText": "1枚の絵を学ぶたびに 100歩も往復するなんて大変すぎるのだ…確率をさいてんするのはもう諦められないのだ？",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_003.wav",
+          "hash": "0b37dc08ad359ae3",
+          "start": 19.59,
+          "end": 28.3473,
+          "globalStart": 364.7372,
+          "globalEnd": 373.4945,
+          "duration": 8.7573,
+          "mouthSpans": [
+            {
+              "start": 19.89,
+              "end": 21.39
+            },
+            {
+              "start": 22.17,
+              "end": 22.59
+            },
+            {
+              "start": 22.95,
+              "end": 23.43
+            },
+            {
+              "start": 23.55,
+              "end": 23.91
+            },
+            {
+              "start": 24.09,
+              "end": 24.57
+            },
+            {
+              "start": 25.11,
+              "end": 25.29
+            },
+            {
+              "start": 25.41,
+              "end": 26.01
+            },
+            {
+              "start": 26.13,
+              "end": 26.91
+            },
+            {
+              "start": 27.03,
+              "end": 28.17
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c3_zunda_giveup"
+        },
+        {
+          "index": 4,
+          "id": "ch03_flow_matching_cfm_004",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "その発想こそが 2022年末の「Flow Matching」！確率の採点をスッパリ捨てて、動きの矢印だけを学びます。",
+          "voiceText": "その発想こそが 2022年末の「フローマッチング」！確率の採点をスッパリ捨てて、動きの矢印だけを学びます。",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_004.wav",
+          "hash": "8ab98c2ada793340",
+          "start": 28.6973,
+          "end": 37.2946,
+          "globalStart": 373.8445,
+          "globalEnd": 382.4418,
+          "duration": 8.5973,
+          "mouthSpans": [
+            {
+              "start": 28.8773,
+              "end": 29.8973
+            },
+            {
+              "start": 30.1373,
+              "end": 31.5173
+            },
+            {
+              "start": 31.9973,
+              "end": 32.4173
+            },
+            {
+              "start": 32.5373,
+              "end": 32.8373
+            },
+            {
+              "start": 33.1973,
+              "end": 34.3973
+            },
+            {
+              "start": 34.5173,
+              "end": 35.0573
+            },
+            {
+              "start": 35.3573,
+              "end": 37.0973
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c3_fm_pivot"
+        },
+        {
+          "index": 5,
+          "id": "ch03_flow_matching_cfm_005",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "砂嵐を猫へ変えるお手本矢印 $\\mathbf{u}_t$ を用意できれば、AI の矢印 $\\mathbf{v}_\\theta$ で直接マネさせるだけです！",
+          "voiceText": "砂嵐を猫へ変えるお手本矢印を用意できれば、エーアイの矢印で直接マネさせるだけです！",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_005.wav",
+          "hash": "6adea4f46b79d1b2",
+          "start": 37.5946,
+          "end": 43.9626,
+          "globalStart": 382.7418,
+          "globalEnd": 389.1098,
+          "duration": 6.368,
+          "mouthSpans": [
+            {
+              "start": 37.7146,
+              "end": 40.8346
+            },
+            {
+              "start": 41.2546,
+              "end": 43.7746
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c3_fm_idea"
+        },
+        {
+          "index": 6,
+          "id": "ch03_flow_matching_cfm_006",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "question",
+          "se": null,
+          "caption": "でも「矢印をマネしただけ」で、本当に砂嵐の雲がちゃんと猫の絵の分布に変わる保証はあるのだ？",
+          "voiceText": "でも「矢印をマネしただけ」で、本当にすなあらしの雲がちゃんと猫の絵の分布に変わる保証はあるのだ？",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_006.wav",
+          "hash": "ce44665d9ad39e0f",
+          "start": 44.2626,
+          "end": 52.5613,
+          "globalStart": 389.4098,
+          "globalEnd": 397.7085,
+          "duration": 8.2987,
+          "mouthSpans": [
+            {
+              "start": 44.3826,
+              "end": 44.6826
+            },
+            {
+              "start": 45.2226,
+              "end": 46.5426
+            },
+            {
+              "start": 47.6826,
+              "end": 47.8026
+            },
+            {
+              "start": 47.9226,
+              "end": 48.2226
+            },
+            {
+              "start": 48.3426,
+              "end": 49.3026
+            },
+            {
+              "start": 49.4226,
+              "end": 50.8026
+            },
+            {
+              "start": 50.9226,
+              "end": 52.3626
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c3_zunda_cont_q"
+        },
+        {
+          "index": 7,
+          "id": "ch03_flow_matching_cfm_007",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "保証になるのが「連続の式」です。先ほど覚えた 2番目のドット付きナブラ（湧き出し）を使います。",
+          "voiceText": "保証になるのが「連続の式」です。先ほど覚えた 2番目のドット付きナブラ（わきだし）を使います。",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_007.wav",
+          "hash": "89b0916ae2ad1d89",
+          "start": 52.9113,
+          "end": 60.6873,
+          "globalStart": 398.0585,
+          "globalEnd": 405.8345,
+          "duration": 7.776,
+          "mouthSpans": [
+            {
+              "start": 53.0313,
+              "end": 53.9913
+            },
+            {
+              "start": 54.2913,
+              "end": 55.0713
+            },
+            {
+              "start": 55.4913,
+              "end": 55.6713
+            },
+            {
+              "start": 56.1513,
+              "end": 57.0513
+            },
+            {
+              "start": 57.3513,
+              "end": 58.0113
+            },
+            {
+              "start": 58.1313,
+              "end": 58.7913
+            },
+            {
+              "start": 59.0913,
+              "end": 59.6313
+            },
+            {
+              "start": 59.9313,
+              "end": 60.5313
+            }
+          ],
+          "pauseAfter": 0.28,
+          "cue": "c3_cont_eq"
+        },
+        {
+          "index": 8,
+          "id": "ch03_flow_matching_cfm_008",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "水の流れと同じで「箱へ入った流れと出た流れの差＝中の混み具合の変化」なので、矢印が合えば分布も必ず合います。",
+          "voiceText": "水の流れと同じで「箱へ入った流れと出た流れの差＝中のこみぐあいの変化」なので、矢印が合えば分布も必ず合います。",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_008.wav",
+          "hash": "4dc38da61df522c2",
+          "start": 60.9673,
+          "end": 70.066,
+          "globalStart": 406.1145,
+          "globalEnd": 415.2132,
+          "duration": 9.0987,
+          "mouthSpans": [
+            {
+              "start": 61.0873,
+              "end": 62.3473
+            },
+            {
+              "start": 62.7073,
+              "end": 63.2473
+            },
+            {
+              "start": 63.3673,
+              "end": 64.7473
+            },
+            {
+              "start": 65.1073,
+              "end": 66.5473
+            },
+            {
+              "start": 66.9073,
+              "end": 67.3273
+            },
+            {
+              "start": 67.7473,
+              "end": 69.9073
+            }
+          ],
+          "pauseAfter": 0.28,
+          "cue": "c3_cont_intuit"
+        },
+        {
+          "index": 9,
+          "id": "ch03_flow_matching_cfm_009",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "だから二乗誤差を小さくする誤差式 $\\mathcal{L}_{\\mathrm{FM}}$ だけで済み、学習中の 100歩再生がゼロになります！",
+          "voiceText": "だから2乗誤差を小さくする誤差式だけで済み、学習中の 100歩再生がゼロになります！",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_009.wav",
+          "hash": "1257fbe86232d02e",
+          "start": 70.346,
+          "end": 76.7567,
+          "globalStart": 415.4932,
+          "globalEnd": 421.9039,
+          "duration": 6.4107,
+          "mouthSpans": [
+            {
+              "start": 70.466,
+              "end": 73.226
+            },
+            {
+              "start": 73.586,
+              "end": 74.366
+            },
+            {
+              "start": 74.906,
+              "end": 76.586
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c3_fm_loss"
+        },
+        {
+          "index": 10,
+          "id": "ch03_flow_matching_cfm_010",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "surprise",
+          "se": null,
+          "caption": "100歩再生がゼロ！？これで学習が一気に高速化するのだ！完璧な解決なのだ！",
+          "voiceText": "100歩再生がゼロ！？これで学習が一気に高速化するのだ！完璧な解決なのだ！",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_010.wav",
+          "hash": "d22eb9701c649bf8",
+          "start": 77.1067,
+          "end": 83.7094,
+          "globalStart": 422.2539,
+          "globalEnd": 428.8566,
+          "duration": 6.6027,
+          "mouthSpans": [
+            {
+              "start": 77.5867,
+              "end": 78.7267
+            },
+            {
+              "start": 79.0867,
+              "end": 80.1067
+            },
+            {
+              "start": 80.2267,
+              "end": 80.4667
+            },
+            {
+              "start": 80.5867,
+              "end": 80.8267
+            },
+            {
+              "start": 81.0067,
+              "end": 81.6067
+            },
+            {
+              "start": 82.0267,
+              "end": 82.9867
+            },
+            {
+              "start": 83.1067,
+              "end": 83.5867
+            }
+          ],
+          "pauseAfter": 0.4,
+          "cue": "c3_zunda_fm"
+        },
+        {
+          "index": 11,
+          "id": "ch03_flow_matching_cfm_011",
+          "speaker": "tsumugi",
+          "speakerName": "春日部つむぎ",
+          "style": "normal",
+          "speakerId": 8,
+          "mode": "cutin",
+          "emotion": "sharp",
+          "se": null,
+          "caption": "少し疑問があるんだけど、そもそもその「真のお手本矢印」って計算できるの？",
+          "voiceText": "少し疑問があるんだけど、そもそもその「真のお手本矢印」って計算できるの？",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_011.wav",
+          "hash": "c0c9bb4080f7e8f3",
+          "start": 84.1094,
+          "end": 90.2427,
+          "globalStart": 429.2566,
+          "globalEnd": 435.3899,
+          "duration": 6.1333,
+          "mouthSpans": [
+            {
+              "start": 84.2294,
+              "end": 85.5494
+            },
+            {
+              "start": 86.0294,
+              "end": 86.7494
+            },
+            {
+              "start": 87.1694,
+              "end": 88.4294
+            },
+            {
+              "start": 89.0294,
+              "end": 90.0494
+            }
+          ],
+          "pauseAfter": 0.22,
+          "cue": "c3_tsumugi_cutin"
+        },
+        {
+          "index": 12,
+          "id": "ch03_flow_matching_cfm_012",
+          "speaker": "tsumugi",
+          "speakerName": "春日部つむぎ",
+          "style": "normal",
+          "speakerId": 8,
+          "mode": "cutin",
+          "emotion": "normal",
+          "se": null,
+          "caption": "無数の砂嵐全体から無数の猫の絵全体へ運ぶ正しい矢印 $\\mathbf{u}_t(\\x)$ なんて、誰も知らないよね？",
+          "voiceText": "無数の砂嵐全体から無数の猫の絵全体へ運ぶ正しい矢印なんて、誰も知らないよね？",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_012.wav",
+          "hash": "5efed2b1266b3efd",
+          "start": 90.4627,
+          "end": 96.6387,
+          "globalStart": 435.6099,
+          "globalEnd": 441.7859,
+          "duration": 6.176,
+          "mouthSpans": [
+            {
+              "start": 90.5827,
+              "end": 91.3627
+            },
+            {
+              "start": 91.4827,
+              "end": 94.9027
+            },
+            {
+              "start": 95.3827,
+              "end": 96.4027
+            }
+          ],
+          "pauseAfter": 0.45,
+          "cue": "c3_tsumugi_follow"
+        },
+        {
+          "index": 13,
+          "id": "ch03_flow_matching_cfm_013",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "serious",
+          "se": null,
+          "caption": "つむぎさんの鋭い指摘通りです。猫全体の分布へ運ぶ真の矢印 $\\mathbf{u}_t(\\x)$ は複雑すぎて直接計算できません。",
+          "voiceText": "つむぎさんの鋭い指摘通りです。猫全体の分布へ運ぶ真の矢印は複雑すぎて直接計算できません。",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_013.wav",
+          "hash": "eeda1037177e2c75",
+          "start": 97.0887,
+          "end": 104.3207,
+          "globalStart": 442.2359,
+          "globalEnd": 449.4679,
+          "duration": 7.232,
+          "mouthSpans": [
+            {
+              "start": 97.2087,
+              "end": 99.0687
+            },
+            {
+              "start": 99.4887,
+              "end": 101.9487
+            },
+            {
+              "start": 102.1287,
+              "end": 104.2287
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c3_phase2_cfm"
+        },
+        {
+          "index": 14,
+          "id": "ch03_flow_matching_cfm_014",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "そこで「全体」ではなく「手元の猫の写真 1枚 $\\x_0$」だけに的を絞った簡単なお手本 $\\mathbf{u}_t(\\x\\mid\\x_0)$ を作ります。",
+          "voiceText": "そこで「全体」ではなく「手元の猫の写真 1枚」だけに的を絞った簡単なお手本を作ります。",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_014.wav",
+          "hash": "e3cb28a1c4df5bf0",
+          "start": 104.6207,
+          "end": 112.6847,
+          "globalStart": 449.7679,
+          "globalEnd": 457.8319,
+          "duration": 8.064,
+          "mouthSpans": [
+            {
+              "start": 104.8007,
+              "end": 105.1607
+            },
+            {
+              "start": 105.5807,
+              "end": 106.0607
+            },
+            {
+              "start": 106.4807,
+              "end": 106.9607
+            },
+            {
+              "start": 107.3207,
+              "end": 108.5207
+            },
+            {
+              "start": 109.0007,
+              "end": 109.4207
+            },
+            {
+              "start": 109.7807,
+              "end": 112.4807
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c3_cond_idea"
+        },
+        {
+          "index": 15,
+          "id": "ch03_flow_matching_cfm_015",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "記号の縦棒は「正解が、この猫の写真 1枚だと決め打ちしたときの」という条件付きの印です。",
+          "voiceText": "記号の縦棒は「正解が、この猫の写真 1枚だと決め打ちしたときの」というじょうけんつきの印です。",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_015.wav",
+          "hash": "d934ec483c9d2dd2",
+          "start": 112.9847,
+          "end": 120.526,
+          "globalStart": 458.1319,
+          "globalEnd": 465.6732,
+          "duration": 7.5413,
+          "mouthSpans": [
+            {
+              "start": 113.1647,
+              "end": 114.1247
+            },
+            {
+              "start": 114.4847,
+              "end": 115.0847
+            },
+            {
+              "start": 115.3847,
+              "end": 116.2847
+            },
+            {
+              "start": 116.7647,
+              "end": 118.4447
+            },
+            {
+              "start": 118.8047,
+              "end": 120.3647
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c3_bar_meaning"
+        },
+        {
+          "index": 16,
+          "id": "ch03_flow_matching_cfm_016",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "question",
+          "se": null,
+          "caption": "ちょっと待って！途中のぼやけた絵を見たとき、それが「猫の途中」か「犬の途中」か見分けがつかないのだ！",
+          "voiceText": "ちょっと待って！途中のぼやけた絵を見たとき、それが「猫の途中」か「犬の途中」か見分けがつかないのだ！",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_016.wav",
+          "hash": "2825d5c47b40edc5",
+          "start": 120.876,
+          "end": 130.0493,
+          "globalStart": 466.0232,
+          "globalEnd": 475.1965,
+          "duration": 9.1733,
+          "mouthSpans": [
+            {
+              "start": 120.996,
+              "end": 121.176
+            },
+            {
+              "start": 121.296,
+              "end": 121.536
+            },
+            {
+              "start": 121.656,
+              "end": 121.776
+            },
+            {
+              "start": 122.316,
+              "end": 123.756
+            },
+            {
+              "start": 124.356,
+              "end": 124.716
+            },
+            {
+              "start": 125.076,
+              "end": 125.436
+            },
+            {
+              "start": 125.676,
+              "end": 125.856
+            },
+            {
+              "start": 126.396,
+              "end": 126.576
+            },
+            {
+              "start": 127.236,
+              "end": 127.956
+            },
+            {
+              "start": 128.496,
+              "end": 129.096
+            },
+            {
+              "start": 129.276,
+              "end": 129.876
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c3_zunda_catdog"
+        },
+        {
+          "index": 17,
+          "id": "ch03_flow_matching_cfm_017",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "worry",
+          "se": null,
+          "caption": "同じぼやけた絵に対して「猫へ行け」「犬へ行け」と別々の矢印を教えたら、AI が混乱しないのだ？",
+          "voiceText": "同じぼやけた絵に対して「猫へ行け」「犬へ行け」と別々の矢印を教えたら、エーアイ が混乱しないのだ？",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_017.wav",
+          "hash": "193ec91d46da062f",
+          "start": 130.3493,
+          "end": 139.864,
+          "globalStart": 475.4965,
+          "globalEnd": 485.0112,
+          "duration": 9.5147,
+          "mouthSpans": [
+            {
+              "start": 130.5293,
+              "end": 132.0893
+            },
+            {
+              "start": 132.4493,
+              "end": 132.9293
+            },
+            {
+              "start": 133.0493,
+              "end": 133.1693
+            },
+            {
+              "start": 133.6493,
+              "end": 134.2493
+            },
+            {
+              "start": 134.6693,
+              "end": 134.9093
+            },
+            {
+              "start": 135.0293,
+              "end": 135.1493
+            },
+            {
+              "start": 135.2693,
+              "end": 136.0493
+            },
+            {
+              "start": 136.1693,
+              "end": 136.7093
+            },
+            {
+              "start": 137.1893,
+              "end": 137.6693
+            },
+            {
+              "start": 138.3293,
+              "end": 139.7093
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c3_zunda_confuse"
+        },
+        {
+          "index": 18,
+          "id": "ch03_flow_matching_cfm_018",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "実は混乱するどころか大成功します！二乗誤差で平均を取らせる「条件付き期待値」の性質のおかげです。",
+          "voiceText": "実は混乱するどころか大成功します！にじょうごさで平均を取らせる「じょうけんつききたいち」の性質のおかげです。",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_018.wav",
+          "hash": "95eb7db39ed83bf9",
+          "start": 140.214,
+          "end": 148.0433,
+          "globalStart": 485.3612,
+          "globalEnd": 493.1905,
+          "duration": 7.8293,
+          "mouthSpans": [
+            {
+              "start": 140.334,
+              "end": 142.674
+            },
+            {
+              "start": 143.094,
+              "end": 144.834
+            },
+            {
+              "start": 145.194,
+              "end": 145.854
+            },
+            {
+              "start": 145.974,
+              "end": 146.394
+            },
+            {
+              "start": 146.694,
+              "end": 147.894
+            }
+          ],
+          "pauseAfter": 0.28,
+          "cue": "c3_review_ce"
+        },
+        {
+          "index": 19,
+          "id": "ch03_flow_matching_cfm_019",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "同じぼやけた点を通る「猫への矢印」と「犬への矢印」の二乗誤差を最小にすると、答えは自動的にその平均になります。",
+          "voiceText": "同じぼやけた点を通る「猫への矢印」と「犬への矢印」のにじょうごさを最小にすると、答えは自動的にその平均になります。",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_019.wav",
+          "hash": "e0b39f9070960c30",
+          "start": 148.3233,
+          "end": 158.2646,
+          "globalStart": 493.4705,
+          "globalEnd": 503.4118,
+          "duration": 9.9413,
+          "mouthSpans": [
+            {
+              "start": 148.4433,
+              "end": 149.8833
+            },
+            {
+              "start": 150.2433,
+              "end": 151.2633
+            },
+            {
+              "start": 151.6833,
+              "end": 151.8633
+            },
+            {
+              "start": 152.4033,
+              "end": 153.3633
+            },
+            {
+              "start": 153.7233,
+              "end": 155.4633
+            },
+            {
+              "start": 155.7633,
+              "end": 158.0433
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c3_marg_avg"
+        },
+        {
+          "index": 20,
+          "id": "ch03_flow_matching_cfm_020",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "数式で確認しましょう。全体目標の二乗誤差を展開すると、最後に「未知のお手本だけの 2乗」が余ります。",
+          "voiceText": "数式で確認しましょう。全体目標のにじょうごさを展開すると、最後に「みちのお手本だけの 2乗」が余ります。",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_020.wav",
+          "hash": "550464ee0469d741",
+          "start": 158.5646,
+          "end": 167.3859,
+          "globalStart": 503.7118,
+          "globalEnd": 512.5331,
+          "duration": 8.8213,
+          "mouthSpans": [
+            {
+              "start": 158.7446,
+              "end": 160.1246
+            },
+            {
+              "start": 160.6046,
+              "end": 161.0846
+            },
+            {
+              "start": 161.2646,
+              "end": 163.0646
+            },
+            {
+              "start": 163.5446,
+              "end": 163.9646
+            },
+            {
+              "start": 164.3246,
+              "end": 165.4646
+            },
+            {
+              "start": 165.8246,
+              "end": 166.1846
+            },
+            {
+              "start": 166.6046,
+              "end": 167.2046
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c3_expand_sq"
+        },
+        {
+          "index": 21,
+          "id": "ch03_flow_matching_cfm_021",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "normal",
+          "se": null,
+          "caption": "あっ！その末尾の項には AI の重み $\\theta$ が 1つも入ってないから、ただの定数なのだ！",
+          "voiceText": "あっ！その末尾の項にはエーアイの重みシータが 1つも入ってないから、ただの定数なのだ！",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_021.wav",
+          "hash": "fffcf99abd8c3703",
+          "start": 167.6859,
+          "end": 174.9286,
+          "globalStart": 512.8331,
+          "globalEnd": 520.0758,
+          "duration": 7.2427,
+          "mouthSpans": [
+            {
+              "start": 167.8059,
+              "end": 167.9859
+            },
+            {
+              "start": 168.6459,
+              "end": 168.9459
+            },
+            {
+              "start": 169.0659,
+              "end": 169.9059
+            },
+            {
+              "start": 170.0259,
+              "end": 171.0459
+            },
+            {
+              "start": 171.1659,
+              "end": 171.4659
+            },
+            {
+              "start": 171.8259,
+              "end": 173.1459
+            },
+            {
+              "start": 173.5059,
+              "end": 173.8659
+            },
+            {
+              "start": 173.9859,
+              "end": 174.1059
+            },
+            {
+              "start": 174.2259,
+              "end": 174.7659
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c3_zunda_const"
+        },
+        {
+          "index": 22,
+          "id": "ch03_flow_matching_cfm_022",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "お見事！だから学習の向きを表す 3番目のナブラ $\\nabla_\\theta$ を取ると、定数項はゼロとして完全に消えます！",
+          "voiceText": "お見事！だから学習の向きを表す 3番目のナブラを取ると、定数項はゼロとして完全に消えます！",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_022.wav",
+          "hash": "79b6aaa0d2bba708",
+          "start": 175.2286,
+          "end": 182.7059,
+          "globalStart": 520.3758,
+          "globalEnd": 527.8531,
+          "duration": 7.4773,
+          "mouthSpans": [
+            {
+              "start": 175.3486,
+              "end": 175.8286
+            },
+            {
+              "start": 176.1886,
+              "end": 177.8686
+            },
+            {
+              "start": 178.3486,
+              "end": 179.7886
+            },
+            {
+              "start": 180.2086,
+              "end": 182.4886
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c3_strike_const"
+        },
+        {
+          "index": 23,
+          "id": "ch03_flow_matching_cfm_023",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "残った内積（掛け算）も条件付き期待値の性質により、1枚のお手本に置き換えても結果が一致します。",
+          "voiceText": "残った掛け算（内積）の部分もじょうけんつききたいちの性質により、1枚のお手本に置き換えても計算結果が一致します。",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_023.wav",
+          "hash": "bf51d2a7f44fcc21",
+          "start": 183.0059,
+          "end": 191.7206,
+          "globalStart": 528.1531,
+          "globalEnd": 536.8678,
+          "duration": 8.7147,
+          "mouthSpans": [
+            {
+              "start": 183.1259,
+              "end": 183.9659
+            },
+            {
+              "start": 184.4459,
+              "end": 184.9859
+            },
+            {
+              "start": 185.3459,
+              "end": 187.9859
+            },
+            {
+              "start": 188.3459,
+              "end": 189.4859
+            },
+            {
+              "start": 189.6659,
+              "end": 191.0459
+            },
+            {
+              "start": 191.1659,
+              "end": 191.5259
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c3_inner_swap"
+        },
+        {
+          "index": 24,
+          "id": "ch03_flow_matching_cfm_024",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "つまり「未知の全体矢印」で学ぶ勾配と「1枚の簡単な矢印」で学ぶ勾配は厳密一致！これが CFM 定理です。",
+          "voiceText": "つまり「未知の全体矢印」で学ぶ勾配と「1枚の簡単な矢印」で学ぶ勾配は厳密一致！これがシーエフエム定理です。",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_024.wav",
+          "hash": "b477c094c3d4b200",
+          "start": 192.0206,
+          "end": 202.1113,
+          "globalStart": 537.1678,
+          "globalEnd": 547.2585,
+          "duration": 10.0907,
+          "mouthSpans": [
+            {
+              "start": 192.1406,
+              "end": 192.5006
+            },
+            {
+              "start": 192.8606,
+              "end": 194.2406
+            },
+            {
+              "start": 194.6606,
+              "end": 195.7406
+            },
+            {
+              "start": 196.1006,
+              "end": 197.6606
+            },
+            {
+              "start": 198.1406,
+              "end": 200.0006
+            },
+            {
+              "start": 200.3606,
+              "end": 201.9206
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c3_cfm_theorem"
+        },
+        {
+          "index": 25,
+          "id": "ch03_flow_matching_cfm_025",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "surprise",
+          "se": null,
+          "caption": "1枚の絵に向かう簡単な矢印だけ教えてるのに、実は全体分布の正しい平均を学べてるのだ！",
+          "voiceText": "1枚の絵に向かう簡単な矢印だけ教えてるのに、実は全体分布の正しい平均を学べてるのだ！",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_025.wav",
+          "hash": "f9f09d4bd5239da9",
+          "start": 202.4613,
+          "end": 210.0453,
+          "globalStart": 547.6085,
+          "globalEnd": 555.1925,
+          "duration": 7.584,
+          "mouthSpans": [
+            {
+              "start": 202.7613,
+              "end": 203.4813
+            },
+            {
+              "start": 203.6013,
+              "end": 205.1613
+            },
+            {
+              "start": 205.3413,
+              "end": 206.0613
+            },
+            {
+              "start": 206.6613,
+              "end": 208.3413
+            },
+            {
+              "start": 208.4613,
+              "end": 208.5813
+            },
+            {
+              "start": 208.7013,
+              "end": 209.9013
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c3_zunda_cfm_win"
+        },
+        {
+          "index": 26,
+          "id": "ch03_flow_matching_cfm_026",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "さらに第2回で見たノイズ予測（DSM）とも同じ条件付けの構造。では次に「1枚の道」をどう引くか見ましょう！",
+          "voiceText": "さらに第2回で見たノイズ予測（ディーエスエム）とも同じじょうけんづけの構造。では次に「1枚の道」をどう引くか見ましょう！",
+          "audioFile": "audio/lines/ch03_flow_matching_cfm_026.wav",
+          "hash": "201b33ee261b4fe7",
+          "start": 210.3953,
+          "end": 219.526,
+          "globalStart": 555.5425,
+          "globalEnd": 564.6732,
+          "duration": 9.1307,
+          "mouthSpans": [
+            {
+              "start": 210.5153,
+              "end": 212.4953
+            },
+            {
+              "start": 212.8553,
+              "end": 213.5753
+            },
+            {
+              "start": 213.9353,
+              "end": 215.6753
+            },
+            {
+              "start": 216.0953,
+              "end": 216.7553
+            },
+            {
+              "start": 217.1153,
+              "end": 218.0153
+            },
+            {
+              "start": 218.2553,
+              "end": 218.6153
+            },
+            {
+              "start": 218.7353,
+              "end": 219.3953
+            }
+          ],
+          "pauseAfter": 0,
+          "cue": "c3_cfm_next"
+        }
+      ]
+    },
+    {
+      "id": "ch04_linear_rectified_flow",
+      "title": "4. 半透明ブレンドから一直線へ：OT-CFM・Rectified Flow",
+      "layout": "default",
+      "start": 565.4232,
+      "end": 766.4231,
+      "duration": 200.9999,
+      "cues": {
+        "c4_intro": 0.45,
+        "c4_zunda_mix": 8.2273,
+        "c4_gauss_path": 17.2813,
+        "c4_boundary": 26.04,
+        "c4_zunda_dot_q": 42.3827,
+        "c4_dot_def": 49.986,
+        "c4_vel_diff": 57.8713,
+        "c4_vp_curve": 64.0593,
+        "c4_zunda_curve": 73.4653,
+        "c4_phase2_linear": 82.2386,
+        "c4_lerp_eq": 90.8919,
+        "c4_zunda_halfmix": 97.3039,
+        "c4_const_speed": 109.7926,
+        "c4_const_vel": 117.6033,
+        "c4_zunda_train_q": 125.9246,
+        "c4_train_step12": 134.2959,
+        "c4_rf_loss": 146.4159,
+        "c4_zunda_infer_q": 157.1126,
+        "c4_gen_dir": 164.7586,
+        "c4_straight_win": 172.1639,
+        "c4_real_models": 181.6492,
+        "c4_zunda_straight": 189.6579
+      },
+      "lines": [
+        {
+          "index": 1,
+          "id": "ch04_linear_rectified_flow_001",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "さあ第3幕です！ここからは最も具体的な「途中のぼやけた画像と矢印の作り方」に入っていきます。",
+          "voiceText": "さあ第3幕です！ここからは最も具体的な「途中のぼやけた画像と矢印の作り方」に入っていきます。",
+          "audioFile": "audio/lines/ch04_linear_rectified_flow_001.wav",
+          "hash": "bb0e98932e055140",
+          "start": 0.45,
+          "end": 7.9273,
+          "globalStart": 565.8732,
+          "globalEnd": 573.3505,
+          "duration": 7.4773,
+          "mouthSpans": [
+            {
+              "start": 0.63,
+              "end": 1.65
+            },
+            {
+              "start": 2.07,
+              "end": 2.73
+            },
+            {
+              "start": 2.85,
+              "end": 3.69
+            },
+            {
+              "start": 4.05,
+              "end": 6.51
+            },
+            {
+              "start": 6.87,
+              "end": 7.71
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c4_intro"
+        },
+        {
+          "index": 2,
+          "id": "ch04_linear_rectified_flow_002",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "question",
+          "se": null,
+          "caption": "1枚の猫と 1枚の砂嵐から「途中の絵」を作るって、画像編集ソフトでどう混ぜるイメージなのだ？",
+          "voiceText": "1枚の猫と 1枚のすなあらしから「途中の絵」を作るって、画像編集ソフトでどう混ぜるイメージなのだ？",
+          "audioFile": "audio/lines/ch04_linear_rectified_flow_002.wav",
+          "hash": "89df3060197efa55",
+          "start": 8.2273,
+          "end": 16.9313,
+          "globalStart": 573.6505,
+          "globalEnd": 582.3545,
+          "duration": 8.704,
+          "mouthSpans": [
+            {
+              "start": 8.5273,
+              "end": 9.3673
+            },
+            {
+              "start": 9.9673,
+              "end": 10.3873
+            },
+            {
+              "start": 10.5073,
+              "end": 11.2273
+            },
+            {
+              "start": 11.7073,
+              "end": 12.1273
+            },
+            {
+              "start": 12.5473,
+              "end": 12.6673
+            },
+            {
+              "start": 12.8473,
+              "end": 13.0273
+            },
+            {
+              "start": 13.2073,
+              "end": 13.3273
+            },
+            {
+              "start": 13.9273,
+              "end": 14.7673
+            },
+            {
+              "start": 14.8873,
+              "end": 16.7473
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c4_zunda_mix"
+        },
+        {
+          "index": 3,
+          "id": "ch04_linear_rectified_flow_003",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "ズバリ「半透明の重ね合わせ（ブレンド）」です！右の猫 $\\x_0$ を $\\alpha_t$ 割、左の砂嵐 $\\eps$ を $\\sigma_t$ 割で混ぜます。",
+          "voiceText": "ズバリ「半透明の重ね合わせ（ブレンド）」です！右の猫をアルファ割、左の砂嵐をシグマ割で混ぜます。",
+          "audioFile": "audio/lines/ch04_linear_rectified_flow_003.wav",
+          "hash": "b6b7f317510dae82",
+          "start": 17.2813,
+          "end": 25.74,
+          "globalStart": 582.7045,
+          "globalEnd": 591.1632,
+          "duration": 8.4587,
+          "mouthSpans": [
+            {
+              "start": 17.4013,
+              "end": 17.7613
+            },
+            {
+              "start": 18.1813,
+              "end": 19.6813
+            },
+            {
+              "start": 20.2213,
+              "end": 20.6413
+            },
+            {
+              "start": 21.1213,
+              "end": 21.3013
+            },
+            {
+              "start": 21.7213,
+              "end": 22.9813
+            },
+            {
+              "start": 23.4013,
+              "end": 25.5013
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c4_gauss_path"
+        },
+        {
+          "index": 4,
+          "id": "ch04_linear_rectified_flow_004",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "時刻 $t=0$（右）なら猫 100%・砂嵐 0%、時刻 $t=1$（左）なら猫 0%・砂嵐 100% になるよう割合を決めます。",
+          "voiceText": "時刻ティーイコールゼロ（右）なら猫 100%、砂嵐 0%、時刻ティーイコールイチ（左）なら猫 0%、砂嵐 100% になるよう割合を決めます。",
+          "audioFile": "audio/lines/ch04_linear_rectified_flow_004.wav",
+          "hash": "3b2369d352caad8c",
+          "start": 26.04,
+          "end": 42.0827,
+          "globalStart": 591.4632,
+          "globalEnd": 607.5059,
+          "duration": 16.0427,
+          "mouthSpans": [
+            {
+              "start": 26.16,
+              "end": 26.4
+            },
+            {
+              "start": 26.52,
+              "end": 27.42
+            },
+            {
+              "start": 27.84,
+              "end": 28.08
+            },
+            {
+              "start": 28.5,
+              "end": 28.98
+            },
+            {
+              "start": 29.76,
+              "end": 30.36
+            },
+            {
+              "start": 30.84,
+              "end": 31.44
+            },
+            {
+              "start": 31.92,
+              "end": 32.76
+            },
+            {
+              "start": 33.24,
+              "end": 33.48
+            },
+            {
+              "start": 33.6,
+              "end": 34.44
+            },
+            {
+              "start": 34.8,
+              "end": 35.16
+            },
+            {
+              "start": 35.58,
+              "end": 35.88
+            },
+            {
+              "start": 36,
+              "end": 36.12
+            },
+            {
+              "start": 36.66,
+              "end": 37.56
+            },
+            {
+              "start": 38.04,
+              "end": 38.64
+            },
+            {
+              "start": 39.06,
+              "end": 39.18
+            },
+            {
+              "start": 39.36,
+              "end": 39.96
+            },
+            {
+              "start": 40.38,
+              "end": 41.88
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c4_boundary"
+        },
+        {
+          "index": 5,
+          "id": "ch04_linear_rectified_flow_005",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "question",
+          "se": null,
+          "caption": "なるほど半透明の絵なのだ！……あれ、次の式で文字の上に小さな点 $\\dot{\\alpha}_t$ が付いてるのは何なのだ？",
+          "voiceText": "なるほど半透明の絵なのだ！……あれ、次の式で文字の上に小さな点が付いてるのは何なのだ？",
+          "audioFile": "audio/lines/ch04_linear_rectified_flow_005.wav",
+          "hash": "64f926977b5d41a9",
+          "start": 42.3827,
+          "end": 49.636,
+          "globalStart": 607.8059,
+          "globalEnd": 615.0592,
+          "duration": 7.2533,
+          "mouthSpans": [
+            {
+              "start": 42.5627,
+              "end": 43.2227
+            },
+            {
+              "start": 43.3427,
+              "end": 44.3627
+            },
+            {
+              "start": 44.7827,
+              "end": 45.0827
+            },
+            {
+              "start": 45.6827,
+              "end": 45.9827
+            },
+            {
+              "start": 46.1027,
+              "end": 46.3427
+            },
+            {
+              "start": 46.5227,
+              "end": 47.0027
+            },
+            {
+              "start": 47.1227,
+              "end": 47.5427
+            },
+            {
+              "start": 47.6627,
+              "end": 47.9027
+            },
+            {
+              "start": 48.0227,
+              "end": 48.5627
+            },
+            {
+              "start": 48.7427,
+              "end": 49.4627
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c4_zunda_dot_q"
+        },
+        {
+          "index": 6,
+          "id": "ch04_linear_rectified_flow_006",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "ドット記法といって「時刻 $t$ で 1回微分する（＝混ざり具合の変化スピード）」という便利な略記です。",
+          "voiceText": "ドット記法といって「時刻ティーで 1回微分する（＝混ざり具合の変化スピード）」という便利な略記です。",
+          "audioFile": "audio/lines/ch04_linear_rectified_flow_006.wav",
+          "hash": "af207a61ce89498c",
+          "start": 49.986,
+          "end": 57.5913,
+          "globalStart": 615.4092,
+          "globalEnd": 623.0145,
+          "duration": 7.6053,
+          "mouthSpans": [
+            {
+              "start": 50.106,
+              "end": 50.226
+            },
+            {
+              "start": 50.346,
+              "end": 51.246
+            },
+            {
+              "start": 51.606,
+              "end": 51.846
+            },
+            {
+              "start": 51.966,
+              "end": 52.326
+            },
+            {
+              "start": 52.806,
+              "end": 52.926
+            },
+            {
+              "start": 53.046,
+              "end": 53.766
+            },
+            {
+              "start": 54.186,
+              "end": 55.866
+            },
+            {
+              "start": 56.226,
+              "end": 57.426
+            }
+          ],
+          "pauseAfter": 0.28,
+          "cue": "c4_dot_def"
+        },
+        {
+          "index": 7,
+          "id": "ch04_linear_rectified_flow_007",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "半透明ブレンドの式を時間 $t$ で微分するだけで、お手本の移動矢印 $\\dot{\\alpha}_t\\x_0 + \\dot{\\sigma}_t\\eps$ が一瞬で出ます！",
+          "voiceText": "半透明ブレンドの式を時刻ティーで微分するだけで、お手本の移動矢印が一瞬で出ます！",
+          "audioFile": "audio/lines/ch04_linear_rectified_flow_007.wav",
+          "hash": "a54bbc01bf381913",
+          "start": 57.8713,
+          "end": 63.7593,
+          "globalStart": 623.2945,
+          "globalEnd": 629.1825,
+          "duration": 5.888,
+          "mouthSpans": [
+            {
+              "start": 57.9913,
+              "end": 59.7913
+            },
+            {
+              "start": 59.9113,
+              "end": 61.1113
+            },
+            {
+              "start": 61.4113,
+              "end": 63.5713
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c4_vel_diff"
+        },
+        {
+          "index": 8,
+          "id": "ch04_linear_rectified_flow_008",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "ところが従来の拡散モデル（VP 拡散）では、割合が三角関数の円弧を描くため、道が大きくカーブしていました。",
+          "voiceText": "ところが従来の拡散モデル（ブイピー拡散）では、割合が三角関数の円弧を描くため、道が大きくカーブしていました。",
+          "audioFile": "audio/lines/ch04_linear_rectified_flow_008.wav",
+          "hash": "42b8f10370dfd1cb",
+          "start": 64.0593,
+          "end": 73.1153,
+          "globalStart": 629.4825,
+          "globalEnd": 638.5385,
+          "duration": 9.056,
+          "mouthSpans": [
+            {
+              "start": 64.1793,
+              "end": 65.9193
+            },
+            {
+              "start": 66.3993,
+              "end": 67.2993
+            },
+            {
+              "start": 67.7193,
+              "end": 68.0193
+            },
+            {
+              "start": 68.3793,
+              "end": 69.2793
+            },
+            {
+              "start": 69.3993,
+              "end": 70.5993
+            },
+            {
+              "start": 70.7193,
+              "end": 70.9593
+            },
+            {
+              "start": 71.2593,
+              "end": 71.7993
+            },
+            {
+              "start": 72.0393,
+              "end": 72.9993
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c4_vp_curve"
+        },
+        {
+          "index": 9,
+          "id": "ch04_linear_rectified_flow_009",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "worry",
+          "se": null,
+          "caption": "曲がりくねった道だと、大きく 1歩進んだだけでコースアウトするから、小刻みに何十歩も歩く羽目になるのだ！",
+          "voiceText": "曲がりくねった道だと、大きく 1歩進んだだけでコースアウトするから、小刻みに何十歩も歩く羽目になるのだ！",
+          "audioFile": "audio/lines/ch04_linear_rectified_flow_009.wav",
+          "hash": "57916c10e80ac2a5",
+          "start": 73.4653,
+          "end": 81.8386,
+          "globalStart": 638.8885,
+          "globalEnd": 647.2618,
+          "duration": 8.3733,
+          "mouthSpans": [
+            {
+              "start": 73.6453,
+              "end": 74.2453
+            },
+            {
+              "start": 74.3653,
+              "end": 74.6053
+            },
+            {
+              "start": 74.7253,
+              "end": 75.0253
+            },
+            {
+              "start": 75.3853,
+              "end": 75.5653
+            },
+            {
+              "start": 75.8053,
+              "end": 75.9253
+            },
+            {
+              "start": 76.5853,
+              "end": 76.7053
+            },
+            {
+              "start": 76.9453,
+              "end": 77.5453
+            },
+            {
+              "start": 77.6653,
+              "end": 77.7853
+            },
+            {
+              "start": 77.9053,
+              "end": 78.7453
+            },
+            {
+              "start": 79.2853,
+              "end": 80.0653
+            },
+            {
+              "start": 80.2453,
+              "end": 80.6653
+            },
+            {
+              "start": 80.7853,
+              "end": 81.6853
+            }
+          ],
+          "pauseAfter": 0.4,
+          "cue": "c4_zunda_curve"
+        },
+        {
+          "index": 10,
+          "id": "ch04_linear_rectified_flow_010",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "そこで登場するのが、最も素直な直線スケジュール $\\alpha_t = 1-t,\\ \\sigma_t = t$ です！",
+          "voiceText": "そこで登場するのが、最も素直な直線スケジュール！猫の割合を 1ひくティー、砂嵐の割合をティーにします！",
+          "audioFile": "audio/lines/ch04_linear_rectified_flow_010.wav",
+          "hash": "fbcd00169a458397",
+          "start": 82.2386,
+          "end": 90.6119,
+          "globalStart": 647.6618,
+          "globalEnd": 656.0351,
+          "duration": 8.3733,
+          "mouthSpans": [
+            {
+              "start": 82.3586,
+              "end": 83.6786
+            },
+            {
+              "start": 83.8586,
+              "end": 84.8186
+            },
+            {
+              "start": 84.9386,
+              "end": 85.7186
+            },
+            {
+              "start": 86.1986,
+              "end": 87.1586
+            },
+            {
+              "start": 87.4586,
+              "end": 87.6986
+            },
+            {
+              "start": 87.9986,
+              "end": 88.1186
+            },
+            {
+              "start": 88.5986,
+              "end": 90.3986
+            }
+          ],
+          "pauseAfter": 0.28,
+          "cue": "c4_phase2_linear"
+        },
+        {
+          "index": 11,
+          "id": "ch04_linear_rectified_flow_011",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "式にすると $\\x_t = (1-t)\\x_0 + t\\eps$。まさに高校で習った「2点を結ぶ内分点の公式」そのものです！",
+          "voiceText": "式にすると、まさに高校で習った「2点を結ぶ内分点の公式」そのものです！",
+          "audioFile": "audio/lines/ch04_linear_rectified_flow_011.wav",
+          "hash": "beff2364f98cc646",
+          "start": 90.8919,
+          "end": 97.0039,
+          "globalStart": 656.3151,
+          "globalEnd": 662.4271,
+          "duration": 6.112,
+          "mouthSpans": [
+            {
+              "start": 91.0119,
+              "end": 91.7319
+            },
+            {
+              "start": 92.1519,
+              "end": 93.2319
+            },
+            {
+              "start": 93.3519,
+              "end": 93.4719
+            },
+            {
+              "start": 93.8319,
+              "end": 95.8119
+            },
+            {
+              "start": 96.2319,
+              "end": 96.8319
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c4_lerp_eq"
+        },
+        {
+          "index": 12,
+          "id": "ch04_linear_rectified_flow_012",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "時刻 $t=0.5$ ならちょうど猫 50% と砂嵐 50% の半透明画像！高校数学でそのまますっと入ってくるのだ！",
+          "voiceText": "時刻 0.5 ならちょうど猫 50% と砂嵐 50% の半透明画像！高校数学でそのまますっと入ってくるのだ！",
+          "audioFile": "audio/lines/ch04_linear_rectified_flow_012.wav",
+          "hash": "0c9a8f3b80a39ff1",
+          "start": 97.3039,
+          "end": 109.4426,
+          "globalStart": 662.7271,
+          "globalEnd": 674.8658,
+          "duration": 12.1387,
+          "mouthSpans": [
+            {
+              "start": 97.4839,
+              "end": 97.6639
+            },
+            {
+              "start": 98.3239,
+              "end": 98.9839
+            },
+            {
+              "start": 99.3439,
+              "end": 100.3039
+            },
+            {
+              "start": 100.7839,
+              "end": 101.0239
+            },
+            {
+              "start": 101.1439,
+              "end": 101.7439
+            },
+            {
+              "start": 102.4039,
+              "end": 102.8839
+            },
+            {
+              "start": 103.4839,
+              "end": 103.6039
+            },
+            {
+              "start": 103.7239,
+              "end": 104.3839
+            },
+            {
+              "start": 104.8039,
+              "end": 105.1039
+            },
+            {
+              "start": 105.2239,
+              "end": 105.6439
+            },
+            {
+              "start": 105.8839,
+              "end": 106.0039
+            },
+            {
+              "start": 106.4239,
+              "end": 107.4439
+            },
+            {
+              "start": 107.6239,
+              "end": 108.1039
+            },
+            {
+              "start": 108.2239,
+              "end": 109.3039
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c4_zunda_halfmix"
+        },
+        {
+          "index": 13,
+          "id": "ch04_linear_rectified_flow_013",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "時刻 $t$ は猫（0）から砂嵐（1）へ増える向きで、微分すると変化スピードは $-1$ と $+1$ の定数です。",
+          "voiceText": "時刻ティーは猫のゼロから砂嵐のイチへ増える向きで、微分すると変化スピードはマイナス1とプラス1の定数です。",
+          "audioFile": "audio/lines/ch04_linear_rectified_flow_013.wav",
+          "hash": "c2299678ecea2cbc",
+          "start": 109.7926,
+          "end": 117.3233,
+          "globalStart": 675.2158,
+          "globalEnd": 682.7465,
+          "duration": 7.5307,
+          "mouthSpans": [
+            {
+              "start": 109.9126,
+              "end": 110.1526
+            },
+            {
+              "start": 110.2726,
+              "end": 113.0926
+            },
+            {
+              "start": 113.5126,
+              "end": 117.1726
+            }
+          ],
+          "pauseAfter": 0.28,
+          "cue": "c4_const_speed"
+        },
+        {
+          "index": 14,
+          "id": "ch04_linear_rectified_flow_014",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "そのためお手本矢印も、常に一定の「猫から砂嵐へ向かう引き算（$\\eps - \\x_0$）」だけになります！",
+          "voiceText": "そのためお手本矢印も、常に一定の「猫から砂嵐へ向かう引き算、砂嵐ひく猫」だけになります！",
+          "audioFile": "audio/lines/ch04_linear_rectified_flow_014.wav",
+          "hash": "9a731566caa097a2",
+          "start": 117.6033,
+          "end": 125.6246,
+          "globalStart": 683.0265,
+          "globalEnd": 691.0478,
+          "duration": 8.0213,
+          "mouthSpans": [
+            {
+              "start": 117.7833,
+              "end": 119.2233
+            },
+            {
+              "start": 119.5833,
+              "end": 120.0033
+            },
+            {
+              "start": 120.1233,
+              "end": 120.4833
+            },
+            {
+              "start": 120.8433,
+              "end": 122.3433
+            },
+            {
+              "start": 122.4633,
+              "end": 122.7633
+            },
+            {
+              "start": 123.2433,
+              "end": 123.7233
+            },
+            {
+              "start": 123.9033,
+              "end": 124.2633
+            },
+            {
+              "start": 124.6833,
+              "end": 125.4033
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c4_const_vel"
+        },
+        {
+          "index": 15,
+          "id": "ch04_linear_rectified_flow_015",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "surprise",
+          "se": null,
+          "caption": "道の曲がり具合がゼロで矢印もずっと一定！？それって AI の訓練手順はどうなるのだ？",
+          "voiceText": "道の曲がり具合がゼロで矢印もずっと一定！？それって エーアイ の訓練手順はどうなるのだ？",
+          "audioFile": "audio/lines/ch04_linear_rectified_flow_015.wav",
+          "hash": "44bb5e828f30443d",
+          "start": 125.9246,
+          "end": 133.9459,
+          "globalStart": 691.3478,
+          "globalEnd": 699.3691,
+          "duration": 8.0213,
+          "mouthSpans": [
+            {
+              "start": 126.2846,
+              "end": 127.7246
+            },
+            {
+              "start": 127.9046,
+              "end": 128.3246
+            },
+            {
+              "start": 128.6246,
+              "end": 128.8046
+            },
+            {
+              "start": 128.9246,
+              "end": 129.2846
+            },
+            {
+              "start": 129.7046,
+              "end": 129.9446
+            },
+            {
+              "start": 130.0646,
+              "end": 130.2446
+            },
+            {
+              "start": 130.7846,
+              "end": 131.2646
+            },
+            {
+              "start": 131.9246,
+              "end": 132.2846
+            },
+            {
+              "start": 132.4046,
+              "end": 133.7846
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c4_zunda_train_q"
+        },
+        {
+          "index": 16,
+          "id": "ch04_linear_rectified_flow_016",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "訓練はたった 3ステップ！①猫 1枚・砂嵐 1枚・時刻 $t$ をランダムに選び、②半透明に混ぜた途中画像を作ります。",
+          "voiceText": "訓練はたった 3ステップ！1つ目、猫 1枚・砂嵐 1枚・時刻をランダムに選び、2つ目、半透明に混ぜた途中画像を作ります。",
+          "audioFile": "audio/lines/ch04_linear_rectified_flow_016.wav",
+          "hash": "2679fdd9ddb5d10b",
+          "start": 134.2959,
+          "end": 146.1359,
+          "globalStart": 699.7191,
+          "globalEnd": 711.5591,
+          "duration": 11.84,
+          "mouthSpans": [
+            {
+              "start": 134.4759,
+              "end": 135.0759
+            },
+            {
+              "start": 135.1959,
+              "end": 135.3159
+            },
+            {
+              "start": 135.7359,
+              "end": 136.1559
+            },
+            {
+              "start": 136.2759,
+              "end": 136.3959
+            },
+            {
+              "start": 136.8159,
+              "end": 137.2359
+            },
+            {
+              "start": 137.5959,
+              "end": 137.8959
+            },
+            {
+              "start": 138.3759,
+              "end": 138.7959
+            },
+            {
+              "start": 139.2159,
+              "end": 139.8159
+            },
+            {
+              "start": 140.1759,
+              "end": 140.5959
+            },
+            {
+              "start": 140.9559,
+              "end": 142.3359
+            },
+            {
+              "start": 142.8159,
+              "end": 143.2359
+            },
+            {
+              "start": 143.5959,
+              "end": 145.9359
+            }
+          ],
+          "pauseAfter": 0.28,
+          "cue": "c4_train_step12"
+        },
+        {
+          "index": 17,
+          "id": "ch04_linear_rectified_flow_017",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "③その途中画像を AI に見せて、出力の矢印が「砂嵐 − 猫」に近づくよう、わずか 1行の誤差式 $\\mathcal{L}_{\\mathrm{RF}}$ で更新します。",
+          "voiceText": "3つ目、その途中画像をエーアイに見せて、出力の矢印が「砂嵐ひく猫」に近づくよう、わずか 1行の誤差式で更新します。",
+          "audioFile": "audio/lines/ch04_linear_rectified_flow_017.wav",
+          "hash": "68436c83125cf4b0",
+          "start": 146.4159,
+          "end": 156.7626,
+          "globalStart": 711.8391,
+          "globalEnd": 722.1858,
+          "duration": 10.3467,
+          "mouthSpans": [
+            {
+              "start": 146.5359,
+              "end": 146.6559
+            },
+            {
+              "start": 146.7759,
+              "end": 147.0159
+            },
+            {
+              "start": 147.3759,
+              "end": 149.3559
+            },
+            {
+              "start": 149.8359,
+              "end": 150.8559
+            },
+            {
+              "start": 151.1559,
+              "end": 151.6359
+            },
+            {
+              "start": 151.8159,
+              "end": 152.2359
+            },
+            {
+              "start": 152.6559,
+              "end": 153.4959
+            },
+            {
+              "start": 153.9159,
+              "end": 154.3359
+            },
+            {
+              "start": 154.6959,
+              "end": 156.5559
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c4_rf_loss"
+        },
+        {
+          "index": 18,
+          "id": "ch04_linear_rectified_flow_018",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "question",
+          "se": null,
+          "caption": "訓練のやり方は完璧に分かったのだ！じゃあ本番で新しい絵を生成するときはどう動かすのだ？",
+          "voiceText": "訓練のやり方は完璧に分かったのだ！じゃあ本番で新しい絵を生成するときはどう動かすのだ？",
+          "audioFile": "audio/lines/ch04_linear_rectified_flow_018.wav",
+          "hash": "f10cb981ed19c316",
+          "start": 157.1126,
+          "end": 164.4086,
+          "globalStart": 722.5358,
+          "globalEnd": 729.8318,
+          "duration": 7.296,
+          "mouthSpans": [
+            {
+              "start": 157.2926,
+              "end": 158.4326
+            },
+            {
+              "start": 158.5526,
+              "end": 159.8726
+            },
+            {
+              "start": 160.2926,
+              "end": 161.9126
+            },
+            {
+              "start": 162.0326,
+              "end": 162.1526
+            },
+            {
+              "start": 162.2726,
+              "end": 162.3926
+            },
+            {
+              "start": 162.5126,
+              "end": 163.7126
+            },
+            {
+              "start": 163.8326,
+              "end": 164.1926
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c4_zunda_infer_q"
+        },
+        {
+          "index": 19,
+          "id": "ch04_linear_rectified_flow_019",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "生成は左の砂嵐（$t=1$）から右の猫（$t=0$）へ戻るため、矢印の逆向き $-\\mathbf{v}_\\theta\\,\\Delta t$ に進みます。",
+          "voiceText": "生成は左の砂嵐から右の猫へ戻る向きなので、学習した矢印の逆向きに沿って右へ進みます。",
+          "audioFile": "audio/lines/ch04_linear_rectified_flow_019.wav",
+          "hash": "1bf227071ab220d6",
+          "start": 164.7586,
+          "end": 171.8839,
+          "globalStart": 730.1818,
+          "globalEnd": 737.3071,
+          "duration": 7.1253,
+          "mouthSpans": [
+            {
+              "start": 164.9386,
+              "end": 168.3586
+            },
+            {
+              "start": 168.7186,
+              "end": 171.6586
+            }
+          ],
+          "pauseAfter": 0.28,
+          "cue": "c4_gen_dir"
+        },
+        {
+          "index": 20,
+          "id": "ch04_linear_rectified_flow_020",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "道がほぼ直線なので大きな歩幅で進んでもコースを外れず、従来の何分の 1 の少ないステップで綺麗に生成できます！",
+          "voiceText": "道がほぼ直線なので大きなほはばで進んでもコースを外れず、従来の何分の 1 の少ないステップで綺麗に生成できます！",
+          "audioFile": "audio/lines/ch04_linear_rectified_flow_020.wav",
+          "hash": "9d10ba6078a44bf2",
+          "start": 172.1639,
+          "end": 181.3692,
+          "globalStart": 737.5871,
+          "globalEnd": 746.7924,
+          "duration": 9.2053,
+          "mouthSpans": [
+            {
+              "start": 172.2839,
+              "end": 176.1239
+            },
+            {
+              "start": 176.6039,
+              "end": 177.6839
+            },
+            {
+              "start": 178.1639,
+              "end": 178.4039
+            },
+            {
+              "start": 178.8839,
+              "end": 181.1639
+            }
+          ],
+          "pauseAfter": 0.28,
+          "cue": "c4_straight_win"
+        },
+        {
+          "index": 21,
+          "id": "ch04_linear_rectified_flow_021",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "これが「OT-CFM / Rectified Flow」。Stable Diffusion 3 や FLUX など最新モデルの中核エンジンなんです。",
+          "voiceText": "これが「オーティーシーエフエム、レクティファイドフロー」。エスディースリーやフラックスなど最新モデルの中核エンジンなんです。",
+          "audioFile": "audio/lines/ch04_linear_rectified_flow_021.wav",
+          "hash": "ee08a2815451ab81",
+          "start": 181.6492,
+          "end": 189.3079,
+          "globalStart": 747.0724,
+          "globalEnd": 754.7311,
+          "duration": 7.6587,
+          "mouthSpans": [
+            {
+              "start": 181.7692,
+              "end": 182.1292
+            },
+            {
+              "start": 182.4292,
+              "end": 183.5692
+            },
+            {
+              "start": 183.9292,
+              "end": 184.0492
+            },
+            {
+              "start": 184.1692,
+              "end": 184.9492
+            },
+            {
+              "start": 185.3692,
+              "end": 189.1492
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c4_real_models"
+        },
+        {
+          "index": 22,
+          "id": "ch04_linear_rectified_flow_022",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "半透明に混ぜて「引き算の矢印」を 1行で覚えさせるだけで、最新画像生成が動いてるのだ！すごすぎるのだ！",
+          "voiceText": "はんとうめいに混ぜて「引き算の矢印」を いちぎょうで覚えさせるだけで、最新画像生成が動いてるのだ！すごすぎるのだ！",
+          "audioFile": "audio/lines/ch04_linear_rectified_flow_022.wav",
+          "hash": "1a81f926af28dbb6",
+          "start": 189.6579,
+          "end": 200.2499,
+          "globalStart": 755.0811,
+          "globalEnd": 765.6731,
+          "duration": 10.592,
+          "mouthSpans": [
+            {
+              "start": 189.8379,
+              "end": 191.0379
+            },
+            {
+              "start": 191.5779,
+              "end": 192.5979
+            },
+            {
+              "start": 194.3979,
+              "end": 195.9579
+            },
+            {
+              "start": 196.4379,
+              "end": 197.9379
+            },
+            {
+              "start": 198.0579,
+              "end": 198.7779
+            },
+            {
+              "start": 199.3179,
+              "end": 200.0979
+            }
+          ],
+          "pauseAfter": 0,
+          "cue": "c4_zunda_straight"
+        }
+      ]
+    },
+    {
+      "id": "ch05_crossing_and_bridge",
+      "title": "5. 進化の地図と「軌道交差」の謎 — 後編「大統一」へ",
+      "layout": "wide",
+      "start": 766.4231,
+      "end": 881.5509,
+      "duration": 115.1278,
+      "cues": {
+        "c5_evo_map": 0.45,
+        "c5_evo_12": 8.474,
+        "c5_evo_3": 18.5353,
+        "c5_zunda_1step": 27.2906,
+        "c5_tsumugi_cutin": 36.3199,
+        "c5_tsumugi_follow": 43.6012,
+        "c5_phase2_cross": 52.4245,
+        "c5_cross_curve": 61.1725,
+        "c5_zunda_dejavu": 70.8025,
+        "c5_bridge_3views": 80.9765,
+        "c5_bridge_unify": 87.4345,
+        "c5_zunda_review_req": 95.6065,
+        "c5_next_ep3b": 103.7645
+      },
+      "lines": [
+        {
+          "index": 1,
+          "id": "ch05_crossing_and_bridge_001",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "ここで前編で見てきた「画像生成の進化 3ステップ」を 1枚の地図で振り返りましょう。",
+          "voiceText": "ここでぜんぺんで見てきた「画像生成の進化 3ステップ」を 1枚の地図で振り返りましょう。",
+          "audioFile": "audio/lines/ch05_crossing_and_bridge_001.wav",
+          "hash": "b235f5aadb737162",
+          "start": 0.45,
+          "end": 8.194,
+          "globalStart": 766.8731,
+          "globalEnd": 774.6171,
+          "duration": 7.744,
+          "mouthSpans": [
+            {
+              "start": 0.57,
+              "end": 1.65
+            },
+            {
+              "start": 1.77,
+              "end": 1.89
+            },
+            {
+              "start": 2.25,
+              "end": 3.57
+            },
+            {
+              "start": 4.05,
+              "end": 4.47
+            },
+            {
+              "start": 4.59,
+              "end": 4.71
+            },
+            {
+              "start": 5.13,
+              "end": 5.37
+            },
+            {
+              "start": 6.21,
+              "end": 8.07
+            }
+          ],
+          "pauseAfter": 0.28,
+          "cue": "c5_evo_map"
+        },
+        {
+          "index": 2,
+          "id": "ch05_crossing_and_bridge_002",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "第1世代 NF は確率採点で体積計算 $O(D^3)$ の壁。第2世代 CNF は $O(D)$ だが 100歩の往復積分が遅すぎました。",
+          "voiceText": "第1世代エヌエフは確率採点で体積計算3乗の壁。第2世代シーエヌエフは軽くなったものの 100歩の往復積分が遅すぎました。",
+          "audioFile": "audio/lines/ch05_crossing_and_bridge_002.wav",
+          "hash": "262b289459518313",
+          "start": 8.474,
+          "end": 18.2553,
+          "globalStart": 774.8971,
+          "globalEnd": 784.6784,
+          "duration": 9.7813,
+          "mouthSpans": [
+            {
+              "start": 8.594,
+              "end": 11.234
+            },
+            {
+              "start": 11.414,
+              "end": 12.614
+            },
+            {
+              "start": 12.914,
+              "end": 15.494
+            },
+            {
+              "start": 15.914,
+              "end": 16.574
+            },
+            {
+              "start": 16.694,
+              "end": 18.134
+            }
+          ],
+          "pauseAfter": 0.28,
+          "cue": "c5_evo_12"
+        },
+        {
+          "index": 3,
+          "id": "ch05_crossing_and_bridge_003",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "そして第3世代 Flow Matching は確率採点を捨て、内分点の直線矢印 1行で学習する革命を起こしました！",
+          "voiceText": "そして第3世代フローマッチングは確率採点を捨て、内分点の直線矢印 1行で学習する革命を起こしました！",
+          "audioFile": "audio/lines/ch05_crossing_and_bridge_003.wav",
+          "hash": "442198e3219d2b89",
+          "start": 18.5353,
+          "end": 26.9406,
+          "globalStart": 784.9584,
+          "globalEnd": 793.3637,
+          "duration": 8.4053,
+          "mouthSpans": [
+            {
+              "start": 18.6553,
+              "end": 21.9553
+            },
+            {
+              "start": 22.2553,
+              "end": 23.9953
+            },
+            {
+              "start": 24.4153,
+              "end": 26.8153
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c5_evo_3"
+        },
+        {
+          "index": 4,
+          "id": "ch05_crossing_and_bridge_004",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "全部直線で結んだなら、生成するときも砂嵐から猫へ「たった 1歩のワープ」で終われるのだ？",
+          "voiceText": "全部直線で結んだなら、生成するときもすなあらしから猫へ「たった 1歩のワープ」で終われるのだ？",
+          "audioFile": "audio/lines/ch05_crossing_and_bridge_004.wav",
+          "hash": "6341393825b92a41",
+          "start": 27.2906,
+          "end": 35.9199,
+          "globalStart": 793.7137,
+          "globalEnd": 802.343,
+          "duration": 8.6293,
+          "mouthSpans": [
+            {
+              "start": 27.4706,
+              "end": 27.8306
+            },
+            {
+              "start": 28.1306,
+              "end": 28.5506
+            },
+            {
+              "start": 28.6706,
+              "end": 29.2106
+            },
+            {
+              "start": 29.7506,
+              "end": 30.7706
+            },
+            {
+              "start": 30.8906,
+              "end": 31.9706
+            },
+            {
+              "start": 32.7506,
+              "end": 32.9306
+            },
+            {
+              "start": 33.6506,
+              "end": 34.1306
+            },
+            {
+              "start": 34.7906,
+              "end": 35.7506
+            }
+          ],
+          "pauseAfter": 0.4,
+          "cue": "c5_zunda_1step"
+        },
+        {
+          "index": 5,
+          "id": "ch05_crossing_and_bridge_005",
+          "speaker": "tsumugi",
+          "speakerName": "春日部つむぎ",
+          "style": "normal",
+          "speakerId": 8,
+          "mode": "cutin",
+          "emotion": "sharp",
+          "se": null,
+          "caption": "本当に 1歩で行けるかな？訓練のとき砂嵐と猫や犬をランダムにペアにして直線で結ぶよね？",
+          "voiceText": "本当に 1歩で行けるかな？訓練のときすなあらしと猫や犬をランダムにペアにして直線で結ぶよね？",
+          "audioFile": "audio/lines/ch05_crossing_and_bridge_005.wav",
+          "hash": "79cd4260354e599b",
+          "start": 36.3199,
+          "end": 43.3812,
+          "globalStart": 802.743,
+          "globalEnd": 809.8043,
+          "duration": 7.0613,
+          "mouthSpans": [
+            {
+              "start": 36.4399,
+              "end": 37.0399
+            },
+            {
+              "start": 37.6999,
+              "end": 38.4799
+            },
+            {
+              "start": 39.0799,
+              "end": 39.6199
+            },
+            {
+              "start": 39.7999,
+              "end": 41.4199
+            },
+            {
+              "start": 41.5399,
+              "end": 42.0799
+            },
+            {
+              "start": 42.2599,
+              "end": 43.1599
+            }
+          ],
+          "pauseAfter": 0.22,
+          "cue": "c5_tsumugi_cutin"
+        },
+        {
+          "index": 6,
+          "id": "ch05_crossing_and_bridge_006",
+          "speaker": "tsumugi",
+          "speakerName": "春日部つむぎ",
+          "style": "normal",
+          "speakerId": 8,
+          "mode": "cutin",
+          "emotion": "normal",
+          "se": null,
+          "caption": "途中で「猫へ向かう直線」と「犬へ向かう直線」が交差したら、平均を取って道が少し曲がらない？",
+          "voiceText": "途中で「猫へ向かう直線」と「犬へ向かう直線」がこうさしたら、平均を取って道が少し曲がらない？",
+          "audioFile": "audio/lines/ch05_crossing_and_bridge_006.wav",
+          "hash": "711da676d10bcafa",
+          "start": 43.6012,
+          "end": 51.9745,
+          "globalStart": 810.0243,
+          "globalEnd": 818.3976,
+          "duration": 8.3733,
+          "mouthSpans": [
+            {
+              "start": 43.7212,
+              "end": 44.2012
+            },
+            {
+              "start": 44.6812,
+              "end": 45.4612
+            },
+            {
+              "start": 45.5812,
+              "end": 45.7612
+            },
+            {
+              "start": 46.3012,
+              "end": 46.4812
+            },
+            {
+              "start": 46.9612,
+              "end": 47.6812
+            },
+            {
+              "start": 47.8012,
+              "end": 47.9812
+            },
+            {
+              "start": 48.4612,
+              "end": 49.3012
+            },
+            {
+              "start": 49.7212,
+              "end": 49.8412
+            },
+            {
+              "start": 49.9612,
+              "end": 50.3212
+            },
+            {
+              "start": 50.4412,
+              "end": 50.5612
+            },
+            {
+              "start": 50.6812,
+              "end": 51.7012
+            }
+          ],
+          "pauseAfter": 0.45,
+          "cue": "c5_tsumugi_follow"
+        },
+        {
+          "index": 7,
+          "id": "ch05_crossing_and_bridge_007",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "serious",
+          "se": null,
+          "caption": "大正解のツッコミです！微分方程式の流線は途中で交差できないため、交差点で平均すると軌道は少し曲がります。",
+          "voiceText": "大正解のツッコミです！微分方程式のながれのせんは途中で交差できないため、交差点で平均すると軌道は少し曲がります。",
+          "audioFile": "audio/lines/ch05_crossing_and_bridge_007.wav",
+          "hash": "c08d520f6668a0fb",
+          "start": 52.4245,
+          "end": 60.8725,
+          "globalStart": 818.8476,
+          "globalEnd": 827.2956,
+          "duration": 8.448,
+          "mouthSpans": [
+            {
+              "start": 52.5445,
+              "end": 53.4445
+            },
+            {
+              "start": 53.5645,
+              "end": 53.9245
+            },
+            {
+              "start": 54.4045,
+              "end": 57.7045
+            },
+            {
+              "start": 58.0645,
+              "end": 60.6445
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c5_phase2_cross"
+        },
+        {
+          "index": 8,
+          "id": "ch05_crossing_and_bridge_008",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "最初から交差しない賢いペアを組む「最適輸送（OT）」や、曲がりを直す「Reflow」は第4回でじっくり解説しますね。",
+          "voiceText": "最初から交差しない賢いペアを組む「最適輸送」や、曲がりを直す「リフロー」は第4回でじっくり解説しますね。",
+          "audioFile": "audio/lines/ch05_crossing_and_bridge_008.wav",
+          "hash": "64ae337ce1dc9f34",
+          "start": 61.1725,
+          "end": 70.4525,
+          "globalStart": 827.5956,
+          "globalEnd": 836.8756,
+          "duration": 9.28,
+          "mouthSpans": [
+            {
+              "start": 61.3525,
+              "end": 63.5725
+            },
+            {
+              "start": 63.9925,
+              "end": 64.7725
+            },
+            {
+              "start": 65.2525,
+              "end": 65.4325
+            },
+            {
+              "start": 66.0325,
+              "end": 66.8725
+            },
+            {
+              "start": 67.2925,
+              "end": 67.7725
+            },
+            {
+              "start": 68.1325,
+              "end": 70.3525
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c5_cross_curve"
+        },
+        {
+          "index": 9,
+          "id": "ch05_crossing_and_bridge_009",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "question",
+          "se": null,
+          "caption": "なるほどなのだ！……あれ、そういえば「ぼやけた絵から元の絵の向きを当てる」って、第1回・第2回と似てないのだ？",
+          "voiceText": "なるほどなのだ！……あれ、そういえば「ぼやけた絵から元の絵の向きを当てる」って、だいいっかい・だいにかいと似てないのだ？",
+          "audioFile": "audio/lines/ch05_crossing_and_bridge_009.wav",
+          "hash": "b2822af8d59c09a9",
+          "start": 70.8025,
+          "end": 80.6265,
+          "globalStart": 837.2256,
+          "globalEnd": 847.0496,
+          "duration": 9.824,
+          "mouthSpans": [
+            {
+              "start": 70.9825,
+              "end": 71.8825
+            },
+            {
+              "start": 72.3025,
+              "end": 72.5425
+            },
+            {
+              "start": 73.0225,
+              "end": 73.6225
+            },
+            {
+              "start": 74.0425,
+              "end": 74.8225
+            },
+            {
+              "start": 75.0025,
+              "end": 75.8425
+            },
+            {
+              "start": 76.0225,
+              "end": 76.2025
+            },
+            {
+              "start": 76.9225,
+              "end": 77.1025
+            },
+            {
+              "start": 77.5825,
+              "end": 77.8825
+            },
+            {
+              "start": 78.1225,
+              "end": 78.3025
+            },
+            {
+              "start": 78.8425,
+              "end": 79.5625
+            },
+            {
+              "start": 79.6825,
+              "end": 80.4625
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c5_zunda_dejavu"
+        },
+        {
+          "index": 10,
+          "id": "ch05_crossing_and_bridge_010",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "素晴らしい気づきです！第1回のノイズ予測 $\\eps_\\theta$、第2回のスコア $\\mathbf{s}_\\theta$、今回の速度場 $\\mathbf{v}_\\theta$ は、",
+          "voiceText": "素晴らしい気づきです！第1回のノイズ予測、第2回のスコア、今回の速度場は、",
+          "audioFile": "audio/lines/ch05_crossing_and_bridge_010.wav",
+          "hash": "c17729cebc4b1deb",
+          "start": 80.9765,
+          "end": 87.1845,
+          "globalStart": 847.3996,
+          "globalEnd": 853.6076,
+          "duration": 6.208,
+          "mouthSpans": [
+            {
+              "start": 81.0965,
+              "end": 82.2365
+            },
+            {
+              "start": 82.6565,
+              "end": 84.1565
+            },
+            {
+              "start": 84.4565,
+              "end": 85.4765
+            },
+            {
+              "start": 85.8365,
+              "end": 87.0365
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c5_bridge_3views"
+        },
+        {
+          "index": 11,
+          "id": "ch05_crossing_and_bridge_011",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "実はすべて 1本の方程式で変換できる「同じ山の違う見え方（3つの視点の大統一）」なんです！",
+          "voiceText": "実はすべて 1本の方程式で変換できる「同じ山の違う見え方（3つの視点のだいとういつ）」なんです！",
+          "audioFile": "audio/lines/ch05_crossing_and_bridge_011.wav",
+          "hash": "fea44d5661d194bb",
+          "start": 87.4345,
+          "end": 95.3065,
+          "globalStart": 853.8576,
+          "globalEnd": 861.7296,
+          "duration": 7.872,
+          "mouthSpans": [
+            {
+              "start": 87.5545,
+              "end": 88.2745
+            },
+            {
+              "start": 88.6945,
+              "end": 88.8145
+            },
+            {
+              "start": 88.9345,
+              "end": 90.7345
+            },
+            {
+              "start": 91.0945,
+              "end": 92.6545
+            },
+            {
+              "start": 92.9545,
+              "end": 94.3945
+            },
+            {
+              "start": 94.7545,
+              "end": 95.1145
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c5_bridge_unify"
+        },
+        {
+          "index": 12,
+          "id": "ch05_crossing_and_bridge_012",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "surprise",
+          "se": null,
+          "caption": "全部つながってたのだ！？でも第1回や第2回の記号、ちょっと忘れかけてるからまた復習してほしいのだ！",
+          "voiceText": "全部つながってたのだ！？でもだいいっかいやだいにかいの記号、ちょっと忘れかけてるからまた復習してほしいのだ！",
+          "audioFile": "audio/lines/ch05_crossing_and_bridge_012.wav",
+          "hash": "00475f1f0ae39448",
+          "start": 95.6065,
+          "end": 103.4145,
+          "globalStart": 862.0296,
+          "globalEnd": 869.8376,
+          "duration": 7.808,
+          "mouthSpans": [
+            {
+              "start": 95.7865,
+              "end": 96.1465
+            },
+            {
+              "start": 96.2665,
+              "end": 97.2865
+            },
+            {
+              "start": 97.6465,
+              "end": 98.2465
+            },
+            {
+              "start": 98.3665,
+              "end": 99.8065
+            },
+            {
+              "start": 100.1665,
+              "end": 100.5865
+            },
+            {
+              "start": 100.7665,
+              "end": 101.6065
+            },
+            {
+              "start": 102.0265,
+              "end": 103.2865
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c5_zunda_review_req"
+        },
+        {
+          "index": 13,
+          "id": "ch05_crossing_and_bridge_013",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "もちろんです！次の「第3回・後編」では 1・2回の記号を丁寧に復習してから、大統一と実践の違いを完全解剖します。",
+          "voiceText": "もちろんです！次の「だいさんかい・こうへん」では 1・2回の記号を丁寧に復習してから、だいとういつと実践の違いを完全解剖します。",
+          "audioFile": "audio/lines/ch05_crossing_and_bridge_013.wav",
+          "hash": "6b7680dcb1a943a1",
+          "start": 103.7645,
+          "end": 114.3778,
+          "globalStart": 870.1876,
+          "globalEnd": 880.8009,
+          "duration": 10.6133,
+          "mouthSpans": [
+            {
+              "start": 103.8845,
+              "end": 104.4845
+            },
+            {
+              "start": 104.9645,
+              "end": 105.3845
+            },
+            {
+              "start": 105.7445,
+              "end": 106.4045
+            },
+            {
+              "start": 106.7645,
+              "end": 107.1245
+            },
+            {
+              "start": 107.6045,
+              "end": 107.9045
+            },
+            {
+              "start": 108.2045,
+              "end": 108.3245
+            },
+            {
+              "start": 108.4445,
+              "end": 110.0645
+            },
+            {
+              "start": 110.2445,
+              "end": 110.9645
+            },
+            {
+              "start": 111.2645,
+              "end": 114.2045
+            }
+          ],
+          "pauseAfter": 0,
+          "cue": "c5_next_ep3b"
+        }
+      ]
+    },
+    {
+      "id": "ch06_summary",
+      "title": "6. 前編まとめ：記号図鑑と後編「大統一」への予告",
+      "layout": "default",
+      "start": 881.5509,
+      "end": 951.6788,
+      "duration": 70.1279,
+      "cues": {
+        "c6_intro": 0.45,
+        "c6_point1": 8.4527,
+        "c6_point2": 18.612,
+        "c6_point3_zunda": 28.0213,
+        "c6_symbol_1": 40.9186,
+        "c6_symbol_2": 52.4519,
+        "c6_zunda_bye": 60.3006
+      },
+      "lines": [
+        {
+          "index": 1,
+          "id": "ch06_summary_001",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "第3回（前編）お疲れ様でした！画像生成の「流れ」の物語を 3点で整理しましょう。",
+          "voiceText": "だいさんかい、ぜんぺんお疲れ様でした！画像生成の「流れ」の物語を 3点で整理しましょう。",
+          "audioFile": "audio/lines/ch06_summary_001.wav",
+          "hash": "5d1051b53679adc2",
+          "start": 0.45,
+          "end": 8.1727,
+          "globalStart": 882.0009,
+          "globalEnd": 889.7236,
+          "duration": 7.7227,
+          "mouthSpans": [
+            {
+              "start": 0.57,
+              "end": 1.23
+            },
+            {
+              "start": 1.71,
+              "end": 3.21
+            },
+            {
+              "start": 3.51,
+              "end": 4.47
+            },
+            {
+              "start": 4.83,
+              "end": 5.19
+            },
+            {
+              "start": 5.55,
+              "end": 6.33
+            },
+            {
+              "start": 6.75,
+              "end": 8.07
+            }
+          ],
+          "pauseAfter": 0.28,
+          "cue": "c6_intro"
+        },
+        {
+          "index": 2,
+          "id": "ch06_summary_002",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "要点1：確率を採点する NF はヤコビ行列式 $O(D^3)$ で限界に。CNF で軽くなっても 100歩の往復積分が残りました。",
+          "voiceText": "要点1、確率を採点する正規化フローは面積倍率の計算で限界に。連続化で軽くなっても 100歩の往復積分が残りました。",
+          "audioFile": "audio/lines/ch06_summary_002.wav",
+          "hash": "3249556f548e9430",
+          "start": 8.4527,
+          "end": 18.362,
+          "globalStart": 890.0036,
+          "globalEnd": 899.9129,
+          "duration": 9.9093,
+          "mouthSpans": [
+            {
+              "start": 8.5727,
+              "end": 9.2927
+            },
+            {
+              "start": 9.6527,
+              "end": 11.0327
+            },
+            {
+              "start": 11.2127,
+              "end": 13.9127
+            },
+            {
+              "start": 14.3927,
+              "end": 14.6927
+            },
+            {
+              "start": 14.8127,
+              "end": 15.7727
+            },
+            {
+              "start": 16.1927,
+              "end": 16.8527
+            },
+            {
+              "start": 16.9727,
+              "end": 18.2327
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c6_point1"
+        },
+        {
+          "index": 3,
+          "id": "ch06_summary_003",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "要点2：Flow Matching は確率採点を捨て「矢印のマネ」に特化。CFM 定理により 1枚の猫への矢印だけで訓練可能に！",
+          "voiceText": "要点2、フローマッチングは確率採点を捨て「矢印のマネ」に特化。1枚の猫への矢印だけで訓練可能になりました！",
+          "audioFile": "audio/lines/ch06_summary_003.wav",
+          "hash": "2d7fbfefb72d38c4",
+          "start": 18.612,
+          "end": 27.7213,
+          "globalStart": 900.1629,
+          "globalEnd": 909.2722,
+          "duration": 9.1093,
+          "mouthSpans": [
+            {
+              "start": 18.732,
+              "end": 19.332
+            },
+            {
+              "start": 19.812,
+              "end": 21.972
+            },
+            {
+              "start": 22.392,
+              "end": 23.172
+            },
+            {
+              "start": 23.532,
+              "end": 23.832
+            },
+            {
+              "start": 23.952,
+              "end": 24.072
+            },
+            {
+              "start": 24.492,
+              "end": 27.612
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c6_point2"
+        },
+        {
+          "index": 4,
+          "id": "ch06_summary_004",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "要点3は高校の内分点！半透明に混ぜて「砂嵐ひく猫」を 1行で学ぶだけで、SD3 や FLUX の直線生成ができるのだ！",
+          "voiceText": "要点3は高校のないぶんてん！半透明に混ぜて「砂嵐ひく猫」を 1行で学ぶだけで、エスディースリーやフラックスの直線生成ができるのだ！",
+          "audioFile": "audio/lines/ch06_summary_004.wav",
+          "hash": "d38067fe59b56510",
+          "start": 28.0213,
+          "end": 40.6186,
+          "globalStart": 909.5722,
+          "globalEnd": 922.1695,
+          "duration": 12.5973,
+          "mouthSpans": [
+            {
+              "start": 28.1413,
+              "end": 28.9813
+            },
+            {
+              "start": 29.1013,
+              "end": 30.3613
+            },
+            {
+              "start": 30.7813,
+              "end": 30.9613
+            },
+            {
+              "start": 31.0813,
+              "end": 32.0413
+            },
+            {
+              "start": 32.5213,
+              "end": 33.0013
+            },
+            {
+              "start": 33.1813,
+              "end": 33.6013
+            },
+            {
+              "start": 35.3413,
+              "end": 36.5413
+            },
+            {
+              "start": 37.0813,
+              "end": 37.9213
+            },
+            {
+              "start": 38.0413,
+              "end": 38.2213
+            },
+            {
+              "start": 38.4613,
+              "end": 38.6413
+            },
+            {
+              "start": 39.0013,
+              "end": 39.7813
+            },
+            {
+              "start": 39.9613,
+              "end": 40.4413
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c6_point3_zunda"
+        },
+        {
+          "index": 5,
+          "id": "ch06_summary_005",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "最後に記号のおさらいです。$J$ は伸び率の表、$\\det$ は面積倍率、そして $\\nabla$ は「坂・湧き出し・学習向き」の 3兄弟。",
+          "voiceText": "最後に記号のおさらいです。ジェーは伸び率の表、ディターミナントは面積倍率、そしてナブラは「坂・わきだし・学習向き」の 3兄弟。",
+          "audioFile": "audio/lines/ch06_summary_005.wav",
+          "hash": "9ff15074b14c21ca",
+          "start": 40.9186,
+          "end": 52.1719,
+          "globalStart": 922.4695,
+          "globalEnd": 933.7228,
+          "duration": 11.2533,
+          "mouthSpans": [
+            {
+              "start": 41.0986,
+              "end": 42.5386
+            },
+            {
+              "start": 43.0186,
+              "end": 44.2786
+            },
+            {
+              "start": 44.6386,
+              "end": 46.4386
+            },
+            {
+              "start": 46.7986,
+              "end": 47.5786
+            },
+            {
+              "start": 47.9386,
+              "end": 48.1786
+            },
+            {
+              "start": 48.5386,
+              "end": 49.0786
+            },
+            {
+              "start": 49.4386,
+              "end": 50.1586
+            },
+            {
+              "start": 50.6386,
+              "end": 50.7586
+            },
+            {
+              "start": 51.4186,
+              "end": 52.0786
+            }
+          ],
+          "pauseAfter": 0.28,
+          "cue": "c6_symbol_1"
+        },
+        {
+          "index": 6,
+          "id": "ch06_summary_006",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "文字の上のドット $\\dot{\\alpha}_t$ は変化スピード。この記号たちは次の「後編」でも毎回言い直しながら使いますからね。",
+          "voiceText": "文字の上のドットは変化スピード。この記号たちは次の「こうへん」でも毎回言い直しながら使いますからね。",
+          "audioFile": "audio/lines/ch06_summary_006.wav",
+          "hash": "2c48c4c8b08fbfc5",
+          "start": 52.4519,
+          "end": 59.9506,
+          "globalStart": 934.0028,
+          "globalEnd": 941.5015,
+          "duration": 7.4987,
+          "mouthSpans": [
+            {
+              "start": 52.5719,
+              "end": 54.4919
+            },
+            {
+              "start": 54.8519,
+              "end": 56.1719
+            },
+            {
+              "start": 56.5319,
+              "end": 56.8919
+            },
+            {
+              "start": 57.3119,
+              "end": 59.8319
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c6_symbol_2"
+        },
+        {
+          "index": 7,
+          "id": "ch06_summary_007",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "1回きりじゃなくて後編でも復習してくれるなら安心なのだ！いよいよ 3理論が大統一される後編が楽しみなのだ！",
+          "voiceText": "1回きりじゃなくてこうへんでも復習してくれるなら安心なのだ！いよいよ さんりろんがだいとういつされるこうへんが楽しみなのだ！",
+          "audioFile": "audio/lines/ch06_summary_007.wav",
+          "hash": "6a5c0bd914a64d30",
+          "start": 60.3006,
+          "end": 69.3779,
+          "globalStart": 941.8515,
+          "globalEnd": 950.9288,
+          "duration": 9.0773,
+          "mouthSpans": [
+            {
+              "start": 60.6606,
+              "end": 61.4406
+            },
+            {
+              "start": 61.7406,
+              "end": 62.4006
+            },
+            {
+              "start": 62.5806,
+              "end": 64.5606
+            },
+            {
+              "start": 64.9806,
+              "end": 65.4606
+            },
+            {
+              "start": 65.8806,
+              "end": 67.1406
+            },
+            {
+              "start": 67.3806,
+              "end": 69.2406
+            }
+          ],
+          "pauseAfter": 0,
+          "cue": "c6_zunda_bye"
+        }
+      ]
+    }
+  ]
+}

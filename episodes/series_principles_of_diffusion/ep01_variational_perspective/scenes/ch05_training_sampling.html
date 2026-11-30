@@ -1,0 +1,215 @@
+<style>
+  .c5-scene { position: relative; height: 100%; font-family: "Noto Sans JP", sans-serif; }
+  .c5-phase { position: absolute; inset: 0; box-sizing: border-box; gap: 12px; }
+  .c5-body-a { flex: 1; min-height: 0; padding-top: 96px; gap: 12px; }
+  .c5-flow-stage { flex: 0 0 136px; height: 136px; padding: 6px 10px; }
+  .c5-grid-a { flex: 1; min-height: 0; align-items: stretch; }
+  .c5-card-samp { justify-content: space-between; padding: 16px 22px; gap: 10px; min-height: 0; }
+  .c5-card-samp .katex { font-size: 1.38em; }
+  .c5-card-stoch { padding: 16px 22px; gap: 10px; min-height: 0; }
+  .c5-stoch-svg { flex: 1; min-height: 180px; padding: 6px 10px; }
+  .c5-stoch-svg svg, .c5-review-svg { width: 100%; height: 100%; }
+  .c5-review-nabla { min-height: 86px; margin-bottom: 6px; padding: 10px 18px; }
+  .c5-review-left { display: flex; align-items: center; gap: 12px; flex-wrap: nowrap; min-width: 0; }
+  .c5-review-text { font-size: 19px; font-weight: 800; color: var(--text-primary); display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .c5-review-svg { width: 250px; height: 64px; flex-shrink: 0; }
+  .c5-bridge-card { flex: 1; min-height: 190px; padding: 18px 28px; justify-content: center; gap: 18px; }
+  .c5-bridge-card .katex { font-size: 1.66em; }
+  .c5-brace-secondary { border-top-color: var(--accent-secondary); background: color-mix(in srgb, var(--accent-secondary) 12%, var(--bg-card)); }
+  .c5-grid-b { flex: 0 0 auto; align-items: stretch; }
+  .c5-q-card { padding: 14px 20px; gap: 8px; }
+  .c5-svg-txt { font-family: "Noto Sans JP", sans-serif; font-weight: 800; fill: var(--text-primary); }
+  .c5-svg-sub { font-family: "Noto Sans JP", sans-serif; font-weight: 700; fill: var(--text-secondary); font-size: 15px; }
+  .c5-box-accent { fill: color-mix(in srgb, var(--accent-primary) 16%, var(--bg-card)); stroke: var(--accent-primary); stroke-width: 2.5; }
+  .c5-box-ok { fill: color-mix(in srgb, var(--accent-ok) 15%, var(--bg-card)); stroke: var(--accent-ok); stroke-width: 2.5; }
+  .c5-box-danger { fill: color-mix(in srgb, var(--accent-danger) 14%, var(--bg-card)); stroke: var(--accent-danger); stroke-width: 2.5; }
+  .c5-box-warn { fill: color-mix(in srgb, var(--accent-warn) 15%, var(--bg-card)); stroke: var(--accent-warn); stroke-width: 2.5; }
+  .c5-edge-flow { fill: none; stroke: var(--text-primary); stroke-width: 2.4; }
+  #c5-phase-b { opacity: 0; }
+</style>
+<div class="c5-scene">
+  <div id="c5-phase-a" class="c5-phase dg-col dg-wide-safe">
+    <div class="dg-title-bar dg-cutin-head">
+      <h2 class="dg-heading">DDPM の学習と生成アルゴリズム：なぜ <span class="dg-math-inline">+<span class="dg-svg-math">σ</span><sub>t</sub><span class="dg-svg-math">z</span></span> を足すのか</h2>
+      <span class="dg-pill-accent">Phase 1　並列学習と多峰性の再現</span>
+    </div>
+    <div class="c5-body-a dg-cutin-body dg-stack">
+      <div id="c5-train-flow" class="dg-svg-stage c5-flow-stage"></div>
+      <div class="dg-grid-2 c5-grid-a">
+        <div id="c5-card-samp" class="dg-eq-card dg-eq-hero c5-card-samp">
+          <div class="dg-card-head" style="width: 100%;">
+            <div class="dg-card-title-group">
+              <svg width="24" height="24"><use href="#dg-ico-sliders" color="var(--accent-primary)"/></svg>
+              <h3 class="dg-card-title">逆拡散サンプリング式</h3>
+            </div>
+            <span class="dg-pill-accent">t = T → 1</span>
+          </div>
+          <div data-tex="\x_{t-1} = \frac{1}{\sqrt{\alpha_t}}\!\left(\x_t - \frac{\beta_t}{\sqrt{1-\abar_t}}\,\htmlId{c5-s-eps}{\htmlClass{dg-eq-term dg-eq-term-accent}{\eps_\theta(\x_t,t)}}\right) + \htmlId{c5-sigz}{\htmlClass{dg-eq-term dg-eq-term-warn}{\sigma_t\,\z}}"></div>
+          <div class="dg-brace-row">
+            <div id="c5-brace-drift" class="dg-brace-note dg-brace-note-accent">ドリフトでデータ側へ引く</div>
+            <div id="c5-brace-stoch" class="dg-brace-note dg-brace-note-warn">ゆらぎ <span class="dg-math-inline">+<span class="dg-svg-math">σ</span><sub>t</sub><span class="dg-svg-math">z</span></span> で多様性を保つ</div>
+          </div>
+        </div>
+        <div id="c5-card-stoch" class="dg-card-glow dg-stack c5-card-stoch">
+          <div class="dg-card-head">
+            <div class="dg-card-title-group">
+              <svg width="24" height="24"><use href="#dg-ico-sparkles" color="var(--accent-primary)"/></svg>
+              <h3 class="dg-card-title"><span class="dg-math-inline">+<span class="dg-svg-math">σ</span><sub>t</sub><span class="dg-svg-math">z</span></span> を足し直す意味（多峰性の再現）</h3>
+            </div>
+          </div>
+          <div class="dg-svg-stage c5-stoch-svg">
+            <svg viewBox="0 0 640 240" role="img" aria-label="決定論的な平均ぼやけと確率的な多峰性分岐の比較">
+              <defs>
+                <marker id="c5-arr-ok" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+                  <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="var(--accent-ok)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+                <marker id="c5-arr-warn" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+                  <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="var(--accent-warn)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+                <marker id="c5-arr-dan" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+                  <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="var(--accent-danger)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+              </defs>
+              <path d="M510 20 C510 38, 594 42, 594 64 C594 86, 514 96, 514 120 C514 144, 594 154, 594 176 C594 198, 510 202, 510 220" fill="color-mix(in srgb, var(--accent-primary) 16%, transparent)" stroke="var(--accent-primary)" stroke-width="2.5"/>
+              <g id="c5-det-group">
+                <path id="c5-det-path" d="M126 120 H494" fill="none" stroke="var(--accent-danger)" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#c5-arr-dan)"/>
+                <g id="c5-det-label">
+                  <rect x="190" y="102" width="236" height="36" rx="10" class="c5-box-danger"/>
+                  <text x="308" y="125" text-anchor="middle" font-size="15" font-weight="800" fill="var(--accent-danger)">σ_t = 0 → 平均ぼやけ・谷へ崩壊</text>
+                </g>
+              </g>
+              <g id="c5-stoch-group">
+                <path id="c5-stoch-path-1" d="M126 112 C230 92, 340 44, 496 62" fill="none" stroke="var(--accent-ok)" stroke-width="3.6" marker-end="url(#c5-arr-ok)"/>
+                <path id="c5-stoch-flow-1" d="M126 112 C230 92, 340 44, 496 62" class="c5-edge-flow"/>
+                <path id="c5-stoch-path-2" d="M126 128 C230 148, 340 196, 496 178" fill="none" stroke="var(--accent-warn)" stroke-width="3.6" marker-end="url(#c5-arr-warn)"/>
+                <path id="c5-stoch-flow-2" d="M126 128 C230 148, 340 196, 496 178" class="c5-edge-flow"/>
+                <g id="c5-stoch-label">
+                  <rect x="190" y="15" width="278" height="34" rx="10" class="c5-box-ok"/>
+                  <text x="329" y="38" text-anchor="middle" font-size="15" font-weight="800" fill="var(--accent-ok)">+σ_t z あり → 多峰性の鮮明画像へ！</text>
+                </g>
+              </g>
+              <rect x="18" y="90" width="108" height="60" rx="14" class="c5-box-accent"/>
+              <text x="72" y="118" text-anchor="middle" font-size="22" class="c5-svg-txt"><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="14">T</tspan></text>
+              <text x="72" y="138" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text-secondary)">初期ノイズ</text>
+              <text x="556" y="69" text-anchor="middle" font-size="15" font-weight="800" fill="var(--accent-ok)">山① (鮮明)</text>
+              <text x="556" y="181" text-anchor="middle" font-size="15" font-weight="800" fill="var(--accent-warn)">山② (鮮明)</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="c5-phase-b" class="c5-phase dg-col dg-wide-safe">
+    <div class="dg-title-bar dg-cutin-head">
+      <h2 class="dg-heading">変分的視点から第2回「スコアの幾何学」への決定的な架け橋</h2>
+      <span class="dg-pill-accent">Phase 2　勾配 ∇ とスコア関数</span>
+    </div>
+    <div id="c5-review-nabla" class="dg-review-card dg-cutin-banner c5-review-nabla">
+      <div class="c5-review-left">
+        <span class="dg-pill-accent">大学数学ミニ復習</span>
+        <div class="c5-review-text">
+          <span>高校の傾き</span>
+          <span class="dg-tex-inline" data-tex-display="inline" data-tex="f'(x)"></span>
+          <span>⇒ 多次元の最も急な登り坂</span>
+          <span class="dg-tex-inline" data-tex-display="inline" data-tex="\nabla_{\x} f(\x)"></span>
+          <span>（勾配ベクトル）</span>
+        </div>
+      </div>
+      <svg class="c5-review-svg" viewBox="0 0 250 64" role="img" aria-label="1次元の傾きから2次元等高線の登り坂勾配ベクトルへの対応">
+        <defs>
+          <marker id="c5-arr-sec" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="var(--accent-secondary)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <path d="M12 52 Q36 50, 52 24 T86 16" fill="none" stroke="var(--accent-primary)" stroke-width="2.5"/>
+        <line x1="36" y1="42" x2="66" y2="14" stroke="var(--accent-warn)" stroke-width="2.5"/>
+        <text x="48" y="59" text-anchor="middle" font-size="14" font-weight="800" fill="var(--text-secondary)">1D 接線</text>
+        <path d="M98 32 H122" stroke="var(--accent-secondary)" stroke-width="2.5" marker-end="url(#c5-arr-sec)"/>
+        <ellipse cx="192" cy="25" rx="48" ry="20" fill="none" stroke="var(--accent-secondary)" stroke-width="1.6" opacity="0.55"/>
+        <ellipse cx="192" cy="25" rx="30" ry="12" fill="none" stroke="var(--accent-secondary)" stroke-width="1.8" opacity="0.78"/>
+        <ellipse cx="192" cy="25" rx="12" ry="5" fill="color-mix(in srgb, var(--accent-secondary) 32%, transparent)" stroke="var(--accent-secondary)" stroke-width="2"/>
+        <path id="c5-uphill-arrow" d="M150 38 L184 27" fill="none" stroke="var(--accent-warn)" stroke-width="3" marker-end="url(#c5-arr-warn)"/>
+        <text x="192" y="60" text-anchor="middle" font-size="14" font-weight="800" fill="var(--accent-secondary)">∇ 登り坂</text>
+      </svg>
+    </div>
+    <div id="c5-bridge-card" class="dg-eq-card dg-eq-hero c5-bridge-card">
+      <div data-tex="\htmlId{c5-b-eps}{\htmlClass{dg-eq-term dg-eq-term-accent}{\eps_\theta(\x_t, t)}} \;\approx\; -\sqrt{1-\abar_t}\;\htmlId{c5-b-sc}{\htmlClass{dg-eq-term dg-eq-term-secondary}{\nabla_{\x_t}\log q(\x_t)}}"></div>
+      <div class="dg-brace-row">
+        <div id="c5-brace-eps" class="dg-brace-note dg-brace-note-accent">第1回：変分的視点のノイズ予測</div>
+        <div id="c5-brace-score" class="dg-brace-note c5-brace-secondary"><span id="c5-compass-chip">第2回主役：確率の山を登るコンパス（スコア関数）</span></div>
+      </div>
+    </div>
+    <div class="dg-grid-2 c5-grid-b">
+      <div id="c5-q1" class="dg-card dg-stack c5-q-card">
+        <div class="dg-card-head">
+          <div class="dg-card-title-group">
+            <svg width="24" height="24"><use href="#dg-ico-clock" color="var(--accent-warn)"/></svg>
+            <h3 class="dg-card-title">残る問い①：1000ステップ逐次生成の重さ</h3>
+          </div>
+          <span class="dg-pill-warn">第4・5回へ</span>
+        </div>
+        <p class="dg-note">1枚生成に数百〜千回の推論が必要 ⇒ ソルバー &amp; Flow-Map による高速化へ</p>
+      </div>
+      <div id="c5-q2" class="dg-card-glow dg-stack c5-q-card">
+        <div class="dg-card-head">
+          <div class="dg-card-title-group">
+            <svg width="24" height="24"><use href="#dg-ico-compass" color="var(--accent-primary)"/></svg>
+            <h3 class="dg-card-title">残る問い②：離散ステップの連続極限と SDE</h3>
+          </div>
+          <span class="dg-pill-accent">第2回 スコアの幾何学へ</span>
+        </div>
+        <p class="dg-note">ノイズ予測の正体は対数密度の勾配 ∇ log q ⇒ 確率流と SDE の統一幾何へ</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch05_training_sampling'] = function (tl, cues, data) {
+    var m = window.dgMotion;
+    var w = window.dgWidgets;
+    var endT = (data && data.duration ? data.duration - 0.25 : cues.c5_bridge_ep2 + 7.5);
+
+    gsap.set('#c5-det-label, #c5-stoch-label', { opacity: 0 });
+    m.reveal(tl, '#c5-phase-a .dg-title-bar, #c5-train-flow, #c5-card-samp, #c5-card-stoch', 0.1, { y: 12, duration: 0.36, stagger: 0.08 });
+
+    w.flowNodes('#c5-train-flow', tl, {
+      width: 1120,
+      height: 120,
+      flowStart: cues.c5_train_steps,
+      flowEnd: cues.c5_sample_eq - 0.3,
+      focusEach: true,
+      unfocusAt: cues.c5_sample_eq,
+      nodes: [
+        { title: '① データ x_0', sub: 'バッチ抽出', icon: 'dg-ico-image', tone: 'secondary', at: cues.c5_train_steps },
+        { title: '② 時刻 t & 乱数 ε', sub: 't~Uniform, ε~N(0,I)', icon: 'dg-ico-sliders', tone: 'warn', at: cues.c5_train_steps + 1.0 },
+        { title: '③ 一発ワープ x_t', sub: '閉形式で即時生成', icon: 'dg-ico-zap', tone: 'primary', at: cues.c5_train_steps + 2.0 },
+        { title: '④ O(1) 並列学習', sub: '||ε - ε_θ||^2 更新', icon: 'dg-ico-target', tone: 'ok', at: cues.c5_train_parallel }
+      ]
+    });
+
+    m.pulse(tl, '#c5-card-samp', cues.c5_sample_eq, cues.c5_sample_formula - 0.2, { scale: 1.015, minOpacity: 0.88 });
+    m.revealBrace(tl, '#c5-brace-drift, #c5-brace-stoch', cues.c5_sample_formula, { stagger: 0.18 });
+    m.syncColorPulse(tl, '#c5-sigz', '#c5-stoch-group', cues.c5_zunda_noise_q, cues.c5_noise_reason1 - 0.2);
+
+    m.drawPath(tl, '#c5-det-path', cues.c5_noise_reason1, { duration: 0.85 });
+    m.reveal(tl, '#c5-det-label', cues.c5_noise_reason1 + 0.55, { y: 8, duration: 0.35 });
+
+    m.drawPath(tl, '#c5-stoch-path-1, #c5-stoch-path-2', cues.c5_noise_reason2, { duration: 0.85, stagger: 0.25 });
+    m.reveal(tl, '#c5-stoch-label', cues.c5_noise_reason2 + 0.65, { y: 8, duration: 0.35 });
+    m.flowDash(tl, '#c5-stoch-flow-1, #c5-stoch-flow-2', cues.c5_noise_reason2 + 0.9, cues.c5_phase2_bridge - 0.25, { dash: '10 12', speed: 42, initialOpacity: 0, opacity: 0.88 });
+    m.syncColorPulse(tl, '#c5-sigz', '#c5-stoch-group', cues.c5_tsumugi_cutin, cues.c5_phase2_bridge - 0.25);
+
+    m.switchPhase(tl, '#c5-phase-a', '#c5-phase-b', cues.c5_phase2_bridge, { duration: 0.18 });
+    m.pulse(tl, '#c5-bridge-card', cues.c5_score_reveal, cues.c5_zunda_nabla_q - 0.2, { scale: 1.015, minOpacity: 0.88 });
+    m.pulse(tl, '#c5-review-nabla', cues.c5_zunda_nabla_q, cues.c5_score_eq - 0.2, { scale: 1.015, minOpacity: 0.88 });
+    m.drawPath(tl, '#c5-uphill-arrow', cues.c5_review_uphill, { duration: 0.7 });
+
+    m.syncColorPulse(tl, '#c5-b-sc', '#c5-brace-score', cues.c5_score_eq, cues.c5_two_questions_1 - 0.25);
+    m.pulse(tl, '#c5-bridge-card', cues.c5_zunda_mindblown, cues.c5_two_questions_1 - 0.2, { scale: 1.015, minOpacity: 0.88 });
+
+    m.focus(tl, '#c5-q1', '#c5-q1, #c5-q2', cues.c5_two_questions_1, { until: cues.c5_bridge_ep2 - 0.15 });
+    m.focus(tl, '#c5-q2', '#c5-q1, #c5-q2', cues.c5_bridge_ep2, { until: endT });
+    m.pulse(tl, '#c5-q2', cues.c5_bridge_ep2 + 0.2, endT, { scale: 1.015, minOpacity: 0.88 });
+  };
+</script>

@@ -1,0 +1,753 @@
+meta:
+  title: "徹底解剖！ The Principles of Diffusion Models 第3回（後編）：3つの視点の大統一 — 変分・スコア・フローを結ぶ1本の方程式と実践の極意"
+  series: "徹底解剖！ The Principles of Diffusion Models"
+  episode: "第3回（後編）"
+  badge: "Principles of Diffusion #3B"
+  theme: "tech-dark"
+  accent_color: "#8b5cf6"
+  fps: 30
+  width: 1920
+  height: 1080
+
+chapters:
+  - id: "ch01_intro"
+    title: "1. 導入：3つの理論は「同じ山」だった（第3回・後編）"
+    layout: "title"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "こんにちは、四国めたんです。いよいよ第3回の後編、基礎理論 Part B のクライマックスです！"
+        voice_text: "こんにちは、四国めたんです。いよいよだいさんかいのこうへん、基礎理論パートビーのクライマックスです！"
+        cue: "c1_title"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "ずんだもんなのだ！第1回から第3回までが大統一される回なのだよね！でも前の記号を少し忘れちゃったのだ…"
+        cue: "c1_zunda_hook"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "ご安心ください。最初は 1枚のぼやけた猫の絵を見ながら、3つの視点をゼロから復習して始めます。"
+        cue: "c1_reassure"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ゴールはシンプル。変分・スコア・フローが実は「1本の連立方程式」で完全につながる驚きを味わうことです。"
+        cue: "c1_goal"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "えっ、あんなに別々に見えた 3つの理論が、ただの連立方程式でつながるのだ！？"
+        cue: "c1_zunda_surprised"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "お話は 3幕構成です。第1幕は、同じぼやけた猫に対する 4通りの答え方と具体的な数字での確認。"
+        cue: "c1_act1"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "第2幕がクライマックス！高校の連立方程式から大統一公式を導き、第2回の確率フローODE と一致させます。"
+        voice_text: "第2幕がクライマックス！高校のれんりつほうていしきからだいとういつこうしきを導き、だいにかいのかくりつふろーオーディーイーと一致させます。"
+        cue: "c1_act2"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "そして第3幕が「理論は同じなのに実践で大差がつく 3つの理由」と、Part B 総決算の設計図です。"
+        voice_text: "そして第3幕が「理論は同じなのに実践で大差がつく 3つの理由」と、パートビーそうけっさんのせっけいずです。"
+        cue: "c1_act3"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "理論が同じなのに実践で差がつくのだ？そこが一番気になるところなのだ！"
+        cue: "c1_zunda_prac_q"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "画面上にも常に並べておきますね。左のアンバーが砂嵐 $\\eps$（$t=1$）、右の緑が猫 $\\x_0$（$t=0$）。"
+        voice_text: "画面上にも常に並べておきますね。左のアンバーがすなあらしノイズ、右の緑が猫の画像です。"
+        cue: "c1_legend"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "さらに第1回のノイズ $\\eps_\\theta$ はティール、第2回のスコア $\\mathbf{s}_\\theta$ はシアン、速度場 $\\mathbf{v}_\\theta$ は紫で見せます。"
+        voice_text: "さらにだいいっかいのノイズ予測はティール、だいにかいのスコアはシアン、そしてそくどばは紫で見せます。"
+        cue: "c1_legend_3views"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "色がパッと見て分かるなら迷わずに済むのだ！さっそく 3つの視点のおさらいから行くのだ！"
+        cue: "c1_zunda_ready"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "ええ、Part B の大団円を楽しみましょう！まずは第1幕、1枚のぼやけた猫からです。"
+        voice_text: "ええ、パートビーのだいだんえんを楽しみましょう！まずは第1幕、いちまいのぼやけた猫からです。"
+        cue: "c1_to_ch2"
+        pause_after: 0.5
+
+  - id: "ch02_three_views_recap"
+    title: "2. 1枚のぼやけた猫から見る「4つの答え方」"
+    layout: "default"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "まず目の前に、猫の写真と砂嵐を半分ずつ半透明に混ぜた「ぼやけた途中の絵 $\\x_t$」を置いてみましょう。"
+        voice_text: "まず目の前に、猫の写真とすなあらしを半分ずつはんとうめいに混ぜた「ぼやけた途中の絵」を置いてみましょう。"
+        cue: "c2_blur_cat"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "数式では $\\x_t = \\alpha_t\\x_0 + \\sigma_t\\eps$。第1回から第3回まで、実はすべてこの同じ途中画像が出発点です。"
+        voice_text: "数式では、猫とすなあらしをそれぞれの割合で混ぜた形。だいいっかいからだいさんかいまで、実はすべてこの同じ途中画像が出発点です。"
+        cue: "c2_blend_eq"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "出発点の絵は同じなのに、どうして第1回と第2回と第3回で、あんなに違う話に見えたのだ？"
+        cue: "c2_zunda_diff"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "「AI に何を答えさせるか」という質問の仕方が違っただけなんです。まず第1回の変分（DDPM）はノイズ予測 $\\eps_\\theta$。"
+        voice_text: "「エーアイに何を答えさせるか」という質問の仕方が違っただけなんです。まずだいいっかいの変分、ディーディーピーエムはノイズ予測。"
+        cue: "c2_view1_eps"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ぼやけた絵を見て「ここにどれくらい砂嵐が混ざっているか？」と、ノイズの正体を当てさせます。"
+        cue: "c2_view1_role"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "ノイズの正体が分かれば、途中の絵から引き算して猫を取り出せるのだね！第2回は何だったのだ？"
+        cue: "c2_zunda_v1"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "第2回のスコア $\\mathbf{s}_\\theta$ は「確率の山を登るコンパス」。ぼやけた絵をどちらへ動かせば本物の猫に近づくかを指します。"
+        voice_text: "だいにかいのスコアは「確率の山を登るコンパス」。ぼやけた絵をどちらへ動かせば本物の猫に近づくかを指します。"
+        cue: "c2_view2_score"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "そして前編の速度場 $\\mathbf{v}_\\theta$ は「移動の矢印」。砂嵐と猫を結ぶ道の上で、今どちらの速さで流れているかを答えます。"
+        voice_text: "そしてぜんぺんのそくどばは「移動の矢印」。すなあらしと猫を結ぶ道の上で、今どちらの速さで流れているかを答えます。"
+        cue: "c2_view3_vel"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "さらにもう1つ、完成した猫そのもの $\\xhat_0$ を直接当てる「データ予測」もあり、計 4通りの答え方があるんです。"
+        voice_text: "さらにもう1つ、完成した猫そのものを直接当てる「データ予測」もあり、計よんとおりの答え方があるんです。"
+        cue: "c2_view4_x0"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "ノイズ、登る坂、流れる矢印、完成した猫の 4つなのだね！でも本当に全部同じ情報なのかピンと来ないのだ…"
+        cue: "c2_zunda_4same"
+        pause_after: 0.4
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "では 1本の数直線で、具体的な数字を入れて確かめてみましょう！左の砂嵐を $-4$、右の猫を $+6$ とします。"
+        voice_text: "ではいっぽんのすうちょくせんで、具体的な数字を入れて確かめてみましょう！左のすなあらしをマイナス4、右の猫をプラス6とします。"
+        cue: "c2_phase2_num"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ちょうど真ん中の時刻 $t=0.5$ で半分ずつ混ぜると、途中のぼやけた点は $0.5\\times 6 + 0.5\\times(-4) = +1$ です。"
+        voice_text: "ちょうど真ん中の時刻 0.5 で半分ずつ混ぜると、途中のぼやけた点は、0.5かける6、たす、0.5かけるマイナス4で、プラス1です。"
+        cue: "c2_num_mid"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "たしかに $-4$ と $+6$ のちょうど真ん中は $+1$ なのだ！このとき速度の矢印はいくつになるのだ？"
+        voice_text: "たしかにマイナス4とプラス6のちょうど真ん中はプラス1なのだ！このとき速度の矢印はいくつになるのだ？"
+        cue: "c2_zunda_mid"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "前編で見た直線の矢印は「砂嵐ひく猫」なので、$-4 - 6 = -10$。左の砂嵐へ向かう矢印です。"
+        voice_text: "ぜんぺんで見た直線の矢印は「すなあらしひく猫」なので、マイナス4ひく6でマイナス10。左のすなあらしへ向かう矢印です。"
+        cue: "c2_num_vel"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "ここで驚くべきことに、今の位置 $+1$ と速度 $-10$ さえ知っていれば、猫も砂嵐も逆算で一発で求まります！"
+        voice_text: "ここで驚くべきことに、今の位置プラス1と速度マイナス10さえ知っていれば、猫もすなあらしもぎゃくさんで一発で求まります！"
+        cue: "c2_num_recover"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "えっ！半分の時間 0.5 だけ逆に辿れば $1 + 5 = +6$ で猫、そのまま進めば $1 - 5 = -4$ で砂嵐に戻ったのだ！"
+        voice_text: "えっ！半分の時間 0.5 だけ逆に辿れば 1たす5でプラス6の猫、そのまま進めば 1ひく5でマイナス4のすなあらしに戻ったのだ！"
+        cue: "c2_zunda_calc"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "その通りです！では残る 1つ、第2回のスコア（山を登る矢印）$\\mathbf{s}_t$ はノイズとどう結ばれるでしょうか？"
+        voice_text: "その通りです！では残る1つ、だいにかいのスコア、つまり山を登る矢印はノイズとどう結ばれるでしょうか？"
+        cue: "c2_num_score_q"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ガウス分布の微分から $\\mathbf{s}_t = -\\hat{\\eps}/\\sigma_t$ という超重要な関係が出ます。この例なら $-(-4)/0.5 = +8$ です。"
+        voice_text: "ガウス分布の微分から「スコアはマイナス、ノイズわるシグマ」という超重要な関係が出ます。この例ならプラス8です。"
+        cue: "c2_score_id"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "おおっ！マイナスが付いたおかげで $+8$ になって、ちゃんと右の猫（$+6$）へ向かって坂を登ってるのだ！"
+        voice_text: "おおっ！マイナスが付いたおかげでプラス8になって、ちゃんと右の猫、プラス6へ向かって坂を登ってるのだ！"
+        cue: "c2_zunda_minus"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "しかもノイズ $\\sigma_t$ で割っているので、猫の近くでノイズが小さいほど坂が切り立ち、矢印が鋭く長くなるんです。"
+        voice_text: "しかもノイズの割合シグマで割っているので、猫の近くでノイズが小さいほど坂が切り立ち、矢印が鋭く長くなるんです。"
+        cue: "c2_score_steep"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "つまり 4つの答えは、どれか 1つ分かれば残り 3つが全部決まる関係。次章でいよいよ一般公式を導きましょう！"
+        cue: "c2_to_ch3"
+        pause_after: 0.5
+
+  - id: "ch03_grand_unification_eq"
+    title: "3. 連立方程式で1本に結ぶ「大統一公式」と PF-ODE 一致"
+    layout: "wide"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "さあ第2幕！今の数字のマジックを、どんなスケジュール $\\alpha_t, \\sigma_t$ でも成り立つ一般公式へ仕上げます。"
+        voice_text: "さあ第2幕！今の数字のマジックを、どんな混ぜ方スケジュールでも成り立つ一般公式へ仕上げます。"
+        cue: "c3_sys_intro"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "用意するのは前編までに出揃ったたった 2本。半透明ブレンドの式と、それを時間で微分した速度の式です。"
+        cue: "c3_sys_two"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "文字の上のドット $\\dot{\\alpha}_t, \\dot{\\sigma}_t$ は、前編でやった「混ざり具合の変化スピード」だったのだよね！"
+        voice_text: "文字の上のドットは、ぜんぺんでやった「混ざり具合の変化スピード」だったのだよね！"
+        cue: "c3_zunda_dot"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "よく覚えていましたね！未知の猫 $\\xhat_0$ とノイズ $\\hat{\\eps}$ が 2つ、式も 2本。つまり高校の連立1次方程式です。"
+        voice_text: "よく覚えていましたね！未知の猫とノイズが2つ、式も2本。つまり高校のれんりついちじほうていしきです。"
+        cue: "c3_sys_matrix"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "まず 1手目。上のブレンド式を $\\xhat_0 = (\\x_t - \\sigma_t\\hat{\\eps})/\\alpha_t$ と解き、下の速度式へ代入します。"
+        voice_text: "まずいってめ。上のブレンド式から「猫の絵」を解いて、下の速度の式へ代入します。"
+        cue: "c3_step1_elim"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "代入しただけで猫の項 $\\xhat_0$ がきれいに消えて、速度 $\\mathbf{v}_t$ とノイズ $\\hat{\\eps}$ だけの式になったのだ！"
+        voice_text: "代入しただけで猫の項がきれいに消えて、速度とノイズだけの式になったのだ！"
+        cue: "c3_zunda_elim"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "続いて 2手目。先ほどのガウススコア恒等式 $\\hat{\\eps} = -\\sigma_t\\mathbf{s}_t$ を、ノイズの部分へポンと代入します。"
+        voice_text: "続いてにてめ。先ほどのがうすすこあこうとうしきを使って、ノイズの部分をスコアに置き換えます。"
+        cue: "c3_step2_score"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "完成です！速度場 $\\mathbf{v}_t$ とスコア $\\mathbf{s}_t$ を直接結ぶ、3つの視点の「大統一公式」が姿を現しました！"
+        voice_text: "完成です！そくどばとスコアを直接結ぶ、3つの視点の「だいとういつこうしき」が姿を現しました！"
+        cue: "c3_unify_eq"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "たった 2手の代入で、ノイズ予測もスコアも速度場も全部 1本の式に繋がっちゃったのだ！？もう同じ理論なのだ！"
+        cue: "c3_zunda_wow"
+        pause_after: 0.4
+      - speaker: tsumugi
+        style: normal
+        emotion: sharp
+        mode: cutin
+        caption: "本当に同じって言えるのかな？第2回で出た「係数 1/2 の確率フローODE」まで、その式からちゃんと出てくるの？"
+        voice_text: "本当に同じって言えるのかな？だいにかいで出た「けいすう2分の1のかくりつふろーオーディーイー」まで、その式からちゃんと出てくるの？"
+        cue: "c3_tsumugi_cutin"
+        pause_after: 0.22
+      - speaker: tsumugi
+        style: normal
+        emotion: normal
+        mode: cutin
+        caption: "それに、理論上の式が同じでも有限の AI に学ばせたら、どれを目標にするかで結果に大差が出ない？"
+        cue: "c3_tsumugi_follow"
+        pause_after: 0.45
+      - speaker: metan
+        style: normal
+        emotion: serious
+        caption: "つむぎさんから 2つの核心を突かれましたね！まずは 1つ目、第2回の VP 拡散をこの大統一公式へ入れて確かめましょう。"
+        voice_text: "つむぎさんから2つの核心を突かれましたね！まずは1つ目、だいにかいのブイピー拡散をこのだいとういつこうしきへ入れて確かめましょう。"
+        cue: "c3_phase2_vp"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "VP 拡散は円弧の条件 $\\alpha_t^2 + \\sigma_t^2 = 1$ を満たし、減衰率は $\\dot{\\alpha}_t/\\alpha_t = -\\beta_t/2$ でした。"
+        voice_text: "ブイピー拡散は、猫とすなあらしの割合の2乗を足すと1になる円弧の条件を満たし、げんすいりつはマイナス2分のベータでした。"
+        cue: "c3_vp_cond"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "これを大統一公式のカッコ内へ代入すると、なんと $\\alpha_t^2 + \\sigma_t^2$ がそのまま 1 になって綺麗に潰れます！"
+        voice_text: "これをだいとういつこうしきのカッコ内へ代入すると、なんと2乗の和がそのまま1になって綺麗に潰れます！"
+        cue: "c3_vp_collapse"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "あっ！残ったのは $-\\beta_t\\x_t/2 - \\beta_t\\mathbf{s}_t/2$！第2回の確率フローODE と係数 1/2 まで完全一致なのだ！"
+        voice_text: "あっ！残ったのはマイナス2分のベータが掛かった式！だいにかいのかくりつふろーオーディーイーとけいすう2分の1までかんぜんいっちなのだ！"
+        cue: "c3_zunda_half"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "まさに鳥肌ものですよね！スコアから導いた PF-ODE と、フローから導いた速度場は、数学的に寸分違わず同一なんです。"
+        voice_text: "まさに鳥肌ものですよね！スコアから導いたピーエフオーディーイーと、フローから導いたそくどばは、数学的にすんぶんたがわず同一なんです。"
+        cue: "c3_pfode_win"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "一方、前編の直線スケジュール $\\alpha_t=1-t,\\ \\sigma_t=t$ なら、変換式はもっとスッキリした 2行になります。"
+        voice_text: "一方、ぜんぺんの直線スケジュールなら、変換式はもっとスッキリした2行になります。"
+        cue: "c3_linear_conv"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "猫予測は $\\xhat_0 = \\x_t - t\\mathbf{v}_t$、ノイズ予測は $\\hat{\\eps} = \\x_t + (1-t)\\mathbf{v}_t$。先ほどの数字例そのままです！"
+        voice_text: "猫の予測は今の絵から速度を引くだけ、ノイズの予測は速度を足すだけ。先ほどの数字例そのままです！"
+        cue: "c3_linear_pair"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "これなら速度 $\\mathbf{v}_\\theta$ を 1回計算するだけで、いつでも猫もノイズもスコアも一瞬で変換できるのだね！"
+        voice_text: "これなら速度を1回計算するだけで、いつでも猫もノイズもスコアも一瞬で変換できるのだね！"
+        cue: "c3_zunda_conv"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: serious
+        caption: "そうです！そしてここからがつむぎさんの 2つ目の鋭い疑問。「じゃあ、どれを目標に学習しても同じなのか？」"
+        cue: "c3_tsumugi_2nd"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "数式で変換できるなら、ノイズ予測でもスコアでも速度場でも性能は全部同じになりそうな気がするのだ…"
+        cue: "c3_zunda_diff_q"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "実はそこが最大の落とし穴！理論の等価性と「実践の学びやすさ・速さ」は別物なんです。次章で 3つの大差を暴きます！"
+        cue: "c3_to_ch4"
+        pause_after: 0.5
+
+  - id: "ch04_practice_three_diffs"
+    title: "4. 理論は同じでも実践で大差がつく「3つの理由」"
+    layout: "default"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ここからは第3幕！理論は同じでも実践で大差がつく「3つの理由」を 1つずつ解き明かします。"
+        cue: "c4_diff1_intro"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "1つ目の理由は「時刻ごとの重み $w(t)$」です。鍵になる指標が信号対雑音比 $\\mathrm{SNR}(t) = \\alpha_t^2 / \\sigma_t^2$。"
+        voice_text: "1つ目の理由は「時刻ごとの重み」です。鍵になる指標がしんごうたいざつおんひ、エスエヌアール。割合の2乗どうしの比です。"
+        cue: "c4_snr_def"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "信号対雑音比って急に難しそうな名前が出たのだ！それってラジオの電波とかの比と同じなのだ？"
+        cue: "c4_zunda_snr"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "まさにラジオと同じ！「猫の絵（信号）の強さ ÷ 砂嵐（ノイズ）の強さ」の比率なんです。"
+        cue: "c4_snr_radio"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "猫に近い時刻 $t\\approx 0$ は信号が圧倒的で SNR は超巨大。逆に砂嵐に近い $t\\approx 1$ は SNR がほぼゼロです。"
+        voice_text: "猫に近い時刻ゼロ付近は信号が圧倒的でエスエヌアールは超巨大。逆にすなあらしに近い時刻1付近はほぼゼロです。"
+        cue: "c4_snr_ends"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "二乗誤差は変換係数の 2乗が掛かるため、どの目標を学ぶかで時刻ごとの重み $w(t)$ が劇的に変わります。"
+        voice_text: "にじょうごさは変換けいすうの2乗が掛かるため、どの目標を学ぶかで時刻ごとの重みが劇的に変わります。"
+        cue: "c4_weight_shift"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "えっ、さっきスコアは「ノイズ ÷ $\\sigma_t$」だったのだよね？それって猫の近くで $\\sigma_t$ がゼロに近づくとヤバくないのだ！？"
+        voice_text: "えっ、さっきスコアは「ノイズわるシグマ」だったのだよね？それって猫の近くでシグマがゼロに近づくとヤバくないのだ！？"
+        cue: "c4_zunda_explode"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: serious
+        caption: "大正解！生のスコア誤差には $1/\\sigma_t^2$ が掛かるため、猫の近くで数字が無限大へ大爆発して学習が壊れます。"
+        voice_text: "大正解！生のスコア誤差にはシグマ2乗分の1が掛かるため、猫の近くで数字が無限大へ大爆発して学習が壊れます。"
+        cue: "c4_score_blowup"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "また第1回で厳密 ELBO より単純なノイズ予測が綺麗だったのも、細部と全体構造の重み配分が整ったからなんです。"
+        voice_text: "まただいいっかいでげんみつエルボより単純なノイズ予測が綺麗だったのも、細部と全体構造の重みはいぶんが整ったからなんです。"
+        cue: "c4_elbo_vs_simple"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "そして前編の直線速度 $\\eps - \\x_0$ は全時刻で大きさが一定！特に輪郭が決まる中盤 $t\\approx 0.5$ を安定して学べます。"
+        voice_text: "そしてぜんぺんの直線速度は全時刻で大きさが一定！特にりんかくが決まる中盤 0.5 付近を安定して学べます。"
+        cue: "c4_v_stable"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "AI の脳みそには限りがあるから、どの時刻を重視して学ばせるかで画質が激変するのだね！"
+        cue: "c4_zunda_d1"
+        pause_after: 0.4
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "実践で大差がつく 2つ目の理由は「道の形と出発点の自由度」です。"
+        cue: "c4_phase2_diff2"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "従来の変分や Score SDE は拡散過程が前提のため、出発点はガウス砂嵐に固定され道も大きくカーブします。"
+        cue: "c4_sde_limit"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "たしかに第1回も第2回も、左の出発点はいつも同じガウス分布の砂嵐から始めていたのだ！"
+        cue: "c4_zunda_prior"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "ところが Flow Matching は 2つの分布を結ぶ補間を自由に設計できます。まず道が真っ直ぐになり生成が何倍も高速に。"
+        cue: "c4_fm_linear"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "さらに出発点は砂嵐でなくても構いません！「ボケ写真から鮮明写真」や「線画から猫の絵」へ直接つなぐことも可能です。"
+        cue: "c4_fm_nongaus"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "砂嵐を経由せず、ボケ写真や下書きから直接ゴールへ流せるのだ！？応用の幅がケタ違いなのだ！"
+        cue: "c4_zunda_d2"
+        pause_after: 0.4
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "そして 3つ目が、大統一公式だからこそできる魔法！「学習後の ODE と SDE の自在な切り替え」です。"
+        cue: "c4_phase3_diff3"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "たとえば一番安定する直線速度 $\\mathbf{v}_\\theta$ で 1回だけ AI を訓練しておきます。普段はそのまま高速な ODE で生成。"
+        voice_text: "たとえば一番安定する直線速度で1回だけエーアイを訓練しておきます。普段はそのまま高速なオーディーイーで生成。"
+        cue: "c4_ode_fast"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "でも第2回で「少しランダムな揺らぎを混ぜる SDE のほうが、毛並みの質感やミス修正に強い」って聞いたのだ！"
+        cue: "c4_zunda_sde_q"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "そこで大統一公式の出番です！訓練済みの速度 $\\mathbf{v}_\\theta$ から、推論の瞬間にスコア $\\mathbf{s}_\\theta$ をタダで逆算できます。"
+        voice_text: "そこでだいとういつこうしきの出番です！訓練済みの速度から、すいろんの瞬間にスコアをタダでぎゃくさんできます。"
+        cue: "c4_switch_magic"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "生成の一歩に「揺らぎ $\\eta_t\\sqrt{\\Delta t}\\,\\z$」と、ズレを戻す「スコア引き戻し」を足すだけ！"
+        voice_text: "生成の一歩に「ランダムなゆらぎ」と、ズレを戻す「スコアひきもどし」を足すだけ！"
+        cue: "c4_sde_knob"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "つまり揺らぎツマミ $\\eta_t$ をゼロにすれば超高速 ODE、上げれば高質感 SDE へと、再学習ゼロで切り替えられるんです。"
+        voice_text: "つまりゆらぎツマミをゼロにすれば超高速オーディーイー、上げればこうしつかんエスディーイーへと、さいがくしゅうゼロで切り替えられるんです。"
+        cue: "c4_knob_dial"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "学びやすい直線フローで 1回だけ育てて、本番ではスピード重視と質感重視をツマミ 1つで切り替えられるのだ！？"
+        cue: "c4_zunda_d3"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "まさに理論を 1本に統合したからこそ手に入る、現代の生成AI エンジニアリングの極意ですね！"
+        cue: "c4_d3_close"
+        pause_after: 0.5
+
+  - id: "ch05_unified_recipe_and_partc"
+    title: "5. Part B 総決算「共通の設計図」と Part C への 2つの壁"
+    layout: "wide"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ここで第1回から続けてきた原典 Part B の総決算。3つの視点に共通する「1つの設計図」を見てみましょう。"
+        cue: "c5_recipe_intro"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "部品1は「壊し方・結び方の道 $\\x_t$」。VP 拡散の円弧にするか、線形補間の直線にするかを選びます。"
+        voice_text: "部品1は「壊し方、結び方の道」。ブイピー拡散の円弧にするか、せんけいほかんの直線にするかを選びます。"
+        cue: "c5_step1_path"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "部品2は「1枚条件付けの回帰学習」。ELBO も DSM も CFM も、手元の猫 1枚から正解を作って二乗誤差で学ぶのは同じ！"
+        voice_text: "部品2は「いちまいじょうけんづけのかいきがくしゅう」。エルボもディーエスエムもシーエフエムも、手元の猫1枚から正解を作ってにじょうごさで学ぶのは同じ！"
+        cue: "c5_step2_reg"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "第1回のノイズ当て、第2回のスコア当て、第3回の矢印当て……ぜんぶ「1枚の猫でお手本を作る」同じ作戦だったのだ！"
+        cue: "c5_zunda_backbone"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "そして部品3が「連続逆輸送」。学んだ関数を ODE や SDE に変換し、左の砂嵐から右の猫へ時間を戻して生成します。"
+        voice_text: "そして部品3が「れんぞくぎゃくゆそう」。学んだ関数をオーディーイーやエスディーイーに変換し、左のすなあらしから右の猫へ時間を戻して生成します。"
+        cue: "c5_step3_gen"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "つまり最先端モデルも、この 3つの部品を「直線道 × 速度回帰 × 高速ODE・SDE」のように組み合わせた設計なんです。"
+        voice_text: "つまり最先端モデルも、この3つの部品を「ちょくせんのみち、かける、そくどかいき、かける、高速オーディーイー、エスディーイー」のように組み合わせた設計なんです。"
+        cue: "c5_compass"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "すっごいスッキリしたのだ！もうこれで画像生成AI の仕組みは全部マスターしたって言えるのだ！"
+        cue: "c5_zunda_master"
+        pause_after: 0.4
+      - speaker: tsumugi
+        style: normal
+        emotion: sharp
+        mode: cutin
+        caption: "たしかに基礎の設計図は完璧につながったけど、実用にはまだ大きな壁が 2つ残っているよね？"
+        cue: "c5_tsumugi_cutin"
+        pause_after: 0.22
+      - speaker: tsumugi
+        style: normal
+        emotion: normal
+        mode: cutin
+        caption: "ランダムなペアの軌道交差でまだ何十歩もかかる問題と、「赤い帽子の猫」みたいに言葉で操る仕組みはどうするの？"
+        cue: "c5_tsumugi_follow"
+        pause_after: 0.45
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "さすがですね！実はそれこそが、次回の第4回から幕を開ける「Part C：実用・高速化・制御」の主役テーマなんです。"
+        cue: "c5_phase2_partc"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "1つ目の壁「軌道交差の曲がり」。前編でも見た通り、猫と犬の直線が途中で交差すると平均化で道が少し曲がります。"
+        cue: "c5_wall1_ot"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "これを最初から交差しないペアで結ぶ「最適輸送（OT）」や、曲がりを真っ直ぐ伸ばし直す「Reflow」で解決します！"
+        voice_text: "これを最初から交差しないペアで結ぶ「さいてきゆそう、オーティー」や、曲がりを真っ直ぐ伸ばし直す「リフロー」で解決します！"
+        cue: "c5_wall1_sol"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "道が本当に 1本の定規みたいに真っ直ぐになれば、何十歩もかけずに一気にワープ生成できるのだね！"
+        cue: "c5_zunda_ot"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "そして 2つ目の壁「言葉どおりに絵を操る制御」。今は猫の分布全体からランダムに 1匹出てくるだけです。"
+        cue: "c5_wall2_cfg"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ここに「条件あり」と「条件なし」の 2つの矢印の差を強調する Guidance（CFG）を足すと、狙い通りの絵を描けます。"
+        voice_text: "ここに「条件あり」と「条件なし」の2つの矢印の差を強調する「ガイダンス、シーエフジー」を足すと、狙い通りの絵を描けます。"
+        cue: "c5_wall2_sol"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: normal
+        caption: "なるほど！「赤い帽子の猫」の矢印と「ただの絵」の矢印を引き算して強めるのがガイダンスなのだね！"
+        cue: "c5_zunda_cfg"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "さらに第5回では 1ステップ生成の蒸留と Flow-Map、最終第6回では言葉も扱う離散拡散モデルへと駆け上がります。"
+        voice_text: "さらにだいごかいでは 1ステップ生成のじょうりゅうとフローマップ、最終だいろっかいでは言葉も扱うりさんかくさんモデルへと駆け上がります。"
+        cue: "c5_roadmap_c"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "基礎理論の Part B が全部 1本につながったから、Part C の応用編もめちゃくちゃ楽しみなのだ！"
+        cue: "c5_zunda_partc"
+        pause_after: 0.5
+
+  - id: "ch06_summary"
+    title: "6. 後編まとめ：3視点の大統一と Part B 完全制覇"
+    layout: "default"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "第3回（後編）お疲れ様でした！これにて基礎理論の Part B が完全完結です。本日の核心を 3点で整理しましょう。"
+        cue: "c6_intro"
+        pause_after: 0.28
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "要点1：ノイズ $\\eps_\\theta$・スコア $\\mathbf{s}_\\theta$・速度 $\\mathbf{v}_\\theta$・データ $\\xhat_0$ は、同じぼやけた猫に対する 4通りの答え方。"
+        voice_text: "要点1、ノイズ予測・スコア・そくどば・データ予測は、同じぼやけた猫に対するよんとおりの答え方。"
+        cue: "c6_point1"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "要点2：半透明ブレンドと時間微分の連立方程式、そして $\\hat{\\eps}=-\\sigma_t\\mathbf{s}_t$ により、大統一公式は PF-ODE と厳密一致！"
+        voice_text: "要点2、はんとうめいブレンドと時間微分のれんりつほうていしき、そしてノイズとスコアのこうとうしきにより、だいとういつこうしきはピーエフオーディーイーとげんみついっち！"
+        cue: "c6_point2"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "要点3は実践の 3大差！重み $w(t)$ と SNR、直線や非ガウス出発点の自由度、そして推論時の ODE・SDE 切替なのだ！"
+        voice_text: "要点3は実践のさんだいさ！重みとエスエヌアール、直線やひがうす出発点の自由度、そしてすいろん時のオーディーイー、エスディーイー切替なのだ！"
+        cue: "c6_point3_zunda"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "全3回で学んだ変分（ティール）・スコア（シアン）・フロー（紫）は、1つの共通設計図として頭の中で繋がりましたか？"
+        cue: "c6_partb_recap"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "具体的な数字と 3色の見取り図のおかげで、別々だった理論がキレイに 1つにまとまったのだ！"
+        cue: "c6_zunda_clear"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "次回からはいよいよ実用・制御の Part C へ！第4回は「最適輸送と Guidance の原理」をお届けします。"
+        cue: "c6_next_ep4"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "軌道の交差を消す OT と Reflow、そしてテキスト通りに絵を操る Classifier-Free Guidance の数理をお楽しみに！"
+        voice_text: "きどうの交差を消すオーティーとリフロー、そしてテキスト通りに絵を操るクラシファイアーフリーガイダンスの数理をお楽しみに！"
+        cue: "c6_next_hook"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "Part C の開幕も待ちきれないのだ！それではまた第4回の動画でお会いしましょうなのだ！"
+        cue: "c6_zunda_bye"
+        pause_after: 0.6

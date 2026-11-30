@@ -1,0 +1,144 @@
+{
+  "theme": "tech-dark",
+  "accent_color": "#8b5cf6",
+  "theme_palette_note": "STRICT UNIFIED COLOR & DIRECTION SYSTEM across ALL 6 chapters: Left = Amber (#f59e0b) sandstorm noise eps (t=1), Right = Emerald (#10b981) cat image x_0 (t=0). 3-PERSPECTIVE COLOR KEY: Teal (#14b8a6) = Ep1 Variational noise eps_theta, Cyan (#0ea5e9) = Ep2 Score s_theta, Violet (#8b5cf6) = Ep3 Flow velocity v_theta, Emerald (#10b981) = clean data x_hat_0, Danger Red (#ef4444) = 1/sigma_t^2 blowup / orbit crossing / strikeOut. PERSISTENT CHEAT SHEET: Include a compact .dg-mini-legend-row bar at the top of Ch1..Ch5 showing '[左] 砂嵐 ε(t=1) → [右] 猫 x₀(t=0) | [緑青] 変分 ε_θ | [水色] スコア s_θ | [紫] 速度 v_θ'. ANTI-VOID STANDBY RULE: Never leave bottom cards hidden at opacity 0 for >15s; initialize waiting secondary cards with dgMotion.standby(el, { opacity: 0.45 }) and highlight with dgMotion.activate(tl, el, cues.xxx, { glow: true }) when their cue arrives! TRAP #1 SAFETY: On absolute-positioned multi-phase .dg-col wrappers, ALWAYS use 'inset: 0; height: 100%; padding: 6px 24px 66px;' (NEVER combine 'height: 100%' with bottom inset offset), keeping ALL cards strictly above y=805. Keep HTML body < 230 lines, use KaTeX data-tex + window.dgMath, window.dgMotion, window.dgWidgets where helpful, markerUnits='userSpaceOnUse', never combine drawPath & flowDash on same <path>, no Unicode combining marks.",
+  "chapters": [
+    {
+      "id": "ch01_intro",
+      "layout": "title",
+      "has_tsumugi_cutin": false,
+      "difficulty": "light",
+      "recommended_worker": "antigravity/gemini-4-hydrogen (medium)",
+      "visual_plan": "Theme tech-dark (#8b5cf6). Top .dg-hero-badge 'シリーズ第3回・後編 / Part B Ch.6 完結編' + .dg-hero-title '3つの視点の大統一：変分・スコア・フローを結ぶ 1本の方程式'. Directly under title, compact .dg-mini-legend-row (#c1-legend-bar) displaying '[左] 砂嵐 ε(t=1) → [右] 猫 x₀(t=0) | 変分 ε_θ (#14b8a6) | スコア s_θ (#0ea5e9) | 速度場 v_θ (#8b5cf6)'. Middle 2-column grid (.dg-grid-2, flex:1, min-height:0): Left .dg-card-glow (#c1-unify-svg) showing 3 colored converging streams (Teal Ep1 ε_θ, Cyan Ep2 s_θ, Violet Ep3A v_θ) flowing into a central glowing Violet Unification Hub ('1本の連立方程式で完全接続') bridging Left Amber sandstorm SVG to Right Emerald cat silhouette SVG. Right .dg-card (#c1-acts-card) listing the 3 acts ('第1幕：1枚のぼやけた猫と 4通りの答え方（数字で確認）', '第2幕：高校の連立方程式 → 大統一公式 ＆ PF-ODE 一致', '第3幕：実践で大差がつく 3つの理由 ＆ Part B 総決算'). Bottom 3 chips (.dg-title-bottom-safe, margin: 0 212px, strictly above y=805, revealed at start at 0.15s and pulsed on cues): '① 4ターゲット具体逆算', '② 連立2手の大統一公式', '③ 重み・非ガウス・ODE/SDE切替'.",
+      "motion_beats": [
+        "c1_title / c1_zunda_hook / c1_reassure: Reveal hero title, legend bar, both middle cards, and bottom 3 chips within 1.2s (no blank bottom)",
+        "c1_goal / c1_zunda_surprised: Focus #c1-unify-svg + dgMotion.flowDash along the 3 converging streams into the Unification Hub",
+        "c1_act1 / c1_act2 / c1_act3 / c1_zunda_prac_q: Focus #c1-acts-card + staggered pulse of acts 1, 2, 3",
+        "c1_legend / c1_legend_3views: Unfocus + highlight/pulse #c1-legend-bar color dots",
+        "c1_zunda_ready / c1_to_ch2: Staggered pulse of bottom 3 goal chips"
+      ],
+      "phase_transitions": [],
+      "snapshot_cues": []
+    },
+    {
+      "id": "ch02_three_views_recap",
+      "layout": "default",
+      "has_tsumugi_cutin": false,
+      "difficulty": "heavy",
+      "recommended_worker": "antigravity/gemini-4-hydrogen (high)",
+      "visual_plan": "2-PHASE ARCHITECTURE (A -> B via dgMotion.switchPhase). Absolute wrappers MUST use 'inset: 0; height: 100%; padding: 6px 24px 66px;' so all cards stay strictly above y=805! Include compact .dg-mini-legend-row in BOTH phases. Phase A (#c2-phase-a, c2_blur_cat..c2_zunda_4same): '1枚のぼやけた猫から見る 4つの答え方（ゼロ前提おさらい）'. Top title bar + .dg-pill-accent 'Phase 1　出発点の途中画像は全部同じ！'. Center-top .dg-svg-stage (#c2-center-cat) showing Left Amber Sandstorm ε (50%) + Right Emerald Cat x_0 (50%) -> Center blended blurry cat x_t = α_t x_0 + σ_t ε with 4 colored arrows radiating to the bottom 4 cards. Bottom 4-column grid (.dg-grid-4, initialized in dgMotion.standby 0.45 and activated sequentially on cues): Card 1 Teal (#c2-v1) '第1回 変分 ε_θ：混ざった砂嵐の正体を当てる' | Card 2 Cyan (#c2-v2) '第2回 スコア s_θ：確率の山を登るコンパス' | Card 3 Violet (#c2-v3) '第3回前編 速度場 v_θ：道の上を流れる矢印' | Card 4 Emerald (#c2-v4) 'データ予測 x̂₀：完成した猫を直接当てる'. Phase B (#c2-phase-b, starts at c2_phase2_num): '具体的な 1次元数直線で確かめる 4数値の1対1逆算'. Top title bar + .dg-pill-ok 'Phase 2　砂嵐 −4・猫 +6・t=0.5 → 途中 +1'. Top large .dg-svg-stage (#c2-numline-svg, viewBox='0 0 1180 190') drawing a vivid number line from Left Amber ε = −4 through Center Violet x_0.5 = +1 to Right Emerald x_0 = +6, with labeled arrows: Violet velocity v = −10 (leftward, half-step −5 to ε, reverse +5 to x_0) and Cyan score s = +8 (rightward climbing arrow toward Cat +6!). Bottom .dg-grid-2 (in dgMotion.standby 0.45 until activated): Left .dg-card (#c2-num-table) showing the 4 exact values at (x_0.5=+1, t=0.5): x̂_0 = 1 − 0.5(−10) = +6 / ε̂ = 1 + 0.5(−10) = −4 / v = −10 / s = +8; Right .dg-eq-card.dg-eq-hero (#c2-score-card) displaying KaTeX '\\mathbf{s}_t(\\x_t) = \\htmlId{c2-sc-term}{\\htmlClass{dg-eq-term dg-eq-term-secondary}{-\\frac{\\hat{\\eps}}{\\sigma_t}}} \\;\\xrightarrow{\\text{数値例}}\\; -\\frac{-4}{0.5} = +8' + .dg-brace-row ('マイナス ＝ 猫方向へ登る反転', '÷ σ_t ＝ 猫に近いほど坂が切り立つ').",
+      "motion_beats": [
+        "c2_blur_cat / c2_blend_eq / c2_zunda_diff: Reveal Phase A header, legend, center blurry-cat SVG and 4 standby cards within 1.2s",
+        "c2_view1_eps / c2_view1_role / c2_zunda_v1: dgMotion.activate #c2-v1 (Teal)",
+        "c2_view2_score: dgMotion.activate #c2-v2 (Cyan)",
+        "c2_view3_vel: dgMotion.activate #c2-v3 (Violet)",
+        "c2_view4_x0 / c2_zunda_4same: dgMotion.activate #c2-v4 (Emerald) + pulse all 4 radiating arrows",
+        "c2_phase2_num / c2_num_mid / c2_zunda_mid: switchPhase Phase A -> Phase B (zero blank gap); drawPath number line and pulse ε=-4, x_0=+6, x_0.5=+1",
+        "c2_num_vel / c2_num_recover / c2_zunda_calc: Reveal velocity v=-10 arrow + activate #c2-num-table",
+        "c2_num_score_q / c2_score_id / c2_zunda_minus / c2_score_steep / c2_to_ch3: Activate #c2-score-card + syncColorPulse #c2-sc-term with Cyan s=+8 arrow on number line + revealBrace"
+      ],
+      "phase_transitions": [
+        { "fade_out": "#c2-phase-a", "fade_in": "#c2-phase-b", "at_cue": "c2_phase2_num" }
+      ],
+      "snapshot_cues": [
+        { "cue": "c2_view3_vel", "offset": 1.3 },
+        { "cue": "c2_num_recover", "offset": 1.4 },
+        { "cue": "c2_score_id", "offset": 1.4 }
+      ]
+    },
+    {
+      "id": "ch03_grand_unification_eq",
+      "layout": "wide",
+      "has_tsumugi_cutin": true,
+      "difficulty": "heavy",
+      "recommended_worker": "antigravity/gemini-4-hydrogen (high)",
+      "visual_plan": "CRITICAL WIDE + TSUMUGI SAFETY: Apply .dg-wide-safe on BOTH phases AND absolute wrapper 'inset: 0; height: 100%; padding: 6px 24px 72px;' so ALL cards stay strictly above y=805! Apply .dg-cutin-head (padding-right: 360px) on BOTH title bars AND .dg-cutin-body (padding-top: 90px) on Phase A so top-right x:1572..1888, y:90..254 is 100% clear during Tsumugi cutin (c3_tsumugi_cutin..c3_tsumugi_follow)! Include compact .dg-mini-legend-row (respecting cutin right margin in Phase A). Phase A (#c3-phase-a, c3_sys_intro..c3_tsumugi_follow): '高校の 2×2 連立1次方程式から「大統一公式」を 2手で導出'. Top .dg-grid-2 (#c3-sys-top): Left .dg-review-card (#c3-sys-box) showing the 2 linear equations cleanly in KaTeX: (1) '\\x_t = \\alpha_t\\xhat_0 + \\sigma_t\\hat{\\eps}' and (2) '\\mathbf{v}_t = \\dot{\\alpha}_t\\xhat_0 + \\dot{\\sigma}_t\\hat{\\eps}' ('未知数2つ(x̂₀, ε̂)・式2本 ＝ 連立1次方程式！'); Right .dg-svg-stage (#c3-tri-svg) showing a 3-node glowing triangle (Teal ε̂ <-> Cyan s_t <-> Violet v_t) connected via Emerald x̂_0 elimination. Bottom .dg-eq-card.dg-eq-hero (#c3-hero-a) with 3 swapEq steps: Step 1 (initial/c3_step1_elim) '\\xhat_0 = \\frac{\\x_t - \\sigma_t\\hat{\\eps}}{\\alpha_t} \\;\\Longrightarrow\\; \\mathbf{v}_t = \\frac{\\dot{\\alpha}_t}{\\alpha_t}\\x_t + \\Big(\\dot{\\sigma}_t - \\frac{\\dot{\\alpha}_t}{\\alpha_t}\\sigma_t\\Big)\\htmlId{c3-eps-sub}{\\htmlClass{dg-eq-term dg-eq-term-ok}{\\hat{\\eps}}}'; Step 2 (swapEq at c3_step2_score) '\\hat{\\eps} = -\\sigma_t\\mathbf{s}_t \\text{ を代入} \\;\\Longrightarrow\\; \\htmlClass{dg-eq-term dg-eq-term-accent}{\\mathbf{v}_t(\\x_t)} = \\frac{\\dot{\\alpha}_t}{\\alpha_t}\\x_t - \\sigma_t\\Big(\\dot{\\sigma}_t - \\frac{\\dot{\\alpha}_t}{\\alpha_t}\\sigma_t\\Big)\\htmlId{c3-s-sub}{\\htmlClass{dg-eq-term dg-eq-term-secondary}{\\mathbf{s}_t(\\x_t)}}'; Step 3 (pulse/highlight at c3_unify_eq with .dg-brace-row: '左辺：フロー速度 v_t', '右辺：スコア s_t（ノイズ ε̂ = −σ_t s_t）'). Phase B (#c3-phase-b, starts at c3_phase2_vp, full width safe after Tsumugi exits): 'VP 拡散の代入検証：第2回 PF-ODE と係数 1/2 まで完全一致！'. Top .dg-eq-card.dg-eq-hero (#c3-hero-b) with 2 swapEq steps: Step 1 'VP条件：\\alpha_t^2+\\sigma_t^2=1,\\ \\frac{\\dot{\\alpha}_t}{\\alpha_t}=-\\frac{\\beta_t}{2} \\;\\Rightarrow\\; -\\frac{\\beta_t}{2}\\htmlId{c3-vp-one}{\\htmlClass{dg-eq-term dg-eq-term-ok}{(\\alpha_t^2+\\sigma_t^2)}}\\mathbf{s}_t'; Step 2 (swapEq at c3_vp_collapse) '\\htmlClass{dg-eq-term dg-eq-term-accent}{\\mathbf{v}_t(\\x_t)} = -\\frac{1}{2}\\beta_t\\x_t - \\htmlClass{dg-eq-term dg-eq-term-secondary}{\\frac{1}{2}\\beta_t\\mathbf{s}_t(\\x_t)} \\quad\\text{（第2回 PF-ODE と厳密一致！）}'. Bottom .dg-grid-2 (in dgMotion.standby 0.45 until c3_linear_conv): Left .dg-card-glow (#c3-lin-card) '直線フロー (α_t=1−t, σ_t=t) の超簡潔 2行変換' displaying '\\xhat_0 = \\x_t - t\\mathbf{v}_t' and '\\hat{\\eps} = \\x_t + (1-t)\\mathbf{v}_t'; Right .dg-card.dg-callout-warn (#c3-prac-bridge) 'つむぎの第2の疑問：理論が同じでも、有限 AI の実践では大差が出る！ ⇒ 次章で 3大差を解剖'.",
+      "motion_beats": [
+        "c3_sys_intro / c3_sys_two / c3_zunda_dot / c3_sys_matrix: Reveal Phase A within 1.2s; focus #c3-sys-box",
+        "c3_step1_elim / c3_zunda_elim: Focus #c3-hero-a + highlightTerm #c3-eps-sub + flowDash along #c3-tri-svg",
+        "c3_step2_score / c3_unify_eq / c3_zunda_wow: swapEq Step 1 -> Step 2 (Grand Unification Formula) + syncColorPulse #c3-s-sub with Cyan node + revealBrace",
+        "c3_tsumugi_cutin / c3_tsumugi_follow: Keep Phase A intact with Tsumugi cutin cleanly in top-right safe area; pulse Grand Unification card",
+        "c3_phase2_vp / c3_vp_cond: switchPhase Phase A -> Phase B (zero blank gap); highlight #c3-vp-one",
+        "c3_vp_collapse / c3_zunda_half / c3_pfode_win: swapEq Step 1 -> Step 2 (exact 1/2 PF-ODE match!)",
+        "c3_linear_conv / c3_linear_pair / c3_zunda_conv: activate #c3-lin-card",
+        "c3_tsumugi_2nd / c3_zunda_diff_q / c3_to_ch4: activate #c3-prac-bridge"
+      ],
+      "phase_transitions": [
+        { "fade_out": "#c3-phase-a", "fade_in": "#c3-phase-b", "at_cue": "c3_phase2_vp" }
+      ],
+      "snapshot_cues": [
+        { "cue": "c3_step1_elim", "offset": 1.3 },
+        { "cue": "c3_unify_eq", "offset": 1.4 },
+        { "cue": "c3_vp_collapse", "offset": 1.3 }
+      ]
+    },
+    {
+      "id": "ch04_practice_three_diffs",
+      "layout": "default",
+      "has_tsumugi_cutin": false,
+      "difficulty": "heavy",
+      "recommended_worker": "antigravity/gemini-4-hydrogen (high)",
+      "visual_plan": "3-PHASE ARCHITECTURE (A -> B -> C via two consecutive dgMotion.switchPhase calls) so each of the 3 Practical Differences has generous breathing room! Absolute wrappers MUST use 'inset: 0; height: 100%; padding: 6px 24px 66px;' (y < 805!). Include compact .dg-mini-legend-row in ALL 3 phases. Phase A (#c4-phase-a, c4_diff1_intro..c4_zunda_d1): '実践の大差①：暗黙の重み w(t) と信号対雑音比 SNR(t)'. Top .dg-grid-2: Left .dg-review-card (#c4-snr-card) 'ラジオと同じ SNR(t) = α_t² / σ_t²（猫の強さ ÷ 砂嵐の強さ）' with clean visual bar from t≈0 (SNR→∞ 細部) to t≈1 (SNR→0 輪郭); Right .dg-svg-stage (#c4-weight-chart) plotting 3 curves across t∈[0,1]: Red dashed raw score weight 1/σ_t² exploding violently at t→0 ('発散・学習崩壊!'), Teal ε-loss weight balanced, Violet flat linear velocity target scale |ε−x_0| = const ('全時刻で安定') plus a subtle violet-tinted vertical highlight band around t≈0.5 with a compact badge 't≈0.5 重点領域 (SD3 Logit-Normal)' connecting back to Ep3A Act 3. Bottom .dg-grid-3 (dgMotion.standby 0.45 -> activate on cues): Danger card (#c4-w1) '生スコア s_t：t→0 で 1/σ_t² 大爆発' | Teal card (#c4-w2) '変分 ε_θ：重み整理で ELBO より高画質' | Violet Glow (#c4-w3) '直線速度 v_θ：全時刻フラットで安定学習'. Phase B (#c4-phase-b, starts at c4_phase2_diff2): '実践の大差②：道の形と非ガウス出発点の自由度'. Side-by-side .dg-grid-2: Left .dg-card (#c4-sde-box) '従来の拡散 SDE：ガウス砂嵐固定 ＆ カーブ道' with curved amber VP arc SVG; Right .dg-card-glow (#c4-fm-box) 'Flow Matching：直線高速化 ＆ どんな出発点でもOK!' with TWO stacked straight-arrow mini SVGs (top: Sandstorm -> Cat straight line; bottom: Blurry photo / Sketch -> Sharp Cat directly without sandstorm!). Bottom compact .dg-callout-ok (#c4-d2-note, standby -> activate) '砂嵐を経由しない画像修復・超解像・線画着色まで同じ 1行式で実現！'. Phase C (#c4-phase-c, starts at c4_phase3_diff3): '実践の大差③：再学習ゼロ！推論時の ODE ↔ SDE 切替ツマミ η_t'. Top .dg-eq-card.dg-eq-hero (#c4-sde-eq) displaying KaTeX '\\x_{t-\\Delta t} = \\x_t \\htmlClass{dg-eq-term dg-eq-term-accent}{-\\mathbf{v}_\\theta\\Delta t} + \\htmlId{c4-pull-term}{\\htmlClass{dg-eq-term dg-eq-term-secondary}{\\tfrac{1}{2}\\eta_t^2\\mathbf{s}_\\theta\\Delta t}} + \\htmlId{c4-jit-term}{\\htmlClass{dg-eq-term dg-eq-term-warn}{\\eta_t\\sqrt{\\Delta t}\\,\\z}}' + .dg-brace-row ('基本の直線流れ', 'スコア引き戻し（v_θから逆算）', 'ランダム揺らぎ（ツマミ η_t）'). Bottom .dg-grid-2 (standby -> activate): Left .dg-card (#c4-knob-ode) 'η_t = 0（高速 ODE モード）：少ステップ・再現性重視' with clean straight violet rail SVG; Right .dg-card-glow (#c4-knob-sde) 'η_t > 0（高質感 SDE モード）：揺らぎ＋引き戻しで毛並み・誤り修正' with gently jittering cyan-corrected path SVG.",
+      "motion_beats": [
+        "c4_diff1_intro / c4_snr_def / c4_zunda_snr / c4_snr_radio / c4_snr_ends: Reveal Phase A within 1.2s; focus #c4-snr-card",
+        "c4_weight_shift / c4_zunda_explode / c4_score_blowup: drawPath weight curves in #c4-weight-chart + activate #c4-w1 (Red blowup)",
+        "c4_elbo_vs_simple: activate #c4-w2 (Teal)",
+        "c4_v_stable / c4_zunda_d1: activate #c4-w3 (Violet glow)",
+        "c4_phase2_diff2 / c4_sde_limit / c4_zunda_prior: switchPhase Phase A -> Phase B; focus #c4-sde-box + drawPath curved VP arc",
+        "c4_fm_linear / c4_fm_nongaus / c4_zunda_d2: Focus #c4-fm-box + flowDash straight arrows + activate #c4-d2-note",
+        "c4_phase3_diff3 / c4_ode_fast / c4_zunda_sde_q: switchPhase Phase B -> Phase C; activate #c4-knob-ode",
+        "c4_switch_magic / c4_sde_knob / c4_knob_dial / c4_zunda_d3 / c4_d3_close: highlightTerm #c4-pull-term & #c4-jit-term + revealBrace + activate #c4-knob-sde"
+      ],
+      "phase_transitions": [
+        { "fade_out": "#c4-phase-a", "fade_in": "#c4-phase-b", "at_cue": "c4_phase2_diff2" },
+        { "fade_out": "#c4-phase-b", "fade_in": "#c4-phase-c", "at_cue": "c4_phase3_diff3" }
+      ],
+      "snapshot_cues": [
+        { "cue": "c4_score_blowup", "offset": 1.3 },
+        { "cue": "c4_fm_nongaus", "offset": 1.3 },
+        { "cue": "c4_sde_knob", "offset": 1.4 }
+      ]
+    },
+    {
+      "id": "ch05_unified_recipe_and_partc",
+      "layout": "wide",
+      "has_tsumugi_cutin": true,
+      "difficulty": "heavy",
+      "recommended_worker": "antigravity/gemini-4-hydrogen (high)",
+      "visual_plan": "CRITICAL WIDE + TSUMUGI SAFETY: Apply .dg-wide-safe on BOTH phases AND absolute wrapper 'inset: 0; height: 100%; padding: 6px 24px 72px;' so ALL cards stay strictly above y=805! Apply .dg-cutin-head (padding-right: 360px) on BOTH title bars AND .dg-cutin-body (padding-top: 90px) on Phase A so top-right x:1572..1888, y:90..254 is 100% clear during Tsumugi cutin (c5_tsumugi_cutin..c5_tsumugi_follow)! Phase A (#c5-phase-a, c5_recipe_intro..c5_tsumugi_follow): 'Part B 総決算：3つの視点に共通する 1つの設計図'. Top 3-step pipeline (.dg-grid-3, #c5-recipe-grid): Step 1 (#c5-p1) '部品1：道 x_t の設計（VP 円弧 vs 線形直線）' | Step 2 (#c5-p2) '部品2：1枚条件付け回帰（ELBO ε_θ / DSM s_θ / CFM v_θ）' | Step 3 (#c5-p3, .dg-card-glow) '部品3：連続逆輸送（高速 ODE ↔ 高質感 SDE）'. Bottom compact 3-row matrix (.dg-card, #c5-matrix, standby -> activate) aligning Ep1 Teal (変分), Ep2 Cyan (スコア), Ep3 Violet (フロー) across those 3 columns + modern recipe pill 'SD3 / FLUX ＝ 直線道 × 速度回帰 × 高速ODE/SDE'. Phase B (#c5-phase-b, starts at c5_phase2_partc, full width safe): 'Part B 完結 → 次章 Part C（実用・高速化・制御）への 2つの壁'. Top .dg-grid-2 (#c5-walls-grid): Left Amber-bordered card (#c5-wall-1) '壁① 軌道交差の曲がり ⇒ 最適輸送 (OT) ＆ Reflow' with crossing->uncrossed parallel straight lines SVG; Right Violet/Emerald card (#c5-wall-2) '壁② 言葉で操る制御 ⇒ Guidance (CFG)' with SVG showing unconditional arrow vs conditional ('赤い帽子の猫') arrow amplified by their difference! Bottom horizontal Part C roadmap bar (#c5-roadmap, dgWidgets.timeline or 3 clean chips, standby -> activate): '第4回 (#f59e0b)：最適輸送 OT・Reflow ＆ Guidance (CFG)' -> '第5回 (#10b981)：高次ソルバー・蒸留・Flow-Map 1歩生成' -> '第6回 (#6366f1)：離散拡散モデル＆総括'.",
+      "motion_beats": [
+        "c5_recipe_intro / c5_step1_path: Reveal Phase A within 1.2s; focus #c5-p1",
+        "c5_step2_reg / c5_zunda_backbone: Focus #c5-p2",
+        "c5_step3_gen / c5_compass / c5_zunda_master: Focus #c5-p3 + activate #c5-matrix",
+        "c5_tsumugi_cutin / c5_tsumugi_follow: Unfocus; keep top-right cutin area 100% clear",
+        "c5_phase2_partc / c5_wall1_ot / c5_wall1_sol / c5_zunda_ot: switchPhase Phase A -> Phase B; focus #c5-wall-1 + drawPath uncrossed parallel paths",
+        "c5_wall2_cfg / c5_wall2_sol / c5_zunda_cfg: Focus #c5-wall-2 + flowDash CFG amplified prompt vector",
+        "c5_roadmap_c / c5_zunda_partc: Unfocus + activate #c5-roadmap highlighting Ep4 (#f59e0b)"
+      ],
+      "phase_transitions": [
+        { "fade_out": "#c5-phase-a", "fade_in": "#c5-phase-b", "at_cue": "c5_phase2_partc" }
+      ],
+      "snapshot_cues": [
+        { "cue": "c5_step3_gen", "offset": 1.3 },
+        { "cue": "c5_wall1_sol", "offset": 1.3 },
+        { "cue": "c5_wall2_sol", "offset": 1.3 }
+      ]
+    },
+    {
+      "id": "ch06_summary",
+      "layout": "default",
+      "has_tsumugi_cutin": false,
+      "difficulty": "light",
+      "recommended_worker": "antigravity/gemini-4-hydrogen (medium)",
+      "visual_plan": "Theme tech-dark (#8b5cf6). Use .dg-col + .dg-card-flex so layout fills stage cleanly above y=805. Reveal title and 3 summary cards within 1.2s. Title bar '第3回（後編）まとめ：3視点の大統一と Part B 完全制覇' + .dg-pill-ok 'Part B 完結！'. Top 3-column summary (.dg-grid-3): Card 1 (#c6-p1) '要点1：同じ猫の 4通りの答え方' (ノイズ ε_θ・スコア s_θ・速度 v_θ・データ x̂_0 は具体数値で1対1逆算) | Card 2 (#c6-p2, .dg-card-glow) '要点2：連立2手の大統一公式' (ブレンド＋速度の連立＋ε̂=−σ_t s_t で PF-ODE 係数 1/2 まで厳密一致) | Card 3 (#c6-p3) '要点3：実践の 3大差' (重み w(t)＆SNR・非ガウス出発点・推論時 ODE↔SDE 切替ツマミ η_t). Middle 4-chip Part B Master Symbol Guide (#c6-symbols, large legible text 22px/17px): Teal 'ε_θ：変分ノイズ予測' | Cyan 's_θ：確率の坂スコア' | Violet 'v_θ：連続フロー速度場' | Emerald 'x̂_0：元データ予測'. Bottom #c6-next-bar pulsing amber (#f59e0b) '次回 Part C 開幕【第4回】：最適輸送 (OT)・Reflow ＆ Classifier-Free Guidance の原理！'.",
+      "motion_beats": [
+        "c6_intro: Reveal title, 3 summary cards, and symbol bar within 1.2s",
+        "c6_point1 / c6_point2 / c6_point3_zunda: Sequentially focus #c6-p1 -> #c6-p2 -> #c6-p3",
+        "c6_partb_recap / c6_zunda_clear: Unfocus cards + pulse #c6-symbols 4-color guide",
+        "c6_next_ep4 / c6_next_hook / c6_zunda_bye: Pulse #c6-next-bar amber banner for Episode 4"
+      ],
+      "phase_transitions": [],
+      "snapshot_cues": []
+    }
+  ]
+}

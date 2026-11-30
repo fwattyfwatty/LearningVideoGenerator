@@ -1,0 +1,253 @@
+<style>
+  .c4-scene { position: relative; height: 100%; font-family: "Noto Sans JP", sans-serif; }
+  .c4-phase { position: absolute; inset: 0; height: 100%; padding: 6px 24px 66px; box-sizing: border-box; gap: 10px; }
+  .c4-stage { flex: 1; min-height: 0; padding: 8px 14px; }
+  .c4-stage svg { width: 100%; height: 100%; }
+  .c4-svg-t { font-family: "Noto Sans JP", sans-serif; font-weight: 800; fill: var(--text-primary); }
+  .c4-svg-s { font-family: "Noto Sans JP", sans-serif; font-weight: 700; fill: var(--text-secondary); font-size: 14px; }
+  .c4-card-p { padding: 14px 18px; gap: 8px; min-height: 0; }
+  .c4-card-p p { margin: 0; font-size: 17px; font-weight: 700; color: var(--text-secondary); line-height: 1.42; }
+  .c4-teal { border-color: #14b8a6; border-width: 2.5px; }
+  .c4-vio { border-color: #8b5cf6; border-width: 3px; }
+  .c4-eq-c { flex: 0 0 auto; min-height: 112px; padding: 12px 24px; gap: 10px; }
+  .c4-eq-c .katex { font-size: 1.44em; }
+  .c4-snr-box { flex-direction: column; align-items: stretch; padding: 14px 18px; gap: 10px; justify-content: space-between; }
+  .c4-snr-eq { padding: 10px 14px; border-left-color: #8b5cf6; }
+  .c4-snr-eq .katex { font-size: 1.24em; }
+  #c4-phase-b, #c4-phase-c { opacity: 0; }
+</style>
+<div class="c4-scene">
+  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="c4-sand" viewBox="0 0 80 80">
+        <rect x="2" y="2" width="76" height="76" rx="12" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="2.5"/>
+        <g fill="#fbbf24"><circle cx="16" cy="18" r="3"/><circle cx="32" cy="14" r="2.2"/><circle cx="52" cy="20" r="3.2"/><circle cx="66" cy="16" r="2"/><circle cx="22" cy="34" r="2.5"/><circle cx="40" cy="30" r="3"/><circle cx="58" cy="36" r="2.4"/><circle cx="14" cy="52" r="2.8"/><circle cx="34" cy="48" r="2.2"/><circle cx="48" cy="54" r="3.1"/><circle cx="64" cy="50" r="2.5"/><circle cx="24" cy="66" r="2.4"/><circle cx="44" cy="64" r="2.8"/><circle cx="60" cy="68" r="2.2"/></g>
+      </symbol>
+      <symbol id="c4-cat" viewBox="0 0 80 80">
+        <rect x="2" y="2" width="76" height="76" rx="12" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="2.5"/>
+        <path d="M22 30 L26 14 L36 25 Q40 24 44 25 L54 14 L58 30 Q64 38 60 52 Q54 64 40 64 Q26 64 20 52 Q16 38 22 30 Z" fill="#10b981" opacity="0.88"/>
+        <circle cx="33" cy="41" r="2.8" fill="#0f172a"/><circle cx="47" cy="41" r="2.8" fill="#0f172a"/><polygon points="40,45 37,49 43,49" fill="#0f172a"/>
+      </symbol>
+      <symbol id="c4-sketch" viewBox="0 0 80 80">
+        <rect x="2" y="2" width="76" height="76" rx="12" fill="rgba(14,165,233,0.12)" stroke="#0ea5e9" stroke-width="2.5" stroke-dasharray="5 3"/>
+        <path d="M22 30 L26 14 L36 25 Q40 24 44 25 L54 14 L58 30 Q64 38 60 52 Q54 64 40 64 Q26 64 20 52 Q16 38 22 30 Z" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
+        <circle cx="33" cy="41" r="2.5" fill="#38bdf8"/><circle cx="47" cy="41" r="2.5" fill="#38bdf8"/>
+      </symbol>
+      <marker id="c4-arr-amb" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+      <marker id="c4-arr-vio" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+      <marker id="c4-arr-cyn" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#0ea5e9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    </defs>
+  </svg>
+
+  <div id="c4-phase-a" class="c4-phase dg-col">
+    <div class="dg-title-bar">
+      <h2 class="dg-heading">実践の大差①：暗黙の重み <span class="dg-tex-inline" data-tex="w(t)"></span> と信号対雑音比 <span class="dg-tex-inline" data-tex="\mathrm{SNR}(t)"></span></h2>
+      <span class="dg-pill-accent">Phase 1　時刻ごとの難易度バランス</span>
+    </div>
+    <div class="dg-mini-legend-row">
+      <span class="dg-lg-item"><i class="dg-lg-dot" style="background:#f59e0b"></i>[左] 砂嵐 <span class="dg-tex-inline" data-tex="\eps\,(t=1)"></span> → <i class="dg-lg-dot" style="background:#10b981"></i>[右] 猫 <span class="dg-tex-inline" data-tex="\mathbf{x}_0\,(t=0)"></span></span>
+      <span class="dg-lg-item"><i class="dg-lg-dot" style="background:#14b8a6"></i>変分 <span class="dg-tex-inline" data-tex="\eps_\theta"></span></span>
+      <span class="dg-lg-item"><i class="dg-lg-dot" style="background:#0ea5e9"></i>スコア <span class="dg-tex-inline" data-tex="\mathbf{s}_\theta"></span></span>
+      <span class="dg-lg-item"><i class="dg-lg-dot" style="background:#8b5cf6"></i>速度 <span class="dg-tex-inline" data-tex="\mathbf{v}_\theta"></span></span>
+      <span class="dg-lg-item"><i class="dg-lg-dot" style="background:#ef4444"></i>危険発散 <span class="dg-tex-inline" data-tex="1/\sigma_t^2"></span></span>
+    </div>
+    <div class="dg-grid-2" style="flex:1;min-height:0">
+      <div id="c4-snr-card" class="dg-review-card dg-stack c4-snr-box">
+        <div class="dg-card-head" style="width:100%"><h3 class="dg-card-title" style="font-size:21px">ラジオと同じ「信号 ÷ 雑音」の比</h3><span class="dg-pill-muted">SNR</span></div>
+        <div class="dg-math-box c4-snr-eq" style="width:100%;box-sizing:border-box">
+          <div data-tex="\mathrm{SNR}(t) = \frac{\alpha_t^2}{\sigma_t^2} \quad\text{（猫の強さ ÷ 砂嵐の強さ）}"></div>
+        </div>
+        <div class="dg-svg-stage" style="width:100%;box-sizing:border-box;padding:8px 12px">
+          <svg viewBox="0 0 540 132" role="img" aria-label="砂嵐から猫へSNRが増加するラジオ比喻図">
+            <use href="#c4-sand" x="14" y="16" width="56" height="56"/>
+            <text x="42" y="92" text-anchor="middle" font-size="14.5" font-weight="800" fill="#f59e0b">t≈1 (雑音大)</text>
+            <text x="42" y="114" text-anchor="middle" font-size="14" font-weight="800" fill="#fbbf24">SNR→0 / 輪郭</text>
+            <rect x="116" y="34" width="308" height="22" rx="11" fill="rgba(148,163,184,0.16)" stroke="#475569"/>
+            <rect x="118" y="36" width="100" height="18" rx="9" fill="#f59e0b" opacity="0.72"/>
+            <rect x="220" y="36" width="100" height="18" rx="6" fill="#8b5cf6" opacity="0.82"/>
+            <rect x="322" y="36" width="100" height="18" rx="9" fill="#10b981" opacity="0.82"/>
+            <text x="270" y="24" text-anchor="middle" font-size="14.5" font-weight="800" fill="#ddd6fe">t ≈ 0.5（中盤：猫と砂嵐が拮抗）</text>
+            <text x="270" y="82" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--text-secondary)">ラジオの電波状態と同じく時刻で役割が変化</text>
+            <use href="#c4-cat" x="470" y="16" width="56" height="56"/>
+            <text x="498" y="92" text-anchor="middle" font-size="14.5" font-weight="800" fill="#10b981">t≈0 (信号大)</text>
+            <text x="498" y="114" text-anchor="middle" font-size="14" font-weight="800" fill="#4ade80">SNR→∞ / 細部</text>
+          </svg>
+        </div>
+      </div>
+      <div id="c4-weight-chart" class="dg-svg-stage c4-stage">
+        <svg viewBox="0 0 600 285" role="img" aria-label="生スコア発散・変分・直線速度の重み曲線比較とt=0.5重点領域">
+          <rect id="c4-sd3-band" x="245" y="32" width="124" height="210" rx="10" fill="rgba(139,92,246,0.15)" stroke="rgba(139,92,246,0.55)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <rect x="177" y="4" width="260" height="26" rx="13" fill="rgba(139,92,246,0.32)" stroke="#a78bfa" stroke-width="1.5"/>
+          <text x="307" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#f8fafc">t≈0.5 重点領域 (SD3 Logit-Normal)</text>
+          <path d="M58 34 V242 H568" fill="none" stroke="#64748b" stroke-width="2.2"/>
+          <text x="64" y="266" font-size="14.5" font-weight="800" fill="#f59e0b">t = 1（砂嵐・輪郭）</text>
+          <text x="307" y="266" text-anchor="middle" font-size="14.5" font-weight="800" fill="#a78bfa">t = 0.5</text>
+          <text x="564" y="266" text-anchor="end" font-size="14.5" font-weight="800" fill="#10b981">t = 0（猫・細部）</text>
+          <path id="c4-curve-score" d="M74 234 C132 232, 212 228, 307 218 C452 200, 534 145, 556 38" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="9 6"/>
+          <rect id="c4-blow-badge" x="376" y="48" width="160" height="28" rx="8" fill="rgba(239,68,68,0.25)" stroke="#ef4444" stroke-width="1.6"/>
+          <text x="456" y="67" text-anchor="middle" font-size="14" font-weight="800" fill="#fecaca">1/σ² 発散・学習崩壊!</text>
+          <path id="c4-curve-eps" d="M74 100 C118 104, 184 112, 274 132 C374 156, 474 176, 556 186" fill="none" stroke="#14b8a6" stroke-width="4"/>
+          <text x="154" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#2dd4bf">変分 ε 予測 (バランス)</text>
+          <path id="c4-curve-v" d="M74 142 L556 142" fill="none" stroke="#8b5cf6" stroke-width="4.5"/>
+          <text x="184" y="164" text-anchor="middle" font-size="14" font-weight="800" fill="#ddd6fe">直線速度 |ε − x₀| = 一定（安定）</text>
+        </svg>
+      </div>
+    </div>
+    <div class="dg-grid-3" style="flex:0 0 auto">
+      <div id="c4-w1" class="dg-card dg-card-danger dg-stack c4-card-p">
+        <div class="dg-card-head"><h3 class="dg-card-title" style="font-size:20px;color:#f87171">生スコア <span class="dg-tex-inline" data-tex="\mathbf{s}_t"></span></h3><span class="dg-pill-danger">大爆発</span></div>
+        <p><span class="dg-tex-inline" data-tex="t\to 0"></span> で重み <span class="dg-tex-inline" data-tex="1/\sigma_t^2"></span> が発散し微小誤差で学習崩壊</p>
+      </div>
+      <div id="c4-w2" class="dg-card c4-teal dg-stack c4-card-p">
+        <div class="dg-card-head"><h3 class="dg-card-title" style="font-size:20px;color:#2dd4bf">変分 <span class="dg-tex-inline" data-tex="\eps_\theta"></span></h3><span class="dg-pill-ok">高画質化</span></div>
+        <p>爆発する重みを削いだ Simple Loss で ELBO より高画質</p>
+      </div>
+      <div id="c4-w3" class="dg-card-glow c4-vio dg-stack c4-card-p">
+        <div class="dg-card-head"><h3 class="dg-card-title" style="font-size:20px;color:#c4b5fd">直線速度 <span class="dg-tex-inline" data-tex="\mathbf{v}_\theta"></span></h3><span class="dg-pill-accent">全時刻安定</span></div>
+        <p>正解尺度 <span class="dg-tex-inline" data-tex="|\eps-\x_0|"></span> が全時刻フラットで学習が超安定</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="c4-phase-b" class="c4-phase dg-col">
+    <div class="dg-title-bar">
+      <h2 class="dg-heading">実践の大差②：道の形と非ガウス出発点の自由度</h2>
+      <span class="dg-pill-accent">Phase 2　カーブ道 vs 直線・出発点フリー</span>
+    </div>
+    <div class="dg-mini-legend-row">
+      <span class="dg-lg-item"><i class="dg-lg-dot" style="background:#f59e0b"></i>[左] 砂嵐 / 任意起点 → <i class="dg-lg-dot" style="background:#10b981"></i>[右] 猫 <span class="dg-tex-inline" data-tex="\mathbf{x}_0"></span></span>
+      <span class="dg-lg-item"><i class="dg-lg-dot" style="background:#0ea5e9"></i>従来 SDE (VP円弧)</span>
+      <span class="dg-lg-item"><i class="dg-lg-dot" style="background:#8b5cf6"></i>Flow Matching (最短直線)</span>
+    </div>
+    <div class="dg-grid-2" style="flex:1;min-height:0">
+      <div id="c4-sde-box" class="dg-card dg-stack c4-card-p">
+        <div class="dg-card-head"><h3 class="dg-card-title" style="font-size:22px">従来の拡散 SDE</h3><span class="dg-pill-warn">ガウス固定・カーブ</span></div>
+        <div class="dg-svg-stage c4-stage">
+          <svg viewBox="0 0 540 220" role="img" aria-label="ガウス砂嵐固定の大きく曲がったVP円弧軌道">
+            <use href="#c4-sand" x="24" y="60" width="84" height="84"/>
+            <text x="66" y="166" text-anchor="middle" font-size="15" font-weight="800" fill="#f59e0b">標準ガウス砂嵐のみ</text>
+            <path id="c4-vp-arc" d="M120 104 C200 18, 340 18, 420 104" fill="none" stroke="#f59e0b" stroke-width="4.5" marker-end="url(#c4-arr-amb)"/>
+            <text x="270" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#fbbf24">大きくうねる VP 円弧</text>
+            <rect x="160" y="128" width="222" height="50" rx="12" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="271" y="150" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fde68a">歩幅が大きいとカーブで脱線</text>
+            <text x="271" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text-secondary)">必ず一度は砂嵐へ溶かす必要</text>
+            <use href="#c4-cat" x="432" y="60" width="84" height="84"/>
+            <text x="474" y="166" text-anchor="middle" font-size="15" font-weight="800" fill="#10b981">猫画像</text>
+          </svg>
+        </div>
+        <p>解析的に確率がわかる標準ガウス分布からしか出発できず、道も湾曲するため多ステップが必要</p>
+      </div>
+      <div id="c4-fm-box" class="dg-card-glow dg-stack c4-card-p">
+        <div class="dg-card-head"><h3 class="dg-card-title" style="font-size:22px;color:#c4b5fd">Flow Matching</h3><span class="dg-pill-accent">直線高速・非ガウスOK</span></div>
+        <div class="dg-svg-stage c4-stage">
+          <svg viewBox="0 0 540 220" role="img" aria-label="砂嵐および線画スケッチから猫へまっすぐ結ぶFlow Matching直線軌道">
+            <use href="#c4-sand" x="24" y="16" width="76" height="76"/>
+            <text x="62" y="109" text-anchor="middle" font-size="14" font-weight="800" fill="#f59e0b">砂嵐ノイズ</text>
+            <path d="M114 54 H414" fill="none" stroke="#8b5cf6" stroke-width="4.5" marker-end="url(#c4-arr-vio)"/>
+            <path id="c4-fm-flow1" d="M114 54 H414" fill="none" stroke="#ddd6fe" stroke-width="3"/>
+            <text x="264" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#ddd6fe">① 砂嵐 → 猫 最短直線（少ステップ爆速）</text>
+            <use href="#c4-cat" x="432" y="16" width="76" height="76"/>
+            <use href="#c4-sketch" x="24" y="122" width="76" height="76"/>
+            <text x="62" y="214" text-anchor="middle" font-size="14" font-weight="800" fill="#38bdf8">線画 / ぼやけ絵</text>
+            <path d="M114 160 H414" fill="none" stroke="#0ea5e9" stroke-width="4.5" marker-end="url(#c4-arr-cyn)"/>
+            <path id="c4-fm-flow2" d="M114 160 H414" fill="none" stroke="#bae6fd" stroke-width="3"/>
+            <text x="264" y="148" text-anchor="middle" font-size="15" font-weight="800" fill="#7dd3fc">② 砂嵐なしで直接つなぐ！（非ガウス出発点OK）</text>
+            <use href="#c4-cat" x="432" y="122" width="76" height="76"/>
+          </svg>
+        </div>
+        <p>条件付き 1対1 ペアを直線で結ぶため、砂嵐以外の任意分布も直接ゴールへ変換できる</p>
+      </div>
+    </div>
+    <div id="c4-d2-note" class="dg-callout dg-callout-ok" style="flex:0 0 auto;font-size:20px;padding:12px 20px">
+      砂嵐を経由しない画像修復・超解像・線画着色まで、すべて同じ 1行の速度回帰式で実現！
+    </div>
+  </div>
+
+  <div id="c4-phase-c" class="c4-phase dg-col">
+    <div class="dg-title-bar">
+      <h2 class="dg-heading">実践の大差③：再学習ゼロ！推論時の ODE ↔ SDE 切替ツマミ <span class="dg-tex-inline" data-tex="\eta_t"></span></h2>
+      <span class="dg-pill-ok">Phase 3　1つのモデルで二刀流</span>
+    </div>
+    <div class="dg-mini-legend-row">
+      <span class="dg-lg-item"><i class="dg-lg-dot" style="background:#8b5cf6"></i>基本流れ <span class="dg-tex-inline" data-tex="\mathbf{v}_\theta"></span></span>
+      <span class="dg-lg-item"><i class="dg-lg-dot" style="background:#0ea5e9"></i>引き戻し <span class="dg-tex-inline" data-tex="\mathbf{s}_\theta"></span>（<span class="dg-tex-inline" data-tex="\mathbf{v}_\theta"></span> から逆算）</span>
+      <span class="dg-lg-item"><i class="dg-lg-dot" style="background:#f59e0b"></i>揺らぎツマミ <span class="dg-tex-inline" data-tex="\eta_t"></span></span>
+    </div>
+    <div id="c4-sde-eq" class="dg-eq-card dg-eq-hero c4-eq-c">
+      <div data-tex="\x_{t-\Delta t} = \x_t \htmlClass{dg-eq-term dg-eq-term-accent}{-\mathbf{v}_\theta\Delta t} + \htmlId{c4-pull-term}{\htmlClass{dg-eq-term dg-eq-term-secondary}{\tfrac{1}{2}\eta_t^2\mathbf{s}_\theta\Delta t}} + \htmlId{c4-jit-term}{\htmlClass{dg-eq-term dg-eq-term-warn}{\eta_t\sqrt{\Delta t}\,\z}}"></div>
+      <div class="dg-brace-row">
+        <div id="c4-br-1" class="dg-brace-note dg-brace-note-accent">基本の直線流れ（主役 <span class="dg-tex-inline" data-tex="\mathbf{v}_\theta"></span>）</div>
+        <div id="c4-br-2" class="dg-brace-note" style="border-top-color:#0ea5e9;background:rgba(14,165,233,0.12)">スコア引き戻し（<span class="dg-tex-inline" data-tex="\mathbf{v}_\theta"></span> から逆算!）</div>
+        <div id="c4-br-3" class="dg-brace-note dg-brace-note-warn">ランダム揺らぎ（ツマミ <span class="dg-tex-inline" data-tex="\eta_t"></span>）</div>
+      </div>
+    </div>
+    <div class="dg-grid-2" style="flex:1;min-height:0">
+      <div id="c4-knob-ode" class="dg-card dg-stack c4-card-p">
+        <div class="dg-card-head"><h3 class="dg-card-title" style="font-size:21px"><span class="dg-tex-inline" data-tex="\eta_t = 0"></span>（高速 ODE モード）</h3><span class="dg-pill-accent">少ステップ・再現性</span></div>
+        <div class="dg-svg-stage c4-stage">
+          <svg viewBox="0 0 540 135" role="img" aria-label="揺らぎゼロで一直線に進む高速ODEレール図">
+            <use href="#c4-sand" x="18" y="24" width="70" height="70"/>
+            <rect x="116" y="16" width="110" height="28" rx="14" fill="rgba(139,92,246,0.22)" stroke="#8b5cf6"/>
+            <text x="171" y="35" text-anchor="middle" font-size="14" font-weight="800" fill="#ddd6fe">ツマミ η = 0</text>
+            <path d="M106 70 H426" fill="none" stroke="#8b5cf6" stroke-width="5" marker-end="url(#c4-arr-vio)"/>
+            <path id="c4-ode-flow" d="M106 70 H426" fill="none" stroke="#ddd6fe" stroke-width="3"/>
+            <text x="270" y="108" text-anchor="middle" font-size="14.5" font-weight="800" fill="var(--text-secondary)">一直線の高速レール（同じ種なら同じ猫）</text>
+            <use href="#c4-cat" x="444" y="24" width="70" height="70"/>
+          </svg>
+        </div>
+        <p>揺らぎ項と補正項が両方消え、最短ルートで一気にゴールへ到達する</p>
+      </div>
+      <div id="c4-knob-sde" class="dg-card-glow dg-stack c4-card-p">
+        <div class="dg-card-head"><h3 class="dg-card-title" style="font-size:21px;color:#c4b5fd"><span class="dg-tex-inline" data-tex="\eta_t > 0"></span>（高質感 SDE モード）</h3><span class="dg-pill-ok">毛並み・誤り修正</span></div>
+        <div class="dg-svg-stage c4-stage">
+          <svg viewBox="0 0 540 135" role="img" aria-label="揺らぎながらスコア引き戻しで軌道修正する高質感SDEパス図">
+            <use href="#c4-sand" x="18" y="24" width="70" height="70"/>
+            <rect x="116" y="16" width="114" height="28" rx="14" fill="rgba(16,185,129,0.22)" stroke="#10b981"/>
+            <text x="173" y="35" text-anchor="middle" font-size="14" font-weight="800" fill="#6ee7b7">ツマミ η &gt; 0</text>
+            <path id="c4-sde-path" d="M106 70 Q150 42 188 78 T268 62 T348 76 T426 68" fill="none" stroke="#0ea5e9" stroke-width="4" marker-end="url(#c4-arr-cyn)"/>
+            <path d="M188 92 V78 M268 46 V60 M348 92 V78" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="3 2"/>
+            <text x="270" y="114" text-anchor="middle" font-size="14.5" font-weight="800" fill="#7dd3fc">揺らぎ＋s で確率の山へ引き戻し毛並みを磨く</text>
+            <use href="#c4-cat" x="444" y="24" width="70" height="70"/>
+          </svg>
+        </div>
+        <p>学習済み <span class="dg-tex-inline" data-tex="\mathbf{v}_\theta"></span> から大統一公式で <span class="dg-tex-inline" data-tex="\mathbf{s}_\theta"></span> を取り出し再学習なしで質感向上</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch04_practice_three_diffs'] = function (tl, cues, data) {
+    var m = window.dgMotion;
+    var endT = (data && data.duration ? data.duration - 0.25 : cues.c4_d3_close + 8.0);
+    m.standby('#c4-w1, #c4-w2, #c4-w3, #c4-d2-note, #c4-knob-ode, #c4-knob-sde', { opacity: 0.45 });
+    gsap.set('#c4-curve-score, #c4-blow-badge', { opacity: 0 });
+
+    m.reveal(tl, '#c4-phase-a .dg-title-bar, #c4-phase-a .dg-mini-legend-row, #c4-snr-card, #c4-weight-chart', 0.12, { y: 12, duration: 0.36, stagger: 0.08 });
+    m.focus(tl, '#c4-snr-card', '#c4-snr-card, #c4-weight-chart', cues.c4_snr_def, { until: cues.c4_weight_shift - 0.15 });
+    m.drawPath(tl, '#c4-curve-eps, #c4-curve-v', cues.c4_weight_shift, { duration: 1.1, stagger: 0.28 });
+    m.reveal(tl, '#c4-curve-score, #c4-blow-badge', cues.c4_zunda_explode, { y: 6, duration: 0.4 });
+    m.activate(tl, '#c4-w1', cues.c4_zunda_explode, { glow: true });
+    m.pulse(tl, '#c4-blow-badge, #c4-w1', cues.c4_score_blowup, cues.c4_elbo_vs_simple - 0.15, { scale: 1.02, minOpacity: 0.85 });
+    m.activate(tl, '#c4-w2', cues.c4_elbo_vs_simple, { glow: true });
+    m.activate(tl, '#c4-w3', cues.c4_v_stable, { glow: true });
+    m.pulse(tl, '#c4-sd3-band', cues.c4_v_stable, cues.c4_phase2_diff2 - 0.2, { scale: 1.0, minOpacity: 0.65 });
+
+    m.switchPhase(tl, '#c4-phase-a', '#c4-phase-b', cues.c4_phase2_diff2, { duration: 0.18 });
+    m.focus(tl, '#c4-sde-box', '#c4-sde-box, #c4-fm-box', cues.c4_sde_limit, { until: cues.c4_fm_linear - 0.15 });
+    m.drawPath(tl, '#c4-vp-arc', cues.c4_sde_limit + 0.25, { duration: 1.1 });
+    m.focus(tl, '#c4-fm-box', '#c4-sde-box, #c4-fm-box', cues.c4_fm_linear, { until: cues.c4_zunda_d2 - 0.15 });
+    m.flowDash(tl, '#c4-fm-flow1, #c4-fm-flow2', cues.c4_fm_linear + 0.2, cues.c4_phase3_diff3 - 0.2, { dash: '10 10', speed: 46, initialOpacity: 0, opacity: 0.95 });
+    m.unfocus(tl, '#c4-sde-box, #c4-fm-box', cues.c4_zunda_d2);
+    m.activate(tl, '#c4-d2-note', cues.c4_zunda_d2, { glow: true });
+
+    m.switchPhase(tl, '#c4-phase-b', '#c4-phase-c', cues.c4_phase3_diff3, { duration: 0.18 });
+    m.activate(tl, '#c4-knob-ode', cues.c4_ode_fast, { glow: true });
+    m.flowDash(tl, '#c4-ode-flow', cues.c4_ode_fast + 0.2, cues.c4_switch_magic - 0.2, { dash: '10 10', speed: 48, initialOpacity: 0, opacity: 0.92 });
+    m.highlightTerm(tl, '#c4-pull-term', cues.c4_switch_magic, cues.c4_knob_dial - 0.15);
+    m.highlightTerm(tl, '#c4-jit-term', cues.c4_sde_knob, cues.c4_zunda_d3 - 0.15);
+    m.revealBrace(tl, '#c4-br-1, #c4-br-2, #c4-br-3', cues.c4_sde_knob, { stagger: 0.22 });
+    m.activate(tl, '#c4-knob-sde', cues.c4_knob_dial, { glow: true });
+    m.drawPath(tl, '#c4-sde-path', cues.c4_knob_dial + 0.2, { duration: 1.2 });
+    m.pulse(tl, '#c4-sde-eq, #c4-knob-sde', cues.c4_zunda_d3, endT, { scale: 1.015, minOpacity: 0.85 });
+  };
+</script>

@@ -1,0 +1,25 @@
+{
+  "theme": "tech-dark",
+  "accent_color": "#14b8a6",
+  "chapters": [
+    {
+      "id": "ch_sample_math",
+      "layout": "default",
+      "has_tsumugi_cutin": false,
+      "difficulty": "sample",
+      "visual_plan": "2-phase demonstration of KaTeX equation typesetting, math motion (dgMotion.swapEq / strikeOut / revealBrace / syncColorPulse), high-school to college math mini-review card (.dg-review-card), and color-synced geometric interpretation SVG.",
+      "motion_beats": [
+        "s1_zunda_exp: Reveal Phase 1 title, review card, and Step 1 KL formula within 1.2s",
+        "s1_review_exp / s1_review_cont: Focus .dg-review-card and pulse discrete-to-continuous bars curve",
+        "s1_kl_expand: Unfocus review card, dgMotion.swapEq Step 1 -> Step 2 (log subtraction) + revealBrace bottom role chips",
+        "s1_kl_strike / s1_zunda_clear: dgMotion.strikeOut on #s1-const-term with 'θに無関係・定数' badge, then swapEq Step 2 -> Step 3 MLE equivalence",
+        "s1_phase2_mu: dgMotion.switchPhase Phase 1 -> Phase 2 (zero blank gap), showing tilde-mu interpolation KaTeX formula & x0 <-> xt vector anchor SVG",
+        "s1_mu_interp: Slide orb #s1-orb-mu along segment between green x0 and amber xt + syncColorPulse green & amber terms",
+        "s1_mu_eps / s1_zunda_aha: swapEq to noise subtraction formula, swap brace row, draw & flowDash teal subtraction vector from xt back toward x0"
+      ],
+      "phase_transitions": [
+        { "fade_out": "#s1-phase-a", "fade_in": "#s1-phase-b", "at_cue": "s1_phase2_mu" }
+      ]
+    }
+  ]
+}

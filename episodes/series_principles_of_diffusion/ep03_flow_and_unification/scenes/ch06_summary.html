@@ -1,0 +1,108 @@
+<style>
+  .c6-scene { font-family: "Noto Sans JP", sans-serif; gap: 14px; padding-bottom: 48px; box-sizing: border-box; }
+  .c6-grid { flex: 1; min-height: 0; gap: 18px; }
+  .c6-card { padding: 18px 20px; }
+  .c6-body { font-size: 18px; font-weight: 700; line-height: 1.5; color: var(--text-secondary); margin: 0; }
+  .c6-list { gap: 8px; }
+  .c6-item { padding: 8px 12px; border-radius: 10px; background: var(--bg-card-muted); border: 1px solid var(--border-subtle); font-size: 16px; font-weight: 700; color: var(--text-primary); line-height: 1.4; }
+  .c6-eq-chip { padding: 10px 12px; border-radius: 12px; background: var(--bg-card-muted); border: 1px solid rgba(139, 92, 246, 0.55); text-align: center; }
+  .c6-eq-chip .katex { font-size: 1.38em; }
+  .c6-review-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px 20px; border-radius: 14px; background: rgba(129, 140, 248, 0.12); border: 1px solid rgba(129, 140, 248, 0.48); border-left: 6px solid var(--accent-secondary); flex-shrink: 0; }
+  .c6-review-label { font-size: 17px; font-weight: 800; color: #c7d2fe; white-space: nowrap; }
+  .c6-review-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  .c6-review-pill { padding: 4px 12px; border-radius: 999px; background: var(--bg-card-muted); border: 1px solid var(--border-subtle); font-size: 15px; font-weight: 700; color: var(--text-primary); white-space: nowrap; }
+  .c6-next-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 22px; border-radius: 16px; background: rgba(245, 158, 11, 0.14); border: 2px solid #f59e0b; box-shadow: 0 0 22px rgba(245, 158, 11, 0.2); flex-shrink: 0; }
+  .c6-next-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .c6-next-badge { padding: 4px 12px; border-radius: 999px; background: #f59e0b; color: #0b1120; font-size: 15px; font-weight: 900; white-space: nowrap; }
+  .c6-next-title { font-size: 20px; font-weight: 900; color: #fde68a; white-space: nowrap; }
+  .c6-next-sub { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
+</style>
+<div class="dg-col c6-scene">
+  <div id="c6-title-bar" class="dg-title-bar">
+    <h2 class="dg-heading">第3回まとめ：Flow Matching と3つの視点の大統一（Part B 完結）</h2>
+    <span class="dg-pill-ok">Part B Ch.5 &amp; Ch.6 完結</span>
+  </div>
+  <div class="dg-grid-3 c6-grid">
+    <div id="c6-p1" class="dg-card dg-card-flex c6-card">
+      <div class="dg-card-head dg-card-head-left">
+        <div class="dg-card-title-group">
+          <svg width="24" height="24" color="#8b5cf6"><use href="#dg-ico-rotate"/></svg>
+          <h3 class="dg-card-title">POINT 1：CNF と瞬間変数変換</h3>
+        </div>
+      </div>
+      <div class="dg-stack c6-list">
+        <p class="c6-body">離散 NF の厳密可逆・行列式 <span class="dg-math-inline">O(D<sup>3</sup>)</span> の壁を、Neural ODE の連続流で突破。</p>
+        <div class="c6-item">ヤコビ行列式 → 発散（トレース）<span class="dg-math-inline">O(D)</span> へ劇的軽量化</div>
+        <div class="c6-item">時間反転だけで自然に逆変換が成立</div>
+      </div>
+      <div class="c6-eq-chip" data-tex="\tfrac{d}{dt}\log p_t = -\nabla\cdot\mathbf{v}_\theta"></div>
+    </div>
+    <div id="c6-p2" class="dg-card dg-card-flex c6-card">
+      <div class="dg-card-head dg-card-head-left">
+        <div class="dg-card-title-group">
+          <svg width="24" height="24" color="#10b981"><use href="#dg-ico-trending-up"/></svg>
+          <h3 class="dg-card-title">POINT 2：CFM 定理と直線軌道</h3>
+        </div>
+      </div>
+      <div class="dg-stack c6-list">
+        <p class="c6-body">1枚のサンプル条件付けで未知の周辺速度場を消し、ODE 積分なしの直接回帰を実現。</p>
+        <div class="c6-item">勾配が厳密一致し、学習が超高速＆安定</div>
+        <div class="c6-item">線形補間 OT-CFM / RF の直線軌道で少ステップ生成</div>
+      </div>
+      <div class="c6-eq-chip" data-tex="\nabla\mathcal{L}_{\mathrm{FM}} = \nabla\mathcal{L}_{\mathrm{CFM}},\;\mathbf{u}_t = \eps-\x_0"></div>
+    </div>
+    <div id="c6-p3" class="dg-card-glow dg-card-flex c6-card">
+      <div class="dg-card-head dg-card-head-left">
+        <div class="dg-card-title-group">
+          <svg width="24" height="24" color="#8b5cf6"><use href="#dg-ico-sparkles"/></svg>
+          <h3 class="dg-card-title">POINT 3：3理論大統一と実践差</h3>
+        </div>
+      </div>
+      <div class="dg-stack c6-list">
+        <p class="c6-body">変分・スコア・フローは線形変換で1対1対応し、目的の違う「学び方」を使い分けられる。</p>
+        <div class="c6-item">暗黙の重み <span class="dg-math-inline">w(t)</span>・パス自由度・ODE⇔SDE 推論切替が鍵</div>
+        <div class="c6-item">軌道交差の解消 → 次回「最適輸送」へ接続</div>
+      </div>
+      <div class="c6-eq-chip" data-tex="\mathbf{v}_\theta \leftrightarrow \mathbf{s}_\theta \leftrightarrow \eps_\theta"></div>
+    </div>
+  </div>
+  <div id="c6-review-recap" class="c6-review-bar">
+    <span class="c6-review-label">今日の大学数学ミニ復習 4選</span>
+    <div class="c6-review-chips">
+      <span class="c6-review-pill">ヤコビ行列式 |det J|</span>
+      <span class="c6-review-pill">条件付き期待値</span>
+      <span class="c6-review-pill">ドット微分・内分</span>
+      <span class="c6-review-pill">連立変換・SNR</span>
+    </div>
+  </div>
+  <div id="c6-next-bar" class="c6-next-bar">
+    <div class="c6-next-main">
+      <span class="c6-next-badge">Part C 開幕・次回</span>
+      <span class="c6-next-title">#4 最適輸送と Guidance の原理（OT / Reflow / CFG）</span>
+    </div>
+    <div class="c6-next-sub">
+      <span>#5 高次ソルバー・蒸留</span>
+      <span>／</span>
+      <span>#6 離散拡散と統一基盤</span>
+    </div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch06_summary'] = function (tl, cues, data) {
+    var m = window.dgMotion;
+    var endT = data && data.duration ? data.duration - 0.2 : cues.c6_zunda_bye + 6.0;
+
+    gsap.set('#c6-next-bar', { opacity: 0 });
+    m.reveal(tl, '#c6-title-bar, #c6-p1, #c6-p2, #c6-p3, #c6-review-recap', Math.min(0.15, cues.c6_intro), { y: 12, duration: 0.42, stagger: 0.08 });
+
+    m.focus(tl, '#c6-p1', '#c6-p1, #c6-p2, #c6-p3', cues.c6_point1, { dimOpacity: 0.45 });
+    m.focus(tl, '#c6-p2', '#c6-p1, #c6-p2, #c6-p3', cues.c6_point2, { dimOpacity: 0.45 });
+    m.focus(tl, '#c6-p3', '#c6-p1, #c6-p2, #c6-p3', cues.c6_point3, { dimOpacity: 0.45 });
+
+    m.unfocus(tl, '#c6-p1, #c6-p2, #c6-p3', cues.c6_zunda_recap);
+    m.pulse(tl, '#c6-review-recap', cues.c6_zunda_recap, cues.c6_next_ep4 - 0.2, { scale: 1.015, minOpacity: 0.85 });
+
+    m.reveal(tl, '#c6-next-bar', cues.c6_next_ep4, { y: 10, duration: 0.38 });
+    m.pulse(tl, '#c6-next-bar', cues.c6_next_ep4 + 0.4, endT, { scale: 1.015, minOpacity: 0.88 });
+  };
+</script>

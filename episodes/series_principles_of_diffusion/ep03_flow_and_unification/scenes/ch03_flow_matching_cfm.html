@@ -1,0 +1,211 @@
+<style>
+  .c3-scene { position: relative; height: 100%; font-family: "Noto Sans JP", sans-serif; }
+  .c3-phase { position: absolute; inset: 0; box-sizing: border-box; gap: 12px; }
+  .c3-body-a { flex: 1; min-height: 0; padding-top: 102px; gap: 14px; }
+  .c3-body-b { flex: 1; min-height: 0; gap: 12px; }
+  .c3-grid-a { flex: 1.15; min-height: 230px; align-items: stretch; }
+  .c3-card-a { justify-content: space-between; gap: 8px; padding: 14px 18px; }
+  .c3-svg-a { flex: 1; min-height: 124px; padding: 6px 10px; }
+  .c3-svg-a svg, .c3-rev-svg { width: 100%; height: 100%; }
+  .c3-hero-a { flex: 0.92; min-height: 178px; padding: 16px 24px; }
+  .c3-stage-a { min-height: 124px; }
+  .c3-hero-a .dg-eq-step, .c3-hero-b .dg-eq-step { gap: 32px; }
+  .c3-hero-a .katex { font-size: 1.54em; }
+  .c3-review { padding: 8px 18px; }
+  .c3-rev-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+  .c3-rev-txt { font-size: 18px; font-weight: 800; color: var(--text-primary); line-height: 1.4; }
+  .c3-rev-svg-wrap { width: 268px; height: 64px; flex-shrink: 0; }
+  .c3-hero-b { flex: 1; min-height: 180px; padding: 20px 24px 14px; }
+  .c3-stage-b { min-height: 148px; }
+  .c3-hero-b .katex { font-size: 1.72em; }
+  .c3-step-tag { font-size: 18px; font-weight: 800; color: var(--accent-primary); letter-spacing: 0.03em; }
+  .c3-twin { padding: 12px 20px; flex-shrink: 0; }
+  .c3-twin-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .c3-twin-box { border-radius: 12px; background: var(--bg-card-muted); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .c3-twin-cyan { border: 2px solid #0ea5e9; }
+  .c3-twin-violet { border: 2px solid #8b5cf6; }
+  .c3-twin-lbl { font-size: 17px; font-weight: 800; color: var(--text-primary); }
+  .c3-callout-sm { padding: 8px 14px; font-size: 16px; }
+  .c3-svg-txt { font-family: "Noto Sans JP", sans-serif; font-weight: 800; fill: var(--text-primary); }
+  .c3-svg-sub { font-family: "Noto Sans JP", sans-serif; font-weight: 700; fill: var(--text-secondary); font-size: 14px; }
+  #c3-phase-b { opacity: 0; }
+</style>
+<div class="c3-scene">
+  <div id="c3-phase-a" class="c3-phase dg-col dg-wide-safe">
+    <div class="dg-title-bar dg-cutin-head">
+      <h2 class="dg-heading">ODE 積分不要の発想転換：連続の式と Flow Matching 損失</h2>
+      <span class="dg-pill-accent">Phase 1　速度場の直接回帰へ</span>
+    </div>
+    <div class="c3-body-a dg-cutin-body dg-stack">
+      <div class="dg-grid-2 c3-grid-a">
+        <div id="c3-card-cnf-wall" class="dg-card dg-card-danger c3-card-a dg-stack">
+          <div class="dg-card-head">
+            <div class="dg-card-title-group">
+              <svg width="24" height="24"><use href="#dg-ico-alert" color="var(--accent-danger)"/></svg>
+              <h3 class="dg-card-title">CNF の壁：毎回の ODE 往復積分</h3>
+            </div>
+            <span class="dg-pill-danger">Simulation-based</span>
+          </div>
+          <div class="dg-svg-stage c3-svg-a">
+            <svg viewBox="0 0 540 132" role="img" aria-label="CNFでは順方向と逆伝播でODE全ステップを毎回積分する必要がある">
+              <defs>
+                <marker id="c3-arr-red" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+                  <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+              </defs>
+              <rect x="18" y="34" width="84" height="58" rx="12" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="2.2"/>
+              <text x="60" y="69" text-anchor="middle" font-size="20" class="c3-svg-txt"><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="14">0</tspan></text>
+              <path d="M110 46 L160 32 L210 56 L260 30 L310 56 L360 32 L416 46" fill="none" stroke="#f59e0b" stroke-width="3"/>
+              <path d="M416 82 L360 98 L310 74 L260 100 L210 74 L160 98 L112 82" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#c3-arr-red)"/>
+              <text x="263" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#fbbf24">100+ ステップ数値積分 (Forward)</text>
+              <text x="263" y="122" text-anchor="middle" font-size="14" font-weight="800" fill="#ef4444">全経路を遡る逆伝播 (Backprop) ＝ 超低速</text>
+              <rect x="424" y="34" width="96" height="58" rx="12" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="2.2"/>
+              <text x="472" y="69" text-anchor="middle" font-size="20" class="c3-svg-txt"><tspan class="dg-svg-math">z</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="14">1</tspan></text>
+            </svg>
+          </div>
+          <div class="dg-callout dg-callout-danger c3-callout-sm">学習1回ごとに ODE 積分が必要 → 大規模モデルにスケール不可</div>
+        </div>
+        <div id="c3-card-cont" class="dg-card-glow c3-card-a dg-stack">
+          <div class="dg-card-head">
+            <div class="dg-card-title-group">
+              <svg width="24" height="24"><use href="#dg-ico-layers" color="var(--accent-primary)"/></svg>
+              <h3 class="dg-card-title">連続の式（確率流の保存則）</h3>
+            </div>
+            <span class="dg-pill-accent">Simulation-free</span>
+          </div>
+          <div class="dg-math-box" style="padding: 8px 14px;">
+            <div class="dg-tex-inline" data-tex="\partial_t p_t(\x) + \nabla_{\x}\cdot\big(p_t(\x)\,\mathbf{u}_t(\x)\big) = 0"></div>
+          </div>
+          <div class="dg-svg-stage c3-svg-a">
+            <svg viewBox="0 0 540 124" role="img" aria-label="微小領域に出入りする確率流束の差が内部の密度変化に等しい連続の式">
+              <defs>
+                <marker id="c3-arr-vio" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+                  <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+              </defs>
+              <path d="M40 62 H178" fill="none" stroke="#8b5cf6" stroke-width="4" marker-end="url(#c3-arr-vio)"/>
+              <path id="c3-fluid-in" d="M40 62 H178" fill="none" stroke="#ddd6fe" stroke-width="2.8"/>
+              <text x="108" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#a78bfa">流入 <tspan class="dg-svg-math">p</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">t</tspan><tspan class="dg-svg-math" dy="-3">u</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">t</tspan></text>
+              <rect x="190" y="20" width="160" height="84" rx="16" fill="rgba(139,92,246,0.18)" stroke="#8b5cf6" stroke-width="2.5"/>
+              <text x="270" y="56" text-anchor="middle" font-size="17" class="c3-svg-txt">微小体積内の増減</text>
+              <text x="270" y="84" text-anchor="middle" font-size="17" font-weight="800" fill="#10b981">∂<tspan class="dg-svg-math-rm" dy="3" font-size="12">t</tspan><tspan class="dg-svg-math" dy="-3"> p</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">t</tspan><tspan dy="-3"> = −∇·(p</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">t</tspan><tspan dy="-3"> u</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">t</tspan><tspan dy="-3">)</tspan></text>
+              <path d="M362 62 H500" fill="none" stroke="#8b5cf6" stroke-width="4" marker-end="url(#c3-arr-vio)"/>
+              <path id="c3-fluid-out" d="M362 62 H500" fill="none" stroke="#ddd6fe" stroke-width="2.8"/>
+              <text x="430" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#a78bfa">流出 <tspan class="dg-svg-math">p</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">t</tspan><tspan class="dg-svg-math" dy="-3">u</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">t</tspan></text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div id="c3-hero-a" class="dg-eq-card dg-eq-hero c3-hero-a">
+        <div class="dg-eq-stage c3-stage-a">
+          <div id="c3-eq-a1" class="dg-eq-step">
+            <span class="c3-step-tag">発想転換：確率パス <span class="dg-math-inline"><span class="dg-svg-math">p</span><sub>t</sub></span> と正解速度場 <span class="dg-math-inline"><span class="dg-svg-math">u</span><sub>t</sub></span> を先に設計 ⇒ ODE 積分なしで直接回帰！</span>
+            <div data-tex="\text{確率パス } p_t \text{ と正解速度場 } \mathbf{u}_t \;\Longrightarrow\; \text{ODE 積分なしで } \mathbf{v}_\theta(\x,t) \text{ を直接回帰}"></div>
+          </div>
+          <div id="c3-eq-a2" class="dg-eq-step">
+            <span class="c3-step-tag">Flow Matching（FM）損失：ただし「真の周辺速度 <span class="dg-math-inline"><span class="dg-svg-math">u</span><sub>t</sub>(<span class="dg-svg-math">x</span>)</span>」が未知…</span>
+            <div data-tex="\mathcal{L}_{\mathrm{FM}}(\theta) \;=\; \E_{t,\,\x\sim p_t}\!\Big[\Big\|\htmlId{c3-fm-v}{\htmlClass{dg-eq-term dg-eq-term-accent}{\mathbf{v}_\theta(\x,t)}} - \htmlId{c3-fm-u}{\htmlClass{dg-eq-term dg-eq-term-danger}{\mathbf{u}_t(\x)}}\Big\|^2\Big]"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="c3-phase-b" class="c3-phase dg-col dg-wide-safe">
+    <div class="dg-title-bar dg-cutin-head">
+      <h2 class="dg-heading">未知の <span class="dg-math-inline"><span class="dg-svg-math">u</span><sub>t</sub></span> を消す奇跡：条件付きフローマッチング（CFM）定理</h2>
+      <span class="dg-pill-ok">Phase 2　1枚条件付けで勾配が厳密一致</span>
+    </div>
+    <div class="c3-body-b dg-stack">
+      <div id="c3-review-ce" class="dg-review-card c3-review">
+        <div class="c3-rev-left">
+          <span class="dg-pill-accent">大学数学ミニ復習②</span>
+          <div class="c3-rev-txt">
+            重み付き平均（条件付き期待値）：交差点 <span class="dg-math-inline"><span class="dg-svg-math">x</span><sub>t</sub></span> を通る全進路の条件付き速度 <span class="dg-tex-inline" data-tex="\mathbf{u}_t(\x\mid\x_0)"></span> の平均 ＝ 真の周辺速度 <span class="dg-tex-inline" data-tex="\mathbf{u}_t(\x)"></span>
+          </div>
+        </div>
+        <div class="c3-rev-svg-wrap">
+          <svg class="c3-rev-svg" viewBox="0 0 268 64" role="img" aria-label="複数の条件付き速度ベクトルが交差点で平均化され周辺速度u_tになる図">
+            <defs>
+              <marker id="c3-arr-ce" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+                <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+            <path d="M18 14 L118 32 M18 32 L118 32 M18 50 L118 32" fill="none" stroke="#10b981" stroke-width="2.2" opacity="0.8"/>
+            <circle cx="118" cy="32" r="8" fill="#8b5cf6" stroke="#f8fafc" stroke-width="2"/>
+            <text x="118" y="58" text-anchor="middle" font-size="14" class="c3-svg-txt">交差点 <tspan class="dg-svg-math">x</tspan></text>
+            <path d="M126 32 H202" fill="none" stroke="#8b5cf6" stroke-width="4" marker-end="url(#c3-arr-ce)"/>
+            <text x="234" y="37" text-anchor="middle" font-size="16" font-weight="800" fill="#a78bfa"><tspan class="dg-svg-math">u</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">t</tspan><tspan dy="-3">(x)</tspan></text>
+          </svg>
+        </div>
+      </div>
+      <div id="c3-hero-b" class="dg-eq-card dg-eq-hero c3-hero-b">
+        <div class="dg-eq-stage c3-stage-b">
+          <div id="c3-eq-b1" class="dg-eq-step">
+            <span class="c3-step-tag">STEP 1　周辺 Flow Matching 損失（未知の <span class="dg-math-inline"><span class="dg-svg-math">u</span><sub>t</sub>(<span class="dg-svg-math">x</span>)</span> を含む）</span>
+            <div data-tex="\mathcal{L}_{\mathrm{FM}}(\theta) \;=\; \E_{t,\,\x\sim p_t}\!\Big[\big\|\mathbf{v}_\theta(\x,t) - \mathbf{u}_t(\x)\big\|^2\Big]"></div>
+          </div>
+          <div id="c3-eq-b2" class="dg-eq-step">
+            <span class="c3-step-tag">STEP 2　二乗を展開し θ に無関係な定数項を切り離す</span>
+            <div data-tex="=\; \E\!\big[\|\mathbf{v}_\theta\|^2\big] - 2\,\E\!\big[\mathbf{v}_\theta\cdot\mathbf{u}_t(\x)\big] + \htmlId{c3-const-u2}{\htmlClass{dg-eq-term dg-eq-term-danger}{\E\!\big[\|\mathbf{u}_t(\x)\|^2\big]}}"></div>
+          </div>
+          <div id="c3-eq-b3" class="dg-eq-step">
+            <span class="c3-step-tag">STEP 3　CFM 定理：1枚の元画像 <span class="dg-math-inline"><span class="dg-svg-math">x</span><sub>0</sub></span> への条件付き速度と勾配が完全一致！</span>
+            <div data-tex="\nabla_\theta\mathcal{L}_{\mathrm{FM}}(\theta) \;=\; \nabla_\theta\mathcal{L}_{\mathrm{CFM}}(\theta) \;=\; \nabla_\theta\,\E_{t,\x_0,\x}\!\Big[\Big\|\htmlId{c3-cfm-v}{\htmlClass{dg-eq-term dg-eq-term-accent}{\mathbf{v}_\theta(\x,t)}} - \htmlId{c3-cfm-u}{\htmlClass{dg-eq-term dg-eq-term-ok}{\mathbf{u}_t(\x\mid\x_0)}}\Big\|^2\Big]"></div>
+          </div>
+        </div>
+      </div>
+      <div id="c3-brace-b" class="dg-brace-row">
+        <div id="c3-brace-b-l" class="dg-brace-note dg-brace-note-danger">未知の周辺速度 <span class="dg-math-inline">‖<span class="dg-svg-math">u</span><sub>t</sub>‖²</span> は θ に無関係な定数 ⇒ 勾配で完全消去</div>
+        <div id="c3-brace-b-r" class="dg-brace-note dg-brace-note-ok">既知の条件付き速度 <span class="dg-math-inline"><span class="dg-svg-math">u</span><sub>t</sub>(<span class="dg-svg-math">x</span> | <span class="dg-svg-math">x</span><sub>0</sub>)</span> との二乗誤差で勾配が厳密一致！</div>
+      </div>
+      <div id="c3-dsm-twin" class="dg-card-glow c3-twin">
+        <div class="c3-twin-row">
+          <div class="c3-twin-box c3-twin-cyan">
+            <span class="c3-twin-lbl" style="color:#38bdf8;">第2回 スコア視点 (DSM)</span>
+            <span class="dg-tex-inline" data-tex="\nabla\log p_t(\x)\;(\text{未知}) \;\longrightarrow\; -\eps/\sigma_t\;(\text{既知})"></span>
+          </div>
+          <div class="c3-twin-box c3-twin-violet">
+            <span class="c3-twin-lbl" style="color:#a78bfa;">第3回 フロー視点 (CFM)</span>
+            <span class="dg-tex-inline" data-tex="\mathbf{u}_t(\x)\;(\text{未知}) \;\longrightarrow\; \mathbf{u}_t(\x\mid\x_0)\;(\text{既知})"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch03_flow_matching_cfm'] = function (tl, cues, data) {
+    var m = window.dgMotion;
+    var endT = (data && data.duration ? data.duration - 0.25 : cues.c3_cfm_next + 7.0);
+
+    gsap.set('#c3-eq-a2, #c3-eq-b2, #c3-eq-b3', { opacity: 0 });
+    gsap.set('#c3-dsm-twin', { opacity: 0 });
+
+    m.reveal(tl, '#c3-phase-a .dg-title-bar, #c3-card-cnf-wall, #c3-card-cont, #c3-hero-a', 0.1, { y: 12, duration: 0.36, stagger: 0.07 });
+    m.focus(tl, '#c3-card-cnf-wall', '#c3-card-cnf-wall, #c3-card-cont', cues.c3_sim_wall + 0.4, { dimOpacity: 0.5 });
+    m.pulse(tl, '#c3-card-cnf-wall', cues.c3_sim_cost, cues.c3_fm_pivot - 0.2, { scale: 1.015, minOpacity: 0.85 });
+
+    m.focus(tl, '#c3-card-cont', '#c3-card-cnf-wall, #c3-card-cont', cues.c3_fm_pivot, { dimOpacity: 0.48 });
+    m.flowDash(tl, '#c3-fluid-in, #c3-fluid-out', cues.c3_cont_eq, cues.c3_phase2_cfm - 0.2, { dash: '9 11', speed: 42, initialOpacity: 0, opacity: 0.9 });
+    m.pulse(tl, '#c3-card-cont', cues.c3_cont_intuit, cues.c3_fm_idea - 0.2, { scale: 1.015, minOpacity: 0.88 });
+
+    m.unfocus(tl, '#c3-card-cnf-wall, #c3-card-cont', cues.c3_fm_idea);
+    m.swapEq(tl, '#c3-eq-a1', '#c3-eq-a2', cues.c3_fm_loss);
+    m.highlightTerm(tl, '#c3-fm-u', cues.c3_zunda_fm, cues.c3_phase2_cfm - 0.2, { siblings: '#c3-fm-v, #c3-fm-u', dimOpacity: 0.42 });
+    m.pulse(tl, '#c3-hero-a', cues.c3_tsumugi_cutin, cues.c3_phase2_cfm - 0.2, { scale: 1.012, minOpacity: 0.9 });
+
+    m.switchPhase(tl, '#c3-phase-a', '#c3-phase-b', cues.c3_phase2_cfm, { duration: 0.18 });
+    m.pulse(tl, '#c3-review-ce', cues.c3_review_ce, cues.c3_expand_sq - 0.2, { scale: 1.015, minOpacity: 0.86 });
+
+    m.swapEq(tl, '#c3-eq-b1', '#c3-eq-b2', cues.c3_expand_sq);
+    m.strikeOut(tl, '#c3-const-u2', cues.c3_strike_const + 0.15, { badge: 'θに無関係・定数' });
+    m.pulse(tl, '#c3-brace-b-l', cues.c3_strike_const, cues.c3_cfm_theorem - 0.15, { scale: 1.015, minOpacity: 0.85 });
+    m.swapEq(tl, '#c3-eq-b2', '#c3-eq-b3', cues.c3_cfm_theorem);
+    m.pulse(tl, '#c3-brace-b-r', cues.c3_cfm_theorem, cues.c3_cond_trick - 0.15, { scale: 1.015, minOpacity: 0.85 });
+    m.highlightTerm(tl, '#c3-cfm-u', cues.c3_cfm_meaning, cues.c3_cond_trick - 0.2, { siblings: '#c3-cfm-v, #c3-cfm-u', dimOpacity: 0.42 });
+
+    m.reveal(tl, '#c3-dsm-twin', cues.c3_cond_trick, { y: 8, duration: 0.36 });
+    m.pulse(tl, '#c3-dsm-twin', cues.c3_cond_trick + 0.35, endT, { scale: 1.018, minOpacity: 0.88 });
+  };
+</script>

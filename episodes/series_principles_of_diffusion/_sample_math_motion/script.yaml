@@ -1,0 +1,84 @@
+meta:
+  title: "数式モーション＆KaTeX 検証サンプル"
+  series: "徹底解剖！ The Principles of Diffusion Models"
+  episode: "検証サンプル"
+  badge: "新方式サンプル"
+  theme: "tech-dark"
+  accent_color: "#14b8a6"
+  fps: 30
+  width: 1920
+  height: 1080
+
+chapters:
+  - id: "ch_sample_math"
+    title: "検証：KaTeX 式変形モーション × 高校数学ミニ復習 × 色リンク図解"
+    layout: "default"
+    lines:
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "この E[・] って何なのだ？高校で習った期待値と違うのだ？"
+        voice_text: "このイーかっこてん、って何なのだ？高校で習った期待値と違うのだ？"
+        cue: "s1_zunda_exp"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "高校の期待値は Σ x·P(x)、値を確率で重み付けした平均です。"
+        voice_text: "高校の期待値はシグマエックスピーエックス、値を確率で重み付けした平均です。"
+        cue: "s1_review_exp"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "それを連続データ x~p に広げた書き方が E_{x~p}[・] なんです。"
+        voice_text: "それを連続データエックスチルダピーに広げた書き方が、ピー上の期待値イーなんです。"
+        cue: "s1_review_cont"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "まずKLダイバージェンスを、高校の対数法則で引き算に分けます。"
+        voice_text: "まずケーエルダイバージェンスを、高校の対数法則で引き算に分けます。"
+        cue: "s1_kl_expand"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "左の項はモデル θ を含まない定数なので消え、最尤推定に一致します。"
+        voice_text: "左の項はモデルシータを含まない定数なので消え、最尤推定に一致します。"
+        cue: "s1_kl_strike"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "おおっ！消える項が斜線で飛んでいくと、流れが一発で追えるのだ！"
+        cue: "s1_zunda_clear"
+        pause_after: 0.45
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "今度はこの μチルダt の式！分数だらけで意味が浮かばないのだ…"
+        voice_text: "今度はこのミューチルダティーの式！分数だらけで意味が浮かばないのだ…"
+        cue: "s1_phase2_mu"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "実は高校ベクトルの内分点です。元画像 x0 と今の x_t の綱引きですね。"
+        voice_text: "実は高校ベクトルの内分点です。元画像エックスゼロと今のエックスティーの綱引きですね。"
+        cue: "s1_mu_interp"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "さらに x0 をノイズ ε に変えると、x_t からノイズを引く式になります。"
+        voice_text: "さらにエックスゼロをノイズイプシロンに変えると、エックスティーからノイズを引く式になります。"
+        cue: "s1_mu_eps"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "色と図がつながると、ただの分数が「ノイズ引き算」に見えるのだ！"
+        cue: "s1_zunda_aha"
+        pause_after: 0.4

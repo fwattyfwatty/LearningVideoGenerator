@@ -1,0 +1,483 @@
+{
+  "generatedAt": "2026-11-23T12:03:20.271Z",
+  "meta": {
+    "title": "数式モーション＆KaTeX 検証サンプル",
+    "series": "徹底解剖！ The Principles of Diffusion Models",
+    "episode": "検証サンプル",
+    "theme": "tech-dark",
+    "accent_color": "#14b8a6",
+    "bgm": null,
+    "fps": 30,
+    "width": 1920,
+    "height": 1080
+  },
+  "totalDuration": 57.5399,
+  "chapters": [
+    {
+      "id": "ch_sample_math",
+      "title": "検証：KaTeX 式変形モーション × 高校数学ミニ復習 × 色リンク図解",
+      "layout": "default",
+      "start": 0,
+      "end": 57.5399,
+      "duration": 57.5399,
+      "cues": {
+        "s1_zunda_exp": 0.45,
+        "s1_review_exp": 6.4107,
+        "s1_review_cont": 12.0474,
+        "s1_kl_expand": 17.7414,
+        "s1_kl_strike": 22.6207,
+        "s1_zunda_clear": 28.35,
+        "s1_phase2_mu": 33.92,
+        "s1_mu_interp": 39.454,
+        "s1_mu_eps": 45.5993,
+        "s1_zunda_aha": 51.4246
+      },
+      "lines": [
+        {
+          "index": 1,
+          "id": "ch_sample_math_001",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "question",
+          "se": null,
+          "caption": "この E[・] って何なのだ？高校で習った期待値と違うのだ？",
+          "voiceText": "このイーかっこてん、って何なのだ？高校で習った期待値と違うのだ？",
+          "audioFile": "audio/lines/ch_sample_math_001.wav",
+          "hash": "872122aa20abad25",
+          "start": 0.45,
+          "end": 6.0607,
+          "globalStart": 0.45,
+          "globalEnd": 6.0607,
+          "duration": 5.6107,
+          "mouthSpans": [
+            {
+              "start": 0.63,
+              "end": 1.65
+            },
+            {
+              "start": 2.19,
+              "end": 3.03
+            },
+            {
+              "start": 3.51,
+              "end": 4.47
+            },
+            {
+              "start": 4.59,
+              "end": 4.83
+            },
+            {
+              "start": 5.25,
+              "end": 5.91
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "s1_zunda_exp"
+        },
+        {
+          "index": 2,
+          "id": "ch_sample_math_002",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "高校の期待値は Σ x·P(x)、値を確率で重み付けした平均です。",
+          "voiceText": "高校の期待値はシグマエックスピーエックス、値を確率で重み付けした平均です。",
+          "audioFile": "audio/lines/ch_sample_math_002.wav",
+          "hash": "28fab5ae6c573f55",
+          "start": 6.4107,
+          "end": 11.7974,
+          "globalStart": 6.4107,
+          "globalEnd": 11.7974,
+          "duration": 5.3867,
+          "mouthSpans": [
+            {
+              "start": 6.5907,
+              "end": 7.0707
+            },
+            {
+              "start": 7.1907,
+              "end": 8.0907
+            },
+            {
+              "start": 8.2107,
+              "end": 8.7507
+            },
+            {
+              "start": 8.8707,
+              "end": 9.1107
+            },
+            {
+              "start": 9.4107,
+              "end": 11.6307
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "s1_review_exp"
+        },
+        {
+          "index": 3,
+          "id": "ch_sample_math_003",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "それを連続データ x~p に広げた書き方が E_{x~p}[・] なんです。",
+          "voiceText": "それを連続データエックスチルダピーに広げた書き方が、ピー上の期待値イーなんです。",
+          "audioFile": "audio/lines/ch_sample_math_003.wav",
+          "hash": "d645fb673165d28f",
+          "start": 12.0474,
+          "end": 17.3914,
+          "globalStart": 12.0474,
+          "globalEnd": 17.3914,
+          "duration": 5.344,
+          "mouthSpans": [
+            {
+              "start": 12.1674,
+              "end": 14.8674
+            },
+            {
+              "start": 14.9874,
+              "end": 15.3474
+            },
+            {
+              "start": 15.7074,
+              "end": 16.1874
+            },
+            {
+              "start": 16.3074,
+              "end": 17.2074
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "s1_review_cont"
+        },
+        {
+          "index": 4,
+          "id": "ch_sample_math_004",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "まずKLダイバージェンスを、高校の対数法則で引き算に分けます。",
+          "voiceText": "まずケーエルダイバージェンスを、高校の対数法則で引き算に分けます。",
+          "audioFile": "audio/lines/ch_sample_math_004.wav",
+          "hash": "36553e0849b14e47",
+          "start": 17.7414,
+          "end": 22.3707,
+          "globalStart": 17.7414,
+          "globalEnd": 22.3707,
+          "duration": 4.6293,
+          "mouthSpans": [
+            {
+              "start": 17.8614,
+              "end": 19.3614
+            },
+            {
+              "start": 19.7214,
+              "end": 21.2214
+            },
+            {
+              "start": 21.3414,
+              "end": 22.1814
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "s1_kl_expand"
+        },
+        {
+          "index": 5,
+          "id": "ch_sample_math_005",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "左の項はモデル θ を含まない定数なので消え、最尤推定に一致します。",
+          "voiceText": "左の項はモデルシータを含まない定数なので消え、最尤推定に一致します。",
+          "audioFile": "audio/lines/ch_sample_math_005.wav",
+          "hash": "ea130cc6c1b424ed",
+          "start": 22.6207,
+          "end": 28.05,
+          "globalStart": 22.6207,
+          "globalEnd": 28.05,
+          "duration": 5.4293,
+          "mouthSpans": [
+            {
+              "start": 22.7407,
+              "end": 24.3007
+            },
+            {
+              "start": 24.4207,
+              "end": 25.8607
+            },
+            {
+              "start": 26.2807,
+              "end": 27.3607
+            },
+            {
+              "start": 27.4807,
+              "end": 27.8407
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "s1_kl_strike"
+        },
+        {
+          "index": 6,
+          "id": "ch_sample_math_006",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "おおっ！消える項が斜線で飛んでいくと、流れが一発で追えるのだ！",
+          "voiceText": "おおっ！消える項が斜線で飛んでいくと、流れが一発で追えるのだ！",
+          "audioFile": "audio/lines/ch_sample_math_006.wav",
+          "hash": "27305a92d1a20750",
+          "start": 28.35,
+          "end": 33.47,
+          "globalStart": 28.35,
+          "globalEnd": 33.47,
+          "duration": 5.12,
+          "mouthSpans": [
+            {
+              "start": 28.47,
+              "end": 28.71
+            },
+            {
+              "start": 29.25,
+              "end": 29.97
+            },
+            {
+              "start": 30.15,
+              "end": 30.93
+            },
+            {
+              "start": 31.11,
+              "end": 31.23
+            },
+            {
+              "start": 31.65,
+              "end": 32.19
+            },
+            {
+              "start": 32.31,
+              "end": 32.43
+            },
+            {
+              "start": 32.55,
+              "end": 33.33
+            }
+          ],
+          "pauseAfter": 0.45,
+          "cue": "s1_zunda_clear"
+        },
+        {
+          "index": 7,
+          "id": "ch_sample_math_007",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "worry",
+          "se": null,
+          "caption": "今度はこの μチルダt の式！分数だらけで意味が浮かばないのだ…",
+          "voiceText": "今度はこのミューチルダティーの式！分数だらけで意味が浮かばないのだ…",
+          "audioFile": "audio/lines/ch_sample_math_007.wav",
+          "hash": "7096bbccc07cda16",
+          "start": 33.92,
+          "end": 39.104,
+          "globalStart": 33.92,
+          "globalEnd": 39.104,
+          "duration": 5.184,
+          "mouthSpans": [
+            {
+              "start": 34.1,
+              "end": 34.52
+            },
+            {
+              "start": 34.7,
+              "end": 35.48
+            },
+            {
+              "start": 35.6,
+              "end": 35.96
+            },
+            {
+              "start": 36.74,
+              "end": 36.92
+            },
+            {
+              "start": 37.04,
+              "end": 38.12
+            },
+            {
+              "start": 38.24,
+              "end": 38.96
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "s1_phase2_mu"
+        },
+        {
+          "index": 8,
+          "id": "ch_sample_math_008",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "実は高校ベクトルの内分点です。元画像 x0 と今の x_t の綱引きですね。",
+          "voiceText": "実は高校ベクトルの内分点です。元画像エックスゼロと今のエックスティーの綱引きですね。",
+          "audioFile": "audio/lines/ch_sample_math_008.wav",
+          "hash": "a3c6ac1f6b163d90",
+          "start": 39.454,
+          "end": 45.2993,
+          "globalStart": 39.454,
+          "globalEnd": 45.2993,
+          "duration": 5.8453,
+          "mouthSpans": [
+            {
+              "start": 39.574,
+              "end": 40.474
+            },
+            {
+              "start": 40.594,
+              "end": 41.674
+            },
+            {
+              "start": 42.034,
+              "end": 42.694
+            },
+            {
+              "start": 42.814,
+              "end": 43.774
+            },
+            {
+              "start": 43.894,
+              "end": 44.614
+            },
+            {
+              "start": 44.734,
+              "end": 45.154
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "s1_mu_interp"
+        },
+        {
+          "index": 9,
+          "id": "ch_sample_math_009",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "さらに x0 をノイズ ε に変えると、x_t からノイズを引く式になります。",
+          "voiceText": "さらにエックスゼロをノイズイプシロンに変えると、エックスティーからノイズを引く式になります。",
+          "audioFile": "audio/lines/ch_sample_math_009.wav",
+          "hash": "29e35485a9dabcfa",
+          "start": 45.5993,
+          "end": 51.1246,
+          "globalStart": 45.5993,
+          "globalEnd": 51.1246,
+          "duration": 5.5253,
+          "mouthSpans": [
+            {
+              "start": 45.7193,
+              "end": 46.1993
+            },
+            {
+              "start": 46.3193,
+              "end": 48.2393
+            },
+            {
+              "start": 48.7193,
+              "end": 48.8393
+            },
+            {
+              "start": 48.9593,
+              "end": 50.0393
+            },
+            {
+              "start": 50.1593,
+              "end": 50.9393
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "s1_mu_eps"
+        },
+        {
+          "index": 10,
+          "id": "ch_sample_math_010",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "色と図がつながると、ただの分数が「ノイズ引き算」に見えるのだ！",
+          "voiceText": "色と図がつながると、ただの分数が「ノイズひきざん」に見えるのだ！",
+          "audioFile": "audio/lines/ch_sample_math_010.wav",
+          "hash": "284bc539a819b035",
+          "start": 51.4246,
+          "end": 56.7899,
+          "globalStart": 51.4246,
+          "globalEnd": 56.7899,
+          "duration": 5.3653,
+          "mouthSpans": [
+            {
+              "start": 51.5446,
+              "end": 52.1446
+            },
+            {
+              "start": 52.2646,
+              "end": 52.8046
+            },
+            {
+              "start": 53.2846,
+              "end": 54.2446
+            },
+            {
+              "start": 54.6046,
+              "end": 54.9646
+            },
+            {
+              "start": 55.0846,
+              "end": 55.3846
+            },
+            {
+              "start": 55.8646,
+              "end": 56.6446
+            }
+          ],
+          "pauseAfter": 0,
+          "cue": "s1_zunda_aha"
+        }
+      ]
+    }
+  ]
+}

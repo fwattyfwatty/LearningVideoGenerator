@@ -1,0 +1,249 @@
+<style>
+  .c5-scene { position: relative; height: 100%; font-family: "Noto Sans JP", sans-serif; }
+  .c5-phase { position: absolute; inset: 0; gap: 10px; }
+  .c5-body-a { flex: 1; min-height: 0; gap: 10px; }
+  .c5-review { padding: 8px 18px; }
+  .c5-review-txt { font-size: 18px; font-weight: 800; color: var(--text-primary); display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+  .c5-hero-a { flex: 0 0 auto; min-height: 174px; padding: 12px 24px; }
+  .c5-stage-a { min-height: 144px; }
+  .c5-hero-a .dg-eq-step { gap: 12px; }
+  .c5-hero-a .katex { font-size: 1.46em; }
+  .c5-step-tag { font-size: 17px; font-weight: 800; color: var(--accent-primary); letter-spacing: 0.03em; }
+  .c5-hub-wrap { flex: 1; min-height: 145px; padding: 8px 14px; }
+  .c5-hub-wrap svg, .c5-p-svg svg, .c5-cross-svg svg { width: 100%; height: 100%; }
+  .c5-grid-b { flex: 1; min-height: 0; align-items: stretch; }
+  .c5-prac-card { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: 0; padding: 16px 20px; }
+  .c5-prac-txt { margin: 0; font-size: 18px; font-weight: 700; color: var(--text-secondary); line-height: 1.45; }
+  .c5-p-svg { flex: 1; min-height: 115px; padding: 6px 10px; }
+  .c5-bar-row { display: flex; flex-direction: column; gap: 6px; }
+  .c5-bar-lbl { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; color: var(--text-primary); }
+  .c5-matrix-card { padding: 12px 16px; gap: 6px; }
+  .c5-matrix-card .c5-prac-txt { font-size: 16.5px; white-space: nowrap; }
+  .c5-card-teal { border-color: #14b8a6; border-width: 2.5px; }
+  .c5-card-cyan { border-color: #0ea5e9; border-width: 2.5px; }
+  .c5-card-amber { border-color: #f59e0b; border-width: 3px; background: radial-gradient(circle at 80% 20%, rgba(245,158,11,0.16), var(--bg-card) 75%); }
+  .c5-backbone-bar { padding: 10px 20px; font-size: 19px; text-align: center; }
+  .c5-grid-c { flex: 1; min-height: 0; align-items: stretch; }
+  .c5-cross-svg { flex: 1; min-height: 150px; padding: 6px 10px; }
+  .c5-ep4-list { margin: 0; padding-left: 20px; font-size: 18px; font-weight: 700; color: var(--text-primary); line-height: 1.55; }
+  .c5-svg-txt { font-family: "Noto Sans JP", sans-serif; font-weight: 800; fill: var(--text-primary); }
+  .c5-svg-sub { font-family: "Noto Sans JP", sans-serif; font-weight: 700; fill: var(--text-secondary); font-size: 14px; }
+  #c5-phase-b, #c5-phase-c { opacity: 0; }
+</style>
+<div class="c5-scene">
+  <div id="c5-phase-a" class="c5-phase dg-col dg-wide-safe">
+    <div class="dg-title-bar dg-cutin-head">
+      <h2 class="dg-heading">3つの視点の大統一：変分・スコア・フローを結ぶ1本の変換公式</h2>
+      <span class="dg-pill-accent">Phase 1　4予測ターゲットの完全相互変換</span>
+    </div>
+    <div class="c5-body-a dg-cutin-body dg-stack">
+      <div id="c5-review-lin" class="dg-review-card c5-review">
+        <div class="c5-review-txt">
+          <span class="dg-pill-accent">大学数学ミニ復習④</span>
+          <span>高校の連立1次方程式（2×2 線形変換）で未知数消去 ＋ 信号対雑音比</span>
+          <span class="dg-tex-inline" data-tex="\mathrm{SNR}(t) = \frac{\alpha_t^2}{\sigma_t^2}"></span>
+        </div>
+        <span class="dg-pill-muted">2式から <span class="dg-tex-inline" data-tex="\xhat_0"></span> を消去</span>
+      </div>
+      <div id="c5-hero-a" class="dg-eq-card dg-eq-hero c5-hero-a">
+        <div class="dg-eq-stage c5-stage-a">
+          <div id="c5-eq-a1" class="dg-eq-step">
+            <span class="c5-step-tag">STEP 1　位置と速度の2式を連立する（既知のスケジュール係数）</span>
+            <div data-tex="\begin{cases} \x_t = \alpha_t\,\xhat_0 + \sigma_t\,\hat{\eps} \\ \mathbf{v}_t = \dot{\alpha}_t\,\xhat_0 + \dot{\sigma}_t\,\hat{\eps} \end{cases}"></div>
+          </div>
+          <div id="c5-eq-a2" class="dg-eq-step">
+            <span class="c5-step-tag">STEP 2　<span class="dg-tex-inline" data-tex="\xhat_0"></span> を消去して代入 ⇒ 速度とノイズ予測が直結！</span>
+            <div data-tex="\mathbf{v}_t(\x_t) \;=\; \frac{\dot{\alpha}_t}{\alpha_t}\,\x_t \;+\; \Big(\dot{\sigma}_t - \frac{\dot{\alpha}_t}{\alpha_t}\sigma_t\Big)\,\htmlId{c5-eps-hat}{\htmlClass{dg-eq-term dg-eq-term-secondary}{\hat{\eps}(\x_t,t)}}\quad\big(\hat{\eps} = -\sigma_t\,\mathbf{s}_t\big)"></div>
+          </div>
+          <div id="c5-eq-a3" class="dg-eq-step">
+            <span class="c5-step-tag">STEP 3　大統一公式：速度場 <span class="dg-math-inline"><span class="dg-svg-math">v</span><sub>t</sub></span> とスコア <span class="dg-math-inline">∇log <span class="dg-svg-math">p</span><sub>t</sub></span> が1対1で完全一致！</span>
+            <div data-tex="\mathbf{v}_t(\x_t) \;=\; \frac{\dot{\alpha}_t}{\alpha_t}\,\x_t \;-\; \sigma_t\Big(\dot{\sigma}_t - \frac{\dot{\alpha}_t}{\alpha_t}\sigma_t\Big)\,\htmlId{c5-score-link}{\htmlClass{dg-eq-term dg-eq-term-accent}{\nabla_{\x}\log p_t(\x_t)}}"></div>
+          </div>
+        </div>
+      </div>
+      <div id="c5-hub-wrap" class="dg-svg-stage c5-hub-wrap">
+        <svg viewBox="0 0 1200 135" role="img" aria-label="4予測ターゲットの相互変換ハブ">
+          <defs>
+            <marker id="c5-arr-bi" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <path d="M 252 46 L 336 46" fill="none" stroke="#14b8a6" stroke-width="3" marker-start="url(#c5-arr-bi)" marker-end="url(#c5-arr-bi)"/>
+          <path id="c5-hub-f1" d="M 252 46 L 336 46" fill="none" stroke="#99f6e4" stroke-width="2.5"/>
+          <path d="M 552 46 L 636 46" fill="none" stroke="#0ea5e9" stroke-width="3" marker-start="url(#c5-arr-bi)" marker-end="url(#c5-arr-bi)"/>
+          <path id="c5-hub-f2" d="M 552 46 L 636 46" fill="none" stroke="#bae6fd" stroke-width="2.5"/>
+          <path d="M 852 46 L 936 46" fill="none" stroke="#8b5cf6" stroke-width="3" marker-start="url(#c5-arr-bi)" marker-end="url(#c5-arr-bi)"/>
+          <path id="c5-hub-f3" d="M 852 46 L 936 46" fill="none" stroke="#ddd6fe" stroke-width="2.5"/>
+          <rect x="40" y="14" width="210" height="64" rx="12" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="2.5"/>
+          <text x="145" y="42" text-anchor="middle" font-size="20" class="c5-svg-txt" fill="#34d399"><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="13">0,θ</tspan></text>
+          <text x="145" y="65" text-anchor="middle" class="c5-svg-sub">元画像予測</text>
+          <rect x="340" y="14" width="210" height="64" rx="12" fill="rgba(20,184,166,0.14)" stroke="#14b8a6" stroke-width="2.5"/>
+          <text x="445" y="42" text-anchor="middle" font-size="20" class="c5-svg-txt" fill="#2dd4bf"><tspan class="dg-svg-math">ε</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="13">θ</tspan></text>
+          <text x="445" y="65" text-anchor="middle" class="c5-svg-sub">変分ノイズ (第1回)</text>
+          <rect x="640" y="14" width="210" height="64" rx="12" fill="rgba(14,165,233,0.14)" stroke="#0ea5e9" stroke-width="2.5"/>
+          <text x="745" y="42" text-anchor="middle" font-size="20" class="c5-svg-txt" fill="#38bdf8"><tspan class="dg-svg-math">s</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="13">θ</tspan></text>
+          <text x="745" y="65" text-anchor="middle" class="c5-svg-sub">スコア予測 (第2回)</text>
+          <rect x="940" y="14" width="210" height="64" rx="12" fill="rgba(139,92,246,0.18)" stroke="#8b5cf6" stroke-width="3"/>
+          <text x="1045" y="42" text-anchor="middle" font-size="20" class="c5-svg-txt" fill="#c4b5fd"><tspan class="dg-svg-math">v</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="13">θ</tspan></text>
+          <text x="1045" y="65" text-anchor="middle" class="c5-svg-sub">速度場 (第3回)</text>
+          <g id="c5-pfode-badge">
+            <rect x="190" y="90" width="820" height="36" rx="10" fill="rgba(139,92,246,0.18)" stroke="#8b5cf6" stroke-width="2"/>
+            <text x="600" y="114" text-anchor="middle" font-size="17" class="c5-svg-txt" fill="#ddd6fe">VP 拡散の係数を代入 ⇒ 第2回の係数 1/2 確率フロー ODE と完全一致！</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div id="c5-phase-b" class="c5-phase dg-col dg-wide-safe">
+    <div class="dg-title-bar dg-cutin-head">
+      <h2 class="dg-heading">理論が等価でも実践は違う！ニューラルネット学習の 3大差</h2>
+      <span class="dg-pill-warn">Phase 2　つむぎの疑問への回答：実践面の違い</span>
+    </div>
+    <div class="dg-grid-3 c5-grid-b">
+      <div id="c5-p-w" class="dg-card dg-card-warn c5-prac-card">
+        <div class="dg-card-head">
+          <div class="dg-card-title-group"><svg width="22" height="22"><use href="#dg-ico-sliders" color="var(--accent-warn)"/></svg><h3 class="dg-card-title">1. 暗黙の重み w(t) と SNR</h3></div>
+        </div>
+        <div class="dg-math-box"><div class="dg-math-formula" data-tex="w(t)\,\|\hat{\eps} - \eps\|^2"></div></div>
+        <p class="c5-prac-txt">スコア (<span class="dg-math-inline">1/<span class="dg-svg-math">σ</span><sub>t</sub></span>) は <span class="dg-math-inline"><span class="dg-svg-math">t</span>→0</span> で急騰しがちだが、線形 CFM (<span class="dg-math-inline"><span class="dg-svg-math">ε</span>−<span class="dg-svg-math">x</span><sub>0</sub></span>) は全時刻でスケール一定！</p>
+        <div class="c5-bar-row">
+          <div class="c5-bar-lbl"><span>スコア直接予測の安定性</span><span style="color:var(--accent-warn)">低（t→0で爆発）</span></div>
+          <div class="dg-bar-track"><div id="c5-bar-score" class="dg-bar-fill dg-bar-fill-warn" style="width:28%"></div></div>
+          <div class="c5-bar-lbl"><span>線形 CFM の勾配安定性</span><span style="color:var(--accent-ok)">高（全時刻一定）</span></div>
+          <div class="dg-bar-track"><div id="c5-bar-cfm" class="dg-bar-fill dg-bar-fill-ok" style="width:96%"></div></div>
+        </div>
+      </div>
+      <div id="c5-p-path" class="dg-card dg-card-ok c5-prac-card">
+        <div class="dg-card-head">
+          <div class="dg-card-title-group"><svg width="22" height="22"><use href="#dg-ico-compass" color="var(--accent-ok)"/></svg><h3 class="dg-card-title">2. パスと先験分布の自由度</h3></div>
+        </div>
+        <div class="dg-svg-stage c5-p-svg">
+          <svg viewBox="0 0 360 120" role="img" aria-label="任意の先験分布からデータ分布へのパス設計">
+            <rect x="14" y="24" width="110" height="72" rx="12" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="2"/>
+            <text x="69" y="56" text-anchor="middle" font-size="16" class="c5-svg-txt">非ガウスもOK</text>
+            <text x="69" y="78" text-anchor="middle" class="c5-svg-sub">任意の先験 <tspan class="dg-svg-math">π</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="11">1</tspan></text>
+            <path d="M 130 60 C 165 26, 195 94, 230 60" fill="none" stroke="var(--accent-ok)" stroke-width="3.5"/>
+            <rect x="236" y="24" width="110" height="72" rx="12" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="2"/>
+            <text x="291" y="56" text-anchor="middle" font-size="16" class="c5-svg-txt">目標分布</text>
+            <text x="291" y="78" text-anchor="middle" class="c5-svg-sub">任意データ <tspan class="dg-svg-math">π</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="11">0</tspan></text>
+          </svg>
+        </div>
+        <p class="c5-prac-txt">ガウス以外でも任意の2分布を自由な軌道 <span class="dg-tex-inline" data-tex="(\alpha_t, \sigma_t)"></span> で結べる！</p>
+      </div>
+      <div id="c5-p-infer" class="dg-card-glow c5-prac-card">
+        <div class="dg-card-head">
+          <div class="dg-card-title-group"><svg width="22" height="22"><use href="#dg-ico-loop" color="var(--accent-primary)"/></svg><h3 class="dg-card-title">3. 推論時の ODE ⇔ SDE 変換</h3></div>
+        </div>
+        <div class="dg-svg-stage c5-p-svg">
+          <svg viewBox="0 0 360 120" role="img" aria-label="v_theta学習からs_theta逆算してODEとSDEを切替">
+            <rect x="14" y="26" width="102" height="68" rx="12" fill="rgba(139,92,246,0.18)" stroke="#8b5cf6" stroke-width="2.5"/>
+            <text x="65" y="56" text-anchor="middle" font-size="17" class="c5-svg-txt"><tspan class="dg-svg-math">v</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">θ</tspan><tspan dy="-3"> 学習</tspan></text>
+            <text x="65" y="78" text-anchor="middle" class="c5-svg-sub">安定学習</text>
+            <path d="M 122 60 L 164 60" stroke="var(--accent-primary)" stroke-width="3"/>
+            <rect x="168" y="14" width="178" height="40" rx="10" fill="rgba(14,165,233,0.16)" stroke="#0ea5e9" stroke-width="2"/>
+            <text x="257" y="40" text-anchor="middle" font-size="15" class="c5-svg-txt">高速 ODE 生成</text>
+            <rect x="168" y="66" width="178" height="40" rx="10" fill="rgba(20,184,166,0.16)" stroke="#14b8a6" stroke-width="2"/>
+            <text x="257" y="92" text-anchor="middle" font-size="15" class="c5-svg-txt"><tspan class="dg-svg-math">s</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">θ</tspan><tspan dy="-3"> 逆算 → SDE</tspan></text>
+          </svg>
+        </div>
+        <p class="c5-prac-txt"><span class="dg-math-inline"><span class="dg-svg-math">v</span><sub>θ</sub></span> で安定学習した後、大統一公式で <span class="dg-math-inline"><span class="dg-svg-math">s</span><sub>θ</sub></span> を逆算して確率的 SDE 生成も選べる！</p>
+      </div>
+    </div>
+    <div id="c5-prac-summary" class="dg-callout dg-callout-ok">理論の一致 ＝ どの形式で「賢く安定して学び」、どの積分器で「速く／美しく生成する」かを選べる最強の武器！</div>
+  </div>
+
+  <div id="c5-phase-c" class="c5-phase dg-col dg-wide-safe">
+    <div class="dg-title-bar dg-cutin-head">
+      <h2 class="dg-heading">Part B 総決算マトリクス ＆ 軌道交差の謎から第4回「最適輸送」へ</h2>
+      <span class="dg-pill-ok">Phase 3　3つの視点の完全マップ</span>
+    </div>
+    <div class="dg-stack">
+      <div id="c5-backbone-grid" class="dg-grid-3">
+        <div class="dg-card c5-matrix-card c5-card-teal">
+          <div class="dg-card-head"><h3 class="dg-card-title" style="color:#2dd4bf">第1回：変分視点</h3><span class="dg-pill-muted">ELBO</span></div>
+          <p class="c5-prac-txt">逆事後 KL からノイズ予測 <span class="dg-tex-inline" data-tex="\eps_\theta"></span> を学習</p>
+        </div>
+        <div class="dg-card c5-matrix-card c5-card-cyan">
+          <div class="dg-card-head"><h3 class="dg-card-title" style="color:#38bdf8">第2回：スコア視点</h3><span class="dg-pill-muted">Score SDE</span></div>
+          <p class="c5-prac-txt">スコア <span class="dg-tex-inline" data-tex="\mathbf{s}_\theta"></span> と確率フロー ODE で生成</p>
+        </div>
+        <div class="dg-card-glow c5-matrix-card">
+          <div class="dg-card-head"><h3 class="dg-card-title" style="color:#c4b5fd">第3回：フロー視点</h3><span class="dg-pill-accent">CFM / ODE</span></div>
+          <p class="c5-prac-txt">速度場 <span class="dg-tex-inline" data-tex="\mathbf{v}_\theta"></span> へ直接回帰・直線補間</p>
+        </div>
+      </div>
+      <div id="c5-backbone-bar" class="dg-callout c5-backbone-bar">共通骨格：1サンプルに条件付けて回帰（DSM / CFM） ＋ 連続確率輸送で生成</div>
+    </div>
+    <div class="dg-grid-2 c5-grid-c">
+      <div id="c5-crossing-card" class="dg-card c5-prac-card">
+        <div class="dg-card-head">
+          <div class="dg-card-title-group"><svg width="22" height="22"><use href="#dg-ico-alert" color="var(--accent-warn)"/></svg><h3 class="dg-card-title">残された謎：ランダムペアの「軌道交差」</h3></div>
+          <span class="dg-pill-warn">なぜ少し曲がる？</span>
+        </div>
+        <div id="c5-crossing-svg" class="dg-svg-stage c5-cross-svg">
+          <svg viewBox="0 0 520 155" role="img" aria-label="ランダムペアの交差により平均軌道が曲がる図解">
+            <line x1="64" y1="30" x2="456" y2="122" stroke="var(--accent-danger)" stroke-width="2" stroke-dasharray="6 5" opacity="0.7"/>
+            <line x1="64" y1="122" x2="456" y2="30" stroke="var(--accent-danger)" stroke-width="2" stroke-dasharray="6 5" opacity="0.7"/>
+            <path id="c5-cross-p1" d="M 64 30 Q 260 70 456 30" fill="none" stroke="#a78bfa" stroke-width="4"/>
+            <path id="c5-cross-p2" d="M 64 122 Q 260 82 456 122" fill="none" stroke="#38bdf8" stroke-width="4"/>
+            <circle cx="64" cy="30" r="7" fill="var(--accent-warn)"/><circle cx="64" cy="122" r="7" fill="var(--accent-warn)"/>
+            <circle cx="456" cy="30" r="7" fill="var(--accent-ok)"/><circle cx="456" cy="122" r="7" fill="var(--accent-ok)"/>
+            <text x="34" y="35" text-anchor="middle" font-size="14" class="c5-svg-txt" fill="var(--accent-warn)"><tspan class="dg-svg-math">ε</tspan><tspan class="dg-svg-math-rm" dy="-5" font-size="10">(1)</tspan></text>
+            <text x="34" y="127" text-anchor="middle" font-size="14" class="c5-svg-txt" fill="var(--accent-warn)"><tspan class="dg-svg-math">ε</tspan><tspan class="dg-svg-math-rm" dy="-5" font-size="10">(2)</tspan></text>
+            <text x="488" y="35" text-anchor="middle" font-size="14" class="c5-svg-txt" fill="var(--accent-ok)"><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="10">0</tspan><tspan class="dg-svg-math-rm" dy="-9" font-size="10">(2)</tspan></text>
+            <text x="488" y="127" text-anchor="middle" font-size="14" class="c5-svg-txt" fill="var(--accent-ok)"><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="10">0</tspan><tspan class="dg-svg-math-rm" dy="-9" font-size="10">(1)</tspan></text>
+            <circle id="c5-cross-node" cx="260" cy="76" r="10" fill="var(--accent-warn)"/>
+            <text x="260" y="148" text-anchor="middle" font-size="15" class="c5-svg-txt" fill="var(--accent-warn)">交差点で速度を平均化するため軌道が折れ曲がる！</text>
+          </svg>
+        </div>
+      </div>
+      <div id="c5-ep4-bridge" class="dg-card c5-card-amber c5-prac-card">
+        <div class="dg-card-head">
+          <div class="dg-card-title-group"><svg width="24" height="24"><use href="#dg-ico-sparkles" color="#f59e0b"/></svg><h3 class="dg-card-title" style="color:#fbbf24">第4回（Part C）予告：最適輸送 ＆ Guidance</h3></div>
+          <span class="dg-pill-warn">NEXT</span>
+        </div>
+        <ul class="c5-ep4-list">
+          <li><strong>最適輸送 (OT) ＆ Reflow</strong>：ペアの交差をほどき、真に曲がらない直線軌道を作る！</li>
+          <li><strong>Guidance (CFG) の原理</strong>：テキストやクラス条件で狙い通りに出力を操る仕組みとは？</li>
+        </ul>
+        <div class="dg-chip-row"><span class="dg-chip" style="border-color:#f59e0b;color:#fbbf24">Part C：生成の制御と高速化へ突入！</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch05_grand_unification'] = function (tl, cues, data) {
+    var m = window.dgMotion;
+    var endT = (data && data.duration ? data.duration - 0.25 : cues.c5_zunda_ep4 + 6.5);
+
+    gsap.set('#c5-eq-a2, #c5-eq-a3, #c5-pfode-badge', { opacity: 0 });
+    m.reveal(tl, '#c5-phase-a .dg-title-bar, #c5-review-lin, #c5-hero-a, #c5-hub-wrap', 0.1, { y: 10, duration: 0.36, stagger: 0.08 });
+    m.pulse(tl, '#c5-hub-wrap', cues.c5_four_targets, cues.c5_review_lin - 0.2, { scale: 1.015, minOpacity: 0.88 });
+    m.pulse(tl, '#c5-review-lin', cues.c5_review_lin, cues.c5_sys_eq - 0.2, { scale: 1.015, minOpacity: 0.86 });
+    m.pulse(tl, '#c5-hero-a', cues.c5_sys_eq, cues.c5_subst_v - 0.2, { scale: 1.01, minOpacity: 0.9 });
+
+    m.swapEq(tl, '#c5-eq-a1', '#c5-eq-a2', cues.c5_subst_v);
+    m.flowDash(tl, '#c5-hub-f1, #c5-hub-f2, #c5-hub-f3', cues.c5_subst_v + 0.3, cues.c5_phase2_prac - 0.25, { dash: '8 10', speed: 36, initialOpacity: 0, opacity: 0.88 });
+    m.highlightTerm(tl, '#c5-eps-hat', cues.c5_score_link, cues.c5_unify_eq - 0.2);
+
+    m.swapEq(tl, '#c5-eq-a2', '#c5-eq-a3', cues.c5_unify_eq);
+    m.reveal(tl, '#c5-pfode-badge', cues.c5_pfode_match, { y: 8, duration: 0.35 });
+    m.pulse(tl, '#c5-pfode-badge', cues.c5_pfode_match + 0.35, cues.c5_tsumugi_cutin - 0.2, { scale: 1.02, minOpacity: 0.86 });
+
+    m.switchPhase(tl, '#c5-phase-a', '#c5-phase-b', cues.c5_phase2_prac, { duration: 0.18 });
+    m.focus(tl, '#c5-p-w', '#c5-p-w, #c5-p-path, #c5-p-infer', cues.c5_diff1_weight, { until: cues.c5_diff2_path });
+    m.barGrow(tl, '#c5-bar-score', cues.c5_diff1_snr, { duration: 0.8 });
+    m.barGrow(tl, '#c5-bar-cfm', cues.c5_diff1_vwin, { duration: 0.8 });
+    m.focus(tl, '#c5-p-path', '#c5-p-w, #c5-p-path, #c5-p-infer', cues.c5_diff2_path, { until: cues.c5_diff3_sde });
+    m.focus(tl, '#c5-p-infer', '#c5-p-w, #c5-p-path, #c5-p-infer', cues.c5_diff3_sde, { until: cues.c5_zunda_prac });
+    m.unfocus(tl, '#c5-p-w, #c5-p-path, #c5-p-infer', cues.c5_zunda_prac);
+    m.pulse(tl, '#c5-prac-summary', cues.c5_zunda_prac + 0.1, cues.c5_phase3_map - 0.25, { scale: 1.015, minOpacity: 0.88 });
+
+    m.switchPhase(tl, '#c5-phase-b', '#c5-phase-c', cues.c5_phase3_map, { duration: 0.18 });
+    m.reveal(tl, '#c5-backbone-grid > div', cues.c5_phase3_map + 0.25, { y: 10, duration: 0.35, stagger: 0.15 });
+    m.drawPath(tl, '#c5-cross-p1, #c5-cross-p2', cues.c5_crossing_q, { duration: 1.0, stagger: 0.2 });
+    m.pulse(tl, '#c5-cross-node', cues.c5_crossing_ans, cues.c5_ep4_ot - 0.2, { scale: 1.15, minOpacity: 0.8 });
+    m.pulse(tl, '#c5-ep4-bridge', cues.c5_ep4_ot, endT, { scale: 1.02, minOpacity: 0.88 });
+  };
+</script>

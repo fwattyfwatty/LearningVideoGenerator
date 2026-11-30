@@ -1,0 +1,140 @@
+<style>
+  .c1-scene { font-family: "Noto Sans JP", sans-serif; gap: 14px; padding-bottom: 12px; box-sizing: border-box; }
+  .c1-hero { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex-shrink: 0; }
+  .c1-hero-sub { font-size: 20px; font-weight: 700; color: var(--text-secondary); margin: 0; }
+  .c1-grid { flex: 1; min-height: 0; align-items: stretch; }
+  .c1-road-list { gap: 7px; flex: 1; justify-content: center; }
+  .c1-road-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 13px; border-radius: 12px; background: var(--bg-card-muted); border: 1px solid var(--border-subtle); font-size: 18px; font-weight: 700; color: var(--text-secondary); }
+  .c1-road-done { border-color: color-mix(in srgb, #10b981 48%, var(--border-subtle)); color: var(--text-primary); }
+  .c1-road-active { background: color-mix(in srgb, #0ea5e9 18%, var(--bg-card-muted)); border: 2px solid #0ea5e9; color: var(--text-primary); box-shadow: 0 0 18px color-mix(in srgb, #0ea5e9 26%, transparent); }
+  .c1-road-ep3 { border-color: color-mix(in srgb, #8b5cf6 52%, var(--border-subtle)); }
+  .c1-road-num { display: inline-block; min-width: 34px; font-weight: 900; color: var(--accent-primary); }
+  .c1-road-done .c1-road-num { color: #10b981; }
+  .c1-road-ep3 .c1-road-num { color: #a78bfa; }
+  .c1-bridge-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 12px; background: color-mix(in srgb, #8b5cf6 16%, var(--bg-card-muted)); border: 2px solid color-mix(in srgb, #8b5cf6 68%, transparent); font-size: 18px; font-weight: 800; color: var(--text-primary); align-self: flex-start; }
+  .c1-svg-wrap { flex: 1; min-height: 190px; padding: 8px 12px; }
+  .c1-svg-wrap svg { width: 100%; height: 100%; display: block; }
+  .c1-formula-strip { padding: 10px 16px; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; }
+  .c1-formula-strip .katex { font-size: 1.24em; }
+  .c1-goals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; flex-shrink: 0; }
+  .c1-goal-chip { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 14px; border-radius: 14px; background: color-mix(in srgb, #0ea5e9 13%, var(--bg-card)); border: 2px solid color-mix(in srgb, #0ea5e9 58%, var(--border-subtle)); font-size: 18px; font-weight: 800; color: var(--text-primary); text-align: center; white-space: nowrap; }
+</style>
+<div class="c1-scene dg-col">
+  <div id="c1-hero-box" class="c1-hero">
+    <span class="dg-hero-badge"><span class="dg-hero-dot"></span>シリーズ第2回 / Part B Ch.3 &amp; Ch.4</span>
+    <h1 class="dg-hero-title">徹底解剖！The Principles of Diffusion Models 第2回：<span class="dg-text-accent">スコアの幾何学</span>と確率微分方程式</h1>
+  </div>
+
+  <div class="dg-grid-2 c1-grid">
+    <div id="c1-card-roadmap" class="dg-card dg-card-flex">
+      <div class="dg-card-head dg-card-head-left">
+        <div class="dg-card-title-group">
+          <svg width="24" height="24" aria-hidden="true"><use href="#dg-ico-book" color="var(--accent-primary)"/></svg>
+          <h2 class="dg-card-title">全6回シリーズ ロードマップ</h2>
+        </div>
+      </div>
+      <div class="dg-stack c1-road-list">
+        <div class="c1-road-item c1-road-done"><span><span class="c1-road-num">#1</span>変分的視点 VAE → DDPM</span><span class="dg-pill-ok">✓ 履修済</span></div>
+        <div id="c1-row-2" class="c1-road-item c1-road-active"><span><span class="c1-road-num">#2</span>スコアの幾何学と Score SDE</span><span class="dg-pill-accent">今回の主役</span></div>
+        <div class="c1-road-item c1-road-ep3"><span><span class="c1-road-num">#3</span>Flow Matching と大統一</span><span class="dg-pill-muted">次回予告</span></div>
+        <div class="c1-road-item"><span><span class="c1-road-num">#4</span>最適輸送と CFG</span><span class="dg-pill-muted">発展</span></div>
+        <div class="c1-road-item"><span><span class="c1-road-num">#5</span>高次ソルバー・蒸留・Flow-Map</span><span class="dg-pill-muted">高速化</span></div>
+        <div class="c1-road-item"><span><span class="c1-road-num">#6</span>離散拡散と統一基盤</span><span class="dg-pill-muted">総括</span></div>
+      </div>
+      <div id="c1-bridge-pill" class="c1-bridge-pill">
+        <svg width="20" height="20" aria-hidden="true"><use href="#dg-ico-sparkles" color="#a78bfa"/></svg>
+        <span>高校数学 → 大学数学ミニ復習 4回つき</span>
+      </div>
+    </div>
+
+    <div id="c1-card-field" class="dg-card-glow dg-card-flex">
+      <div class="dg-card-head">
+        <div class="dg-card-title-group">
+          <svg width="24" height="24" aria-hidden="true"><use href="#dg-ico-compass" color="var(--accent-primary)"/></svg>
+          <h2 class="dg-card-title">確率の山のコンパス「スコア場」</h2>
+        </div>
+        <span class="dg-pill-accent">対数密度の勾配</span>
+      </div>
+      <div class="dg-svg-stage c1-svg-wrap">
+        <svg viewBox="0 0 560 270" role="img" aria-label="2次元多峰確率分布の等高線と山頂へ向かうシアン色のスコア矢印場および連続軌道">
+          <defs>
+            <marker id="c1-arr-cyan" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="c1-arr-amber" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <rect x="10" y="10" width="540" height="250" rx="14" fill="rgba(15,23,42,0.45)" stroke="rgba(56,189,248,0.22)" stroke-width="1.5"/>
+          <!-- Peak 1 contours (left-bottom) -->
+          <ellipse cx="170" cy="175" rx="125" ry="76" fill="rgba(16,185,129,0.06)" stroke="rgba(16,185,129,0.34)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <ellipse cx="170" cy="175" rx="84" ry="50" fill="rgba(16,185,129,0.11)" stroke="rgba(16,185,129,0.52)" stroke-width="1.8"/>
+          <ellipse cx="170" cy="175" rx="44" ry="26" fill="rgba(16,185,129,0.20)" stroke="#10b981" stroke-width="2.2"/>
+          <circle cx="170" cy="175" r="8" fill="#34d399"/>
+          <!-- Peak 2 contours (right-top) -->
+          <ellipse cx="395" cy="96" rx="126" ry="76" fill="rgba(14,165,233,0.06)" stroke="rgba(14,165,233,0.34)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <ellipse cx="395" cy="96" rx="84" ry="50" fill="rgba(14,165,233,0.11)" stroke="rgba(14,165,233,0.52)" stroke-width="1.8"/>
+          <ellipse cx="395" cy="96" rx="44" ry="26" fill="rgba(14,165,233,0.20)" stroke="#0ea5e9" stroke-width="2.2"/>
+          <circle cx="395" cy="96" r="8" fill="#38bdf8"/>
+          <!-- Cyan score vector arrows converging uphill -->
+          <line x1="62" y1="220" x2="108" y2="198" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#c1-arr-cyan)"/>
+          <line x1="78" y1="122" x2="122" y2="148" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#c1-arr-cyan)"/>
+          <line x1="172" y1="244" x2="171" y2="208" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#c1-arr-cyan)"/>
+          <line x1="262" y1="224" x2="220" y2="198" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#c1-arr-cyan)"/>
+          <line x1="286" y1="68" x2="334" y2="82" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#c1-arr-cyan)"/>
+          <line x1="395" y1="28" x2="395" y2="62" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#c1-arr-cyan)"/>
+          <line x1="504" y1="62" x2="458" y2="78" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#c1-arr-cyan)"/>
+          <line x1="482" y1="162" x2="440" y2="132" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#c1-arr-cyan)"/>
+          <line x1="322" y1="168" x2="358" y2="134" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#c1-arr-cyan)"/>
+          <!-- Continuous SDE / PF-ODE streamlines -->
+          <path id="c1-stream-1" d="M46 66 C88 106, 118 144, 160 170" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+          <path id="c1-stream-2" d="M278 242 C314 198, 352 146, 388 104" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+          <path id="c1-stream-3" d="M518 212 C474 176, 444 142, 405 106" fill="none" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round" marker-end="url(#c1-arr-amber)"/>
+          <!-- Labels -->
+          <text x="170" y="140" text-anchor="middle" font-size="16" font-weight="800" fill="#6ee7b7">元データの山 1</text>
+          <text x="395" y="138" text-anchor="middle" font-size="16" font-weight="800" fill="#7dd3fc">元データの山 2</text>
+          <rect x="26" y="20" width="218" height="32" rx="8" fill="rgba(14,165,233,0.18)" stroke="rgba(56,189,248,0.55)" stroke-width="1.5"/>
+          <text x="135" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#e0f2fe">矢印 <tspan class="dg-svg-math" fill="#38bdf8">∇</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12" fill="#38bdf8">x</tspan><tspan dy="-3"> log </tspan><tspan class="dg-svg-math" fill="#38bdf8">p</tspan> に沿って登る</text>
+        </svg>
+      </div>
+      <div class="dg-math-box c1-formula-strip">
+        <div data-tex="\mathbf{s}_\theta(\x,t) \approx \nabla_{\x}\log p_t(\x) \;\leftrightarrow\; d\x = \mathbf{f}\,dt + g\,d\mathbf{w}"></div>
+        <span class="dg-pill-ok">連続時間へ</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="c1-goals dg-title-bottom-safe">
+    <div id="c1-goal-chip-1" class="c1-goal-chip">① EBM・スコアとランジュバン</div>
+    <div id="c1-goal-chip-2" class="c1-goal-chip">② DSM と多段階 NCSN</div>
+    <div id="c1-goal-chip-3" class="c1-goal-chip">③ Score SDE と確率フローODE</div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch01_intro'] = function (tl, cues, data) {
+    const motion = window.dgMotion;
+    const endT = data && data.duration ? data.duration - 0.25 : cues.c1_go + 6.0;
+
+    gsap.set('#c1-bridge-pill', { opacity: 0 });
+    gsap.set('#c1-goal-chip-1, #c1-goal-chip-2, #c1-goal-chip-3', { opacity: 0 });
+
+    motion.reveal(tl, '#c1-hero-box, #c1-card-roadmap, #c1-card-field', cues.c1_title, { y: 12, duration: 0.38, stagger: 0.08 });
+
+    motion.focus(tl, '#c1-card-field', '#c1-card-roadmap, #c1-card-field', cues.c1_recap_bridge, { dimOpacity: 0.52 });
+    motion.flowDash(tl, '#c1-stream-1, #c1-stream-2, #c1-stream-3', cues.c1_compass_img, cues.c1_series_map - 0.2, { dash: '9 11', speed: 46, opacity: 0.95 });
+
+    motion.focus(tl, '#c1-card-roadmap', '#c1-card-roadmap, #c1-card-field', cues.c1_series_map, { dimOpacity: 0.52 });
+    motion.pulse(tl, '#c1-row-2', cues.c1_series_map, cues.c1_zunda_worry - 0.2, { scale: 1.02, minOpacity: 0.85 });
+
+    motion.unfocus(tl, '#c1-card-roadmap, #c1-card-field', cues.c1_zunda_worry);
+    motion.reveal(tl, '#c1-bridge-pill', cues.c1_metan_reassure, { y: 10, duration: 0.36 });
+    motion.pulse(tl, '#c1-bridge-pill', cues.c1_metan_reassure + 0.4, cues.c1_goal_1 - 0.2, { scale: 1.03, minOpacity: 0.88 });
+
+    motion.reveal(tl, '#c1-goal-chip-1', cues.c1_goal_1, { y: 12, duration: 0.35 });
+    motion.reveal(tl, '#c1-goal-chip-2', cues.c1_goal_2, { y: 12, duration: 0.35 });
+    motion.reveal(tl, '#c1-goal-chip-3', cues.c1_goal_3, { y: 12, duration: 0.35 });
+
+    motion.flowDash(tl, '#c1-stream-1, #c1-stream-2, #c1-stream-3', cues.c1_go, endT, { dash: '9 11', speed: 50, opacity: 0.95 });
+    motion.pulse(tl, '#c1-goal-chip-1, #c1-goal-chip-2, #c1-goal-chip-3', cues.c1_go, endT, { scale: 1.02, minOpacity: 0.88 });
+  };
+</script>

@@ -1,0 +1,179 @@
+<style>
+  .c6-scene {
+    font-family: "Noto Sans JP", sans-serif;
+    gap: 14px;
+    padding-bottom: 6px;
+    box-sizing: border-box;
+  }
+  .c6-grid {
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+  }
+  .c6-card-body {
+    flex: 1;
+    justify-content: center;
+    gap: 14px;
+  }
+  .c6-lead {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--text-primary);
+  }
+  .c6-sub {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.48;
+    color: var(--text-secondary);
+  }
+  .c6-math-chip {
+    padding: 10px 14px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .c6-math-chip .katex {
+    font-size: 1.32em;
+  }
+  .c6-recap-strip {
+    padding: 10px 18px;
+    flex-shrink: 0;
+  }
+  .c6-recap-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .c6-recap-desc {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+  .c6-next-bar {
+    padding: 12px 20px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .c6-next-label {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  .c6-chip-done {
+    color: var(--text-secondary);
+    opacity: 0.85;
+  }
+  .c6-chip-ep2 {
+    background: rgba(14, 165, 233, 0.2);
+    border: 2px solid #0ea5e9;
+    color: var(--text-primary);
+    box-shadow: 0 0 18px rgba(14, 165, 233, 0.28);
+  }
+</style>
+<div class="c6-scene dg-col">
+  <div id="c6-title-bar" class="dg-title-bar">
+    <h2 class="dg-heading">第1回まとめ：変分的視点が見せてくれた一本道</h2>
+    <span class="dg-pill-ok">Part A &amp; Ch.2 完結</span>
+  </div>
+
+  <div class="dg-grid-3 c6-grid">
+    <div id="c6-p1" class="dg-card dg-card-flex">
+      <div class="dg-card-head dg-card-head-left">
+        <div class="dg-card-title-group">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#dg-ico-layers" color="var(--accent-primary)"/></svg>
+          <h3 class="dg-card-title">POINT 1：KL → 最尤推定と ELBO</h3>
+        </div>
+      </div>
+      <div class="dg-stack c6-card-body">
+        <p class="c6-lead">対数法則で <span class="dg-tex-inline" data-tex="\KL(p_{\mathrm{data}}\|p_\theta)"></span> を展開すると、未知定数が消えて最尤推定と一致する。</p>
+        <p class="c6-sub">積分不能な周辺尤度 <span class="dg-tex-inline" data-tex="\log p_\theta(\x)"></span> を、下からの安全床 ELBO で押し上げる。</p>
+      </div>
+      <div class="dg-math-box c6-math-chip">
+        <div data-tex="\log p_\theta(\x) \ge \mathrm{ELBO}"></div>
+      </div>
+    </div>
+
+    <div id="c6-p2" class="dg-card dg-card-flex">
+      <div class="dg-card-head dg-card-head-left">
+        <div class="dg-card-title-group">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#dg-ico-zap" color="var(--accent-primary)"/></svg>
+          <h3 class="dg-card-title">POINT 2：固定HVAEと一発ワープ</h3>
+        </div>
+      </div>
+      <div class="dg-stack c6-card-body">
+        <p class="c6-lead">同次元・固定ガウス・終端 <span class="dg-tex-inline" data-tex="\x_T \approx \N(\mathbf{0},\mathbf{I})"></span> の 3 制約でエンコーダ学習を不要化。</p>
+        <p class="c6-sub">分散保存 <span class="dg-tex-inline" data-tex="\alpha_t+\beta_t=1"></span> により、任意時刻 <span class="dg-tex-inline" data-tex="t"></span> へ閉形式で一発サンプリングできる。</p>
+      </div>
+      <div class="dg-math-box c6-math-chip">
+        <div data-tex="\x_t = \sqrt{\abar_t}\,\x_0 + \sqrt{1-\abar_t}\,\eps"></div>
+      </div>
+    </div>
+
+    <div id="c6-p3" class="dg-card-glow dg-card-flex">
+      <div class="dg-card-head dg-card-head-left">
+        <div class="dg-card-title-group">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#dg-ico-target" color="var(--accent-primary)"/></svg>
+          <h3 class="dg-card-title">POINT 3：内分点と <span class="dg-tex-inline" data-tex="L_{\mathrm{simple}}"></span> → スコア</h3>
+        </div>
+      </div>
+      <div class="dg-stack c6-card-body">
+        <p class="c6-lead"><span class="dg-tex-inline" data-tex="\x_0"></span> 条件付けの内分点 <span class="dg-tex-inline" data-tex="\mutilde_t"></span> を予測し、重み <span class="dg-tex-inline" data-tex="w_t=1"></span> で大域構造を優先。</p>
+        <p class="c6-sub">ノイズ予測 <span class="dg-tex-inline" data-tex="\eps_\theta"></span> は対数密度勾配 <span class="dg-tex-inline" data-tex="\nabla_{\x}\log q"></span>（スコア）と直結する。</p>
+      </div>
+      <div class="dg-math-box c6-math-chip">
+        <div data-tex="L_{\mathrm{simple}} = \E[\|\eps - \eps_\theta(\x_t,t)\|^2]"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="c6-review-recap" class="dg-review-card c6-recap-strip">
+    <div class="c6-recap-left">
+      <span class="dg-pill-accent">大学数学ミニ復習 4選</span>
+      <span class="c6-recap-desc">高校数学からつながった 4 つの道具</span>
+    </div>
+    <div class="dg-chip-row">
+      <span class="dg-chip"><span class="dg-tex-inline" data-tex="\E_{\x\sim p}"></span><span>期待値</span></span>
+      <span class="dg-chip"><span class="dg-tex-inline" data-tex="\int d\z"></span><span>周辺化</span></span>
+      <span class="dg-chip"><span class="dg-tex-inline" data-tex="\beta_t\mathbf{I}"></span><span>等方共分散</span></span>
+      <span class="dg-chip"><span class="dg-tex-inline" data-tex="\nabla"></span><span>勾配</span></span>
+    </div>
+  </div>
+
+  <div id="c6-next-bar" class="dg-card c6-next-bar">
+    <span class="c6-next-label">シリーズ全体マップ</span>
+    <div class="dg-chip-row">
+      <span class="dg-chip c6-chip-done">#1 変分的視点（完了）</span>
+      <span id="c6-chip-ep2" class="dg-chip c6-chip-ep2">#2 スコアの幾何学と Score SDE（次回）</span>
+      <span class="dg-chip">#3 Flow Matching</span>
+      <span class="dg-chip">#4 最適輸送と CFG</span>
+      <span class="dg-chip">#5 蒸留・Flow-Map</span>
+      <span class="dg-chip">#6 離散拡散</span>
+    </div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch06_summary'] = function (tl, cues, data) {
+    const motion = window.dgMotion;
+    const endT = data && data.duration ? data.duration - 0.3 : 60.2;
+
+    motion.reveal(tl, '#c6-title-bar, #c6-p1, #c6-p2, #c6-p3, #c6-review-recap, #c6-next-bar', 0.15, { y: 12, duration: 0.34, stagger: 0.07 });
+
+    motion.focus(tl, '#c6-p1', '#c6-p1, #c6-p2, #c6-p3', cues.c6_point1);
+    motion.focus(tl, '#c6-p2', '#c6-p1, #c6-p2, #c6-p3', cues.c6_point2);
+    motion.focus(tl, '#c6-p3', '#c6-p1, #c6-p2, #c6-p3', cues.c6_point3);
+
+    motion.unfocus(tl, '#c6-p1, #c6-p2, #c6-p3', cues.c6_zunda_recap);
+    motion.pulse(tl, '#c6-review-recap', cues.c6_zunda_recap + 0.15, cues.c6_next_ep2 - 0.15, { scale: 1.02, minOpacity: 0.88 });
+
+    motion.focus(tl, '#c6-next-bar', '#c6-p1, #c6-p2, #c6-p3, #c6-review-recap, #c6-next-bar', cues.c6_next_ep2, { dimOpacity: 0.65 });
+    motion.pulse(tl, '#c6-chip-ep2', cues.c6_next_ep2 + 0.2, endT, { scale: 1.04, minOpacity: 0.86 });
+  };
+</script>

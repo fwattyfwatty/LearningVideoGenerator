@@ -1,0 +1,287 @@
+<style>
+  .c4-scene { position: relative; height: 100%; font-family: "Noto Sans JP", sans-serif; }
+  .c4-phase { position: absolute; inset: 0; padding-bottom: 24px; box-sizing: border-box; gap: 12px; }
+  .c4-body { flex: 1; min-height: 0; padding-top: 88px; gap: 14px; }
+  .c4-hero-a { flex: 0 0 auto; min-height: 184px; padding: 20px 24px 16px; }
+  .c4-hero-b { flex: 0 0 auto; min-height: 150px; padding: 14px 24px; }
+  .c4-hero-c { flex: 0 0 auto; min-height: 176px; padding: 20px 24px 14px; }
+  .c4-stage-a { min-height: 136px; }
+  .c4-stage-b { min-height: 118px; }
+  .c4-stage-c { min-height: 132px; }
+  .c4-hero-a .dg-eq-step, .c4-hero-c .dg-eq-step { gap: 30px; }
+  .c4-hero-a .katex { font-size: 1.54em; }
+  .c4-hero-b .katex { font-size: 1.62em; }
+  .c4-hero-c .katex { font-size: 1.54em; }
+  .c4-step-tag { font-size: 18px; font-weight: 800; color: var(--accent-primary); letter-spacing: 0.03em; }
+  .c4-brace-stage { position: relative; min-height: 66px; flex-shrink: 0; }
+  .c4-brace-step { position: absolute; inset: 0; display: flex; align-items: stretch; gap: 16px; }
+  .c4-svg-a { flex: 1; min-height: 220px; padding: 8px 14px; }
+  .c4-svg-b { flex: 1; min-height: 200px; padding: 8px 16px; }
+  .c4-svg-a svg, .c4-svg-b svg, .c4-equiv-svg svg { width: 100%; height: 100%; }
+  .c4-grid-c { flex: 1; min-height: 230px; align-items: stretch; }
+  .c4-card-fill { display: flex; flex-direction: column; gap: 10px; min-height: 0; padding: 16px 20px; }
+  .c4-equiv-svg { flex: 1; min-height: 180px; padding: 8px 10px; }
+  .c4-wt-chart { flex: 0 0 175px; height: 175px; padding: 6px 10px; }
+  .c4-wt-note { padding: 10px 14px; font-size: 16px; line-height: 1.35; }
+  .c4-svg-txt { font-family: "Noto Sans JP", sans-serif; font-weight: 800; fill: var(--text-primary); }
+  .c4-svg-sub { font-family: "Noto Sans JP", sans-serif; font-weight: 700; fill: var(--text-secondary); font-size: 15px; }
+  .c4-box-danger { fill: color-mix(in srgb, var(--accent-danger) 14%, var(--bg-card)); stroke: var(--accent-danger); stroke-width: 2.5; }
+  .c4-box-ok { fill: color-mix(in srgb, var(--accent-ok) 15%, var(--bg-card)); stroke: var(--accent-ok); stroke-width: 3; }
+  .c4-box-accent { fill: color-mix(in srgb, var(--accent-primary) 16%, var(--bg-card)); stroke: var(--accent-primary); stroke-width: 3; }
+  .c4-box-warn { fill: color-mix(in srgb, var(--accent-warn) 15%, var(--bg-card)); stroke: var(--accent-warn); stroke-width: 3; }
+  .c4-box-sec { fill: color-mix(in srgb, var(--accent-secondary) 15%, var(--bg-card)); stroke: var(--accent-secondary); stroke-width: 2.5; }
+  .c4-edge-ok { fill: none; stroke: var(--accent-ok); stroke-width: 3.5; }
+  .c4-edge-accent { fill: none; stroke: var(--accent-primary); stroke-width: 3.5; }
+  .c4-edge-warn { fill: none; stroke: var(--accent-warn); stroke-width: 3.5; }
+  .c4-edge-flow { fill: none; stroke: var(--text-primary); stroke-width: 2.5; }
+  #c4-phase-b, #c4-phase-c { opacity: 0; }
+</style>
+<div class="c4-scene">
+  <div id="c4-phase-a" class="c4-phase dg-col">
+    <div class="dg-title-bar dg-cutin-head">
+      <h2 class="dg-heading">ELBO の 3項分解と <span class="dg-math-inline"><span class="dg-svg-math">x</span><sub>0</sub></span> 条件付きベイズ逆事後分布</h2>
+      <span class="dg-pill-accent">Phase 1　未知の逆遷移を解く鍵</span>
+    </div>
+    <div class="c4-body dg-cutin-body dg-stack">
+      <div id="c4-hero-a" class="dg-eq-card dg-eq-hero c4-hero-a">
+        <div class="dg-eq-stage c4-stage-a">
+          <div id="c4-eq-a1" class="dg-eq-step">
+            <span class="c4-step-tag">STEP 1　変分下限 (ELBO) の 3項分解</span>
+            <div data-tex="\mathcal{L}_{\mathrm{VLB}} = \htmlId{c4-lt}{\htmlClass{dg-eq-term dg-eq-term-danger}{L_T}} + \sum_{t=2}^T \htmlId{c4-lt1}{\htmlClass{dg-eq-term dg-eq-term-accent}{\KL\!\big(q(\x_{t-1}\mid\x_t,\x_0)\,\|\,p_\theta\big)}} + L_0"></div>
+          </div>
+          <div id="c4-eq-a2" class="dg-eq-step">
+            <span class="c4-step-tag">STEP 2　<span class="dg-math-inline"><span class="dg-svg-math">x</span><sub>0</sub></span> を条件に加えると、既知の前向きガウス分布 3つだけで計算可能！</span>
+            <div data-tex="q(\x_{t-1}\mid\x_t,\htmlId{c4-x0-t}{\htmlClass{dg-eq-term dg-eq-term-ok}{\x_0}}) = \frac{q(\x_t\mid\x_{t-1})\,q(\x_{t-1}\mid\x_0)}{q(\x_t\mid\x_0)} = \N(\x_{t-1};\,\mutilde_t,\,\tilde{\beta}_t\mathbf{I})"></div>
+          </div>
+        </div>
+      </div>
+      <div id="c4-svg-a-wrap" class="dg-svg-stage c4-svg-a">
+        <svg viewBox="0 0 1120 270" role="img" aria-label="x0なしでは計算不能だがx0条件付きベイズ三角形なら計算可能">
+          <defs>
+            <marker id="c4-arr-ok" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="var(--accent-ok)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+            <marker id="c4-arr-acc" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          </defs>
+          <g id="c4-no-x0">
+            <rect x="24" y="20" width="388" height="230" rx="18" class="c4-box-danger" stroke-dasharray="8 6"/>
+            <text x="218" y="54" text-anchor="middle" font-size="21" class="c4-svg-txt" fill="var(--accent-danger)"><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="14">0</tspan><tspan dy="-4"> なし：全ルート不定で計算不能</tspan></text>
+            <ellipse cx="145" cy="142" rx="68" ry="42" fill="color-mix(in srgb, var(--accent-danger) 14%, transparent)" stroke="var(--accent-danger)" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="145" y="152" text-anchor="middle" font-size="36" font-weight="900" fill="var(--accent-danger)">?</text>
+            <path d="M214 142 C240 108, 266 108, 290 132" fill="none" stroke="var(--accent-danger)" stroke-width="2.5" stroke-dasharray="5 4"/>
+            <path d="M214 142 C240 176, 266 176, 290 152" fill="none" stroke="var(--accent-danger)" stroke-width="2.5" stroke-dasharray="5 4"/>
+            <rect x="292" y="114" width="96" height="56" rx="12" class="c4-box-warn"/>
+            <text x="340" y="149" text-anchor="middle" font-size="22" class="c4-svg-txt"><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="15">t</tspan></text>
+            <text x="218" y="222" text-anchor="middle" class="c4-svg-sub">どの元画像から来たか不明 → 全通り積分は不能</text>
+          </g>
+          <path d="M430 135 H486" stroke="var(--accent-primary)" stroke-width="4" marker-end="url(#c4-arr-acc)"/>
+          <text x="458" y="116" text-anchor="middle" font-size="16" font-weight="800" fill="var(--accent-primary)">x0 固定</text>
+          <g id="c4-bayes-tri">
+            <rect x="504" y="14" width="592" height="242" rx="18" fill="color-mix(in srgb, var(--accent-primary) 7%, var(--bg-card))" stroke="var(--accent-primary)" stroke-width="2.5"/>
+            <path id="c4-tri-e1" d="M624 176 L760 72" class="c4-edge-ok" marker-end="url(#c4-arr-ok)"/>
+            <path id="c4-tri-e1f" d="M624 176 L760 72" class="c4-edge-flow"/>
+            <path id="c4-tri-e2" d="M844 72 L978 176" class="c4-edge-accent" marker-end="url(#c4-arr-acc)"/>
+            <path id="c4-tri-e2f" d="M844 72 L978 176" class="c4-edge-flow"/>
+            <path id="c4-tri-e3" d="M652 204 H950" class="c4-edge-warn"/>
+            <path id="c4-tri-e3f" d="M652 204 H950" class="c4-edge-flow"/>
+            <g id="c4-tri-x0"><rect x="526" y="176" width="124" height="58" rx="14" class="c4-box-ok"/><text x="588" y="206" text-anchor="middle" font-size="22" class="c4-svg-txt"><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="15">0</tspan></text><text x="588" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-ok)">元画像(既知)</text></g>
+            <g id="c4-tri-xt1"><rect x="740" y="26" width="124" height="56" rx="14" class="c4-box-accent"/><text x="802" y="55" text-anchor="middle" font-size="22" class="c4-svg-txt"><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="15">t−1</tspan></text><text x="802" y="75" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-primary)">一歩前の目標</text></g>
+            <g id="c4-tri-xt"><rect x="954" y="176" width="124" height="58" rx="14" class="c4-box-warn"/><text x="1016" y="206" text-anchor="middle" font-size="22" class="c4-svg-txt"><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="15">t</tspan></text><text x="1016" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-warn)">現在の画像</text></g>
+            <text x="646" y="114" text-anchor="middle" font-size="16" font-weight="800" fill="var(--accent-ok)">q(x_t−1|x_0)</text>
+            <text x="958" y="114" text-anchor="middle" font-size="16" font-weight="800" fill="var(--accent-primary)">q(x_t|x_t−1)</text>
+            <text x="802" y="228" text-anchor="middle" font-size="16" font-weight="800" fill="var(--accent-warn)">q(x_t|x_0)（閉形式ガウス）</text>
+            <g id="c4-tri-badge"><rect x="708" y="130" width="188" height="36" rx="10" class="c4-box-accent"/><text x="802" y="154" text-anchor="middle" font-size="16" font-weight="800" fill="var(--text-primary)">ベイズの定理で即計算！</text></g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div id="c4-phase-b" class="c4-phase dg-col">
+    <div class="dg-title-bar dg-cutin-head">
+      <h2 class="dg-heading">逆事後平均 <span class="dg-math-inline"><span class="dg-tilde">μ</span><sub>t</sub></span> の幾何：ベクトル内分とノイズ引き算</h2>
+      <span class="dg-pill-accent">Phase 2　数式と幾何図解の色リンク</span>
+    </div>
+    <div class="c4-body dg-cutin-body dg-stack">
+      <div id="c4-hero-b" class="dg-eq-card dg-eq-hero c4-hero-b">
+        <div class="dg-eq-stage c4-stage-b">
+          <div id="c4-mu-1" class="dg-eq-step">
+            <div data-tex="\mutilde_t(\x_t,\x_0) = \htmlId{c4-t-x0}{\htmlClass{dg-eq-term dg-eq-term-ok}{\frac{\sqrt{\abar_{t-1}}\,\beta_t}{1-\abar_t}\,\x_0}} + \htmlId{c4-t-xt}{\htmlClass{dg-eq-term dg-eq-term-warn}{\frac{\sqrt{\alpha_t}\,(1-\abar_{t-1})}{1-\abar_t}\,\x_t}}"></div>
+          </div>
+          <div id="c4-mu-2" class="dg-eq-step">
+            <div data-tex="\mutilde_t = \frac{1}{\sqrt{\alpha_t}}\!\left(\,\htmlId{c4-t-xt2}{\htmlClass{dg-eq-term dg-eq-term-warn}{\x_t}} - \htmlId{c4-t-eps}{\htmlClass{dg-eq-term dg-eq-term-accent}{\frac{\beta_t}{\sqrt{1-\abar_t}}\,\eps}}\,\right)"></div>
+          </div>
+        </div>
+      </div>
+      <div class="c4-brace-stage">
+        <div id="c4-b-step1" class="c4-brace-step">
+          <div class="dg-brace-note dg-brace-note-ok">緑の係数：元画像 <span class="dg-math-inline"><span class="dg-svg-math">x</span><sub>0</sub></span>（ゴール）へ引き寄せる重み</div>
+          <div class="dg-brace-note dg-brace-note-warn">黄の係数：今の画像 <span class="dg-math-inline"><span class="dg-svg-math">x</span><sub>t</sub></span>（現在地）に残る重み</div>
+        </div>
+        <div id="c4-b-step2" class="c4-brace-step">
+          <div class="dg-brace-note dg-brace-note-warn">今のノイズ画像 <span class="dg-math-inline"><span class="dg-svg-math">x</span><sub>t</sub></span> から出発し…</div>
+          <div class="dg-brace-note dg-brace-note-accent">ノイズ予測 <span class="dg-svg-math">ε</span> の一部を引くと次の一歩 <span class="dg-math-inline"><span class="dg-tilde">μ</span><sub>t</sub></span> になる！</div>
+        </div>
+      </div>
+      <div class="dg-svg-stage c4-svg-b">
+        <svg viewBox="0 0 1120 250" role="img" aria-label="x0とxtのベクトル内分点およびノイズ引き算の幾何図解">
+          <defs>
+            <marker id="c4-arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="var(--accent-primary)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <line x1="224" y1="142" x2="896" y2="142" stroke="var(--border-strong)" stroke-width="4" stroke-linecap="round"/>
+          <line x1="224" y1="142" x2="625" y2="142" stroke="var(--accent-ok)" stroke-width="4" opacity="0.7"/>
+          <line x1="625" y1="142" x2="896" y2="142" stroke="var(--accent-warn)" stroke-width="4" opacity="0.7"/>
+          <g id="c4-svg-x0">
+            <rect x="64" y="94" width="160" height="96" rx="18" class="c4-box-ok"/>
+            <text x="144" y="132" text-anchor="middle" font-size="28" class="c4-svg-txt"><tspan class="dg-svg-math" fill="var(--accent-ok)">x</tspan><tspan class="dg-svg-math-rm" dy="5" font-size="18" fill="var(--accent-ok)">0</tspan></text>
+            <text x="144" y="168" text-anchor="middle" class="c4-svg-sub">元画像（ゴール）</text>
+          </g>
+          <g id="c4-svg-xt">
+            <rect x="896" y="94" width="160" height="96" rx="18" class="c4-box-warn"/>
+            <text x="976" y="132" text-anchor="middle" font-size="28" class="c4-svg-txt"><tspan class="dg-svg-math" fill="var(--accent-warn)">x</tspan><tspan class="dg-svg-math-rm" dy="5" font-size="18" fill="var(--accent-warn)">t</tspan></text>
+            <text x="976" y="168" text-anchor="middle" class="c4-svg-sub">今の画像（現在地）</text>
+          </g>
+          <g id="c4-orb-mu">
+            <circle cx="800" cy="142" r="27" fill="color-mix(in srgb, var(--accent-primary) 22%, transparent)" stroke="var(--accent-primary)" stroke-width="3"/>
+            <circle cx="800" cy="142" r="10" fill="var(--accent-primary)"/>
+            <path d="M787 187 Q791 182 795 187 Q799 192 803 187" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" stroke-linecap="round"/>
+            <text x="800" y="210" text-anchor="middle" font-size="24" fill="var(--accent-primary)" font-weight="800"><tspan class="dg-svg-math">μ</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="16">t</tspan></text>
+            <text x="800" y="236" text-anchor="middle" class="c4-svg-sub">次の一歩（内分点）</text>
+          </g>
+          <path id="c4-vec-eps" d="M906 88 Q764 20 632 96" fill="none" stroke="var(--accent-primary)" stroke-width="4" marker-end="url(#c4-arr-teal)"/>
+          <path id="c4-vec-eps-flow" d="M906 88 Q764 20 632 96" fill="none" stroke="var(--text-primary)" stroke-width="2.6"/>
+          <g id="c4-eps-tag">
+            <rect x="606" y="12" width="328" height="38" rx="12" class="c4-box-accent"/>
+            <text x="770" y="38" text-anchor="middle" font-size="17" class="c4-svg-txt">− (ノイズ予測 <tspan class="dg-svg-math">ε</tspan> 分だけ <tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="13">0</tspan><tspan dy="-3"> 側へ戻る)</tspan></text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div id="c4-phase-c" class="c4-phase dg-col">
+    <div class="dg-title-bar dg-cutin-head">
+      <h2 class="dg-heading">3つの等価ターゲットと単純化損失 <span class="dg-math-inline"><span class="dg-svg-math">L</span><sub>simple</sub></span> の真意</h2>
+      <span class="dg-pill-ok">Phase 3　なぜ重み <span class="dg-math-inline"><span class="dg-svg-math">w</span><sub>t</sub></span> を捨てるのか</span>
+    </div>
+    <div class="c4-body dg-cutin-body dg-stack">
+      <div id="c4-hero-c" class="dg-eq-card dg-eq-hero c4-hero-c">
+        <div class="dg-eq-stage c4-stage-c">
+          <div id="c4-eq-c1" class="dg-eq-step">
+            <span class="c4-step-tag">厳密 ELBO 損失：重み <span class="dg-math-inline"><span class="dg-svg-math">w</span><sub>t</sub></span> が時刻によって極端に変動</span>
+            <div data-tex="L_{t-1} = \htmlId{c4-wt}{\htmlClass{dg-eq-term dg-eq-term-danger}{w_t}}\,\E\!\left[\|\eps - \eps_\theta(\x_t,t)\|^2\right],\quad w_t = \frac{\beta_t^2}{2\sigma_t^2\alpha_t(1-\abar_t)}"></div>
+          </div>
+          <div id="c4-eq-c2" class="dg-eq-step">
+            <span class="c4-step-tag">DDPM 単純化損失 <span class="dg-math-inline"><span class="dg-svg-math">L</span><sub>simple</sub></span>：全時刻を均等化し FID が大幅改善！</span>
+            <div data-tex="L_{\mathrm{simple}}(\theta) = \E_{t,\x_0,\eps}\!\left[\|\htmlClass{dg-eq-term dg-eq-term-ok}{\eps} - \htmlClass{dg-eq-term dg-eq-term-accent}{\eps_\theta(\x_t,t)}\|^2\right]"></div>
+          </div>
+        </div>
+      </div>
+      <div class="dg-grid-2 c4-grid-c">
+        <div id="c4-card-equiv" class="dg-card-glow c4-card-fill">
+          <div class="dg-card-head">
+            <div class="dg-card-title-group">
+              <svg width="24" height="24"><use href="#dg-ico-loop" color="var(--accent-primary)"/></svg>
+              <h3 class="dg-card-title">3つの等価パラメータ化</h3>
+            </div>
+            <span class="dg-pill-accent">1つ決まれば他2つも決まる</span>
+          </div>
+          <div class="dg-svg-stage c4-equiv-svg">
+            <svg viewBox="0 0 500 216" role="img" aria-label="平均予測・元画像予測・ノイズ予測の等価三角形">
+              <defs>
+                <marker id="c4-arr-bi" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+                  <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+              </defs>
+              <path id="c4-eq-e1" d="M206 72 L132 142" fill="none" stroke="var(--accent-primary)" stroke-width="3" marker-start="url(#c4-arr-bi)" marker-end="url(#c4-arr-bi)"/>
+              <path id="c4-eq-e1f" d="M206 72 L132 142" class="c4-edge-flow"/>
+              <path id="c4-eq-e2" d="M294 72 L368 142" fill="none" stroke="var(--accent-primary)" stroke-width="3" marker-start="url(#c4-arr-bi)" marker-end="url(#c4-arr-bi)"/>
+              <path id="c4-eq-e2f" d="M294 72 L368 142" class="c4-edge-flow"/>
+              <path id="c4-eq-e3" d="M188 174 H312" fill="none" stroke="var(--accent-secondary)" stroke-width="3"/>
+              <path id="c4-eq-e3f" d="M188 174 H312" class="c4-edge-flow"/>
+              <g id="c4-node-eps"><rect x="160" y="14" width="180" height="58" rx="14" class="c4-box-accent"/><text x="250" y="42" text-anchor="middle" font-size="21" class="c4-svg-txt"><tspan class="dg-svg-math">ε</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="14">θ</tspan><tspan class="dg-svg-math-rm" dy="-4">(x_t, t)</tspan></text><text x="250" y="62" text-anchor="middle" font-size="14" font-weight="800" fill="var(--accent-primary)">ノイズ予測（主役・安定）</text></g>
+              <g id="c4-node-mu"><rect x="24" y="144" width="160" height="58" rx="14" class="c4-box-warn"/><text x="104" y="172" text-anchor="middle" font-size="21" class="c4-svg-txt"><tspan class="dg-svg-math">μ</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="14">θ</tspan><tspan class="dg-svg-math-rm" dy="-4">(x_t, t)</tspan></text><text x="104" y="192" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-warn)">逆事後平均を直接予測</text></g>
+              <g id="c4-node-x0"><rect x="316" y="144" width="160" height="58" rx="14" class="c4-box-ok"/><path d="M346 156 L351 151 L356 156" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"/><text x="396" y="172" text-anchor="middle" font-size="21" class="c4-svg-txt"><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="14">0,θ</tspan><tspan class="dg-svg-math-rm" dy="-4">(x_t, t)</tspan></text><text x="396" y="192" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-ok)">元画像を予測</text></g>
+            </svg>
+          </div>
+        </div>
+        <div id="c4-card-weight" class="dg-card c4-card-fill">
+          <div class="dg-card-head">
+            <div class="dg-card-title-group">
+              <svg width="24" height="24"><use href="#dg-ico-trending-up" color="var(--accent-warn)"/></svg>
+              <h3 class="dg-card-title">ELBO 重み <span class="dg-math-inline"><span class="dg-svg-math">w</span><sub>t</sub></span> の偏り</h3>
+            </div>
+            <span class="dg-pill-warn">t ≈ 0 で急騰</span>
+          </div>
+          <div id="c4-wt-chart" class="dg-svg-stage c4-wt-chart"></div>
+          <div id="c4-wt-compare" class="dg-callout dg-callout-ok c4-wt-note">w<sub>t</sub> = 1 に均等化 ⇒ 大局構造の学習比重 UP → FID 大幅改善</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch04_elbo_breakdown'] = function (tl, cues, data) {
+    var m = window.dgMotion;
+    var w = window.dgWidgets;
+    var endT = (data && data.duration ? data.duration - 0.25 : cues.c4_zunda_simple + 6.5);
+
+    gsap.set('#c4-eq-a2, #c4-mu-2, #c4-b-step2, #c4-eq-c2', { opacity: 0 });
+    gsap.set('#c4-eps-tag, #c4-tri-badge, #c4-wt-compare', { opacity: 0 });
+
+    m.reveal(tl, '#c4-phase-a .dg-title-bar, #c4-hero-a, #c4-svg-a-wrap', 0.1, { y: 12, duration: 0.36, stagger: 0.08 });
+    m.highlightTerm(tl, '#c4-lt, #c4-lt1', cues.c4_elbo_3terms, cues.c4_lt_drop - 0.15);
+    m.strikeOut(tl, '#c4-lt', cues.c4_lt_drop, { badge: 'θなし・定数' });
+    m.highlightTerm(tl, '#c4-lt1', cues.c4_lt1_core, cues.c4_zunda_stuck - 0.15);
+    m.pulse(tl, '#c4-no-x0', cues.c4_zunda_stuck, cues.c4_x0_trick - 0.2, { scale: 1.02, minOpacity: 0.8 });
+
+    m.swapEq(tl, '#c4-eq-a1', '#c4-eq-a2', cues.c4_x0_trick);
+    m.drawPath(tl, '#c4-tri-e1, #c4-tri-e2, #c4-tri-e3', cues.c4_bayes_post, { duration: 0.7, stagger: 0.2 });
+    m.reveal(tl, '#c4-tri-badge', cues.c4_bayes_post + 0.85, { y: 8, duration: 0.35 });
+    m.flowDash(tl, '#c4-tri-e1f, #c4-tri-e2f, #c4-tri-e3f', cues.c4_bayes_post + 0.9, cues.c4_phase2_mu - 0.25, { dash: '8 10', speed: 36, initialOpacity: 0, opacity: 0.85 });
+    m.syncColorPulse(tl, '#c4-x0-t', '#c4-tri-x0', cues.c4_bayes_calc, cues.c4_phase2_mu - 0.25);
+
+    m.switchPhase(tl, '#c4-phase-a', '#c4-phase-b', cues.c4_phase2_mu, { duration: 0.18 });
+    tl.to('#c4-orb-mu', { x: -175, duration: 1.4, ease: 'power2.inOut' }, cues.c4_mu_interp + 0.15);
+    m.syncColorPulse(tl, '#c4-t-x0', '#c4-svg-x0', cues.c4_mu_colors, cues.c4_mu_to_eps - 2.6);
+    m.syncColorPulse(tl, '#c4-t-xt', '#c4-svg-xt', cues.c4_mu_to_eps - 2.4, cues.c4_mu_to_eps - 0.2);
+
+    m.swapEq(tl, '#c4-mu-1', '#c4-mu-2', cues.c4_mu_to_eps);
+    m.swapEq(tl, '#c4-b-step1', '#c4-b-step2', cues.c4_mu_to_eps, { slideY: 8 });
+    m.drawPath(tl, '#c4-vec-eps', cues.c4_mu_to_eps + 0.25, { duration: 0.85 });
+    m.reveal(tl, '#c4-eps-tag', cues.c4_mu_to_eps + 0.55, { y: 8, duration: 0.35 });
+    m.flowDash(tl, '#c4-vec-eps-flow', cues.c4_mu_to_eps + 1.1, cues.c4_phase3_simple - 0.25, { dash: '10 12', speed: 44, initialOpacity: 0, opacity: 0.9 });
+    m.syncColorPulse(tl, '#c4-t-eps', '#c4-eps-tag', cues.c4_mu_to_eps + 0.8, cues.c4_tsumugi_follow + 4.5);
+    m.pulse(tl, '#c4-orb-mu', cues.c4_gauss_kl, cues.c4_zunda_mse - 0.2, { scale: 1.04, minOpacity: 0.85 });
+    m.pulse(tl, '#c4-b-step2', cues.c4_zunda_mse, cues.c4_tsumugi_cutin - 0.2, { scale: 1.015, minOpacity: 0.88 });
+
+    m.switchPhase(tl, '#c4-phase-b', '#c4-phase-c', cues.c4_phase3_simple, { duration: 0.18 });
+    m.flowDash(tl, '#c4-eq-e1f, #c4-eq-e2f, #c4-eq-e3f', cues.c4_equiv_tri, endT, { dash: '8 10', speed: 34, initialOpacity: 0, opacity: 0.82 });
+    m.pulse(tl, '#c4-node-eps', cues.c4_equiv_tri, cues.c4_wt_formula - 0.2, { scale: 1.03, minOpacity: 0.85 });
+
+    w.lineChart('#c4-wt-chart', tl, {
+      mode: 'line',
+      height: 175,
+      yMin: 0,
+      yMax: 11,
+      yTicks: [0, 5, 10],
+      at: cues.c4_wt_formula,
+      duration: 1.1,
+      highlightAt: cues.c4_wt_spike,
+      pulseEnd: cues.c4_lsimple_win - 0.2,
+      points: [
+        { label: 't≈0 (微細)', value: 9.8, badge: 'w_t 急騰!', highlight: true },
+        { label: '0.25T', value: 3.2 },
+        { label: '0.5T', value: 1.4 },
+        { label: '0.75T', value: 0.7 },
+        { label: 't=T (大局)', value: 0.4 }
+      ]
+    });
+
+    m.strikeOut(tl, '#c4-wt', cues.c4_lsimple_win, { badge: '重み 1 へ均等化' });
+    m.reveal(tl, '#c4-wt-compare', cues.c4_lsimple_win + 0.4, { y: 10, duration: 0.4 });
+    m.swapEq(tl, '#c4-eq-c1', '#c4-eq-c2', cues.c4_fid_vs_nll);
+    m.pulse(tl, '#c4-wt-compare', cues.c4_fid_vs_nll + 0.2, endT, { scale: 1.015, minOpacity: 0.88 });
+    m.pulse(tl, '#c4-hero-c', cues.c4_zunda_simple, endT, { scale: 1.01, minOpacity: 0.9 });
+  };
+</script>

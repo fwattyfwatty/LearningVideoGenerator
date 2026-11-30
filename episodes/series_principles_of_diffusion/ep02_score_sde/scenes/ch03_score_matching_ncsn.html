@@ -1,0 +1,209 @@
+<style>
+  .c3-scene { position: relative; height: 100%; font-family: "Noto Sans JP", sans-serif; }
+  .c3-phase { position: absolute; inset: 0; box-sizing: border-box; gap: 12px; }
+  .c3-review-banner { min-height: 92px; padding: 10px 18px; }
+  .c3-review-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .c3-review-text { font-size: 18px; font-weight: 800; color: var(--text-primary); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .c3-review-svg { width: 176px; height: 54px; flex-shrink: 0; }
+  .c3-hero-card { min-height: 184px; padding: 14px 24px; justify-content: center; flex-shrink: 0; }
+  .c3-hero-card .dg-eq-step { gap: 28px; }
+  .c3-hero-card .katex { font-size: 1.62em; }
+  .c3-eq-stage { min-height: 132px; }
+  .c3-step-tag { font-size: 18px; font-weight: 800; color: var(--accent-primary); letter-spacing: 0.03em; }
+  .c3-dsm-stage, .c3-ncsn-stage { padding: 8px 14px; }
+  .c3-dsm-stage svg, .c3-ncsn-stage svg { width: 100%; height: 100%; }
+  .c3-ncsn-stage { flex: 1; min-height: 186px; }
+  .c3-fail-card { padding: 12px 18px; gap: 6px; }
+  .c3-fail-card p { margin: 0; font-size: 17px; font-weight: 700; color: var(--text-secondary); }
+  .c3-svg-lbl { font-family: "Noto Sans JP", sans-serif; font-weight: 800; fill: var(--text-primary); font-size: 18px; }
+  .c3-svg-sub { font-family: "Noto Sans JP", sans-serif; font-weight: 700; fill: var(--text-secondary); font-size: 15px; }
+  #c3-tweedie-box .katex { font-size: 1.46em; }
+  #c3-loss-box .katex { font-size: 1.3em; }
+  #c3-bridge-box .dg-chip { font-size: 17px; padding: 7px 14px; }
+  #c3-bridge-box .katex { font-size: 1.18em; }
+  #c3-phase-b { opacity: 0; }
+</style>
+<div class="c3-scene">
+  <div id="c3-phase-a" class="c3-phase dg-col dg-wide-safe">
+    <div class="dg-title-bar dg-cutin-head">
+      <h2 class="dg-heading">スコアマッチングの進化：ISM の壁から DSM ＆ Tweedie へ</h2>
+      <span class="dg-pill-accent">Phase 1　トレース不要のノイズ除去スコア学習</span>
+    </div>
+    <div id="c3-review-trace" class="dg-review-card dg-cutin-banner c3-review-banner">
+      <div class="c3-review-left">
+        <span class="dg-pill-accent">大学数学ミニ復習②</span>
+        <div class="c3-review-text">
+          <span>部分積分の多次元版 ⇒ ヤコビ行列の対角和</span>
+          <span class="dg-tex-inline" data-tex="\mathrm{tr}(\nabla_{\x}\mathbf{s}_\theta)"></span>
+          <span>（<i>D</i> 次元で計算爆発！）</span>
+        </div>
+      </div>
+      <svg class="c3-review-svg" viewBox="0 0 176 54" role="img" aria-label="ヤコビ行列の対角成分の和トレース">
+        <rect x="6" y="4" width="44" height="44" rx="8" fill="rgba(15,23,42,0.85)" stroke="#475569" stroke-width="1.5"/>
+        <rect x="11" y="9" width="8" height="8" rx="2" fill="#f87171"/><rect x="21" y="9" width="8" height="8" rx="2" fill="#334155"/><rect x="31" y="9" width="8" height="8" rx="2" fill="#334155"/>
+        <rect x="11" y="19" width="8" height="8" rx="2" fill="#334155"/><rect x="21" y="19" width="8" height="8" rx="2" fill="#f87171"/><rect x="31" y="19" width="8" height="8" rx="2" fill="#334155"/>
+        <rect x="11" y="29" width="8" height="8" rx="2" fill="#334155"/><rect x="21" y="29" width="8" height="8" rx="2" fill="#334155"/><rect x="31" y="29" width="8" height="8" rx="2" fill="#f87171"/>
+        <text x="114" y="24" text-anchor="middle" font-size="14" font-weight="800" fill="#fca5a5">対角和 D 回微分</text>
+        <text x="114" y="43" text-anchor="middle" font-size="13" font-weight="700" fill="#cbd5e1">画像サイズで破綻</text>
+      </svg>
+    </div>
+    <div id="c3-eq-hero" class="dg-eq-card dg-eq-hero c3-hero-card">
+      <div class="dg-eq-stage c3-eq-stage">
+        <div id="c3-eq-1" class="dg-eq-step">
+          <span class="c3-step-tag">STEP 1　ESM（明示的）：正解の対数密度勾配が未知で計算できない</span>
+          <div data-tex="\mathcal{L}_{\mathrm{ESM}}(\theta) \;=\; \frac{1}{2}\,\E_{p_{\mathrm{data}}(\x)}\!\left[\,\left\|\mathbf{s}_\theta(\x) - \htmlId{c3-unk-sc}{\htmlClass{dg-eq-term dg-eq-term-danger}{\nabla_{\x}\log p_{\mathrm{data}}(\x)}}\right\|^2\,\right]"></div>
+        </div>
+        <div id="c3-eq-2" class="dg-eq-step">
+          <span class="c3-step-tag">STEP 2　ISM（暗黙的）：部分積分で正解は消えたが、対角和（トレース）が重い！</span>
+          <div data-tex="\mathcal{L}_{\mathrm{ISM}}(\theta) \;=\; \E_{p_{\mathrm{data}}(\x)}\!\left[\,\htmlId{c3-tr-bad}{\htmlClass{dg-eq-term dg-eq-term-danger}{\mathrm{tr}\!\big(\nabla_{\x}\mathbf{s}_\theta(\x)\big)}} \;+\; \frac{1}{2}\|\mathbf{s}_\theta(\x)\|^2\,\right]"></div>
+        </div>
+        <div id="c3-eq-3" class="dg-eq-step">
+          <span class="c3-step-tag">STEP 3　DSM（デノイジング）：ノイズを加えた点から「戻る矢印」を直接学習！</span>
+          <div data-tex="\mathcal{L}_{\mathrm{DSM}}(\theta) \;=\; \frac{1}{2}\,\E\!\left[\,\left\|\htmlId{c3-dsm-s}{\htmlClass{dg-eq-term dg-eq-term-accent}{\mathbf{s}_\theta(\tilde{\mathbf{x}})}} - \htmlId{c3-dsm-t}{\htmlClass{dg-eq-term dg-eq-term-ok}{\left(-\frac{\eps}{\sigma}\right)}}\right\|^2\,\right],\qquad \tilde{\mathbf{x}}=\x+\sigma\eps"></div>
+        </div>
+      </div>
+    </div>
+    <div class="dg-grid-2" style="flex:1; min-height:0;">
+      <div id="c3-dsm-svg-card" class="dg-svg-stage c3-dsm-stage">
+        <svg viewBox="0 0 600 250" role="img" aria-label="DSMの幾何学：元データxにノイズσεを足し戻る方向-ε/σを学習">
+          <defs>
+            <marker id="c3-arr-warn" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="c3-arr-cyan" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <path d="M36 218 Q130 144 238 198" fill="none" stroke="rgba(74,222,128,0.45)" stroke-width="14" stroke-linecap="round"/>
+          <circle cx="122" cy="182" r="14" fill="rgba(74,222,128,0.22)" stroke="#4ade80" stroke-width="3"/>
+          <text x="122" y="228" text-anchor="middle" class="c3-svg-lbl" fill="#86efac"><tspan class="dg-svg-math">x</tspan>（元データ）</text>
+          <circle cx="468" cy="68" r="14" fill="rgba(251,191,36,0.2)" stroke="#fbbf24" stroke-width="3"/>
+          <path d="M510 58 Q514 54 518 58 Q522 62 526 58" fill="none" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round"/>
+          <text x="518" y="76" text-anchor="middle" class="c3-svg-lbl" fill="#fde68a"><tspan class="dg-svg-math">x</tspan></text>
+          <path id="c3-dsm-noise-vec" d="M138 172 Q290 100 450 72" fill="none" stroke="#fbbf24" stroke-width="3.2" marker-end="url(#c3-arr-warn)"/>
+          <text x="278" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#fde68a">ノイズ注入 +<tspan class="dg-svg-math">σ ε</tspan></text>
+          <path id="c3-dsm-vec" d="M452 82 L144 176" fill="none" stroke="#38bdf8" stroke-width="4" marker-end="url(#c3-arr-cyan)"/>
+          <path id="c3-dsm-vec-flow" d="M452 82 L144 176" fill="none" stroke="#bae6fd" stroke-width="3"/>
+          <g id="c3-dsm-vec-tag">
+            <rect x="218" y="156" width="236" height="40" rx="12" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2"/>
+            <text x="336" y="182" text-anchor="middle" font-size="17" font-weight="800" fill="#7dd3fc">正解スコア：− <tspan class="dg-svg-math">ε / σ</tspan></text>
+          </g>
+        </svg>
+      </div>
+      <div id="c3-tweedie-card" class="dg-card-glow dg-stack" style="justify-content:space-between;">
+        <div class="dg-card-head">
+          <h3 class="dg-card-title">Tweedie の公式（ベイズ最適デノイジング）</h3>
+          <span class="dg-pill-accent">1歩で原画像推定</span>
+        </div>
+        <div id="c3-tweedie-box" class="dg-math-box" style="align-items:center; padding:16px 18px;">
+          <div data-tex="\E[\x\mid\tilde{\mathbf{x}}] \;=\; \tilde{\mathbf{x}} \;+\; \sigma^2\,\nabla_{\tilde{\mathbf{x}}}\log q_\sigma(\tilde{\mathbf{x}})"></div>
+        </div>
+        <div class="dg-callout dg-callout-ok" style="font-size:19px;">最適デノイジング ＝ ノイズ画像 ＋ <span class="dg-math-inline">σ<sup>2</sup></span> × スコア</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="c3-phase-b" class="c3-phase dg-col dg-wide-safe">
+    <div class="dg-title-bar dg-cutin-head">
+      <h2 class="dg-heading">多様体仮説と低密度の壁を破る：多段階ノイズ NCSN ＆ 焼鈍ランジュバン</h2>
+      <span class="dg-pill-ok">Phase 2　<span class="dg-math-inline">σ<sub>1</sub> &gt; … &gt; σ<sub>L</sub></span> の架け橋</span>
+    </div>
+    <div id="c3-fail-row" class="dg-grid-2">
+      <div id="c3-fail-1" class="dg-card dg-card-danger dg-stack c3-fail-card">
+        <div class="dg-card-head"><h3 class="dg-card-title" style="font-size:21px;">壁① 多様体仮説</h3><span class="dg-pill-danger">空き地で崩壊</span></div>
+        <p>薄いデータ面外の広大な空き地ではスコアが未定義・不安定</p>
+      </div>
+      <div id="c3-fail-2" class="dg-card dg-card-warn dg-stack c3-fail-card">
+        <div class="dg-card-head"><h3 class="dg-card-title" style="font-size:21px;">壁② 低密度領域</h3><span class="dg-pill-warn">谷間で情報消失</span></div>
+        <p>孤立した2峰の谷間では密度比率が消え、山間の移動ができない</p>
+      </div>
+    </div>
+    <div id="c3-ncsn-stage" class="dg-svg-stage c3-ncsn-stage">
+      <svg viewBox="0 0 1200 185" role="img" aria-label="多段階ノイズσ1からσLへのNCSN架け橋と焼鈍ランジュバン軌道">
+        <defs>
+          <marker id="c3-arr-ok" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <g id="c3-stage-s1">
+          <rect x="20" y="12" width="340" height="160" rx="16" fill="rgba(251,191,36,0.1)" stroke="#fbbf24" stroke-width="2"/>
+          <text x="190" y="38" text-anchor="middle" class="c3-svg-lbl" fill="#fde68a">大ノイズ <tspan class="dg-svg-math">σ</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="13">1</tspan><tspan dy="-3">：谷間に架け橋</tspan></text>
+          <ellipse id="c3-bridge-arc" cx="190" cy="108" rx="134" ry="44" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 4"/>
+          <circle cx="118" cy="108" r="14" fill="#4ade80" opacity="0.7"/><circle cx="262" cy="108" r="14" fill="#4ade80" opacity="0.7"/>
+        </g>
+        <g id="c3-stage-s2">
+          <rect x="430" y="12" width="340" height="160" rx="16" fill="rgba(56,189,248,0.1)" stroke="#38bdf8" stroke-width="2"/>
+          <text x="600" y="38" text-anchor="middle" class="c3-svg-lbl" fill="#7dd3fc">中ノイズ <tspan class="dg-svg-math">σ</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="13">i</tspan><tspan dy="-3">：大まかな2峰へ</tspan></text>
+          <ellipse cx="528" cy="108" rx="52" ry="36" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2"/>
+          <ellipse cx="672" cy="108" rx="52" ry="36" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="528" cy="108" r="10" fill="#4ade80"/><circle cx="672" cy="108" r="10" fill="#4ade80"/>
+        </g>
+        <g id="c3-stage-s3">
+          <rect x="840" y="12" width="340" height="160" rx="16" fill="rgba(74,222,128,0.12)" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="1010" y="38" text-anchor="middle" class="c3-svg-lbl" fill="#86efac">極小ノイズ <tspan class="dg-svg-math">σ</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="13">L</tspan><tspan dy="-3">：細部を精密復元</tspan></text>
+          <path d="M880 124 Q940 76 1004 114 Q1068 148 1140 88" fill="none" stroke="#4ade80" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="940" cy="96" r="7" fill="#bbf7d0"/><circle cx="1096" cy="112" r="7" fill="#bbf7d0"/>
+        </g>
+        <path id="c3-anneal-path" d="M276 108 L466 108 L718 108 L932 98" fill="none" stroke="#4ade80" stroke-width="3.5" marker-end="url(#c3-arr-ok)"/>
+        <path id="c3-anneal-flow" d="M276 108 L466 108 L718 108 L932 98" fill="none" stroke="#bbf7d0" stroke-width="3"/>
+      </svg>
+    </div>
+    <div class="dg-grid-2" style="flex-shrink:0;">
+      <div id="c3-loss-box" class="dg-math-box" style="justify-content:center; gap:8px;">
+        <div class="dg-math-note">重み <span class="dg-math-inline">σ<sub>i</sub><sup>2</sup></span> で全ノイズ段階の損失バランスを均等化</div>
+        <div data-tex="\mathcal{L}_{\mathrm{NCSN}}(\theta) \;=\; \frac{1}{L}\sum_{i=1}^{L} \htmlId{c3-sigma-w}{\htmlClass{dg-eq-term dg-eq-term-accent}{\sigma_i^2}}\;\mathcal{L}_{\mathrm{DSM}}(\theta;\,\sigma_i)"></div>
+      </div>
+      <div id="c3-bridge-box" class="dg-card-glow dg-stack" style="padding:14px 20px; gap:8px;">
+        <div class="dg-card-head">
+          <h3 class="dg-card-title" style="font-size:21px;">NCSN（スコア視点）⇔ DDPM（変分視点）</h3>
+          <span class="dg-pill-accent">同じ頂へ！</span>
+        </div>
+        <div class="dg-chip-row">
+          <span class="dg-chip">多段階 <span class="dg-math-inline">σ<sub>i</sub></span> ⇔ <span class="dg-math-inline">β<sub>t</sub></span></span>
+          <span class="dg-chip">焼鈍ランジュバン ⇔ 逆拡散</span>
+          <span class="dg-chip dg-chip-accent"><span class="dg-tex-inline" data-tex="\mathbf{s}_\theta \;\leftrightarrow\; -\eps_\theta / \sqrt{1-\abar_t}"></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch03_score_matching_ncsn'] = function (tl, cues, data) {
+    const m = window.dgMotion;
+    const endT = (data && data.duration ? data.duration : 189.3) - 0.25;
+
+    // Phase A (0..110.6s)
+    m.reveal(tl, '#c3-phase-a .dg-title-bar, #c3-review-trace, #c3-eq-hero, #c3-dsm-svg-card, #c3-tweedie-card', cues.c3_sm_intro, { y: 10, duration: 0.35, stagger: 0.07 });
+    gsap.set('#c3-dsm-vec-tag', { opacity: 0 });
+    m.highlightTerm(tl, '#c3-unk-sc', cues.c3_esm_wall, cues.c3_ism_trick - 0.15);
+
+    m.swapEq(tl, '#c3-eq-1', '#c3-eq-2', cues.c3_ism_trick);
+    m.pulse(tl, '#c3-review-trace', cues.c3_review_trace, cues.c3_trace_wall - 0.15, { scale: 1.015, minOpacity: 0.85 });
+    m.strikeOut(tl, '#c3-tr-bad', cues.c3_trace_wall + 0.15, { badge: '高次元で計算爆発' });
+
+    m.drawPath(tl, '#c3-dsm-noise-vec', cues.c3_dsm_noise, { duration: 0.7 });
+    m.drawPath(tl, '#c3-dsm-vec', cues.c3_dsm_noise + 0.75, { duration: 0.75 });
+    m.reveal(tl, '#c3-dsm-vec-tag', cues.c3_dsm_noise + 1.15, { y: 8, duration: 0.35 });
+    m.swapEq(tl, '#c3-eq-2', '#c3-eq-3', cues.c3_dsm_eq);
+    m.flowDash(tl, '#c3-dsm-vec-flow', cues.c3_dsm_eq + 0.25, cues.c3_phase2_ncsn - 0.2, { dash: '10 10', speed: 46, initialOpacity: 0, opacity: 0.95 });
+    m.syncColorPulse(tl, '#c3-dsm-t', '#c3-dsm-vec-tag', cues.c3_dsm_equiv, cues.c3_tweedie - 0.15);
+
+    m.focus(tl, '#c3-tweedie-card', '#c3-dsm-svg-card, #c3-tweedie-card', cues.c3_tweedie, { until: cues.c3_tsumugi_cutin - 0.2, scale: 1.015 });
+    m.pulse(tl, '#c3-tweedie-box', cues.c3_tweedie + 0.25, cues.c3_tsumugi_cutin - 0.2, { scale: 1.02 });
+    m.pulse(tl, '#c3-dsm-svg-card', cues.c3_tsumugi_cutin, cues.c3_phase2_ncsn - 0.2, { scale: 1.01, minOpacity: 0.88 });
+
+    // Phase B (110.6..end)
+    m.switchPhase(tl, '#c3-phase-a', '#c3-phase-b', cues.c3_phase2_ncsn, { duration: 0.18 });
+    m.focus(tl, '#c3-fail-1', '#c3-fail-1, #c3-fail-2', cues.c3_manifold, { until: cues.c3_low_density - 0.15, scale: 1.015 });
+    m.focus(tl, '#c3-fail-2', '#c3-fail-1, #c3-fail-2', cues.c3_low_density, { until: cues.c3_ncsn_idea - 0.15, scale: 1.015 });
+    m.focus(tl, '#c3-stage-s1', '#c3-stage-s1, #c3-stage-s2, #c3-stage-s3', cues.c3_sigma_seq, { until: cues.c3_bridge_modes - 0.15 });
+    m.pulse(tl, '#c3-bridge-arc', cues.c3_bridge_modes, cues.c3_annealed - 0.15);
+    m.unfocus(tl, '#c3-stage-s1, #c3-stage-s2, #c3-stage-s3', cues.c3_annealed - 0.1);
+
+    m.drawPath(tl, '#c3-anneal-path', cues.c3_annealed, { duration: 1.2 });
+    m.flowDash(tl, '#c3-anneal-flow', cues.c3_annealed + 1.25, endT, { dash: '10 10', speed: 46, initialOpacity: 0, opacity: 0.95 });
+    m.focus(tl, '#c3-loss-box', '#c3-loss-box, #c3-bridge-box', cues.c3_weight_bal, { until: cues.c3_vs_ddpm - 0.15, scale: 1.015 });
+    m.pulse(tl, '#c3-sigma-w', cues.c3_weight_bal + 0.2, cues.c3_vs_ddpm - 0.15);
+    m.focus(tl, '#c3-bridge-box', '#c3-loss-box, #c3-bridge-box', cues.c3_vs_ddpm, { until: endT, scale: 1.015 });
+  };
+</script>

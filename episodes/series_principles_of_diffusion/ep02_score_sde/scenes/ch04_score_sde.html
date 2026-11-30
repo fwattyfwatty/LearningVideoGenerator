@@ -1,0 +1,214 @@
+<style>
+  .c4-scene { position: relative; height: 100%; font-family: "Noto Sans JP", sans-serif; }
+  .c4-phase { position: absolute; inset: 0; padding-bottom: 14px; box-sizing: border-box; gap: 14px; }
+  .c4-review { padding: 10px 18px; gap: 18px; }
+  .c4-rev-copy { flex: 1; min-width: 0; gap: 4px; }
+  .c4-rev-title { font-size: 19px; font-weight: 800; color: var(--text-primary); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .c4-rev-sub { font-size: 16px; font-weight: 700; color: var(--text-secondary); }
+  .c4-rev-svg { flex: 0 0 360px; height: 84px; border-radius: 12px; background: var(--bg-card-muted); border: 1px solid var(--border-subtle); padding: 4px 8px; }
+  .c4-rev-svg svg, .c4-svg-a svg, .c4-var-svg svg { width: 100%; height: 100%; }
+  .c4-hero-a { flex: 0 0 auto; padding: 14px 24px; gap: 12px; }
+  .c4-hero-a .katex { font-size: 1.72em; }
+  .c4-svg-a { flex: 1; min-height: 210px; padding: 10px 16px; }
+  .c4-grid-b { flex: 0 0 auto; align-items: stretch; gap: 18px; }
+  .c4-card-b { gap: 10px; padding: 16px 20px; }
+  .c4-ve-math { border-left-color: var(--accent-warn); padding: 12px 16px; }
+  .c4-ve-math .katex { font-size: 1.44em; }
+  .c4-vp-stage { min-height: 92px; }
+  .c4-vp-stage .dg-eq-step { gap: 28px; }
+  .c4-vp-stage .katex { font-size: 1.38em; }
+  .c4-step-tag { font-size: 15px; font-weight: 800; color: var(--accent-primary); }
+  .c4-b-note { font-size: 16px; font-weight: 700; color: var(--text-secondary); margin: 0; }
+  .c4-var-card { flex: 1; min-height: 230px; padding: 14px 20px; gap: 10px; }
+  .c4-var-svg { flex: 1; min-height: 170px; padding: 6px 12px; }
+  .c4-svg-txt { font-family: "Noto Sans JP", sans-serif; font-weight: 800; fill: var(--text-primary); }
+  .c4-svg-sub { font-family: "Noto Sans JP", sans-serif; font-weight: 700; fill: var(--text-secondary); font-size: 15px; }
+  .c4-box-ok { fill: color-mix(in srgb, var(--accent-ok) 14%, var(--bg-card)); stroke: var(--accent-ok); stroke-width: 2.5; }
+  .c4-box-warn { fill: color-mix(in srgb, var(--accent-warn) 14%, var(--bg-card)); stroke: var(--accent-warn); stroke-width: 2.5; }
+  .c4-box-acc { fill: color-mix(in srgb, var(--accent-primary) 14%, var(--bg-card)); stroke: var(--accent-primary); stroke-width: 2.5; }
+  #c4-phase-b { opacity: 0; }
+</style>
+<div class="c4-scene">
+  <div id="c4-phase-a" class="c4-phase dg-col">
+    <div class="dg-title-bar">
+      <h2 class="dg-heading">離散ステップから連続時間へ：順過程 SDE（Forward SDE）の構造</h2>
+      <span class="dg-pill-accent">Phase 1　ドリフト ＋ ブラウン運動</span>
+    </div>
+    <div id="c4-review-sde" class="dg-review-card c4-review">
+      <div class="dg-stack c4-rev-copy">
+        <div class="c4-rev-title">
+          <span class="dg-badge">大学数学ミニ復習③</span>
+          <span>ODE（<span data-tex="d\x = \mathbf{f}\,dt" data-tex-display="inline"></span>）＋ ブラウン運動 <span data-tex="d\mathbf{w} \sim \N(\mathbf{0}, dt\,\mathbf{I})" data-tex-display="inline"></span></span>
+        </div>
+        <div class="c4-rev-sub">時間幅 <span data-tex="dt" data-tex-display="inline"></span> に対するランダム歩行の標準偏差は <span class="dg-term-hl"><span data-tex="\sqrt{dt}" data-tex-display="inline"></span></span>（微小極限では <span data-tex="\sqrt{dt} \gg dt" data-tex-display="inline"></span> でギザギザが支配！）</div>
+      </div>
+      <div class="c4-rev-svg">
+        <svg viewBox="0 0 360 80" role="img" aria-label="ODEの滑らかな曲線とブラウン運動のギザギザ軌道">
+          <line x1="180" y1="8" x2="180" y2="72" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <text x="90" y="18" text-anchor="middle" font-size="14" font-weight="800" fill="var(--accent-primary)">ODE: 滑らか (dt)</text>
+          <path id="c4-rev-ode" d="M18 60 Q72 48, 108 38 T162 28" fill="none" stroke="var(--accent-primary)" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="270" y="18" text-anchor="middle" font-size="14" font-weight="800" fill="var(--accent-warn)">ブラウン運動: √dt</text>
+          <path id="c4-rev-bm" d="M196 58 L210 38 L222 62 L236 30 L248 52 L262 24 L276 56 L290 28 L304 48 L318 22 L332 42 L344 30" fill="none" stroke="var(--accent-warn)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <div id="c4-hero-a" class="dg-eq-card dg-eq-hero c4-hero-a">
+      <div data-tex="d\x \;=\; \htmlId{c4-drift-t}{\htmlClass{dg-eq-term dg-eq-term-accent}{\mathbf{f}(\x, t)\,dt}} \;+\; \htmlId{c4-diff-t}{\htmlClass{dg-eq-term dg-eq-term-warn}{g(t)\,d\mathbf{w}}},\qquad t\in[0,T]"></div>
+      <div id="c4-braces-a" class="dg-brace-row">
+        <div id="c4-brace-drift" class="dg-brace-note dg-brace-note-accent">ドリフト項 <span data-tex="\mathbf{f}(\x, t)\,dt" data-tex-display="inline"></span>：川の決まった流れ（決定的な舵取り）</div>
+        <div id="c4-brace-diff" class="dg-brace-note dg-brace-note-warn">拡散項 <span data-tex="g(t)\,d\mathbf{w}" data-tex-display="inline"></span>：ランダムな波の揺らぎ（ノイズ連続注入）</div>
+      </div>
+    </div>
+    <div id="c4-svg-a-wrap" class="dg-svg-stage c4-svg-a">
+      <svg viewBox="0 0 1120 220" role="img" aria-label="t=0のデータ分布からt=Tのガウス分布への連続時間SDE粒子軌道">
+        <defs>
+          <marker id="c4-arr-acc" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="var(--accent-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          <marker id="c4-arr-time" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="var(--text-secondary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+        </defs>
+        <line x1="170" y1="196" x2="950" y2="196" stroke="var(--border-strong)" stroke-width="2.5" marker-end="url(#c4-arr-time)"/>
+        <text x="560" y="214" text-anchor="middle" class="c4-svg-sub">連続時間 <tspan class="dg-svg-math">t</tspan> ∈ [0, <tspan class="dg-svg-math">T</tspan>]（離散ステップ数 <tspan class="dg-svg-math">N</tspan> → ∞ の極限）</text>
+        <g id="c4-dist-p0">
+          <rect x="24" y="18" width="146" height="172" rx="16" class="c4-box-ok"/>
+          <path d="M44 156 C56 156, 62 42, 76 42 C90 42, 92 124, 102 124 C112 124, 118 68, 130 68 C142 68, 146 156, 156 156" fill="color-mix(in srgb, var(--accent-ok) 26%, transparent)" stroke="var(--accent-ok)" stroke-width="3"/>
+          <text x="97" y="176" text-anchor="middle" font-size="16" class="c4-svg-txt" fill="var(--accent-ok)"><tspan class="dg-svg-math">p</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">0</tspan><tspan dy="-3">(x) データ</tspan></text>
+        </g>
+        <g id="c4-dist-pt">
+          <rect x="950" y="18" width="146" height="172" rx="16" class="c4-box-warn"/>
+          <path d="M966 156 C986 154, 1002 58, 1023 58 C1044 58, 1060 154, 1080 156" fill="color-mix(in srgb, var(--accent-warn) 26%, transparent)" stroke="var(--accent-warn)" stroke-width="3"/>
+          <text x="1023" y="176" text-anchor="middle" font-size="16" class="c4-svg-txt" fill="var(--accent-warn)"><tspan class="dg-svg-math">p</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">T</tspan><tspan dy="-3">(x) 事前分布</tspan></text>
+        </g>
+        <g id="c4-drift-svg-grp">
+          <path id="c4-drift-base1" d="M188 54 C390 66, 660 88, 928 96" fill="none" stroke="var(--accent-primary)" stroke-width="3.5" marker-end="url(#c4-arr-acc)"/>
+          <path id="c4-drift-flow1" d="M188 54 C390 66, 660 88, 928 96" fill="none" stroke="var(--text-primary)" stroke-width="2.2"/>
+          <path id="c4-drift-base2" d="M188 152 C400 144, 670 128, 928 118" fill="none" stroke="var(--accent-primary)" stroke-width="3.5" marker-end="url(#c4-arr-acc)"/>
+          <path id="c4-drift-flow2" d="M188 152 C400 144, 670 128, 928 118" fill="none" stroke="var(--text-primary)" stroke-width="2.2"/>
+          <rect x="444" y="22" width="232" height="32" rx="10" class="c4-box-acc"/>
+          <text x="560" y="43" text-anchor="middle" font-size="15" class="c4-svg-txt" fill="var(--accent-primary)">ドリフト f(x, t) dt（平均の流れ）</text>
+        </g>
+        <g id="c4-bm-svg-grp">
+          <path id="c4-bm-path1" d="M188 58 L230 42 L268 74 L314 38 L358 82 L408 46 L458 92 L506 58 L556 102 L608 72 L658 114 L710 66 L762 110 L816 78 L874 106 L934 86" fill="none" stroke="var(--accent-warn)" stroke-width="3" stroke-linejoin="round"/>
+          <path id="c4-bm-flow1" d="M188 58 L230 42 L268 74 L314 38 L358 82 L408 46 L458 92 L506 58 L556 102 L608 72 L658 114 L710 66 L762 110 L816 78 L874 106 L934 86" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+          <path id="c4-bm-path2" d="M188 148 L234 166 L278 124 L326 164 L374 114 L424 156 L474 108 L526 148 L578 102 L630 144 L684 96 L738 142 L794 104 L850 134 L902 108 L934 124" fill="none" stroke="var(--accent-warn)" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="424" y="152" width="272" height="32" rx="10" class="c4-box-warn"/>
+          <text x="560" y="173" text-anchor="middle" font-size="15" class="c4-svg-txt" fill="var(--accent-warn)">拡散項 g(t) dw（連続ノイズ揺らぎ）</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div id="c4-phase-b" class="c4-phase dg-col">
+    <div class="dg-title-bar">
+      <h2 class="dg-heading">Score SDE による大統合：VE-SDE（NCSN）と VP-SDE（DDPM）</h2>
+      <span class="dg-pill-ok">Phase 2　2大モデルが兄弟だった証明</span>
+    </div>
+    <div class="dg-grid-2 c4-grid-b">
+      <div id="c4-card-ve" class="dg-card dg-stack c4-card-b">
+        <div class="dg-card-head">
+          <div class="dg-card-title-group">
+            <svg width="24" height="24"><use href="#dg-ico-trending-up" color="var(--accent-warn)"/></svg>
+            <h3 class="dg-card-title">VE-SDE（分散爆発型 ＝ NCSN の極限）</h3>
+          </div>
+          <span class="dg-pill-warn">f = 0</span>
+        </div>
+        <div id="c4-ve-math" class="dg-math-box c4-ve-math">
+          <div data-tex="d\x = \sqrt{\frac{d[\sigma^2(t)]}{dt}}\,d\mathbf{w}\qquad(\mathbf{f}=\mathbf{0})"></div>
+        </div>
+        <p class="c4-b-note">ドリフト無しでノイズ幅 <span data-tex="\sigma(t)" data-tex-display="inline"></span> だけを増大。時間 <span data-tex="t \to T" data-tex-display="inline"></span> で分散が上限なく爆発！</p>
+      </div>
+      <div id="c4-card-vp" class="dg-card-glow dg-stack c4-card-b">
+        <div class="dg-card-head">
+          <div class="dg-card-title-group">
+            <svg width="24" height="24"><use href="#dg-ico-sliders" color="var(--accent-primary)"/></svg>
+            <h3 class="dg-card-title">VP-SDE（分散保存型 ＝ DDPM の極限）</h3>
+          </div>
+          <span class="dg-pill-accent">1次近似で導出</span>
+        </div>
+        <div class="dg-eq-stage c4-vp-stage">
+          <div id="c4-vp-step1" class="dg-eq-step">
+            <span class="c4-step-tag">高校数学の 1 次近似（テイラー展開）</span>
+            <div data-tex="\sqrt{1 - \beta\,\Delta t} \;\approx\; 1 - \tfrac{1}{2}\beta\,\Delta t"></div>
+          </div>
+          <div id="c4-vp-step2" class="dg-eq-step">
+            <span class="c4-step-tag">連続極限 <span data-tex="\Delta t \to 0" data-tex-display="inline"></span> で VP-SDE が出現！</span>
+            <div data-tex="d\x = \htmlId{c4-vp-drift}{\htmlClass{dg-eq-term dg-eq-term-accent}{-\tfrac{1}{2}\beta(t)\x\,dt}} + \htmlId{c4-vp-diff}{\htmlClass{dg-eq-term dg-eq-term-warn}{\sqrt{\beta(t)}\,d\mathbf{w}}}"></div>
+          </div>
+        </div>
+        <p class="c4-b-note">原点へ引き戻すドリフトと拡散が釣り合い、総分散を一定レンジ（<span data-tex="1.0" data-tex-display="inline"></span>）へ保存！</p>
+      </div>
+    </div>
+    <div id="c4-var-chart-card" class="dg-card dg-stack c4-var-card">
+      <div class="dg-card-head">
+        <div class="dg-card-title-group">
+          <svg width="24" height="24"><use href="#dg-ico-layers" color="var(--accent-primary)"/></svg>
+          <h3 class="dg-card-title">同一座標で比較：VE-SDE（分散爆発） vs VP-SDE（分散保存 <span class="dg-math-inline">1.0</span> 収束）</h3>
+        </div>
+        <span class="dg-pill-ok">2大モデルは同一 SDE 族の特殊ケース</span>
+      </div>
+      <div class="dg-svg-stage c4-var-svg">
+        <svg viewBox="0 0 1120 202" role="img" aria-label="VE-SDEの急上昇する分散曲線とVP-SDEの1.0に収束する分散曲線の比較">
+          <line x1="110" y1="22" x2="1040" y2="22" stroke="var(--grid-line)" stroke-width="1.5"/>
+          <line x1="110" y1="70" x2="1040" y2="70" stroke="var(--grid-line)" stroke-width="1.5"/>
+          <line x1="110" y1="118" x2="1040" y2="118" stroke="var(--accent-ok)" stroke-width="2" stroke-dasharray="6 6" opacity="0.65"/>
+          <line x1="110" y1="170" x2="1040" y2="170" stroke="var(--border-strong)" stroke-width="2.5"/>
+          <line x1="110" y1="12" x2="110" y2="170" stroke="var(--border-strong)" stroke-width="2.5"/>
+          <text x="96" y="123" text-anchor="end" font-size="16" font-weight="800" fill="var(--accent-ok)">1.0</text>
+          <text x="96" y="174" text-anchor="end" class="c4-svg-sub">0</text>
+          <text x="96" y="32" text-anchor="end" font-size="15" font-weight="800" fill="var(--accent-warn)">大 (≫1)</text>
+          <text x="110" y="192" text-anchor="middle" class="c4-svg-sub">t = 0</text>
+          <text x="575" y="192" text-anchor="middle" class="c4-svg-sub">t = 0.5T</text>
+          <text x="1040" y="192" text-anchor="middle" class="c4-svg-sub">t = T（事前分布）</text>
+          <path id="c4-ve-curve" d="M110 162 C280 156, 480 136, 650 96 C800 62, 920 30, 1028 16" fill="none" stroke="var(--accent-warn)" stroke-width="5" stroke-linecap="round"/>
+          <path id="c4-vp-curve" d="M110 144 C260 124, 440 119, 660 118 C820 118, 940 118, 1028 118" fill="none" stroke="var(--accent-ok)" stroke-width="5" stroke-linecap="round"/>
+          <g id="c4-var-dots">
+            <circle cx="1028" cy="16" r="8" fill="var(--accent-warn)"/>
+            <circle cx="1028" cy="118" r="8" fill="var(--accent-ok)"/>
+          </g>
+          <g id="c4-var-labels">
+            <rect x="410" y="16" width="366" height="34" rx="10" class="c4-box-warn"/>
+            <text x="593" y="39" text-anchor="middle" font-size="16" class="c4-svg-txt" fill="var(--accent-warn)">VE-SDE (NCSN): σ²(t) → ∞（分散爆発）</text>
+            <rect x="630" y="128" width="380" height="34" rx="10" class="c4-box-ok"/>
+            <text x="820" y="151" text-anchor="middle" font-size="16" class="c4-svg-txt" fill="var(--accent-ok)">VP-SDE (DDPM): Var(x_t) → 1.0（分散保存）</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch04_score_sde'] = function (tl, cues, data) {
+    var m = window.dgMotion;
+    var endT = (data && data.duration ? data.duration - 0.25 : cues.c4_zunda_unify + 8.0);
+
+    gsap.set('#c4-braces-a, #c4-vp-step2, #c4-var-dots, #c4-var-labels', { opacity: 0 });
+
+    m.reveal(tl, '#c4-phase-a .dg-title-bar, #c4-review-sde, #c4-hero-a, #c4-svg-a-wrap', 0.1, { y: 12, duration: 0.36, stagger: 0.08 });
+    m.drawPath(tl, '#c4-drift-base1, #c4-drift-base2, #c4-bm-path1, #c4-bm-path2', cues.c4_cont_limit, { duration: 0.9, stagger: 0.18 });
+    m.revealBrace(tl, '#c4-braces-a, #c4-brace-drift, #c4-brace-diff', cues.c4_fsde_eq, { stagger: 0.12 });
+    m.highlightTerm(tl, '#c4-diff-t', cues.c4_zunda_dw_q, cues.c4_review_sde - 0.2, { siblings: '#c4-drift-t' });
+
+    m.pulse(tl, '#c4-review-sde', cues.c4_review_sde, cues.c4_drift_role - 0.2, { scale: 1.015, minOpacity: 0.85 });
+    m.drawPath(tl, '#c4-rev-ode, #c4-rev-bm', cues.c4_review_bm, { duration: 0.85, stagger: 0.3 });
+    m.pulse(tl, '#c4-rev-bm', cues.c4_review_sqrt, cues.c4_drift_role - 0.2, { minOpacity: 0.55 });
+
+    m.flowDash(tl, '#c4-drift-flow1, #c4-drift-flow2', cues.c4_drift_role, cues.c4_phase2_unify - 0.2, { dash: '10 10', speed: 42, initialOpacity: 0, opacity: 0.9 });
+    m.syncColorPulse(tl, '#c4-drift-t', '#c4-drift-svg-grp', cues.c4_drift_role, cues.c4_diff_role - 0.2);
+
+    m.flowDash(tl, '#c4-bm-flow1', cues.c4_diff_role, cues.c4_phase2_unify - 0.2, { dash: '8 10', speed: 46, initialOpacity: 0, opacity: 0.85 });
+    m.syncColorPulse(tl, '#c4-diff-t', '#c4-bm-svg-grp', cues.c4_diff_role, cues.c4_phase2_unify - 0.2);
+    m.pulse(tl, '#c4-braces-a', cues.c4_zunda_sde, cues.c4_phase2_unify - 0.2, { scale: 1.015, minOpacity: 0.86 });
+
+    m.switchPhase(tl, '#c4-phase-a', '#c4-phase-b', cues.c4_phase2_unify, { duration: 0.18 });
+    m.focus(tl, '#c4-card-ve', '#c4-card-ve, #c4-card-vp', cues.c4_ve_sde, { scale: 1.015 });
+    m.pulse(tl, '#c4-ve-math', cues.c4_ve_eq, cues.c4_vp_sde - 0.2, { scale: 1.02, minOpacity: 0.84 });
+
+    m.focus(tl, '#c4-card-vp', '#c4-card-ve, #c4-card-vp', cues.c4_vp_sde, { scale: 1.015 });
+    m.pulse(tl, '#c4-vp-step1', cues.c4_vp_taylor, cues.c4_vp_eq - 0.2, { scale: 1.02, minOpacity: 0.85 });
+    m.swapEq(tl, '#c4-vp-step1', '#c4-vp-step2', cues.c4_vp_eq);
+
+    m.unfocus(tl, '#c4-card-ve, #c4-card-vp', cues.c4_unify_chart);
+    m.drawPath(tl, '#c4-ve-curve', cues.c4_unify_chart, { duration: 1.05 });
+    m.drawPath(tl, '#c4-vp-curve', cues.c4_unify_chart + 0.45, { duration: 1.05 });
+    m.reveal(tl, '#c4-var-dots, #c4-var-labels', cues.c4_unify_chart + 1.15, { y: 8, duration: 0.38, stagger: 0.12 });
+    m.pulse(tl, '#c4-var-dots, #c4-var-chart-card', cues.c4_zunda_unify, endT, { scale: 1.01, minOpacity: 0.86 });
+  };
+</script>

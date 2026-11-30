@@ -1,0 +1,160 @@
+<style>
+  .c6-scene { font-family: "Noto Sans JP", sans-serif; gap: 14px; }
+  .c6-cards-grid { flex: 1; min-height: 0; gap: 18px; }
+  .c6-mini-svg { width: 100%; height: 100%; }
+  .c6-svg-box { min-height: 120px; padding: 8px 12px; }
+  .c6-card-desc { margin: 0; font-size: 19px; font-weight: 700; color: var(--text-primary); line-height: 1.42; }
+  .c6-eq-mini { padding: 8px 12px; border-radius: 10px; background: var(--bg-card-muted); border-left: 4px solid #8b5cf6; font-size: 18px; font-weight: 800; color: var(--text-primary); text-align: center; }
+  .c6-sym-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; flex-shrink: 0; }
+  .c6-sym-chip {
+    display: flex; flex-direction: column; justify-content: center; gap: 6px;
+    padding: 12px 16px; border-radius: 14px;
+    background: var(--bg-card); border: 1.5px solid var(--border-strong);
+  }
+  .c6-sym-k { font-size: 24px; font-weight: 800; color: #c4b5fd; }
+  .c6-sym-k .katex { font-size: 1.15em; }
+  .c6-sym-v { font-size: 17.5px; font-weight: 700; color: var(--text-primary); line-height: 1.35; }
+  .c6-next-bar {
+    flex-shrink: 0; padding: 12px 20px; border-radius: 16px;
+    background: linear-gradient(90deg, rgba(139,92,246,0.2), rgba(245,158,11,0.16));
+    border: 2px solid #8b5cf6; border-left: 6px solid #f59e0b;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    font-size: 20px; font-weight: 800; color: var(--text-primary);
+  }
+</style>
+<div class="c6-scene dg-col dg-wide-safe">
+  <div id="c6-head" class="dg-title-bar">
+    <h2 class="dg-heading">第3回（前編）まとめ：流れの物語と記号図鑑</h2>
+    <span class="dg-pill-ok">前編完・後編へ</span>
+  </div>
+
+  <div class="dg-grid-3 c6-cards-grid">
+    <div id="c6-p1" class="dg-card dg-card-danger dg-card-flex">
+      <div class="dg-card-head">
+        <h3 class="dg-card-title">要点1：確率採点の限界</h3>
+        <span class="dg-pill-danger">第1幕</span>
+      </div>
+      <div class="dg-svg-stage c6-svg-box">
+        <svg class="c6-mini-svg" viewBox="0 0 320 112" role="img" aria-label="正規化フローのO(D3)の壁とCNF往復積分">
+          <defs>
+            <marker id="c6-arr-red" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <rect x="12" y="24" width="66" height="62" rx="10" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="2.4"/>
+          <rect x="24" y="36" width="10" height="10" fill="#f59e0b" opacity="0.8"/><rect x="44" y="42" width="12" height="10" fill="#f59e0b" opacity="0.6"/>
+          <rect x="28" y="56" width="12" height="10" fill="#f59e0b" opacity="0.9"/><rect x="48" y="60" width="10" height="10" fill="#f59e0b" opacity="0.5"/>
+          <text x="45" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#fbbf24">砂嵐 <tspan class="dg-svg-math">ε</tspan></text>
+          <line x1="84" y1="55" x2="230" y2="55" stroke="#ef4444" stroke-width="3" stroke-dasharray="5 4" marker-end="url(#c6-arr-red)"/>
+          <rect x="114" y="20" width="90" height="32" rx="8" fill="rgba(239,68,68,0.22)" stroke="#ef4444" stroke-width="2"/>
+          <text x="159" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#fca5a5"><tspan class="dg-svg-math">O</tspan>(<tspan class="dg-svg-math">D</tspan>³) / 往復</text>
+          <rect x="240" y="24" width="66" height="62" rx="10" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="2.4"/>
+          <path d="M256 48 L254 34 L266 42 Q273 40 280 42 L292 34 L290 48 Q296 58 290 68 Q282 76 273 76 Q264 76 256 68 Q250 58 256 48 Z" fill="rgba(16,185,129,0.3)" stroke="#34d399" stroke-width="2"/>
+          <text x="273" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#34d399">猫 <tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="11">0</tspan></text>
+        </svg>
+      </div>
+      <p class="c6-card-desc">NF の <span class="dg-tex-inline" data-tex="\det"></span> は <span class="dg-tex-inline" data-tex="O(D^3)"></span> で破綻。連続化 (CNF) は発散で <span class="dg-tex-inline" data-tex="O(D)"></span> でも 100歩往復積分が遅い。</p>
+    </div>
+
+    <div id="c6-p2" class="dg-card dg-card-flex">
+      <div class="dg-card-head">
+        <h3 class="dg-card-title">要点2：採点を捨てた CFM</h3>
+        <span class="dg-pill-accent">第2幕</span>
+      </div>
+      <div class="dg-svg-stage c6-svg-box">
+        <svg class="c6-mini-svg" viewBox="0 0 320 112" role="img" aria-label="1枚の猫への矢印から平均ベクトルと勾配が一致する図">
+          <defs>
+            <marker id="c6-arr-cyan" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#0ea5e9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="c6-arr-violet" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <circle cx="56" cy="56" r="24" fill="rgba(139,92,246,0.22)" stroke="#8b5cf6" stroke-width="2.4"/>
+          <text x="56" y="62" text-anchor="middle" font-size="18" font-weight="800" fill="#ddd6fe"><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="13">t</tspan></text>
+          <line x1="82" y1="48" x2="188" y2="24" stroke="#0ea5e9" stroke-width="2.5" stroke-dasharray="4 3" marker-end="url(#c6-arr-cyan)"/>
+          <line x1="82" y1="64" x2="188" y2="88" stroke="#0ea5e9" stroke-width="2.5" stroke-dasharray="4 3" marker-end="url(#c6-arr-cyan)"/>
+          <line x1="84" y1="56" x2="196" y2="56" stroke="#8b5cf6" stroke-width="4" marker-end="url(#c6-arr-violet)"/>
+          <text x="142" y="45" text-anchor="middle" font-size="14" font-weight="800" fill="#ddd6fe">平均 <tspan class="dg-svg-math">v</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="11">θ</tspan></text>
+          <rect x="206" y="14" width="98" height="34" rx="8" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="2"/>
+          <text x="255" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#34d399">猫 <tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="11">0</tspan> 1枚</text>
+          <rect x="206" y="64" width="98" height="34" rx="8" fill="rgba(14,165,233,0.16)" stroke="#0ea5e9" stroke-width="2"/>
+          <text x="255" y="86" text-anchor="middle" font-size="14" font-weight="800" fill="#38bdf8">他画像 <tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="11">0</tspan></text>
+        </svg>
+      </div>
+      <p class="c6-card-desc">矢印の二乗誤差だけ！1枚の猫への矢印でも全体の平均矢印と勾配 <span class="dg-tex-inline" data-tex="\nabla_\theta"></span> が一致。</p>
+    </div>
+
+    <div id="c6-p3" class="dg-card-glow dg-card-flex">
+      <div class="dg-card-head">
+        <h3 class="dg-card-title">要点3：内分点の直線生成</h3>
+        <span class="dg-pill-ok">第3幕</span>
+      </div>
+      <div class="dg-svg-stage c6-svg-box">
+        <svg class="c6-mini-svg" viewBox="0 0 320 112" role="img" aria-label="砂嵐から猫へ一直線に飛ぶ紫のベクトル">
+          <defs>
+            <marker id="c6-arr-v3" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <rect x="12" y="24" width="66" height="62" rx="10" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="2.4"/>
+          <rect x="26" y="38" width="12" height="12" fill="#f59e0b" opacity="0.85"/><rect x="46" y="42" width="12" height="12" fill="#f59e0b" opacity="0.55"/>
+          <rect x="28" y="58" width="14" height="10" fill="#f59e0b" opacity="0.9"/><rect x="48" y="60" width="10" height="10" fill="#f59e0b" opacity="0.6"/>
+          <text x="45" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#fbbf24">砂嵐 <tspan class="dg-svg-math">ε</tspan></text>
+          <line x1="84" y1="55" x2="232" y2="55" stroke="#8b5cf6" stroke-width="4.5" opacity="0.55" marker-end="url(#c6-arr-v3)"/>
+          <path id="c6-straight-flow" d="M84 55 L226 55" fill="none" stroke="#ddd6fe" stroke-width="3.2"/>
+          <text x="158" y="40" text-anchor="middle" font-size="15" font-weight="800" fill="#ddd6fe">一直線！</text>
+          <rect x="240" y="24" width="66" height="62" rx="10" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="2.4"/>
+          <path d="M256 48 L254 34 L266 42 Q273 40 280 42 L292 34 L290 48 Q296 58 290 68 Q282 76 273 76 Q264 76 256 68 Q250 58 256 48 Z" fill="rgba(16,185,129,0.3)" stroke="#34d399" stroke-width="2"/>
+          <text x="273" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#34d399">猫 <tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="11">0</tspan></text>
+        </svg>
+      </div>
+      <div class="c6-eq-mini" data-tex="(1-t)\x_0 + t\eps \;\to\; \mathbf{v}_\theta \approx \eps - \x_0"></div>
+      <p class="c6-card-desc">半透明ブレンドと 1行更新 <span class="dg-tex-inline" data-tex="\mathcal{L}_{\mathrm{RF}}"></span> で SD3 / FLUX が誕生。</p>
+    </div>
+  </div>
+
+  <div id="c6-symbols" class="c6-sym-grid">
+    <div id="c6-sym-1" class="c6-sym-chip">
+      <div class="c6-sym-k" data-tex="J"></div>
+      <div class="c6-sym-v">伸び率の表（ヤコビ行列）</div>
+    </div>
+    <div id="c6-sym-2" class="c6-sym-chip">
+      <div class="c6-sym-k" data-tex="\det J"></div>
+      <div class="c6-sym-v">面積・体積の合計倍率</div>
+    </div>
+    <div id="c6-sym-3" class="c6-sym-chip">
+      <div class="c6-sym-k"><span class="dg-tex-inline" data-tex="\nabla"></span> 3兄弟</div>
+      <div class="c6-sym-v">坂(<span class="dg-tex-inline" data-tex="\nabla f"></span>)・湧き出し(<span class="dg-tex-inline" data-tex="\nabla\cdot\mathbf{v}"></span>)・学習(<span class="dg-tex-inline" data-tex="\nabla_\theta"></span>)</div>
+    </div>
+    <div id="c6-sym-4" class="c6-sym-chip">
+      <div class="c6-sym-k" data-tex="\dot{\alpha}_t"></div>
+      <div class="c6-sym-v">時間変化スピード（微分）</div>
+    </div>
+  </div>
+
+  <div id="c6-next-bar" class="c6-next-bar">
+    <span>次回【第3回・後編】1・2回の記号を総復習し、変分 (<span class="dg-tex-inline" data-tex="\eps_\theta"></span>)・スコア (<span class="dg-tex-inline" data-tex="\mathbf{s}_\theta"></span>)・フロー (<span class="dg-tex-inline" data-tex="\mathbf{v}_\theta"></span>) を 1本の方程式で大統一！</span>
+    <span class="dg-pill-accent">Coming Next</span>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch06_summary'] = function (tl, cues, data) {
+    const motion = window.dgMotion;
+    const endT = (data && data.duration) ? data.duration - 0.25 : cues.c6_zunda_bye + 9.0;
+
+    motion.reveal(tl, '#c6-head, #c6-p1, #c6-p2, #c6-p3, #c6-symbols, #c6-next-bar', 0.15, { y: 12, duration: 0.4, stagger: 0.08 });
+
+    motion.focus(tl, '#c6-p1', '#c6-p1, #c6-p2, #c6-p3', cues.c6_point1, { until: cues.c6_point2 - 0.15 });
+    motion.focus(tl, '#c6-p2', '#c6-p1, #c6-p2, #c6-p3', cues.c6_point2, { until: cues.c6_point3_zunda - 0.15 });
+    motion.focus(tl, '#c6-p3', '#c6-p1, #c6-p2, #c6-p3', cues.c6_point3_zunda, { until: cues.c6_symbol_1 - 0.2 });
+    motion.flowDash(tl, '#c6-straight-flow', cues.c6_point3_zunda + 0.15, cues.c6_symbol_1 - 0.2, { dash: '8 10', speed: 40, initialOpacity: 0, opacity: 0.95 });
+
+    motion.unfocus(tl, '#c6-p1, #c6-p2, #c6-p3', cues.c6_symbol_1);
+    motion.pulse(tl, '#c6-sym-1, #c6-sym-2', cues.c6_symbol_1, cues.c6_symbol_2 - 0.2, { scale: 1.03, minOpacity: 0.9 });
+    motion.pulse(tl, '#c6-sym-3, #c6-sym-4', cues.c6_symbol_2, cues.c6_zunda_bye - 0.2, { scale: 1.03, minOpacity: 0.9 });
+
+    motion.pulse(tl, '#c6-next-bar', cues.c6_zunda_bye, endT, { scale: 1.018, minOpacity: 0.9 });
+  };
+</script>

@@ -1,0 +1,186 @@
+<style>
+  .c1-scene { font-family: "Noto Sans JP", sans-serif; gap: 12px; }
+  .c1-top-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: nowrap; }
+  .c1-legend-bar { border-color: color-mix(in srgb, #8b5cf6 45%, var(--border-strong)); }
+  .c1-dot-amber { background: #f59e0b; }
+  .c1-dot-emerald { background: #10b981; }
+  .c1-dot-teal { background: #14b8a6; }
+  .c1-dot-cyan { background: #0ea5e9; }
+  .c1-dot-violet { background: #8b5cf6; }
+  .c1-main-grid { flex: 1; min-height: 0; gap: 20px; }
+  .c1-unify-svg { width: 100%; height: 100%; }
+  .c1-svg-label { font-family: "Noto Sans JP", sans-serif; font-weight: 800; font-size: 18px; }
+  .c1-svg-sub { font-family: "Noto Sans JP", sans-serif; font-weight: 700; fill: var(--text-secondary); font-size: 14.5px; }
+  .c1-act-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 13px 16px; border-radius: 14px;
+    background: var(--bg-card-muted); border: 1px solid var(--border-subtle);
+  }
+  .c1-act-text { font-size: 19px; font-weight: 800; color: var(--text-primary); line-height: 1.35; }
+  .c1-rule-callout { padding: 11px 18px; font-size: 17px; border-left-color: #8b5cf6; }
+  .c1-bridge-card { padding: 11px 18px; font-size: 17px; font-weight: 800; color: var(--text-primary); }
+  .c1-bottom-chips { gap: 16px; margin-bottom: 8px; flex-shrink: 0; }
+  .c1-goal-chip { justify-content: center; padding: 10px 14px; font-size: 17px; border-radius: 14px; }
+</style>
+<div class="c1-scene dg-col">
+  <div id="c1-hero-head" class="dg-stack" style="gap: 8px; flex-shrink: 0;">
+    <div class="c1-top-row">
+      <div class="dg-hero-badge">
+        <span class="dg-hero-dot"></span>
+        <span>シリーズ第3回・後編 / Part B Ch.6 完結編</span>
+      </div>
+      <span class="dg-pill-accent">第1回〜第3回 完全接続</span>
+    </div>
+    <h1 class="dg-hero-title">3つの視点の大統一：<span class="dg-text-accent">変分・スコア・フロー</span>を結ぶ 1本の方程式</h1>
+    <div id="c1-legend-bar" class="dg-mini-legend-row c1-legend-bar">
+      <span class="dg-lg-item"><span class="dg-lg-dot c1-dot-amber"></span>[左] 砂嵐 <span class="dg-tex-inline" data-tex="\eps\ (t=1)"></span> → <span class="dg-lg-dot c1-dot-emerald"></span>[右] 猫 <span class="dg-tex-inline" data-tex="\x_0\ (t=0)"></span></span>
+      <span id="c1-lg-views" class="dg-lg-item" style="gap: 14px;">
+        <span class="dg-lg-item"><span class="dg-lg-dot c1-dot-teal"></span>変分 <span class="dg-tex-inline" data-tex="\eps_\theta"></span></span>
+        <span class="dg-lg-item"><span class="dg-lg-dot c1-dot-cyan"></span>スコア <span class="dg-tex-inline" data-tex="\mathbf{s}_\theta"></span></span>
+        <span class="dg-lg-item"><span class="dg-lg-dot c1-dot-violet"></span>速度場 <span class="dg-tex-inline" data-tex="\mathbf{v}_\theta"></span></span>
+        <span class="dg-lg-item"><span class="dg-lg-dot c1-dot-emerald"></span>予測 <span class="dg-tex-inline" data-tex="\xhat_0"></span></span>
+      </span>
+    </div>
+  </div>
+
+  <div class="dg-grid-2 c1-main-grid">
+    <div id="c1-unify-card" class="dg-card-glow dg-card-flex">
+      <div class="dg-card-head">
+        <div class="dg-card-title-group">
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><use href="#dg-ico-sparkles" color="#8b5cf6"/></svg>
+          <h2 class="dg-card-title">今日のゴール：3つの視点を1本で結ぶ</h2>
+        </div>
+        <span class="dg-pill-accent">大統一公式</span>
+      </div>
+      <div id="c1-unify-svg" class="dg-svg-stage">
+        <svg class="c1-unify-svg" viewBox="0 0 600 248" role="img" aria-label="左の砂嵐と右の猫を、変分・スコア・フローの3視点が中央の大統一ハブで結ぶ図">
+          <defs>
+            <marker id="c1-arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#14b8a6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="c1-arr-cyan" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#0ea5e9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="c1-arr-violet" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="c1-arr-emerald" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <!-- 左：砂嵐ノイズ ε (t=1) -->
+          <rect x="14" y="34" width="124" height="142" rx="16" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="2.6"/>
+          <g fill="#f59e0b">
+            <rect x="28" y="48" width="12" height="12" rx="2" opacity="0.85"/><rect x="46" y="52" width="12" height="12" rx="2" opacity="0.45"/>
+            <rect x="66" y="46" width="14" height="14" rx="2" opacity="0.95"/><rect x="88" y="50" width="12" height="12" rx="2" opacity="0.6"/>
+            <rect x="108" y="48" width="14" height="12" rx="2" opacity="0.8"/><rect x="34" y="70" width="14" height="12" rx="2" opacity="0.5"/>
+            <rect x="56" y="72" width="12" height="14" rx="2" opacity="0.9"/><rect x="76" y="68" width="16" height="12" rx="2" opacity="0.4"/>
+            <rect x="102" y="72" width="12" height="12" rx="2" opacity="0.9"/><rect x="28" y="94" width="12" height="12" rx="2" opacity="0.9"/>
+            <rect x="48" y="96" width="14" height="12" rx="2" opacity="0.6"/><rect x="70" y="92" width="12" height="14" rx="2" opacity="0.85"/>
+            <rect x="92" y="94" width="14" height="12" rx="2" opacity="0.45"/><rect x="112" y="96" width="12" height="12" rx="2" opacity="0.95"/>
+            <rect x="32" y="118" width="16" height="12" rx="2" opacity="0.65"/><rect x="56" y="116" width="12" height="14" rx="2" opacity="0.85"/>
+            <rect x="76" y="120" width="14" height="12" rx="2" opacity="0.5"/><rect x="98" y="116" width="12" height="14" rx="2" opacity="0.9"/>
+            <rect x="30" y="140" width="12" height="12" rx="2" opacity="0.55"/><rect x="52" y="142" width="14" height="12" rx="2" opacity="0.9"/>
+            <rect x="74" y="138" width="12" height="12" rx="2" opacity="0.7"/><rect x="96" y="142" width="16" height="12" rx="2" opacity="0.5"/>
+          </g>
+          <text x="76" y="202" text-anchor="middle" class="c1-svg-label" fill="#fbbf24">砂嵐 <tspan class="dg-svg-math">ε</tspan></text>
+          <text x="76" y="224" text-anchor="middle" class="c1-svg-sub">(<tspan class="dg-svg-math">t</tspan> = 1)</text>
+
+          <!-- 3本の視点パス（背景実線 + 前面flowDash） -->
+          <path d="M144 64 C188 46, 218 68, 252 94" fill="none" stroke="#14b8a6" stroke-width="2.6" opacity="0.42" marker-end="url(#c1-arr-teal)"/>
+          <path d="M144 106 L248 106" fill="none" stroke="#0ea5e9" stroke-width="2.8" opacity="0.45" marker-end="url(#c1-arr-cyan)"/>
+          <path d="M144 148 C188 166, 218 144, 252 118" fill="none" stroke="#8b5cf6" stroke-width="2.6" opacity="0.42" marker-end="url(#c1-arr-violet)"/>
+          <path id="c1-flow-1" d="M144 64 C188 46, 218 68, 252 94" fill="none" stroke="#5eead4" stroke-width="2.8"/>
+          <path id="c1-flow-2" d="M144 106 L248 106" fill="none" stroke="#38bdf8" stroke-width="3.0"/>
+          <path id="c1-flow-3" d="M144 148 C188 166, 218 144, 252 118" fill="none" stroke="#c4b5fd" stroke-width="2.8"/>
+
+          <rect x="144" y="18" width="108" height="28" rx="8" fill="rgba(20,184,166,0.18)" stroke="#14b8a6" stroke-width="1.6"/>
+          <text x="198" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="#5eead4">第1回 変分 <tspan class="dg-svg-math">ε</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="11">θ</tspan></text>
+          <rect x="144" y="70" width="108" height="26" rx="8" fill="rgba(14,165,233,0.18)" stroke="#0ea5e9" stroke-width="1.6"/>
+          <text x="198" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#7dd3fc">第2回 スコア <tspan class="dg-svg-math">s</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="11">θ</tspan></text>
+          <rect x="144" y="166" width="108" height="28" rx="8" fill="rgba(139,92,246,0.2)" stroke="#8b5cf6" stroke-width="1.6"/>
+          <text x="198" y="185" text-anchor="middle" font-size="14" font-weight="800" fill="#ddd6fe">第3回 速度 <tspan class="dg-svg-math">v</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="11">θ</tspan></text>
+
+          <!-- 中央ハブ：大統一公式 -->
+          <rect x="256" y="66" width="152" height="80" rx="16" fill="rgba(139,92,246,0.22)" stroke="#a78bfa" stroke-width="2.6"/>
+          <text x="332" y="98" text-anchor="middle" font-size="17" font-weight="900" fill="#f8fafc">大統一ハブ</text>
+          <text x="332" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#ddd6fe">1本の連立方程式で</text>
+          <text x="332" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#ddd6fe">完全接続！</text>
+
+          <!-- ハブ → 右の猫 -->
+          <path d="M412 106 L456 106" fill="none" stroke="#10b981" stroke-width="3.6" opacity="0.55" marker-end="url(#c1-arr-emerald)"/>
+          <path id="c1-flow-4" d="M412 106 L456 106" fill="none" stroke="#6ee7b7" stroke-width="3.6"/>
+
+          <!-- 右：猫画像 x_0 (t=0) -->
+          <rect x="462" y="34" width="124" height="142" rx="16" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="2.6"/>
+          <path d="M494 88 L490 56 L512 72 Q524 68 536 72 L558 56 L554 88 Q564 106 554 130 Q540 148 524 148 Q508 148 494 130 Q484 106 494 88 Z" fill="rgba(16,185,129,0.3)" stroke="#34d399" stroke-width="2.8" stroke-linejoin="round"/>
+          <circle cx="511" cy="103" r="4.5" fill="#ecfdf5"/><circle cx="537" cy="103" r="4.5" fill="#ecfdf5"/>
+          <polygon points="520,114 528,114 524,119" fill="#34d399"/>
+          <path d="M517 124 Q524 129 531 124" fill="none" stroke="#ecfdf5" stroke-width="2" stroke-linecap="round"/>
+          <text x="524" y="202" text-anchor="middle" class="c1-svg-label" fill="#34d399">猫画像 <tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="13">0</tspan></text>
+          <text x="524" y="224" text-anchor="middle" class="c1-svg-sub">(<tspan class="dg-svg-math">t</tspan> = 0)</text>
+        </svg>
+      </div>
+      <div id="c1-rule-pill" class="dg-callout c1-rule-callout">
+        高校の連立1次方程式だけで、3つの視点が1対1に逆算できる！
+      </div>
+    </div>
+
+    <div id="c1-acts-card" class="dg-card dg-card-flex">
+      <div class="dg-card-head">
+        <div class="dg-card-title-group">
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><use href="#dg-ico-book" color="#38bdf8"/></svg>
+          <h2 class="dg-card-title">3幕構成のストーリー</h2>
+        </div>
+        <span class="dg-pill-muted">全6章</span>
+      </div>
+      <div class="dg-stack" style="gap: 12px; flex: 1; justify-content: center;">
+        <div id="c1-act-1" class="c1-act-item">
+          <span class="dg-step-num" style="background: #14b8a6;">1</span>
+          <div class="c1-act-text">第1幕：1枚のぼやけた猫と 4通りの答え方（数字で確認）</div>
+        </div>
+        <div id="c1-act-2" class="c1-act-item">
+          <span class="dg-step-num" style="background: #8b5cf6;">2</span>
+          <div class="c1-act-text">第2幕：高校の連立方程式 → 大統一公式 ＆ PF-ODE 一致</div>
+        </div>
+        <div id="c1-act-3" class="c1-act-item">
+          <span class="dg-step-num" style="background: #10b981;">3</span>
+          <div class="c1-act-text">第3幕：実践で大差がつく 3つの理由 ＆ Part B 総決算</div>
+        </div>
+      </div>
+      <div id="c1-bridge-pill" class="dg-review-card c1-bridge-card">
+        <span>重み・非ガウス・ODE/SDE 切替まで一気通貫</span>
+        <span class="dg-pill-accent">Part B 完結</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="c1-bottom-chips" class="dg-title-bottom-safe dg-grid-3 c1-bottom-chips">
+    <div id="c1-chip-1" class="dg-chip dg-chip-accent c1-goal-chip">① 4ターゲット具体逆算</div>
+    <div id="c1-chip-2" class="dg-chip dg-chip-accent c1-goal-chip">② 連立2手の大統一公式</div>
+    <div id="c1-chip-3" class="dg-chip dg-chip-accent c1-goal-chip">③ 重み・非ガウス・ODE/SDE切替</div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch01_intro'] = function (tl, cues, data) {
+    const motion = window.dgMotion;
+    const endT = (data && data.duration) ? data.duration - 0.25 : cues.c1_to_ch2 + 7.2;
+
+    motion.reveal(tl, '#c1-hero-head, #c1-unify-card, #c1-acts-card, #c1-chip-1, #c1-chip-2, #c1-chip-3', 0.15, { y: 12, duration: 0.42, stagger: 0.06 });
+
+    motion.focus(tl, '#c1-unify-card', '#c1-unify-card, #c1-acts-card', cues.c1_goal, { until: cues.c1_act1 - 0.25 });
+    motion.flowDash(tl, '#c1-flow-1, #c1-flow-2, #c1-flow-3, #c1-flow-4', cues.c1_goal + 0.15, cues.c1_act1 - 0.25, { dash: '10 12', speed: 48, initialOpacity: 0, opacity: 0.95 });
+
+    motion.focus(tl, '#c1-acts-card', '#c1-unify-card, #c1-acts-card', cues.c1_act1, { until: cues.c1_legend - 0.25 });
+    motion.pulse(tl, '#c1-act-1, #c1-chip-1', cues.c1_act1 + 0.1, cues.c1_act2 - 0.2, { scale: 1.02, minOpacity: 0.9 });
+    motion.pulse(tl, '#c1-act-2, #c1-chip-2', cues.c1_act2, cues.c1_act3 - 0.2, { scale: 1.02, minOpacity: 0.9 });
+    motion.pulse(tl, '#c1-act-3, #c1-chip-3', cues.c1_act3, cues.c1_legend - 0.25, { scale: 1.02, minOpacity: 0.9 });
+
+    motion.unfocus(tl, '#c1-unify-card, #c1-acts-card', cues.c1_legend);
+    motion.pulse(tl, '#c1-legend-bar', cues.c1_legend, cues.c1_legend_3views - 0.15, { scale: 1.015, minOpacity: 0.9 });
+    motion.pulse(tl, '#c1-lg-views', cues.c1_legend_3views, cues.c1_zunda_ready - 0.2, { scale: 1.025, minOpacity: 0.88 });
+
+    motion.pulse(tl, '#c1-chip-1', cues.c1_zunda_ready, cues.c1_to_ch2 - 0.15, { scale: 1.025, minOpacity: 0.9 });
+    motion.pulse(tl, '#c1-chip-2, #c1-chip-3', cues.c1_to_ch2, endT, { scale: 1.02, minOpacity: 0.92 });
+  };
+</script>

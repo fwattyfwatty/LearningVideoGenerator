@@ -1,0 +1,226 @@
+<style>
+  .c2-scene { position: relative; height: 100%; font-family: "Noto Sans JP", sans-serif; }
+  .c2-phase { position: absolute; inset: 0; height: 100%; padding: 6px 24px 66px; box-sizing: border-box; gap: 10px; }
+  .c2-dot-amber { background: #f59e0b; }
+  .c2-dot-emerald { background: #10b981; }
+  .c2-dot-teal { background: #14b8a6; }
+  .c2-dot-cyan { background: #0ea5e9; }
+  .c2-dot-violet { background: #8b5cf6; }
+  .c2-stage-top { flex: 1.05; min-height: 0; padding: 8px 14px; }
+  .c2-stage-top svg { width: 100%; height: 100%; }
+  .c2-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; flex: 0.95; min-height: 0; }
+  .c2-v-card { padding: 14px 16px; gap: 8px; justify-content: space-between; }
+  .c2-v1 { border-color: #14b8a6; border-width: 2.5px; }
+  .c2-v2 { border-color: #0ea5e9; border-width: 2.5px; }
+  .c2-v3 { border-color: #8b5cf6; border-width: 2.5px; }
+  .c2-v4 { border-color: #10b981; border-width: 2.5px; }
+  .c2-v-formula { font-size: 20px; font-weight: 800; color: var(--text-primary); text-align: center; padding: 6px 8px; border-radius: 10px; background: var(--bg-card-muted); border: 1px solid var(--border-subtle); }
+  .c2-v-desc { margin: 0; font-size: 18px; font-weight: 800; color: var(--text-primary); line-height: 1.38; }
+  .c2-v-sub { font-size: 15px; font-weight: 700; color: var(--text-secondary); padding: 4px 10px; border-radius: 8px; background: var(--bg-card-muted); }
+  .c2-nl-stage { flex: 0.92; min-height: 0; padding: 8px 16px; }
+  .c2-nl-stage svg { width: 100%; height: 100%; }
+  .c2-bot-grid { flex: 1.08; min-height: 0; gap: 18px; }
+  .c2-tbl-card { padding: 14px 18px; gap: 8px; justify-content: space-between; }
+  .c2-tbl-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px; border-radius: 12px; background: var(--bg-card-muted); border: 1px solid var(--border-subtle); border-left-width: 5px; font-size: 18px; font-weight: 800; color: var(--text-primary); }
+  .c2-row-v { border-left-color: #8b5cf6; }
+  .c2-row-x { border-left-color: #10b981; }
+  .c2-row-e { border-left-color: #14b8a6; }
+  .c2-row-s { border-left-color: #0ea5e9; }
+  .c2-score-card { padding: 14px 20px; gap: 10px; justify-content: space-between; }
+  .c2-score-card .katex { font-size: 1.48em; }
+  .c2-eq-box { flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; }
+  .c2-svg-t { font-family: "Noto Sans JP", sans-serif; font-weight: 800; fill: var(--text-primary); }
+  .c2-svg-s { font-family: "Noto Sans JP", sans-serif; font-weight: 700; fill: var(--text-secondary); }
+  #c2-phase-b, #c2-arrow-v-group, #c2-arrow-s-group, #c2-br-1, #c2-br-2 { opacity: 0; }
+</style>
+<div class="c2-scene">
+  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="c2-sand" viewBox="0 0 80 80">
+        <rect x="2" y="2" width="76" height="76" rx="12" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="2.5"/>
+        <g fill="#fbbf24"><circle cx="16" cy="18" r="3"/><circle cx="32" cy="14" r="2.2"/><circle cx="52" cy="20" r="3.2"/><circle cx="66" cy="16" r="2"/><circle cx="22" cy="34" r="2.5"/><circle cx="40" cy="30" r="3"/><circle cx="58" cy="36" r="2.4"/><circle cx="14" cy="52" r="2.8"/><circle cx="34" cy="48" r="2.2"/><circle cx="48" cy="54" r="3.1"/><circle cx="64" cy="50" r="2.5"/><circle cx="24" cy="66" r="2.4"/><circle cx="44" cy="64" r="2.8"/><circle cx="60" cy="68" r="2.2"/></g>
+      </symbol>
+      <symbol id="c2-cat" viewBox="0 0 80 80">
+        <rect x="2" y="2" width="76" height="76" rx="12" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="2.5"/>
+        <path d="M22 30 L26 14 L36 25 Q40 24 44 25 L54 14 L58 30 Q64 38 60 52 Q54 64 40 64 Q26 64 20 52 Q16 38 22 30 Z" fill="#10b981" opacity="0.9"/>
+        <circle cx="33" cy="41" r="2.8" fill="#0f172a"/><circle cx="47" cy="41" r="2.8" fill="#0f172a"/><polygon points="40,45 37,49 43,49" fill="#0f172a"/>
+      </symbol>
+      <marker id="c2-arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#14b8a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+      <marker id="c2-arr-cyan" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#0ea5e9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+      <marker id="c2-arr-vio" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+      <marker id="c2-arr-grn" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    </defs>
+  </svg>
+
+  <div id="c2-phase-a" class="c2-phase dg-col">
+    <div class="dg-title-bar">
+      <h2 class="dg-heading">1枚のぼやけた猫から見る 4つの答え方（ゼロ前提おさらい）</h2>
+      <span class="dg-pill-accent">Phase 1　出発点の途中画像は全部同じ！</span>
+    </div>
+    <div class="dg-mini-legend-row">
+      <span class="dg-lg-item"><i class="dg-lg-dot c2-dot-amber"></i>[左] 砂嵐 <span class="dg-tex-inline" data-tex="\eps\ (t=1)"></span></span>
+      <span>→</span>
+      <span class="dg-lg-item"><i class="dg-lg-dot c2-dot-emerald"></i>[右] 猫 <span class="dg-tex-inline" data-tex="\x_0\ (t=0)"></span></span>
+      <span>｜</span>
+      <span class="dg-lg-item"><i class="dg-lg-dot c2-dot-teal"></i>変分 <span class="dg-tex-inline" data-tex="\eps_\theta"></span></span>
+      <span class="dg-lg-item"><i class="dg-lg-dot c2-dot-cyan"></i>スコア <span class="dg-tex-inline" data-tex="\mathbf{s}_\theta"></span></span>
+      <span class="dg-lg-item"><i class="dg-lg-dot c2-dot-violet"></i>速度 <span class="dg-tex-inline" data-tex="\mathbf{v}_\theta"></span></span>
+      <span class="dg-lg-item"><i class="dg-lg-dot c2-dot-emerald"></i>データ <span class="dg-tex-inline" data-tex="\hat{\x}_0"></span></span>
+    </div>
+    <div id="c2-center-cat" class="dg-svg-stage c2-stage-top">
+      <svg viewBox="0 0 1200 245" role="img" aria-label="砂嵐と猫画像を混ぜた途中画像xtから4つの視点の矢印が放射する図解">
+        <use href="#c2-sand" x="90" y="24" width="84" height="84"/>
+        <text x="132" y="130" text-anchor="middle" font-size="16" font-weight="800" fill="#f59e0b">砂嵐 ε (t=1) 50%</text>
+        <path d="M188 66 H456" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="8 6"/>
+        <use href="#c2-cat" x="1026" y="24" width="84" height="84"/>
+        <text x="1068" y="130" text-anchor="middle" font-size="16" font-weight="800" fill="#10b981">猫画像 x0 (t=0) 50%</text>
+        <path d="M1012 66 H744" fill="none" stroke="#10b981" stroke-width="3.5" stroke-dasharray="8 6"/>
+        <g id="c2-blur-box">
+          <rect x="468" y="10" width="264" height="122" rx="18" fill="rgba(139,92,246,0.16)" stroke="#8b5cf6" stroke-width="2.8"/>
+          <use href="#c2-cat" x="488" y="24" width="68" height="68" opacity="0.48"/>
+          <use href="#c2-sand" x="488" y="24" width="68" height="68" opacity="0.52"/>
+          <text x="642" y="54" text-anchor="middle" font-size="22" class="c2-svg-t">ぼやけた猫 <tspan class="dg-svg-math" fill="#a78bfa">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="15" fill="#a78bfa">t</tspan></text>
+          <rect id="c2-blend-badge" x="568" y="72" width="148" height="32" rx="8" fill="rgba(15,23,42,0.85)" stroke="#64748b" stroke-width="1.5"/>
+          <text x="642" y="94" text-anchor="middle" font-size="16" font-weight="800" fill="#e2e8f0">αt x0 + σt ε</text>
+        </g>
+        <path d="M510 136 L156 226" fill="none" stroke="#14b8a6" stroke-width="3.2" marker-end="url(#c2-arr-teal)"/>
+        <path id="c2-ray-flow-1" d="M510 136 L156 226" fill="none" stroke="#99f6e4" stroke-width="2.2"/>
+        <path d="M568 136 L454 226" fill="none" stroke="#0ea5e9" stroke-width="3.2" marker-end="url(#c2-arr-cyan)"/>
+        <path id="c2-ray-flow-2" d="M568 136 L454 226" fill="none" stroke="#bae6fd" stroke-width="2.2"/>
+        <path d="M632 136 L746 226" fill="none" stroke="#8b5cf6" stroke-width="3.2" marker-end="url(#c2-arr-vio)"/>
+        <path id="c2-ray-flow-3" d="M632 136 L746 226" fill="none" stroke="#ddd6fe" stroke-width="2.2"/>
+        <path d="M690 136 L1044 226" fill="none" stroke="#10b981" stroke-width="3.2" marker-end="url(#c2-arr-grn)"/>
+        <path id="c2-ray-flow-4" d="M690 136 L1044 226" fill="none" stroke="#a7f3d0" stroke-width="2.2"/>
+      </svg>
+    </div>
+    <div class="c2-grid-4">
+      <div id="c2-v1" class="dg-card c2-v-card c2-v1 dg-stack">
+        <div class="dg-card-head"><h3 class="dg-card-title" style="font-size:20px;color:#2dd4bf">第1回 変分</h3><span class="dg-pill-muted">ノイズ予測</span></div>
+        <div class="c2-v-formula"><span class="dg-tex-inline" data-tex="\eps_\theta(\x_t, t)"></span></div>
+        <p class="c2-v-desc">混ざった砂嵐の正体を当てる</p>
+        <div class="c2-v-sub">引き算すれば元画像になる</div>
+      </div>
+      <div id="c2-v2" class="dg-card c2-v-card c2-v2 dg-stack">
+        <div class="dg-card-head"><h3 class="dg-card-title" style="font-size:20px;color:#38bdf8">第2回 スコア</h3><span class="dg-pill-muted">確率の坂</span></div>
+        <div class="c2-v-formula"><span class="dg-tex-inline" data-tex="\mathbf{s}_\theta(\x_t, t)"></span></div>
+        <p class="c2-v-desc">確率の山を登るコンパス</p>
+        <div class="c2-v-sub">猫が多い方向を指す傾き</div>
+      </div>
+      <div id="c2-v3" class="dg-card c2-v-card c2-v3 dg-stack">
+        <div class="dg-card-head"><h3 class="dg-card-title" style="font-size:20px;color:#a78bfa">第3回前編 フロー</h3><span class="dg-pill-muted">速度場</span></div>
+        <div class="c2-v-formula"><span class="dg-tex-inline" data-tex="\mathbf{v}_\theta(\x_t, t)"></span></div>
+        <p class="c2-v-desc">道の上を流れる矢印</p>
+        <div class="c2-v-sub">1単位時間でどこへ動くか</div>
+      </div>
+      <div id="c2-v4" class="dg-card c2-v-card c2-v4 dg-stack">
+        <div class="dg-card-head"><h3 class="dg-card-title" style="font-size:20px;color:#34d399">データ予測</h3><span class="dg-pill-muted">直接予測</span></div>
+        <div class="c2-v-formula"><span class="dg-tex-inline" data-tex="\hat{\x}_0(\x_t, t)"></span></div>
+        <p class="c2-v-desc">完成した猫を直接当てる</p>
+        <div class="c2-v-sub">1枚の完成図を一発で狙う</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="c2-phase-b" class="c2-phase dg-col">
+    <div class="dg-title-bar">
+      <h2 class="dg-heading">具体的な 1次元数直線で確かめる 4数値の1対1逆算</h2>
+      <span class="dg-pill-ok">Phase 2　砂嵐 −4・猫 +6・t=0.5 → 途中 +1</span>
+    </div>
+    <div class="dg-mini-legend-row">
+      <span class="dg-lg-item"><i class="dg-lg-dot c2-dot-amber"></i>[左] 砂嵐 <span class="dg-tex-inline" data-tex="\eps=-4\ (t=1)"></span></span>
+      <span>→</span>
+      <span class="dg-lg-item"><i class="dg-lg-dot c2-dot-violet"></i>[中央] 途中 <span class="dg-tex-inline" data-tex="\x_{0.5}=+1"></span></span>
+      <span>→</span>
+      <span class="dg-lg-item"><i class="dg-lg-dot c2-dot-emerald"></i>[右] 猫 <span class="dg-tex-inline" data-tex="\x_0=+6\ (t=0)"></span></span>
+      <span>｜</span>
+      <span class="dg-lg-item"><i class="dg-lg-dot c2-dot-cyan"></i>スコア <span class="dg-tex-inline" data-tex="\mathbf{s}=+8"></span>（猫側へ！）</span>
+    </div>
+    <div id="c2-numline-svg" class="dg-svg-stage c2-nl-stage">
+      <svg viewBox="0 0 1180 205" role="img" aria-label="1次元数直線上で砂嵐-4と猫+6と途中+1に対する速度v=-10とスコアs=+8の関係図">
+        <path id="c2-num-axis" d="M80 128 H1100" fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+        <g id="c2-nl-eps">
+          <use href="#c2-sand" x="128" y="138" width="44" height="44"/>
+          <circle cx="150" cy="128" r="10" fill="#f59e0b" stroke="#0f172a" stroke-width="2.5"/>
+          <text x="150" y="108" text-anchor="middle" font-size="18" font-weight="800" fill="#fbbf24">ε = −4 (t=1)</text>
+        </g>
+        <g id="c2-nl-mid">
+          <circle cx="590" cy="128" r="12" fill="#8b5cf6" stroke="#f8fafc" stroke-width="3"/>
+          <text x="590" y="160" text-anchor="middle" font-size="20" font-weight="800" fill="#c4b5fd">途中 x0.5 = +1 (t=0.5)</text>
+          <text x="590" y="184" text-anchor="middle" font-size="15" font-weight="700" fill="#94a3b8">0.5×(+6) + 0.5×(−4) = +1</text>
+        </g>
+        <g id="c2-nl-x0">
+          <use href="#c2-cat" x="1008" y="138" width="44" height="44"/>
+          <circle cx="1030" cy="128" r="10" fill="#10b981" stroke="#0f172a" stroke-width="2.5"/>
+          <text x="1030" y="108" text-anchor="middle" font-size="18" font-weight="800" fill="#34d399">x0 = +6 (t=0)</text>
+        </g>
+        <g id="c2-arrow-v-group">
+          <path d="M590 48 H164" fill="none" stroke="#8b5cf6" stroke-width="4.5" marker-end="url(#c2-arr-vio)"/>
+          <path id="c2-arrow-v-flow" d="M590 48 H164" fill="none" stroke="#ddd6fe" stroke-width="2.6"/>
+          <rect x="260" y="12" width="230" height="28" rx="8" fill="rgba(139,92,246,0.22)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="375" y="31" text-anchor="middle" font-size="15" font-weight="800" fill="#e9d5ff">速度 v = −10（半歩 −5 で ε へ）</text>
+          <path d="M590 48 H1016" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#c2-arr-grn)"/>
+          <text x="803" y="34" text-anchor="middle" font-size="15" font-weight="800" fill="#34d399">逆向き +5 で猫 x0=+6 を復元！</text>
+        </g>
+        <g id="c2-arrow-s-group">
+          <path d="M590 92 H916" fill="none" stroke="#0ea5e9" stroke-width="5" marker-end="url(#c2-arr-cyan)"/>
+          <path id="c2-arrow-s-flow" d="M590 92 H916" fill="none" stroke="#e0f2fe" stroke-width="2.8"/>
+          <rect x="646" y="60" width="224" height="26" rx="8" fill="rgba(14,165,233,0.9)"/>
+          <text x="758" y="78" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">スコア s = +8（猫 +6 へ登る）</text>
+        </g>
+      </svg>
+    </div>
+    <div class="dg-grid-2 c2-bot-grid">
+      <div id="c2-num-table" class="dg-card c2-tbl-card dg-stack">
+        <div class="dg-card-head"><h3 class="dg-card-title" style="font-size:21px"><span class="dg-tex-inline" data-tex="\x_{0.5}=+1"></span> から 4数値の1対1逆算</h3><span class="dg-pill-accent">1つで全部出る</span></div>
+        <div class="c2-tbl-row c2-row-v"><span>速度 <span class="dg-tex-inline" data-tex="\mathbf{v}"></span></span><span class="dg-tex-inline" data-tex="\eps - \x_0 = -4 - 6 = \mathbf{-10}"></span></div>
+        <div class="c2-tbl-row c2-row-x"><span>猫予測 <span class="dg-tex-inline" data-tex="\hat{\x}_0"></span></span><span class="dg-tex-inline" data-tex="\x_t - t\mathbf{v} = 1 - 0.5(-10) = \mathbf{+6}"></span></div>
+        <div class="c2-tbl-row c2-row-e"><span>砂嵐 <span class="dg-tex-inline" data-tex="\hat{\eps}"></span></span><span class="dg-tex-inline" data-tex="\x_t + (1-t)\mathbf{v} = 1 + 0.5(-10) = \mathbf{-4}"></span></div>
+        <div class="c2-tbl-row c2-row-s"><span>スコア <span class="dg-tex-inline" data-tex="\mathbf{s}"></span></span><span class="dg-tex-inline" data-tex="-\hat{\eps}/\sigma_t = -(-4)/0.5 = \mathbf{+8}"></span></div>
+      </div>
+      <div id="c2-score-card" class="dg-eq-card dg-eq-hero c2-score-card">
+        <div class="dg-card-head" style="width:100%"><h3 class="dg-card-title" style="font-size:21px;color:#38bdf8">ノイズとスコアを繋ぐ正体式</h3><span class="dg-pill-ok">Tweedie 恒等式</span></div>
+        <div class="c2-eq-box"><div data-tex="\mathbf{s}_t(\x_t) = \htmlId{c2-sc-term}{\htmlClass{dg-eq-term dg-eq-term-secondary}{-\frac{\hat{\eps}}{\sigma_t}}} \;\xrightarrow{\text{数値例}}\; -\frac{-4}{0.5} = +8"></div></div>
+        <div class="dg-brace-row">
+          <div id="c2-br-1" class="dg-brace-note dg-brace-note-accent">マイナス ＝ 猫方向へ登る反転</div>
+          <div id="c2-br-2" class="dg-brace-note dg-brace-note-warn"><span class="dg-tex-inline" data-tex="\div\,\sigma_t"></span> ＝ 猫に近いほど坂が切り立つ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch02_three_views_recap'] = function (tl, cues, data) {
+    var m = window.dgMotion;
+    var endT = (data && data.duration ? data.duration - 0.25 : cues.c2_to_ch3 + 8);
+    m.standby('#c2-v1, #c2-v2, #c2-v3, #c2-v4, #c2-num-table, #c2-score-card', { opacity: 0.45 });
+
+    m.reveal(tl, '#c2-phase-a .dg-title-bar, #c2-phase-a .dg-mini-legend-row, #c2-center-cat', 0.12, { y: 10, duration: 0.36, stagger: 0.06 });
+    m.pulse(tl, '#c2-blend-badge', cues.c2_blend_eq, cues.c2_zunda_diff - 0.15, { scale: 1.04, minOpacity: 0.88 });
+    m.pulse(tl, '#c2-blur-box', cues.c2_zunda_diff, cues.c2_view1_eps - 0.15, { scale: 1.02, minOpacity: 0.88 });
+
+    m.activate(tl, '#c2-v1', cues.c2_view1_eps, { glow: true });
+    m.flowDash(tl, '#c2-ray-flow-1', cues.c2_view1_eps, cues.c2_view2_score - 0.15, { dash: '8 8', speed: 38, initialOpacity: 0, opacity: 0.9 });
+    m.activate(tl, '#c2-v2', cues.c2_view2_score, { glow: true });
+    m.flowDash(tl, '#c2-ray-flow-2', cues.c2_view2_score, cues.c2_view3_vel - 0.15, { dash: '8 8', speed: 38, initialOpacity: 0, opacity: 0.9 });
+    m.activate(tl, '#c2-v3', cues.c2_view3_vel, { glow: true });
+    m.flowDash(tl, '#c2-ray-flow-3', cues.c2_view3_vel, cues.c2_view4_x0 - 0.15, { dash: '8 8', speed: 38, initialOpacity: 0, opacity: 0.9 });
+    m.activate(tl, '#c2-v4', cues.c2_view4_x0, { glow: true });
+    m.flowDash(tl, '#c2-ray-flow-4', cues.c2_view4_x0, cues.c2_zunda_4same - 0.1, { dash: '8 8', speed: 38, initialOpacity: 0, opacity: 0.9 });
+    m.flowDash(tl, '#c2-ray-flow-1, #c2-ray-flow-2, #c2-ray-flow-3, #c2-ray-flow-4', cues.c2_zunda_4same, cues.c2_phase2_num - 0.2, { dash: '8 8', speed: 44, initialOpacity: 0, opacity: 0.92 });
+
+    m.switchPhase(tl, '#c2-phase-a', '#c2-phase-b', cues.c2_phase2_num, { duration: 0.2 });
+    m.drawPath(tl, '#c2-num-axis', cues.c2_phase2_num + 0.15, { duration: 0.6 });
+    m.pulse(tl, '#c2-nl-eps, #c2-nl-x0, #c2-nl-mid', cues.c2_num_mid, cues.c2_num_vel - 0.15, { scale: 1.03, minOpacity: 0.85 });
+
+    tl.to('#c2-arrow-v-group', { opacity: 1, duration: 0.35 }, cues.c2_num_vel);
+    m.flowDash(tl, '#c2-arrow-v-flow', cues.c2_num_vel, cues.c2_num_score_q - 0.15, { dash: '8 8', speed: 42, initialOpacity: 0, opacity: 0.9 });
+    m.activate(tl, '#c2-num-table', cues.c2_num_recover, { glow: true });
+
+    m.activate(tl, '#c2-score-card', cues.c2_num_score_q, { glow: true });
+    tl.to('#c2-arrow-s-group', { opacity: 1, duration: 0.35 }, cues.c2_score_id);
+    m.flowDash(tl, '#c2-arrow-s-flow', cues.c2_score_id, endT, { dash: '8 8', speed: 42, initialOpacity: 0, opacity: 0.92 });
+    m.syncColorPulse(tl, '#c2-sc-term', '#c2-arrow-s-group', cues.c2_score_id + 0.2, endT, { scale: 1.04 });
+    m.revealBrace(tl, '#c2-br-1', cues.c2_zunda_minus);
+    m.revealBrace(tl, '#c2-br-2', cues.c2_score_steep);
+  };
+</script>

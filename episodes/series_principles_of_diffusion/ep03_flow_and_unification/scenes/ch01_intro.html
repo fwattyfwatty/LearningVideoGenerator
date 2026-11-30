@@ -1,0 +1,129 @@
+<style>
+  .c1-scene { font-family: "Noto Sans JP", sans-serif; gap: 14px; padding-bottom: 24px; box-sizing: border-box; }
+  .c1-head { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex-shrink: 0; }
+  .c1-title { font-size: 36px; line-height: 1.24; }
+  .c1-main { flex: 1; min-height: 0; gap: 20px; align-items: stretch; }
+  .c1-card { display: flex; flex-direction: column; gap: 10px; min-height: 0; padding: 16px 20px; }
+  .c1-road-list { gap: 7px; flex: 1; justify-content: center; }
+  .c1-road-row { display: flex; align-items: center; gap: 10px; padding: 7px 12px; border-radius: 12px; background: var(--bg-card-muted); border: 1px solid var(--border-subtle); font-size: 17px; font-weight: 700; color: var(--text-secondary); }
+  .c1-road-done-1 { border-color: rgba(20, 184, 166, 0.45); color: var(--text-primary); }
+  .c1-road-done-2 { border-color: rgba(14, 165, 233, 0.45); color: var(--text-primary); }
+  .c1-road-now { background: rgba(139, 92, 246, 0.18); border: 2px solid #8b5cf6; color: var(--text-primary); box-shadow: 0 0 18px rgba(139, 92, 246, 0.25); }
+  .c1-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 24px; border-radius: 8px; font-size: 14px; font-weight: 800; background: var(--border-subtle); color: var(--text-primary); flex-shrink: 0; }
+  .c1-num-teal { background: rgba(20, 184, 166, 0.25); color: #5eead4; }
+  .c1-num-cyan { background: rgba(14, 165, 233, 0.25); color: #7dd3fc; }
+  .c1-num-now { background: #8b5cf6; color: #ffffff; }
+  .c1-road-tag { margin-left: auto; font-size: 14px; font-weight: 800; white-space: nowrap; }
+  .c1-tag-teal { color: #5eead4; }
+  .c1-tag-cyan { color: #7dd3fc; }
+  .c1-tag-now { color: #c4b5fd; }
+  .c1-pill-row { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
+  .c1-pill-time { font-size: 15px; border-color: rgba(245, 158, 11, 0.65); background: rgba(245, 158, 11, 0.12); color: #fde68a; }
+  .c1-pill-bridge { font-size: 15px; border-color: rgba(16, 185, 129, 0.65); background: rgba(16, 185, 129, 0.14); color: #6ee7b7; }
+  .c1-svg-box { flex: 1; min-height: 0; padding: 8px 12px; }
+  .c1-svg-box svg { width: 100%; height: 100%; }
+  .c1-formula-strip { padding: 10px 16px; border-radius: 12px; background: var(--bg-card-muted); border: 1px solid rgba(139, 92, 246, 0.55); text-align: center; flex-shrink: 0; }
+  .c1-formula-strip .katex { font-size: 1.24em; }
+  .c1-goals { justify-content: center; gap: 14px; flex-shrink: 0; }
+  .c1-goal-chip { flex: 1; justify-content: center; padding: 10px 16px; font-size: 18px; font-weight: 800; border-color: rgba(139, 92, 246, 0.6); background: rgba(139, 92, 246, 0.14); }
+</style>
+<div class="dg-col c1-scene">
+  <div id="c1-head" class="c1-head">
+    <div class="dg-hero-badge"><span class="dg-hero-dot"></span><span>シリーズ第3回 / Part B Ch.5 &amp; Ch.6</span></div>
+    <h1 class="dg-hero-title c1-title">徹底解剖！The Principles of Diffusion Models 第3回：<span class="dg-text-accent">Flow Matching</span> と「<span class="dg-text-accent">3つの視点の大統一</span>」</h1>
+  </div>
+  <div class="dg-grid-2 c1-main">
+    <div id="c1-card-roadmap" class="dg-card c1-card">
+      <div class="dg-card-head dg-card-head-left">
+        <div class="dg-card-title-group">
+          <svg width="24" height="24" color="#8b5cf6"><use href="#dg-ico-book"/></svg>
+          <h2 class="dg-card-title">全6回シリーズ ロードマップ</h2>
+        </div>
+      </div>
+      <div class="dg-stack c1-road-list">
+        <div class="c1-road-row c1-road-done-1"><span class="c1-num c1-num-teal">#1</span><span>変分的視点 VAE → DDPM</span><span class="c1-road-tag c1-tag-teal">✓ 完了</span></div>
+        <div class="c1-road-row c1-road-done-2"><span class="c1-num c1-num-cyan">#2</span><span>スコアの幾何学と Score SDE</span><span class="c1-road-tag c1-tag-cyan">✓ 完了</span></div>
+        <div id="c1-road-now" class="c1-road-row c1-road-now"><span class="c1-num c1-num-now">#3</span><span>Flow Matching と 3理論の大統一</span><span class="c1-road-tag c1-tag-now">▶ 今回</span></div>
+        <div class="c1-road-row"><span class="c1-num">#4</span><span>最適輸送と Guidance</span></div>
+        <div class="c1-road-row"><span class="c1-num">#5</span><span>高次ソルバー・蒸留・Flow-Map</span></div>
+        <div class="c1-road-row"><span class="c1-num">#6</span><span>離散拡散と統一基盤</span></div>
+      </div>
+      <div class="c1-pill-row">
+        <span id="c1-time-pill" class="dg-pill-warn c1-pill-time">時刻規約：<span class="dg-math-inline">t=0 データ <span class="dg-svg-math">x</span><sub>0</sub> ⇔ t=1 ノイズ <span class="dg-svg-math">ε</span></span></span>
+        <span id="c1-bridge-pill" class="dg-pill-ok c1-pill-bridge">高校数学 → 大学数学ミニ復習 4回つき</span>
+      </div>
+    </div>
+    <div id="c1-card-unify" class="dg-card-glow c1-card">
+      <div class="dg-card-head dg-card-head-left">
+        <div class="dg-card-title-group">
+          <svg width="24" height="24" color="#8b5cf6"><use href="#dg-ico-layers"/></svg>
+          <h2 class="dg-card-title">3つの視点が結ばれる「速度場」</h2>
+        </div>
+      </div>
+      <div class="dg-svg-stage c1-svg-box">
+        <svg viewBox="0 0 760 280" role="img" aria-label="変分・スコア・フローの3視点が速度場で大統一される図解">
+          <defs>
+            <marker id="c1-arr-violet" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <rect x="16" y="18" width="196" height="58" rx="12" fill="rgba(20,184,166,0.14)" stroke="#14b8a6" stroke-width="2"/>
+          <text x="114" y="43" text-anchor="middle" font-size="16" font-weight="800" fill="#5eead4">第1回：変分的視点</text>
+          <text x="114" y="64" text-anchor="middle" font-size="15" font-weight="700" fill="#cbd5e1">ノイズ予測 <tspan class="dg-svg-math">ε</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">θ</tspan></text>
+          <rect x="16" y="110" width="196" height="58" rx="12" fill="rgba(14,165,233,0.14)" stroke="#0ea5e9" stroke-width="2"/>
+          <text x="114" y="135" text-anchor="middle" font-size="16" font-weight="800" fill="#7dd3fc">第2回：スコア視点</text>
+          <text x="114" y="156" text-anchor="middle" font-size="15" font-weight="700" fill="#cbd5e1">勾配 <tspan class="dg-svg-math">s</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">θ</tspan><tspan dy="-3"> (∇log </tspan><tspan class="dg-svg-math">p</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">t</tspan><tspan dy="-3">)</tspan></text>
+          <rect x="16" y="202" width="196" height="58" rx="12" fill="rgba(139,92,246,0.22)" stroke="#8b5cf6" stroke-width="2.5"/>
+          <text x="114" y="227" text-anchor="middle" font-size="16" font-weight="800" fill="#ddd6fe">第3回：フロー視点</text>
+          <text x="114" y="248" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">速度場 <tspan class="dg-svg-math">v</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">θ</tspan><tspan dy="-3"> (CNF / CFM)</tspan></text>
+          <path id="c1-stream-1" d="M214 47 C295 47, 305 139, 368 139" fill="none" stroke="#14b8a6" stroke-width="3.5" stroke-dasharray="9 8"/>
+          <path id="c1-stream-2" d="M214 139 L368 139" fill="none" stroke="#0ea5e9" stroke-width="3.5" stroke-dasharray="9 8"/>
+          <path id="c1-stream-3" d="M214 231 C295 231, 305 139, 368 139" fill="none" stroke="#8b5cf6" stroke-width="4" stroke-dasharray="9 8"/>
+          <rect x="368" y="88" width="136" height="102" rx="16" fill="rgba(139,92,246,0.2)" stroke="#8b5cf6" stroke-width="2.5"/>
+          <text x="436" y="126" text-anchor="middle" font-size="18" font-weight="900" fill="#f8fafc">大統一ハブ</text>
+          <text x="436" y="152" text-anchor="middle" font-size="16" font-weight="800" fill="#c4b5fd">1対1で相互変換</text>
+          <text x="436" y="176" text-anchor="middle" font-size="14" font-weight="700" fill="#94a3b8">ODE 確率輸送</text>
+          <rect x="540" y="34" width="204" height="66" rx="14" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="2"/>
+          <text x="642" y="61" text-anchor="middle" font-size="17" font-weight="800" fill="#fcd34d">ノイズ <tspan class="dg-svg-math">ε</tspan> (<tspan class="dg-svg-math">t</tspan>=1)</text>
+          <text x="642" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#cbd5e1">純粋なガウス分布</text>
+          <rect x="540" y="180" width="204" height="66" rx="14" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="2"/>
+          <text x="642" y="207" text-anchor="middle" font-size="17" font-weight="800" fill="#6ee7b7">データ <tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="13">0</tspan><tspan dy="-3"> (</tspan><tspan class="dg-svg-math">t</tspan>=0)</text>
+          <text x="642" y="230" text-anchor="middle" font-size="14" font-weight="700" fill="#cbd5e1">鮮明な生成画像</text>
+          <path id="c1-bridge-flow" d="M506 139 L598 139 L598 106 M598 139 L598 172" fill="none" stroke="#8b5cf6" stroke-width="3.5" marker-end="url(#c1-arr-violet)"/>
+          <path id="c1-gen-arrow" d="M642 104 L642 174" fill="none" stroke="#8b5cf6" stroke-width="4" stroke-dasharray="8 7" marker-end="url(#c1-arr-violet)"/>
+        </svg>
+      </div>
+      <div class="c1-formula-strip">
+        <div data-tex="\mathbf{v}_\theta(\x_t,t) \;\longleftrightarrow\; \mathbf{s}_\theta(\x_t,t) \;\longleftrightarrow\; \eps_\theta(\x_t,t)"></div>
+      </div>
+    </div>
+  </div>
+  <div class="dg-chip-row dg-title-bottom-safe c1-goals">
+    <div id="c1-goal-1" class="dg-chip dg-chip-accent c1-goal-chip">① CNF と瞬間変数変換公式</div>
+    <div id="c1-goal-2" class="dg-chip dg-chip-accent c1-goal-chip">② Flow Matching と直線軌道</div>
+    <div id="c1-goal-3" class="dg-chip dg-chip-accent c1-goal-chip">③ 3つの視点の大統一公式</div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch01_intro'] = function (tl, cues, data) {
+    var m = window.dgMotion;
+    var endT = data && data.duration ? data.duration - 0.2 : cues.c1_go + 6.0;
+
+    gsap.set('#c1-goal-1, #c1-goal-2, #c1-goal-3', { opacity: 0 });
+    m.reveal(tl, '#c1-head, #c1-card-roadmap, #c1-card-unify', Math.min(0.15, cues.c1_title), { y: 12, duration: 0.42, stagger: 0.1 });
+
+    m.focus(tl, '#c1-card-unify', '#c1-card-roadmap, #c1-card-unify', cues.c1_recap_12, { dimOpacity: 0.48 });
+    m.flowDash(tl, '#c1-stream-1, #c1-stream-2, #c1-stream-3, #c1-gen-arrow', cues.c1_recap_12, endT, { dash: '9 8', speed: 40, initialOpacity: 1, opacity: 1 });
+
+    m.focus(tl, '#c1-card-roadmap', '#c1-card-roadmap, #c1-card-unify', cues.c1_series_map, { dimOpacity: 0.48 });
+    m.pulse(tl, '#c1-road-now', cues.c1_series_map, cues.c1_time_conv - 0.15, { scale: 1.02, minOpacity: 0.86 });
+    m.pulse(tl, '#c1-time-pill', cues.c1_time_conv, cues.c1_zunda_worry - 0.2, { scale: 1.03, minOpacity: 0.85 });
+
+    m.unfocus(tl, '#c1-card-roadmap, #c1-card-unify', cues.c1_zunda_worry);
+    m.pulse(tl, '#c1-bridge-pill', cues.c1_metan_reassure, cues.c1_goal_1 - 0.2, { scale: 1.04, minOpacity: 0.85 });
+
+    m.reveal(tl, '#c1-goal-1', cues.c1_goal_1, { y: 12, duration: 0.36 });
+    m.reveal(tl, '#c1-goal-2', cues.c1_goal_2, { y: 12, duration: 0.36 });
+    m.reveal(tl, '#c1-goal-3', cues.c1_goal_3, { y: 12, duration: 0.36 });
+  };
+</script>

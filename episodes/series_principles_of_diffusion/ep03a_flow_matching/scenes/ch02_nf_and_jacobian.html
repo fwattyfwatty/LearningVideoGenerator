@@ -1,0 +1,264 @@
+<style>
+  .c2-scene { position: relative; height: 100%; font-family: "Noto Sans JP", sans-serif; }
+  .c2-phase { position: absolute; inset: 0; height: 100%; padding: 6px 24px 66px; box-sizing: border-box; gap: 10px; }
+  .c2-head-l { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .c2-legend { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; font-weight: 800; color: var(--text-secondary); }
+  .c2-lg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 999px; margin-right: 4px; }
+  .c2-stage { flex: 1; min-height: 0; padding: 10px 14px; }
+  .c2-stage svg { width: 100%; height: 100%; }
+  .c2-svg-t { font-family: "Noto Sans JP", sans-serif; font-weight: 800; fill: var(--text-primary); }
+  .c2-svg-s { font-family: "Noto Sans JP", sans-serif; font-weight: 700; fill: var(--text-secondary); font-size: 15px; }
+  .c2-box-amb { fill: color-mix(in srgb, var(--accent-warn) 14%, var(--bg-card)); stroke: #f59e0b; stroke-width: 2.6; }
+  .c2-box-grn { fill: color-mix(in srgb, var(--accent-ok) 14%, var(--bg-card)); stroke: #10b981; stroke-width: 2.6; }
+  .c2-box-vio { fill: color-mix(in srgb, var(--accent-primary) 18%, var(--bg-card)); stroke: #8b5cf6; stroke-width: 3; }
+  .c2-card-pad { padding: 14px 20px; gap: 10px; min-height: 0; }
+  .c2-jac-item { border-radius: 14px; background: var(--bg-card-muted); border: 1.5px solid var(--border-subtle); padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .c2-jac-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 19px; font-weight: 800; color: var(--text-primary); }
+  .c2-eq-b { padding: 12px 18px; min-height: 112px; justify-content: center; }
+  .c2-eq-b .katex { font-size: 1.42em; }
+  .c2-eq-c { flex: 0 0 auto; min-height: 102px; padding: 10px 24px; }
+  .c2-eq-c .katex { font-size: 1.56em; }
+  .c2-nab-card { padding: 14px 18px; gap: 8px; }
+  .c2-nab-card p { margin: 0; font-size: 18px; font-weight: 700; color: var(--text-secondary); line-height: 1.45; }
+  .c2-bar-lbl { display: flex; justify-content: space-between; font-size: 17px; font-weight: 800; color: var(--text-primary); margin-bottom: 4px; }
+  #c2-phase-b, #c2-phase-c { opacity: 0; }
+</style>
+<div class="c2-scene">
+  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="c2-sand" viewBox="0 0 80 80">
+        <rect x="2" y="2" width="76" height="76" rx="12" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="2.5"/>
+        <g fill="#fbbf24"><circle cx="16" cy="18" r="3"/><circle cx="32" cy="14" r="2.2"/><circle cx="52" cy="20" r="3.2"/><circle cx="66" cy="16" r="2"/><circle cx="22" cy="34" r="2.5"/><circle cx="40" cy="30" r="3"/><circle cx="58" cy="36" r="2.4"/><circle cx="14" cy="52" r="2.8"/><circle cx="34" cy="48" r="2.2"/><circle cx="48" cy="54" r="3.1"/><circle cx="64" cy="50" r="2.5"/><circle cx="24" cy="66" r="2.4"/><circle cx="44" cy="64" r="2.8"/><circle cx="60" cy="68" r="2.2"/></g>
+      </symbol>
+      <symbol id="c2-cat" viewBox="0 0 80 80">
+        <rect x="2" y="2" width="76" height="76" rx="12" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="2.5"/>
+        <path d="M22 30 L26 14 L36 25 Q40 24 44 25 L54 14 L58 30 Q64 38 60 52 Q54 64 40 64 Q26 64 20 52 Q16 38 22 30 Z" fill="#10b981" opacity="0.88"/>
+        <circle cx="33" cy="41" r="2.8" fill="#0f172a"/><circle cx="47" cy="41" r="2.8" fill="#0f172a"/><polygon points="40,45 37,49 43,49" fill="#0f172a"/>
+      </symbol>
+      <marker id="c2-arr-vio" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+      <marker id="c2-arr-ok" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    </defs>
+  </svg>
+
+  <div id="c2-phase-a" class="c2-phase dg-col">
+    <div class="dg-title-bar">
+      <div class="c2-head-l">
+        <h2 class="dg-heading">第1幕：なぜ「確率の採点」でつまずいたか（正規化フロー）</h2>
+        <div class="c2-legend">
+          <span><i class="c2-lg-dot" style="background:#f59e0b"></i>[左] 砂嵐 <span class="dg-tex-inline" data-tex="\eps\ (t=1)"></span></span>
+          <span>→</span>
+          <span><i class="c2-lg-dot" style="background:#8b5cf6"></i>[紫] 変換 / AI速度 <span class="dg-tex-inline" data-tex="\mathbf{v}_\theta"></span></span>
+          <span>→</span>
+          <span><i class="c2-lg-dot" style="background:#10b981"></i>[右] 猫画像 <span class="dg-tex-inline" data-tex="\mathbf{x}_0\ (t=0)"></span></span>
+        </div>
+      </div>
+      <span class="dg-pill-accent">Phase 1　絵の確率を点数化する発想</span>
+    </div>
+    <div id="c2-why-bar" class="dg-callout">昔の AI 訓練 ＝ 本物の猫が生まれる確率（点数 <span class="dg-tex-inline" data-tex="\log p_\theta(\mathbf{x}_0)"></span>）を最大化したい！</div>
+    <div id="c2-nf-stage" class="dg-svg-stage c2-stage">
+      <svg viewBox="0 0 1200 280" role="img" aria-label="砂嵐から可逆変換f_thetaを経て猫画像へ変換する正規化フロー図解">
+        <rect x="34" y="24" width="276" height="232" rx="18" class="c2-box-amb"/>
+        <use href="#c2-sand" x="122" y="42" width="100" height="100"/>
+        <text x="172" y="172" text-anchor="middle" font-size="22" class="c2-svg-t">砂嵐ノイズ <tspan class="dg-svg-math" fill="#f59e0b">ε</tspan> (<tspan class="dg-svg-math">t</tspan>=1)</text>
+        <text x="172" y="202" text-anchor="middle" class="c2-svg-s">単純な標準ガウス分布 <tspan class="dg-svg-math">p</tspan>(<tspan class="dg-svg-math">ε</tspan>)</text>
+        <text x="172" y="232" text-anchor="middle" font-size="16" font-weight="800" fill="#f59e0b">密度の計算がかんたん！</text>
+        <path d="M322 140 H448" fill="none" stroke="#8b5cf6" stroke-width="4" marker-end="url(#c2-arr-vio)"/>
+        <path id="c2-nf-flow1" d="M322 140 H448" fill="none" stroke="#ddd6fe" stroke-width="3"/>
+        <g id="c2-nf-block">
+          <rect x="462" y="34" width="276" height="212" rx="20" class="c2-box-vio"/>
+          <use href="#dg-ico-arrow-lr" x="576" y="54" width="48" height="48" color="#a78bfa"/>
+          <text x="600" y="132" text-anchor="middle" font-size="26" class="c2-svg-t">可逆な変形 <tspan class="dg-svg-math" fill="#a78bfa">f</tspan><tspan class="dg-svg-math-rm" dy="5" font-size="17" fill="#a78bfa">θ</tspan></text>
+          <text x="600" y="168" text-anchor="middle" class="c2-svg-s">粘土を引き伸ばし・押し縮め</text>
+          <rect x="498" y="188" width="204" height="36" rx="10" fill="rgba(139,92,246,0.22)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="600" y="212" text-anchor="middle" font-size="16" font-weight="800" fill="#ddd6fe">1対1で逆戻りできる変換</text>
+        </g>
+        <path d="M750 140 H876" fill="none" stroke="#8b5cf6" stroke-width="4" marker-end="url(#c2-arr-vio)"/>
+        <path id="c2-nf-flow2" d="M750 140 H876" fill="none" stroke="#ddd6fe" stroke-width="3"/>
+        <g id="c2-cat-score">
+          <rect x="890" y="24" width="276" height="232" rx="18" class="c2-box-grn"/>
+          <use href="#c2-cat" x="978" y="42" width="100" height="100"/>
+          <text x="1028" y="172" text-anchor="middle" font-size="22" class="c2-svg-t">猫画像 <tspan class="dg-svg-math" fill="#10b981">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="16" fill="#10b981">0</tspan><tspan dy="-4"> (</tspan><tspan class="dg-svg-math">t</tspan>=0)</text>
+          <text x="1028" y="202" text-anchor="middle" class="c2-svg-s">目標分布 <tspan class="dg-svg-math">p</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="12">θ</tspan><tspan dy="-4">(</tspan><tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="12">0</tspan><tspan dy="-4">)</tspan></text>
+          <text x="1028" y="232" text-anchor="middle" font-size="16" font-weight="800" fill="#10b981">猫らしさの採点 ↑ を最大化</text>
+        </g>
+      </svg>
+    </div>
+    <div id="c2-stretch-warn" class="dg-callout dg-callout-warn" style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+      <span>空間をグイッと引き伸ばすと、中の点の混み具合（確率密度）が薄まってしまう！</span>
+      <span class="dg-pill-warn">ズレをどう直す？ ⇒ <span class="dg-tex-inline" data-tex="|\det J|"></span> が登場！</span>
+    </div>
+  </div>
+
+  <div id="c2-phase-b" class="c2-phase dg-col">
+    <div class="dg-title-bar">
+      <div class="c2-head-l">
+        <h2 class="dg-heading">具体例でわかるヤコビ行列 <span class="dg-tex-inline" data-tex="J"></span>・行列式 <span class="dg-tex-inline" data-tex="|\det J|"></span> と NF の壁</h2>
+        <div class="c2-legend">
+          <span><i class="c2-lg-dot" style="background:#f59e0b"></i>[左] 砂嵐 <span class="dg-tex-inline" data-tex="\eps\ (t=1)"></span></span><span>→</span><span><i class="c2-lg-dot" style="background:#8b5cf6"></i>[紫] 変換</span><span>→</span><span><i class="c2-lg-dot" style="background:#10b981"></i>[右] 猫画像 <span class="dg-tex-inline" data-tex="\mathbf{x}_0\ (t=0)"></span></span>
+        </div>
+      </div>
+      <span class="dg-pill-accent">Phase 2　1×1正方形 → 2×3長方形（面積6倍・密度1/6）</span>
+    </div>
+    <div class="dg-grid-2" style="flex:1;min-height:0">
+      <div id="c2-det-example" class="dg-svg-stage c2-stage">
+        <svg viewBox="0 0 640 310" role="img" aria-label="1次元ゴム2倍伸ばしと2次元1x1から2x3長方形面積6倍の密度低下図解">
+          <g id="c2-rubber-1d">
+            <rect x="16" y="10" width="608" height="104" rx="14" fill="rgba(255,255,255,0.03)" stroke="var(--border-subtle)"/>
+            <text x="32" y="34" font-size="16" class="c2-svg-t">① 1D ゴム紐：長さ 2倍に伸ばす ⇒ 密度は 1/2 に！</text>
+            <rect x="40" y="54" width="130" height="30" rx="8" class="c2-box-grn"/>
+            <g fill="#10b981"><circle cx="60" cy="69" r="4"/><circle cx="82" cy="69" r="4"/><circle cx="104" cy="69" r="4"/><circle cx="126" cy="69" r="4"/><circle cx="148" cy="69" r="4"/></g>
+            <text x="105" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#10b981">長さ 1（密集）</text>
+            <path d="M188 69 H276" fill="none" stroke="#8b5cf6" stroke-width="3.5" marker-end="url(#c2-arr-vio)"/>
+            <text x="232" y="58" text-anchor="middle" font-size="15" font-weight="800" fill="#a78bfa">×2 倍</text>
+            <rect x="294" y="54" width="286" height="30" rx="8" class="c2-box-amb"/>
+            <g fill="#f59e0b"><circle cx="322" cy="69" r="4"/><circle cx="378" cy="69" r="4"/><circle cx="434" cy="69" r="4"/><circle cx="490" cy="69" r="4"/><circle cx="546" cy="69" r="4"/></g>
+            <text x="437" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#f59e0b">長さ 2（密度 1/2）</text>
+          </g>
+          <g id="c2-square-2d">
+            <rect x="16" y="126" width="608" height="174" rx="14" fill="rgba(255,255,255,0.03)" stroke="var(--border-subtle)"/>
+            <text x="32" y="152" font-size="16" class="c2-svg-t">② 2D 面積：1×1 正方形 → 2×3 長方形（面積 6倍・密度 1/6）</text>
+            <rect x="66" y="216" width="54" height="54" rx="6" class="c2-box-grn"/>
+            <text x="93" y="248" text-anchor="middle" font-size="15" class="c2-svg-t">1×1</text>
+            <text x="93" y="288" text-anchor="middle" font-size="14" font-weight="800" fill="#10b981">面積 = 1</text>
+            <path d="M150 232 H256" fill="none" stroke="#8b5cf6" stroke-width="3.5" marker-end="url(#c2-arr-vio)"/>
+            <text x="203" y="206" text-anchor="middle" font-size="15" font-weight="800" fill="#a78bfa">横 ×2 / 縦 ×3</text>
+            <rect x="292" y="164" width="160" height="106" rx="8" class="c2-box-vio"/>
+            <text x="372" y="214" text-anchor="middle" font-size="22" class="c2-svg-t">2 × 3 = 6倍</text>
+            <text x="372" y="244" text-anchor="middle" font-size="16" font-weight="800" fill="#ddd6fe">点の混み具合 1/6</text>
+            <rect x="478" y="182" width="128" height="72" rx="12" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="2"/>
+            <text x="542" y="212" text-anchor="middle" font-size="16" font-weight="800" fill="#10b981">|det J| = 6</text>
+            <text x="542" y="238" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text-secondary)">密度の薄まり倍率</text>
+          </g>
+        </svg>
+      </div>
+      <div id="c2-jac-cards" class="dg-card c2-card-pad dg-stack" style="justify-content:center">
+        <div id="c2-def-j-box" class="c2-jac-item">
+          <div class="c2-jac-row">
+            <span style="color:#a78bfa">ヤコビ行列 <span class="dg-tex-inline" data-tex="J"></span></span>
+            <span class="dg-pill-accent">各方向の伸び率を並べた表</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <span style="font-size:17px;color:var(--text-secondary);font-weight:700">高校微分の多次元版（横・縦の伸び率）</span>
+            <span class="dg-tex-inline" data-tex="J=\begin{pmatrix}2 & 0\\ 0 & 3\end{pmatrix}" style="font-size:18px"></span>
+          </div>
+        </div>
+        <div id="c2-def-det-box" class="c2-jac-item">
+          <div class="c2-jac-row">
+            <span style="color:#10b981">行列式 <span class="dg-tex-inline" data-tex="|\det J|"></span></span>
+            <span class="dg-pill-ok">表から出す面積・体積の倍率</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <span style="font-size:17px;color:var(--text-secondary);font-weight:700">何倍に膨らんだかを1つの数字に圧縮</span>
+            <span class="dg-tex-inline" data-tex="|\det J|=2\times 3=6" style="font-size:18px"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="c2-b-bottom" class="dg-grid-2" style="flex:0 0 auto">
+      <div id="c2-nf-eq-card" class="dg-eq-card dg-eq-hero c2-eq-b">
+        <div data-tex="\log p_\theta(\x_0) = \log p(\eps) - \htmlId{c2-jac-term}{\htmlClass{dg-eq-term dg-eq-term-danger}{\log|\det J|}}"></div>
+        <span class="dg-math-note">伸びた分（面積倍率）だけ確率密度を引き算して補正する</span>
+      </div>
+      <div id="c2-nf-wall" class="dg-card dg-card-danger c2-card-pad" style="justify-content:center">
+        <div class="dg-card-head" style="padding-bottom:6px"><h3 class="dg-card-title" style="font-size:21px;color:#f87171">離散 NF がぶつかった 2つの大きな壁</h3></div>
+        <div style="font-size:18px;font-weight:800;color:var(--text-primary)">① 何十万ピクセル <span class="dg-tex-inline" data-tex="D"></span> の表で <span class="dg-tex-inline" data-tex="\det"></span> が <span class="dg-tex-inline" data-tex="O(D^3)"></span> 爆発</div>
+        <div style="font-size:18px;font-weight:800;color:var(--text-primary)">② 逆戻り必須の特殊構造しか使えず U-Net / DiT 不可</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="c2-phase-c" class="c2-phase dg-col">
+    <div class="dg-title-bar">
+      <div class="c2-head-l">
+        <h2 class="dg-heading">連続化（CNF）と「<span class="dg-tex-inline" data-tex="\nabla"></span>（ナブラ）3兄弟」の総整理</h2>
+        <div class="c2-legend">
+          <span><i class="c2-lg-dot" style="background:#f59e0b"></i>[左] 砂嵐 <span class="dg-tex-inline" data-tex="\eps\ (t=1)"></span></span><span>→</span><span><i class="c2-lg-dot" style="background:#8b5cf6"></i>[紫] AI速度 <span class="dg-tex-inline" data-tex="\mathbf{v}_\theta"></span></span><span>→</span><span><i class="c2-lg-dot" style="background:#10b981"></i>[右] 猫画像 <span class="dg-tex-inline" data-tex="\mathbf{x}_0\ (t=0)"></span></span>
+        </div>
+      </div>
+      <span class="dg-pill-ok">Phase 3　一瞬ずつ流せば湧き出し（足し算）だけ！</span>
+    </div>
+    <div id="c2-nabla-trio" class="dg-grid-3" style="flex:0 0 auto">
+      <div id="c2-nab-1" class="dg-card c2-nab-card dg-stack">
+        <div class="dg-card-head"><span class="dg-card-title" style="font-size:20px">長男 <span class="dg-tex-inline" data-tex="\nabla f"></span></span><span class="dg-pill-muted">ドットなし</span></div>
+        <p>一番急な上り坂の矢印（勾配／第2回のスコア）</p>
+      </div>
+      <div id="c2-nab-2" class="dg-card-glow c2-nab-card dg-stack">
+        <div class="dg-card-head"><span class="dg-card-title" style="font-size:20px">次男 <span class="dg-tex-inline" data-tex="\nabla\cdot\mathbf{v}"></span></span><span class="dg-pill-accent">ドット付き・主役</span></div>
+        <p>湧き出し・吸い込み（発散＝対角成分の足し算だけ）</p>
+      </div>
+      <div id="c2-nab-3" class="dg-card c2-nab-card dg-stack">
+        <div class="dg-card-head"><span class="dg-card-title" style="font-size:20px">三男 <span class="dg-tex-inline" data-tex="\nabla_\theta"></span></span><span class="dg-pill-muted">下に θ</span></div>
+        <p>AI の重み <span class="dg-tex-inline" data-tex="\theta"></span> を直す学習向きの傾き</p>
+      </div>
+    </div>
+    <div id="c2-hero-c" class="dg-eq-card dg-eq-hero c2-eq-c">
+      <div data-tex="\frac{d}{dt}\log p_t(\x_t) = \htmlId{c2-icov-div}{\htmlClass{dg-eq-term dg-eq-term-ok}{-\nabla_{\x}\cdot\mathbf{v}_\theta(\x_t,t)}}"></div>
+      <span class="dg-math-note">瞬間変数変換公式：斜めのねじれ消滅・対角成分の足し算だけ ＝ <span class="dg-tex-inline" data-tex="O(D^3) \to O(D)"></span></span>
+    </div>
+    <div class="dg-grid-2" style="flex:1;min-height:0">
+      <div id="c2-cnf-flow" class="dg-svg-stage c2-stage">
+        <svg viewBox="0 0 680 185" role="img" aria-label="砂嵐から猫画像へ滑らかな連続速度場v_thetaで流すCNF図解">
+          <use href="#c2-sand" x="20" y="34" width="96" height="96"/>
+          <text x="68" y="156" text-anchor="middle" font-size="16" font-weight="800" fill="#f59e0b">砂嵐 ε (t=1)</text>
+          <path d="M132 58 C240 24, 420 24, 540 58" fill="none" stroke="#8b5cf6" stroke-width="3.5" marker-end="url(#c2-arr-vio)"/>
+          <path id="c2-cnf-f1" d="M132 58 C240 24, 420 24, 540 58" fill="none" stroke="#ddd6fe" stroke-width="2.6"/>
+          <path d="M132 84 C250 84, 410 84, 540 84" fill="none" stroke="#8b5cf6" stroke-width="4" marker-end="url(#c2-arr-vio)"/>
+          <path id="c2-cnf-f2" d="M132 84 C250 84, 410 84, 540 84" fill="none" stroke="#ddd6fe" stroke-width="3"/>
+          <path d="M132 110 C240 144, 420 144, 540 110" fill="none" stroke="#8b5cf6" stroke-width="3.5" marker-end="url(#c2-arr-vio)"/>
+          <path id="c2-cnf-f3" d="M132 110 C240 144, 420 144, 540 110" fill="none" stroke="#ddd6fe" stroke-width="2.6"/>
+          <rect x="266" y="64" width="144" height="40" rx="12" class="c2-box-vio"/>
+          <text x="338" y="90" text-anchor="middle" font-size="17" class="c2-svg-t">AI 速度 <tspan class="dg-svg-math" fill="#a78bfa">v</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="13" fill="#a78bfa">θ</tspan></text>
+          <use href="#c2-cat" x="562" y="34" width="96" height="96"/>
+          <text x="610" y="156" text-anchor="middle" font-size="16" font-weight="800" fill="#10b981">猫画像 <tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">0</tspan><tspan dy="-3"> (<tspan class="dg-svg-math">t</tspan>=0)</tspan></text>
+        </svg>
+      </div>
+      <div id="c2-cnf-status" class="dg-card c2-card-pad dg-stack" style="justify-content:center">
+        <div>
+          <div class="c2-bar-lbl"><span>離散 NF（行列式 det J）</span><span style="color:#f87171">O(D³) 爆発</span></div>
+          <div class="dg-bar-track"><div id="c2-bar-od3" class="dg-bar-fill dg-bar-fill-warn" style="width:96%"></div></div>
+        </div>
+        <div>
+          <div class="c2-bar-lbl"><span>連続 CNF（発散 ∇·v の対角和）</span><span style="color:#10b981">O(D) 爆速！</span></div>
+          <div class="dg-bar-track"><div id="c2-bar-od" class="dg-bar-fill dg-bar-fill-ok" style="width:24%"></div></div>
+        </div>
+        <div id="c2-cnf-but-box" class="dg-callout dg-callout-danger" style="font-size:18px;padding:11px 16px">
+          しかし確率採点には「毎回の 100歩往復積分が超低速」という弱点が…
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch02_nf_and_jacobian'] = function (tl, cues, data) {
+    var m = window.dgMotion;
+    var endT = (data && data.duration ? data.duration - 0.25 : cues.c2_cnf_but + 7.5);
+    gsap.set('#c2-stretch-warn, #c2-cnf-but-box', { opacity: 0 });
+    gsap.set('#c2-nf-eq-card, #c2-nf-wall', { opacity: 0.42 });
+
+    m.reveal(tl, '#c2-phase-a .dg-title-bar, #c2-why-bar, #c2-nf-stage', 0.12, { y: 12, duration: 0.36, stagger: 0.08 });
+    m.flowDash(tl, '#c2-nf-flow1, #c2-nf-flow2', cues.c2_nf_map, cues.c2_1d_rubber - 0.2, { dash: '10 10', speed: 44, initialOpacity: 0, opacity: 0.92 });
+    m.pulse(tl, '#c2-cat-score, #c2-why-bar', cues.c2_why_score, cues.c2_stretch_density - 0.2, { scale: 1.02, minOpacity: 0.8 });
+    m.reveal(tl, '#c2-stretch-warn', cues.c2_stretch_density, { y: 10, duration: 0.38 });
+    m.pulse(tl, '#c2-stretch-warn', cues.c2_zunda_det_q, cues.c2_1d_rubber - 0.2, { scale: 1.015, minOpacity: 0.85 });
+
+    m.switchPhase(tl, '#c2-phase-a', '#c2-phase-b', cues.c2_1d_rubber, { duration: 0.18 });
+    m.focus(tl, '#c2-rubber-1d', '#c2-rubber-1d, #c2-square-2d', cues.c2_1d_rubber + 0.25, { until: cues.c2_jac_example - 0.15 });
+    m.focus(tl, '#c2-square-2d', '#c2-rubber-1d, #c2-square-2d', cues.c2_jac_example, { until: cues.c2_def_jac - 0.15 });
+    m.focus(tl, '#c2-def-j-box', '#c2-def-j-box, #c2-def-det-box', cues.c2_def_jac);
+    m.focus(tl, '#c2-def-det-box', '#c2-def-j-box, #c2-def-det-box', cues.c2_def_det, { until: cues.c2_nf_eq - 0.15 });
+    tl.to('#c2-nf-eq-card', { opacity: 1, duration: 0.35, ease: 'power2.out' }, cues.c2_nf_eq);
+    m.highlightTerm(tl, '#c2-jac-term', cues.c2_nf_eq + 0.4, cues.c2_wall_od3 - 0.15);
+    tl.to('#c2-nf-wall', { opacity: 1, duration: 0.35, ease: 'power2.out' }, cues.c2_wall_od3);
+    m.pulse(tl, '#c2-nf-wall', cues.c2_wall_invert, cues.c2_phase2_cnf - 0.2, { scale: 1.015, minOpacity: 0.85 });
+
+    m.switchPhase(tl, '#c2-phase-b', '#c2-phase-c', cues.c2_phase2_cnf, { duration: 0.18 });
+    m.flowDash(tl, '#c2-cnf-f1, #c2-cnf-f2, #c2-cnf-f3', cues.c2_phase2_cnf + 0.2, endT, { dash: '10 10', speed: 46, initialOpacity: 0, opacity: 0.9 });
+    m.focus(tl, '#c2-nab-1', '#c2-nab-1, #c2-nab-2, #c2-nab-3', cues.c2_nabla_1);
+    m.focus(tl, '#c2-nab-2', '#c2-nab-1, #c2-nab-2, #c2-nab-3', cues.c2_nabla_2);
+    m.focus(tl, '#c2-nab-3', '#c2-nab-1, #c2-nab-2, #c2-nab-3', cues.c2_nabla_3, { until: cues.c2_icov_eq - 0.15 });
+    m.syncColorPulse(tl, '#c2-icov-div', '#c2-nab-2', cues.c2_icov_eq, cues.c2_cost_od - 0.2);
+    m.barGrow(tl, '#c2-bar-od3, #c2-bar-od', cues.c2_cost_od, { stagger: 0.18, duration: 0.8 });
+    m.reveal(tl, '#c2-cnf-but-box', cues.c2_cnf_but, { y: 10, duration: 0.38 });
+    m.pulse(tl, '#c2-cnf-but-box', cues.c2_cnf_but + 0.45, endT, { scale: 1.015, minOpacity: 0.85 });
+  };
+</script>

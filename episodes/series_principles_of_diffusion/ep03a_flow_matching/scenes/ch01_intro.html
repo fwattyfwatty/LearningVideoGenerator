@@ -1,0 +1,169 @@
+<style>
+  .c1-scene { font-family: "Noto Sans JP", sans-serif; gap: 14px; }
+  .c1-top-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: nowrap; }
+  .c1-legend-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 16px; border-radius: 999px;
+    background: var(--bg-card-muted); border: 1px solid var(--border-strong);
+    font-size: 15px; font-weight: 700; color: var(--text-primary); white-space: nowrap;
+  }
+  .c1-dot-amber { color: #f59e0b; font-weight: 900; }
+  .c1-dot-green { color: #10b981; font-weight: 900; }
+  .c1-dot-violet { color: #8b5cf6; font-weight: 900; }
+  .c1-main-grid { flex: 1; min-height: 0; gap: 20px; }
+  .c1-goal-svg { width: 100%; height: 100%; }
+  .c1-svg-label { font-family: "Noto Sans JP", sans-serif; font-weight: 800; fill: var(--text-primary); font-size: 19px; }
+  .c1-svg-sub { font-family: "Noto Sans JP", sans-serif; font-weight: 700; fill: var(--text-secondary); font-size: 15px; }
+  .c1-act-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 13px 16px; border-radius: 14px;
+    background: var(--bg-card-muted); border: 1px solid var(--border-subtle);
+  }
+  .c1-act-text { font-size: 20px; font-weight: 800; color: var(--text-primary); line-height: 1.35; }
+  .c1-rule-callout { padding: 12px 18px; font-size: 18px; border-left-color: #f59e0b; }
+  .c1-bridge-card { padding: 12px 18px; font-size: 18px; font-weight: 800; color: var(--text-primary); }
+  .c1-bottom-chips { gap: 16px; margin-bottom: 10px; flex-shrink: 0; }
+  .c1-goal-chip { justify-content: center; padding: 11px 16px; font-size: 18px; border-radius: 14px; }
+</style>
+<div class="c1-scene dg-col">
+  <div id="c1-hero-head" class="dg-stack" style="gap: 8px; flex-shrink: 0;">
+    <div class="c1-top-row">
+      <div class="dg-hero-badge">
+        <span class="dg-hero-dot"></span>
+        <span>シリーズ第3回・前編 / Part B Ch.5</span>
+      </div>
+      <div class="c1-legend-pill">
+        <span class="c1-dot-amber">● [左] 砂嵐 <span class="dg-tex-inline" data-tex="\eps\ (t=1)"></span></span>
+        <span>→</span>
+        <span class="c1-dot-green">● [右] 猫画像 <span class="dg-tex-inline" data-tex="\x_0\ (t=0)"></span></span>
+        <span>｜</span>
+        <span class="c1-dot-violet">● [紫] AI速度 <span class="dg-tex-inline" data-tex="\mathbf{v}_\theta"></span></span>
+      </div>
+    </div>
+    <h1 class="dg-hero-title">ノイズを絵に変える「流れ」を学べ：<span class="dg-text-accent">Flow Matching 入門</span></h1>
+  </div>
+
+  <div class="dg-grid-2 c1-main-grid">
+    <div id="c1-goal-card" class="dg-card-glow dg-card-flex">
+      <div class="dg-card-head">
+        <div class="dg-card-title-group">
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><use href="#dg-ico-sparkles" color="#8b5cf6"/></svg>
+          <h2 class="dg-card-title">今日のゴール：粘土をこねるように流れで描く</h2>
+        </div>
+        <span class="dg-pill-accent">連続フロー</span>
+      </div>
+      <div id="c1-goal-svg" class="dg-svg-stage">
+        <svg class="c1-goal-svg" viewBox="0 0 580 250" role="img" aria-label="左のアンバー砂嵐ノイズから紫の速度場に沿って右の緑の猫画像へ変化する流れ">
+          <defs>
+            <marker id="c1-arr-violet" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <!-- 左：砂嵐ノイズ ε (t=1) -->
+          <rect x="18" y="34" width="144" height="148" rx="16" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="2.8"/>
+          <g fill="#f59e0b">
+            <rect x="34" y="50" width="14" height="14" rx="2" opacity="0.85"/><rect x="54" y="54" width="12" height="12" rx="2" opacity="0.45"/>
+            <rect x="74" y="48" width="16" height="16" rx="2" opacity="0.95"/><rect x="98" y="52" width="12" height="12" rx="2" opacity="0.6"/>
+            <rect x="120" y="48" width="18" height="14" rx="2" opacity="0.8"/><rect x="40" y="72" width="16" height="14" rx="2" opacity="0.5"/>
+            <rect x="64" y="74" width="14" height="16" rx="2" opacity="0.9"/><rect x="86" y="70" width="18" height="14" rx="2" opacity="0.4"/>
+            <rect x="114" y="74" width="14" height="14" rx="2" opacity="0.9"/><rect x="134" y="68" width="12" height="16" rx="2" opacity="0.55"/>
+            <rect x="32" y="96" width="14" height="14" rx="2" opacity="0.9"/><rect x="52" y="98" width="16" height="12" rx="2" opacity="0.6"/>
+            <rect x="76" y="94" width="14" height="16" rx="2" opacity="0.85"/><rect x="98" y="96" width="16" height="14" rx="2" opacity="0.45"/>
+            <rect x="122" y="98" width="16" height="14" rx="2" opacity="0.95"/><rect x="38" y="120" width="18" height="14" rx="2" opacity="0.65"/>
+            <rect x="64" y="118" width="12" height="16" rx="2" opacity="0.85"/><rect x="84" y="122" width="16" height="12" rx="2" opacity="0.5"/>
+            <rect x="108" y="118" width="14" height="16" rx="2" opacity="0.9"/><rect x="130" y="122" width="14" height="14" rx="2" opacity="0.7"/>
+            <rect x="34" y="142" width="14" height="14" rx="2" opacity="0.55"/><rect x="58" y="144" width="16" height="12" rx="2" opacity="0.9"/>
+            <rect x="82" y="140" width="14" height="14" rx="2" opacity="0.7"/><rect x="106" y="144" width="18" height="12" rx="2" opacity="0.5"/>
+            <rect x="130" y="142" width="14" height="14" rx="2" opacity="0.85"/>
+          </g>
+          <text x="90" y="208" text-anchor="middle" class="c1-svg-label" fill="#fbbf24">砂嵐ノイズ <tspan class="dg-svg-math">ε</tspan></text>
+          <text x="90" y="232" text-anchor="middle" class="c1-svg-sub">(<tspan class="dg-svg-math">t</tspan> = 1 / 出発点)</text>
+
+          <!-- 中央：AI速度場 v_θ の流線 -->
+          <path d="M174 70 C248 44, 330 44, 404 74" fill="none" stroke="#8b5cf6" stroke-width="3.4" opacity="0.45" marker-end="url(#c1-arr-violet)"/>
+          <path d="M174 108 C252 108, 328 108, 404 108" fill="none" stroke="#8b5cf6" stroke-width="4" opacity="0.5" marker-end="url(#c1-arr-violet)"/>
+          <path d="M174 146 C248 172, 330 172, 404 142" fill="none" stroke="#8b5cf6" stroke-width="3.4" opacity="0.45" marker-end="url(#c1-arr-violet)"/>
+          <path id="c1-flow-1" d="M174 70 C248 44, 330 44, 404 74" fill="none" stroke="#c4b5fd" stroke-width="3.2"/>
+          <path id="c1-flow-2" d="M174 108 C252 108, 328 108, 404 108" fill="none" stroke="#ddd6fe" stroke-width="3.8"/>
+          <path id="c1-flow-3" d="M174 146 C248 172, 330 172, 404 142" fill="none" stroke="#c4b5fd" stroke-width="3.2"/>
+
+          <rect x="206" y="16" width="168" height="38" rx="12" fill="rgba(139,92,246,0.22)" stroke="#8b5cf6" stroke-width="2"/>
+          <text x="290" y="42" text-anchor="middle" font-size="18" font-weight="800" fill="#ddd6fe">AI速度場 <tspan class="dg-svg-math">v</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="14">θ</tspan><tspan dy="-4">(<tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="13">t</tspan><tspan dy="-3">, <tspan class="dg-svg-math">t</tspan>)</tspan></tspan></text>
+          <text x="290" y="206" text-anchor="middle" font-size="16" font-weight="700" fill="#c4b5fd">粘土をこねるように移動</text>
+
+          <!-- 右：猫画像 x_0 (t=0) -->
+          <rect x="418" y="34" width="144" height="148" rx="16" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="2.8"/>
+          <path d="M452 92 L448 56 L474 74 Q490 70 506 74 L532 56 L528 92 Q540 112 528 138 Q512 158 490 158 Q468 158 452 138 Q440 112 452 92 Z" fill="rgba(16,185,129,0.3)" stroke="#34d399" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="474" cy="108" r="5" fill="#ecfdf5"/><circle cx="506" cy="108" r="5" fill="#ecfdf5"/>
+          <polygon points="486,120 494,120 490,126" fill="#34d399"/>
+          <path d="M482 131 Q490 137 498 131" fill="none" stroke="#ecfdf5" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="436" y1="112" x2="458" y2="116" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round"/>
+          <line x1="436" y1="124" x2="458" y2="124" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round"/>
+          <line x1="522" y1="116" x2="544" y2="112" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round"/>
+          <line x1="522" y1="124" x2="544" y2="124" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round"/>
+          <text x="490" y="208" text-anchor="middle" class="c1-svg-label" fill="#34d399">猫画像 <tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="14">0</tspan></text>
+          <text x="490" y="232" text-anchor="middle" class="c1-svg-sub">(<tspan class="dg-svg-math">t</tspan> = 0 / 完成)</text>
+        </svg>
+      </div>
+      <div id="c1-rule-pill" class="dg-callout c1-rule-callout">
+        統一ルール：左＝アンバー砂嵐 (<span class="dg-tex-inline" data-tex="t=1"></span>) → 右＝緑の猫 (<span class="dg-tex-inline" data-tex="t=0"></span>)
+      </div>
+    </div>
+
+    <div id="c1-acts-card" class="dg-card dg-card-flex">
+      <div class="dg-card-head">
+        <div class="dg-card-title-group">
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><use href="#dg-ico-book" color="#38bdf8"/></svg>
+          <h2 class="dg-card-title">3幕構成のストーリー</h2>
+        </div>
+        <span class="dg-pill-muted">全6章</span>
+      </div>
+      <div class="dg-stack" style="gap: 12px; flex: 1; justify-content: center;">
+        <div id="c1-act-1" class="c1-act-item">
+          <span class="dg-step-num" style="background: #ef4444;">1</span>
+          <div class="c1-act-text">第1幕：なぜ「確率の採点」で挫折したか（NF→CNF）</div>
+        </div>
+        <div id="c1-act-2" class="c1-act-item">
+          <span class="dg-step-num">2</span>
+          <div class="c1-act-text">第2幕：採点を捨てた「矢印マネ」革命（Flow Matching）</div>
+        </div>
+        <div id="c1-act-3" class="c1-act-item">
+          <span class="dg-step-num" style="background: #10b981;">3</span>
+          <div class="c1-act-text">第3幕：高校の内分点そのままの直線軌道（SD3 / FLUX）</div>
+        </div>
+      </div>
+      <div id="c1-bridge-pill" class="dg-review-card c1-bridge-card">
+        <span>具体例つき！行列・<span class="dg-tex-inline" data-tex="\det"></span>・<span class="dg-tex-inline" data-tex="\nabla"></span> を何度でも復習</span>
+        <span class="dg-pill-accent">高校数学から直結</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="c1-bottom-chips" class="dg-title-bottom-safe dg-grid-3 c1-bottom-chips">
+    <div id="c1-chip-1" class="dg-chip dg-chip-accent c1-goal-chip">① 面積倍率 <span class="dg-tex-inline" data-tex="\det"></span> と <span class="dg-tex-inline" data-tex="\nabla"></span> 3兄弟</div>
+    <div id="c1-chip-2" class="dg-chip dg-chip-accent c1-goal-chip">② 確率採点ゼロの CFM 定理</div>
+    <div id="c1-chip-3" class="dg-chip dg-chip-accent c1-goal-chip">③ 半透明ブレンドと直線生成</div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch01_intro'] = function (tl, cues, data) {
+    const motion = window.dgMotion;
+    const endT = (data && data.duration) ? data.duration - 0.25 : cues.c1_to_ch2 + 7.5;
+
+    motion.reveal(tl, '#c1-hero-head, #c1-goal-card, #c1-acts-card, #c1-chip-1, #c1-chip-2, #c1-chip-3', 0.15, { y: 12, duration: 0.42, stagger: 0.06 });
+
+    motion.focus(tl, '#c1-goal-card', '#c1-goal-card, #c1-acts-card', cues.c1_goal_clay, { until: cues.c1_act1 - 0.25 });
+    motion.flowDash(tl, '#c1-flow-1, #c1-flow-2, #c1-flow-3', cues.c1_goal_clay + 0.15, cues.c1_act1 - 0.25, { dash: '10 12', speed: 46, initialOpacity: 0, opacity: 0.95 });
+
+    motion.focus(tl, '#c1-acts-card', '#c1-goal-card, #c1-acts-card', cues.c1_act1, { until: cues.c1_zunda_worry - 0.25 });
+    motion.pulse(tl, '#c1-act-1, #c1-chip-1', cues.c1_act1 + 0.1, cues.c1_act2 - 0.2, { scale: 1.02, minOpacity: 0.9 });
+    motion.pulse(tl, '#c1-act-2, #c1-chip-2', cues.c1_act2, cues.c1_act3 - 0.2, { scale: 1.02, minOpacity: 0.9 });
+    motion.pulse(tl, '#c1-act-3, #c1-chip-3', cues.c1_act3, cues.c1_zunda_worry - 0.25, { scale: 1.02, minOpacity: 0.9 });
+
+    motion.unfocus(tl, '#c1-goal-card, #c1-acts-card', cues.c1_zunda_worry);
+    motion.pulse(tl, '#c1-bridge-pill', cues.c1_reassure_math, cues.c1_color_rule - 0.2, { scale: 1.02, minOpacity: 0.9 });
+    motion.pulse(tl, '#c1-rule-pill', cues.c1_color_rule, cues.c1_zunda_brake - 0.2, { scale: 1.02, minOpacity: 0.9 });
+
+    motion.pulse(tl, '#c1-bottom-chips', cues.c1_zunda_brake, endT, { scale: 1.015, minOpacity: 0.92 });
+  };
+</script>

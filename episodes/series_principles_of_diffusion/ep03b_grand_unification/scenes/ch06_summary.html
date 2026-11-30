@@ -1,0 +1,152 @@
+<style>
+  .c6-scene { font-family: "Noto Sans JP", sans-serif; gap: 10px; padding-bottom: 36px; box-sizing: border-box; }
+  .c6-cards-grid { flex: 1; min-height: 0; gap: 14px; }
+  .c6-card-body { font-size: 18px; font-weight: 700; color: var(--text-primary); line-height: 1.5; margin: 0; }
+  .c6-list { gap: 10px; }
+  .c6-list-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px; border-radius: 10px;
+    background: var(--bg-card-muted); border: 1px solid var(--border-subtle);
+    font-size: 16.5px; font-weight: 800; color: var(--text-primary);
+  }
+  .c6-dot { width: 10px; height: 10px; border-radius: 999px; flex-shrink: 0; }
+  .c6-eq-mini { padding: 10px 14px; font-size: 20px; }
+  .c6-symbols-grid { gap: 12px; flex-shrink: 0; }
+  .c6-sym-card {
+    display: flex; align-items: center; gap: 12px;
+    padding: 9px 14px; border-radius: 14px;
+    background: var(--bg-card); border: 2px solid var(--border-subtle);
+  }
+  .c6-sym-katex { font-size: 22px; font-weight: 900; flex-shrink: 0; }
+  .c6-sym-title { font-size: 17px; font-weight: 800; color: var(--text-primary); line-height: 1.25; }
+  .c6-sym-sub { font-size: 14.5px; font-weight: 700; color: var(--text-secondary); }
+  .c6-next-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 10px 20px; border-left: 6px solid #f59e0b;
+    background: color-mix(in srgb, #f59e0b 12%, var(--bg-card));
+    border-top: 1px solid color-mix(in srgb, #f59e0b 45%, transparent);
+    border-right: 1px solid color-mix(in srgb, #f59e0b 45%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, #f59e0b 45%, transparent);
+    font-size: 19px; flex-shrink: 0;
+  }
+</style>
+<div class="c6-scene dg-col">
+  <div id="c6-head" class="dg-title-bar" style="flex-shrink: 0;">
+    <h1 class="dg-heading">第3回（後編）まとめ：3視点の大統一と Part B 完全制覇</h1>
+    <span class="dg-pill-ok">Part B 完結！</span>
+  </div>
+
+  <div class="dg-grid-3 c6-cards-grid">
+    <div id="c6-p1" class="dg-card dg-card-flex">
+      <div class="dg-card-head">
+        <div class="dg-card-title-group">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#dg-ico-target" color="#14b8a6"/></svg>
+          <h2 class="dg-card-title">要点1：4通りの答え方</h2>
+        </div>
+        <span class="dg-pill-accent">1対1逆算</span>
+      </div>
+      <div class="dg-stack c6-list" style="flex: 1; justify-content: center;">
+        <div class="c6-list-item"><span class="c6-dot" style="background: #14b8a6;"></span><span>変分 <span class="dg-tex-inline" data-tex="\eps_\theta"></span>：混ざった砂嵐を当てる</span></div>
+        <div class="c6-list-item"><span class="c6-dot" style="background: #0ea5e9;"></span><span>スコア <span class="dg-tex-inline" data-tex="\mathbf{s}_\theta"></span>：確率の山を登る向き</span></div>
+        <div class="c6-list-item"><span class="c6-dot" style="background: #8b5cf6;"></span><span>速度場 <span class="dg-tex-inline" data-tex="\mathbf{v}_\theta"></span>：道の上を流れる矢印</span></div>
+        <div class="c6-list-item"><span class="c6-dot" style="background: #10b981;"></span><span>予測 <span class="dg-tex-inline" data-tex="\xhat_0"></span>：完成した猫を直接当てる</span></div>
+      </div>
+      <div class="dg-math-box">
+        <div class="dg-math-note" style="color: var(--text-primary);">同じ途中画像 <span class="dg-tex-inline" data-tex="\x_t"></span> を4視点で見ているだけ！</div>
+      </div>
+    </div>
+
+    <div id="c6-p2" class="dg-card-glow dg-card-flex">
+      <div class="dg-card-head">
+        <div class="dg-card-title-group">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#dg-ico-sparkles" color="#8b5cf6"/></svg>
+          <h2 class="dg-card-title">要点2：大統一公式</h2>
+        </div>
+        <span class="dg-pill-accent">連立2手</span>
+      </div>
+      <div class="dg-stack" style="flex: 1; justify-content: center; gap: 12px;">
+        <div class="dg-math-box c6-eq-mini" style="align-items: center; text-align: center;">
+          <div data-tex="\mathbf{v}_t = \frac{\dot{\alpha}_t}{\alpha_t}\x_t - \sigma_t\Big(\dot{\sigma}_t - \frac{\dot{\alpha}_t}{\alpha_t}\sigma_t\Big)\mathbf{s}_t"></div>
+        </div>
+        <p class="c6-card-body">ブレンド式＋速度式の連立と <span class="dg-tex-inline" data-tex="\hat{\eps}=-\sigma_t\mathbf{s}_t"></span> で、3つの視点が完全に接続。</p>
+      </div>
+      <div class="dg-math-box" style="border-left-color: #10b981;">
+        <div class="dg-math-note" style="color: var(--text-primary);">VP拡散の PF-ODE（係数 <span class="dg-tex-inline" data-tex="1/2"></span>）まで厳密一致！</div>
+      </div>
+    </div>
+
+    <div id="c6-p3" class="dg-card dg-card-flex">
+      <div class="dg-card-head">
+        <div class="dg-card-title-group">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#dg-ico-sliders" color="#10b981"/></svg>
+          <h2 class="dg-card-title">要点3：実践の 3大差</h2>
+        </div>
+        <span class="dg-pill-ok">設計の要</span>
+      </div>
+      <div class="dg-stack c6-list" style="flex: 1; justify-content: center;">
+        <div class="c6-list-item"><span class="c6-dot" style="background: #ef4444;"></span><span>① 重み <span class="dg-tex-inline" data-tex="w(t)"></span> ＆ SNR：<span class="dg-tex-inline" data-tex="1/\sigma_t^2"></span> 発散を回避</span></div>
+        <div class="c6-list-item"><span class="c6-dot" style="background: #8b5cf6;"></span><span>② 非ガウス出発点：直線道で修復もOK</span></div>
+        <div class="c6-list-item"><span class="c6-dot" style="background: #0ea5e9;"></span><span>③ ODE↔SDE 切替：推論ツマミ <span class="dg-tex-inline" data-tex="\eta_t"></span></span></div>
+      </div>
+      <div class="dg-math-box" style="border-left-color: #38bdf8;">
+        <div class="dg-math-note" style="color: var(--text-primary);">再学習ゼロで高速生成と高質感を両立！</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="c6-symbols" class="dg-grid-4 c6-symbols-grid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));">
+    <div id="c6-sym-1" class="c6-sym-card" style="border-color: #14b8a6;">
+      <span class="c6-sym-katex" style="color: #5eead4;" data-tex="\eps_\theta"></span>
+      <div class="dg-stack" style="gap: 2px;">
+        <span class="c6-sym-title">変分ノイズ予測</span>
+        <span class="c6-sym-sub">第1回（ELBO）</span>
+      </div>
+    </div>
+    <div id="c6-sym-2" class="c6-sym-card" style="border-color: #0ea5e9;">
+      <span class="c6-sym-katex" style="color: #7dd3fc;" data-tex="\mathbf{s}_\theta"></span>
+      <div class="dg-stack" style="gap: 2px;">
+        <span class="c6-sym-title">確率の坂スコア</span>
+        <span class="c6-sym-sub">第2回（DSM / SDE）</span>
+      </div>
+    </div>
+    <div id="c6-sym-3" class="c6-sym-card" style="border-color: #8b5cf6;">
+      <span class="c6-sym-katex" style="color: #ddd6fe;" data-tex="\mathbf{v}_\theta"></span>
+      <div class="dg-stack" style="gap: 2px;">
+        <span class="c6-sym-title">連続フロー速度場</span>
+        <span class="c6-sym-sub">第3回（CFM / ODE）</span>
+      </div>
+    </div>
+    <div id="c6-sym-4" class="c6-sym-card" style="border-color: #10b981;">
+      <span class="c6-sym-katex" style="color: #6ee7b7;" data-tex="\xhat_0"></span>
+      <div class="dg-stack" style="gap: 2px;">
+        <span class="c6-sym-title">元データ予測</span>
+        <span class="c6-sym-sub">完成猫ターゲット</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="c6-next-bar" class="dg-callout c6-next-bar">
+    <span>次回 Part C 開幕【第4回】：最適輸送 (OT)・Reflow ＆ Classifier-Free Guidance の原理！</span>
+    <span class="dg-pill-warn">Part C へ</span>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch06_summary'] = function (tl, cues, data) {
+    const motion = window.dgMotion;
+    const endT = (data && data.duration) ? data.duration - 0.25 : cues.c6_zunda_bye + 7.2;
+
+    motion.reveal(tl, '#c6-head, #c6-p1, #c6-p2, #c6-p3, #c6-symbols, #c6-next-bar', 0.15, { y: 12, duration: 0.42, stagger: 0.07 });
+
+    motion.focus(tl, '#c6-p1', '#c6-p1, #c6-p2, #c6-p3', cues.c6_point1, { until: cues.c6_point2 - 0.2 });
+    motion.focus(tl, '#c6-p2', '#c6-p1, #c6-p2, #c6-p3', cues.c6_point2, { until: cues.c6_point3_zunda - 0.2 });
+    motion.focus(tl, '#c6-p3', '#c6-p1, #c6-p2, #c6-p3', cues.c6_point3_zunda, { until: cues.c6_partb_recap - 0.2 });
+
+    motion.unfocus(tl, '#c6-p1, #c6-p2, #c6-p3', cues.c6_partb_recap);
+    motion.pulse(tl, '#c6-symbols', cues.c6_partb_recap, cues.c6_next_ep4 - 0.2, { scale: 1.015, minOpacity: 0.9 });
+    motion.pulse(tl, '#c6-sym-1', cues.c6_partb_recap + 0.2, cues.c6_partb_recap + 3.2, { scale: 1.03, minOpacity: 0.9 });
+    motion.pulse(tl, '#c6-sym-2', cues.c6_partb_recap + 3.2, cues.c6_partb_recap + 6.2, { scale: 1.03, minOpacity: 0.9 });
+    motion.pulse(tl, '#c6-sym-3, #c6-sym-4', cues.c6_zunda_clear, cues.c6_next_ep4 - 0.2, { scale: 1.025, minOpacity: 0.9 });
+
+    motion.pulse(tl, '#c6-next-bar', cues.c6_next_ep4, endT, { scale: 1.018, minOpacity: 0.88 });
+  };
+</script>

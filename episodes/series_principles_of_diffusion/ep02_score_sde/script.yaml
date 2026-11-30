@@ -1,0 +1,807 @@
+meta:
+  title: "徹底解剖！ The Principles of Diffusion Models 第2回：スコアの幾何学と確率微分方程式 — Score SDE と確率フローODE"
+  series: "徹底解剖！ The Principles of Diffusion Models"
+  episode: "第2回"
+  badge: "Principles of Diffusion #2"
+  theme: "tech-dark"
+  accent_color: "#0ea5e9"
+  fps: 30
+  width: 1920
+  height: 1080
+
+chapters:
+  - id: "ch01_intro"
+    title: "1. 導入：スコアの幾何学と第2の視点"
+    layout: "title"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "こんにちは、四国めたんです。第2回は「スコアの幾何学と確率微分方程式」を解剖します。"
+        cue: "c1_title"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "ずんだもんなのだ！前回の最後、ノイズ予測とスコア関数がつながって鳥肌が立ったのだ！"
+        cue: "c1_zunda_ask"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "そうでしたね。第1回では変分法から導いた $\\eps_\\theta$ がスコア $\\nabla\\log q$ に比例すると分かりました。"
+        voice_text: "そうでしたね。第1回では変分法から導いたイプシロンシータが、スコア、ナブラログキューに比例すると分かりました。"
+        cue: "c1_recap_bridge"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "実は拡散モデルには、VAEとはまったく別の歴史から生まれた「第2の視点」があります。"
+        cue: "c1_score_view"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "確率の高さそのものではなく、山の登り方向を指すコンパス「スコア」を直接学ぶ視点です。"
+        cue: "c1_compass_img"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "さらにステップを無限に細かくすると、確率微分方程式 Score SDE の世界へと統一されます。"
+        voice_text: "さらにステップを無限に細かくすると、確率微分方程式スコアエスディーイーの世界へと統一されます。"
+        cue: "c1_sde_preview"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "全6回ロードマップの第2回として、原典Part Bの3章・4章をじっくり解き明かします。"
+        voice_text: "全6回ロードマップの第2回として、原典パートビーの3章・4章をじっくり解き明かします。"
+        cue: "c1_series_map"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: worry
+        caption: "うっ…確率微分方程式とか発散とか、また大学数学のラスボス級が出てきそうなのだ…"
+        cue: "c1_zunda_worry"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "安心してください。今回も新しい記号が出るたびに、高校数学からのミニ復習を4回挟みます。"
+        cue: "c1_metan_reassure"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "今日の柱は3つ。①エネルギーモデルの積分の壁を壊すスコア関数とランジュバン動力学、"
+        cue: "c1_goal_1"
+        pause_after: 0.22
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "②ノイズ除去スコアマッチングと多段階ノイズ NCSN の仕組み、"
+        voice_text: "②ノイズ除去スコアマッチングと多段階ノイズ、エヌシーエスエヌの仕組み、"
+        cue: "c1_goal_2"
+        pause_after: 0.22
+      - speaker: metan
+        style: normal
+        emotion: normal
+        caption: "そして③Score SDE と決定的な確率フローODEがなぜ一致するのか、順に見ていきましょう。"
+        voice_text: "そして③スコアエスディーイーと決定的な確率フローオーディーイーがなぜ一致するのか、順に見ていきましょう。"
+        cue: "c1_goal_3"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "高校数学の復習つきなら怖くないのだ！確率の山のコンパスの正体、さっそく探検するのだ！"
+        cue: "c1_go"
+        pause_after: 0.5
+
+  - id: "ch02_ebm_and_score"
+    title: "2. EBMの壁を壊すスコア関数とランジュバン動力学"
+    layout: "default"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "まず出発点は、確率分布を直接モデル化する「エネルギーベースモデル（EBM）」です。"
+        voice_text: "まず出発点は、確率分布を直接モデル化する「エネルギーベースモデル、イービーエム」です。"
+        cue: "c2_ebm_intro"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "物理の法則にならい、エネルギー $E_\\theta(\\x)$ が低い場所ほど確率が高いと定義します。"
+        voice_text: "物理の法則にならい、エネルギー、イーシータかっこエックスが低い場所ほど確率が高いと定義します。"
+        cue: "c2_ebm_def"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "式にすると $p_\\theta(\\x) = e^{-E_\\theta(\\x)} / Z_\\theta$ です。ここで分母に $Z_\\theta$ が出てきます。"
+        voice_text: "式にするとピーシータかっこエックス、イコール、イーのマイナス、イーシータ乗わるゼットシータです。ここで分母にゼットシータが出てきます。"
+        cue: "c2_ebm_eq"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "この分母の $Z_\\theta$ って何なのだ？わざわざ割り算しなきゃいけない理由があるのだ？"
+        voice_text: "この分母のゼットシータって何なのだ？わざわざ割り算しなきゃいけない理由があるのだ？"
+        cue: "c2_zunda_z_q"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "1つ目の大学数学ミニ復習です。確率の合計を1にするための「正規化定数」なんです。"
+        cue: "c2_review_z"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "高校でサイコロの重みを総和で割るのと同じで、連続では $Z_\\theta = \\int e^{-E_\\theta(\\x)}\\,d\\x$ と積分します。"
+        voice_text: "高校でサイコロの重みを総和で割るのと同じで、連続ではゼットシータ、イコール、インテグラル、イーのマイナス、イーシータ乗ディーエックスと積分します。"
+        cue: "c2_review_z_cont"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: worry
+        caption: "ところが第1回と同じく、画像のような高次元空間でこの全空間積分 $Z_\\theta$ は計算不能です。"
+        voice_text: "ところが第1回と同じく、画像のような高次元空間でこの全空間積分ゼットシータは計算不能です。"
+        cue: "c2_z_wall"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ここで発想を大転換します。確率ではなく、対数確率を $\\x$ で微分した勾配を取りましょう。"
+        voice_text: "ここで発想を大転換します。確率ではなく、対数確率をエックスで微分した勾配を取りましょう。"
+        cue: "c2_log_diff"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "$Z_\\theta$ は $\\x$ を積分し終えた定数なので、$\\nabla_{\\x}\\log Z_\\theta = \\mathbf{0}$ と綺麗に消えます！"
+        voice_text: "ゼットシータはエックスを積分し終えた定数なので、ナブラエックス、ログゼットシータ、イコールゼロと綺麗に消えます！"
+        cue: "c2_strike_z"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "おおお！$\\x$ で微分した瞬間に、計算不能だった分母の $Z_\\theta$ が丸ごと吹き飛んだのだ！"
+        voice_text: "おおお！エックスで微分した瞬間に、計算不能だった分母のゼットシータが丸ごと吹き飛んだのだ！"
+        cue: "c2_zunda_z_gone"
+        pause_after: 0.45
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "この対数密度の勾配 $\\nabla_{\\x}\\log p(\\x)$ こそが、今日の主役「スコア関数」です。"
+        voice_text: "この対数密度の勾配、ナブラエックス、ログピーかっこエックスこそが、今日の主役「スコア関数」です。"
+        cue: "c2_phase2_score"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ニューラルネット $\\mathbf{s}_\\theta(\\x)$ で山の高さではなく、各点の「矢印の場」だけを直接学びます。"
+        voice_text: "ニューラルネット、エスシータかっこエックスで山の高さではなく、各点の「矢印の場」だけを直接学びます。"
+        cue: "c2_score_net"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "2Dの等高線で見ると、スコアはあらゆる地点から確率の高い頂上へ向かう矢印の海です。"
+        cue: "c2_score_geo"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "山の頂上や谷底では傾きがゼロになり、急な斜面ほど矢印が長くなる幾何構造を持ちます。"
+        cue: "c2_score_zero"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "正規化定数 $Z_\\theta$ の制約が消えたので、ネットの形も自由に設計できるのが大きな強みです。"
+        voice_text: "正規化定数ゼットシータの制約が消えたので、ネットの形も自由に設計できるのが大きな強みです。"
+        cue: "c2_score_free"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "矢印の地図が手に入ったのはすごいのだ！でも、それだけでどうやって新しい絵を生成するのだ？"
+        cue: "c2_zunda_compass"
+        pause_after: 0.45
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "そこで使うのが、物理学から来たサンプリング手法「ランジュバン動力学」です。"
+        cue: "c2_phase3_langevin"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "更新式は $\\x_{k+1} = \\x_k + (\\eta/2)\\,\\mathbf{s}_\\theta(\\x_k) + \\sqrt{\\eta}\\,\\z_k$ と非常にシンプルです。"
+        voice_text: "更新式は、エックス、ケーたすいちイコール、エックスケーたす、にぶんのイータかけるエスシータ、たすルートイータかけるゼットケーと非常にシンプルです。"
+        cue: "c2_lang_eq"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "真ん中の項は、スコアの矢印に沿って歩幅 $\\eta/2$ で確率の山を登る「勾配登坂」です。"
+        voice_text: "真ん中の項は、スコアの矢印に沿って歩幅にぶんのイータで確率の山を登る「勾配登坂」です。"
+        cue: "c2_lang_drift"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "そして右端の $\\sqrt{\\eta}\\,\\z_k$ で、毎ステップわざと小さなガウスノイズを足し続けます。"
+        voice_text: "そして右端のルートイータかけるゼットケーで、毎ステップわざと小さなガウスノイズを足し続けます。"
+        cue: "c2_lang_noise"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "あれ？第1回でも見たけど、ノイズなしで一番高い頂上まで真っ直ぐ登っちゃダメなのだ？"
+        cue: "c2_zunda_why_noise"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ノイズがないと全員が同じ山頂1点に潰れてしまい、多様なデータの分布を再現できません。"
+        cue: "c2_lang_why"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "歩幅 $\\eta$ を小さくして長く歩けば、スコアだけで真の分布 $p(\\x)$ に厳密収束します！"
+        voice_text: "歩幅イータを小さくして長く歩けば、スコアだけで真の分布ピーかっこエックスに厳密収束します！"
+        cue: "c2_lang_conv"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "正規化定数 $Z_\\theta$ を一度も計算せずに生成までできるのだ！じゃあスコアはどう学習するのだ？"
+        voice_text: "正規化定数ゼットシータを一度も計算せずに生成までできるのだ！じゃあスコアはどう学習するのだ？"
+        cue: "c2_zunda_lang"
+        pause_after: 0.5
+
+  - id: "ch03_score_matching_ncsn"
+    title: "3. ノイズ除去スコアマッチング（DSM）と多段階ノイズ NCSN"
+    layout: "wide"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "理想の損失は、モデル $\\mathbf{s}_\\theta(\\x)$ と真のスコア $\\nabla_{\\x}\\log p_{\\mathrm{data}}(\\x)$ の二乗誤差です。"
+        voice_text: "理想の損失は、モデル、エスシータかっこエックスと真のスコア、ナブラエックス、ログピーデータかっこエックスの二乗誤差です。"
+        cue: "c3_sm_intro"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: worry
+        caption: "しかし真の分布 $p_{\\mathrm{data}}$ は未知なので、お手本の正解スコアもそのままでは計算できません。"
+        voice_text: "しかし真の分布ピーデータは未知なので、お手本の正解スコアもそのままでは計算できません。"
+        cue: "c3_esm_wall"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "そこでヒュヴァリネンは、部分積分を使って真のスコアを式から消す「暗黙スコアマッチング」を発見しました。"
+        cue: "c3_ism_trick"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "出た！式の $\\mathrm{tr}(\\nabla_{\\x}\\mathbf{s}_\\theta)$ って何なのだ？トレースって高校では習ってないのだ！"
+        voice_text: "出た！式のトレース、ナブラエックス、エスシータって何なのだ？トレースって高校では習ってないのだ！"
+        cue: "c3_zunda_tr_q"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "2つ目のミニ復習です。高校の部分積分を多次元へ広げると、ヤコビ行列の対角和が現れます。"
+        cue: "c3_review_trace"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: worry
+        caption: "各画素の2階微分を全次元ぶん足す必要があり、高解像度画像では計算量が爆発してしまいます。"
+        cue: "c3_trace_wall"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "この壁を鮮やかに壊したのが、ヴィンセントの「ノイズ除去スコアマッチング（DSM）」です！"
+        voice_text: "この壁を鮮やかに壊したのが、ヴィンセントの「ノイズ除去スコアマッチング、ディーエスエム」です！"
+        cue: "c3_dsm_hero"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "元データ $\\x$ にガウスノイズ $\\sigma\\eps$ を足した $\\tilde{\\x} = \\x + \\sigma\\eps$ を用意します。"
+        voice_text: "元データエックスにガウスノイズ、シグマイプシロンを足したエックスチルダ、イコール、エックスたすシグマイプシロンを用意します。"
+        cue: "c3_dsm_noise"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "すると条件付きスコアは $\\nabla_{\\tilde{\\x}}\\log q_\\sigma(\\tilde{\\x}\\mid\\x) = -(\\tilde{\\x}-\\x)/\\sigma^2 = -\\eps/\\sigma$ と一発で求まります！"
+        voice_text: "すると条件付きスコアは、マイナス、エックスチルダひくエックスわるシグマ二乗、イコール、マイナスイプシロンわるシグマと一発で求まります！"
+        cue: "c3_dsm_eq"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "この既知のノイズ方向 $-\\eps/\\sigma$ に合わせるだけで、周辺分布のスコア学習と厳密一致するんです。"
+        voice_text: "この既知のノイズ方向マイナスイプシロンわるシグマに合わせるだけで、周辺分布のスコア学習と厳密一致するんです。"
+        cue: "c3_dsm_equiv"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "しかもトゥイーディーの公式 $\\E[\\x\\mid\\tilde{\\x}] = \\tilde{\\x} + \\sigma^2\\nabla\\log q_\\sigma$ で最適デノイジングと直結します。"
+        voice_text: "しかもトゥイーディーの公式、イー、エックスじょうけんつきエックスチルダ、イコール、エックスチルダたすシグマ二乗かけるスコアで最適デノイジングと直結します。"
+        cue: "c3_tweedie"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "トレース計算ゼロで、ノイズを当てるだけでスコアが学べるのだ！これで完全解決なのだ！"
+        cue: "c3_zunda_dsm"
+        pause_after: 0.4
+      - speaker: tsumugi
+        style: normal
+        emotion: sharp
+        mode: cutin
+        caption: "ねえ、それって本当にうまくいくの？現実の自然画像って高次元空間のほんの薄い面の上だけだよね？"
+        cue: "c3_tsumugi_cutin"
+        pause_after: 0.2
+      - speaker: tsumugi
+        style: normal
+        emotion: normal
+        mode: cutin
+        caption: "データのない真っ暗な空き地ではスコアが学べず、離れた山同士の割合も分からなくならない？"
+        cue: "c3_tsumugi_follow"
+        pause_after: 0.45
+      - speaker: metan
+        style: normal
+        emotion: serious
+        caption: "つむぎさん、まさにそこが初期のスコアモデルを長年苦しめた2大ボトルネックなんです。"
+        cue: "c3_phase2_ncsn"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "第1に「多様体仮説」。本物の画像は高次元空間の極薄シート上に集中し、外側は確率ゼロです。"
+        cue: "c3_manifold"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "第2に「低密度領域の壁」。離れた2つの山の谷間にはデータがなく、正しい比率も測れません。"
+        cue: "c3_low_density"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "これを解決したのがヤン・ソンとエルモンの多段階ノイズ学習「NCSN」です！"
+        voice_text: "これを解決したのがヤンソンとステファノアーモンの多段階ノイズ学習「エヌシーエスエヌ」です！"
+        cue: "c3_ncsn_idea"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "大ノイズ $\\sigma_1$ から極小 $\\sigma_L$ まで幾何数列で何段階もぼかし、1つのネット $\\mathbf{s}_\\theta(\\x,\\sigma_i)$ で学びます。"
+        voice_text: "大ノイズ、シグマいちから極小シグマエルまで幾何数列で何段階もぼかし、1つのネット、エスシータかっこエックス、シグマアイで学びます。"
+        cue: "c3_sigma_seq"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "大きい $\\sigma_1$ が空き地と谷間を埋めて山同士に橋を架け、小さい $\\sigma_L$ が細部の輪郭を守ります。"
+        voice_text: "大きいシグマいちが空き地と谷間を埋めて山同士に橋を架け、小さいシグマエルが細部の輪郭を守ります。"
+        cue: "c3_bridge_modes"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "生成時は大ノイズから小ノイズへ段階的に切り替えて歩く「焼鈍ランジュバン動力学」を使います。"
+        cue: "c3_annealed"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "さらに損失に重み $\\lambda(\\sigma_i) = \\sigma_i^2$ を掛けて、全ノイズ段階で学習のバランスを均等に保ちます。"
+        voice_text: "さらに損失に重みラムダかっこシグマアイ、イコール、シグマアイ二乗を掛けて、全ノイズ段階で学習のバランスを均等に保ちます。"
+        cue: "c3_weight_bal"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "気づきましたか？段階的ノイズ付加と復元という構造は、第1回の DDPM とそっくりなんです。"
+        voice_text: "気づきましたか？段階的ノイズ付加と復元という構造は、第1回のディーディーピーエムとそっくりなんです。"
+        cue: "c3_vs_ddpm"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "本当なのだ！変分法の DDPM とスコアの NCSN が、別々の道から同じ場所へ合流してるのだ！"
+        voice_text: "本当なのだ！変分法のディーディーピーエムとスコアのエヌシーエスエヌが、別々の道から同じ場所へ合流してるのだ！"
+        cue: "c3_zunda_bridge"
+        pause_after: 0.5
+
+  - id: "ch04_score_sde"
+    title: "4. 離散から連続へ：Score SDE による DDPM と NCSN の統一"
+    layout: "default"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ここからは原典4章、DDPM と NCSN を1つの枠組みに大統合する「Score SDE」に入ります。"
+        voice_text: "ここからは原典4章、ディーディーピーエムとエヌシーエスエヌを1つの枠組みに大統合する「スコアエスディーイー」に入ります。"
+        cue: "c4_sde_intro"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "発想はシンプルです。離散だったノイズ段階を無限に細かく刻み、連続時間 $t \\in [0, T]$ にします。"
+        voice_text: "発想はシンプルです。離散だったノイズ段階を無限に細かく刻み、連続時間ティー、ゼロからティーまでにします。"
+        cue: "c4_cont_limit"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "すると順過程は確率微分方程式 $d\\x = \\mathbf{f}(\\x,t)\\,dt + g(t)\\,d\\mathbf{w}$ で美しく書き表せます。"
+        voice_text: "すると順過程は確率微分方程式、ディーエックスイコール、エフかっこエックス、ティー、ディーティーたす、ジーかっこティー、ディーダブリュで美しく書き表せます。"
+        cue: "c4_fsde_eq"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "式にある $dt$ は高校の微小時間だけど、右端の $d\\mathbf{w}$ って何なのだ？普通に微分できるのだ？"
+        voice_text: "式にあるディーティーは高校の微小時間だけど、右端のディーダブリュって何なのだ？普通に微分できるのだ？"
+        cue: "c4_zunda_dw_q"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "3つ目のミニ復習です。$d\\x = \\mathbf{f}\\,dt$ だけなら決まった軌道を描く常微分方程式、ODE です。"
+        voice_text: "3つ目のミニ復習です。ディーエックスイコール、エフディーティーだけなら決まった軌道を描く常微分方程式、オーディーイーです。"
+        cue: "c4_review_sde"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "そこに花粉のランダムな揺らぎ「ブラウン運動」$d\\mathbf{w} \\sim \\N(\\mathbf{0}, dt\\,\\mathbf{I})$ を足したのが SDE です。"
+        voice_text: "そこに花粉のランダムな揺らぎ「ブラウン運動」ディーダブリュを足したのがエスディーイーです。"
+        cue: "c4_review_bm"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "独立な揺らぎは分散が時間に比例するので、1歩の振幅は $dt$ ではなく $\\sqrt{dt}$ になるのが肝です。"
+        voice_text: "独立な揺らぎは分散が時間に比例するので、1歩の振幅はディーティーではなくルートディーティーになるのが肝です。"
+        cue: "c4_review_sqrt"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "つまり青いドリフト項 $\\mathbf{f}(\\x,t)\\,dt$ が「川の決まった流れ」でデータを運ぶ舵取り役、"
+        voice_text: "つまり青いドリフト項、エフディーティーが「川の決まった流れ」でデータを運ぶ舵取り役、"
+        cue: "c4_drift_role"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "黄色い拡散項 $g(t)\\,d\\mathbf{w}$ が「ランダムな波の揺らぎ」でノイズを注ぎ込む役割を担います。"
+        voice_text: "黄色い拡散項、ジーディーダブリュが「ランダムな波の揺らぎ」でノイズを注ぎ込む役割を担います。"
+        cue: "c4_diff_role"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "川の流れプラス波の揺らぎなのだ！これなら SDE の式の意味が一発でイメージできるのだ！"
+        voice_text: "川の流れプラス波の揺らぎなのだ！これならエスディーイーの式の意味が一発でイメージできるのだ！"
+        cue: "c4_zunda_sde"
+        pause_after: 0.45
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "驚くべきことに、ドリフト $\\mathbf{f}$ と拡散 $g$ の選び方だけで、NCSN と DDPM が両方含まれます！"
+        voice_text: "驚くべきことに、ドリフトエフと拡散ジーの選び方だけで、エヌシーエスエヌとディーディーピーエムが両方含まれます！"
+        cue: "c4_phase2_unify"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "まず左が NCSN の連続極限「VE-SDE（分散爆発型）」。ドリフト $\\mathbf{f}=\\mathbf{0}$ でノイズだけを足します。"
+        voice_text: "まず左がエヌシーエスエヌの連続極限「ブイイーエスディーイー、分散爆発型」。ドリフトゼロでノイズだけを足します。"
+        cue: "c4_ve_sde"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "式は $d\\x = \\sqrt{d[\\sigma^2(t)]/dt}\\,d\\mathbf{w}$。時間の経過とともに分散が大きな $\\sigma_{\\max}^2$ へ膨張します。"
+        voice_text: "式はディーエックスイコール、ルート、ディーシグマ二乗わるディーティーかけるディーダブリュ。時間の経過とともに分散が大きなシグママックス二乗へ膨張します。"
+        cue: "c4_ve_eq"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "一方右が DDPM の連続極限「VP-SDE（分散保存型）」です。第1回の式を思い出しましょう。"
+        voice_text: "一方右がディーディーピーエムの連続極限「ブイピーエスディーイー、分散保存型」です。第1回の式を思い出しましょう。"
+        cue: "c4_vp_sde"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "高校の一次近似 $\\sqrt{1-\\beta\\Delta t} \\approx 1 - (1/2)\\beta\\Delta t$ を当てはめるだけで、ドリフトが現れます！"
+        voice_text: "高校の一次近似、ルートいちひくベータデルタティー、イコールほぼいちひくにぶんのいちベータデルタティーを当てはめるだけで、ドリフトが現れます！"
+        cue: "c4_vp_taylor"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "$d\\x = -(1/2)\\beta(t)\\x\\,dt + \\sqrt{\\beta(t)}\\,d\\mathbf{w}$。原点へ引く力とノイズが釣り合い分散が1に保たれます。"
+        voice_text: "ディーエックスイコール、マイナスにぶんのいちベータティーエックスディーティー、たすルートベータティーディーダブリュ。原点へ引く力とノイズが釣り合い分散が1に保たれます。"
+        cue: "c4_vp_eq"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "グラフで見ると、VE は分散が発散的に増え、VP は分散を一定範囲に抑えつつ $\\N(\\mathbf{0},\\mathbf{I})$ へ収束します。"
+        voice_text: "グラフで見ると、ブイイーは分散が発散的に増え、ブイピーは分散を一定範囲に抑えつつ標準正規分布へ収束します。"
+        cue: "c4_unify_chart"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "高校の近似1手で、DDPM と NCSN が同じ SDE の兄弟だと証明されたのだ！気持ちいいのだ！"
+        voice_text: "高校の近似1手で、ディーディーピーエムとエヌシーエスエヌが同じエスディーイーの兄弟だと証明されたのだ！気持ちいいのだ！"
+        cue: "c4_zunda_unify"
+        pause_after: 0.5
+
+  - id: "ch05_reverse_sde_pfode"
+    title: "5. 逆時間SDEと確率フローODE：決定的な道はなぜ一致するか"
+    layout: "wide"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ノイズを加える順SDEが完成したら、次は時間を逆再生してノイズから絵を生む番です。"
+        voice_text: "ノイズを加える順エスディーイーが完成したら、次は時間を逆再生してノイズから絵を生む番です。"
+        cue: "c5_rev_intro"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "ここで1982年の大定理「アンダーソンの逆時間SDE定理」が奇跡のような答えをくれます。"
+        voice_text: "ここで1982年の大定理「アンダーソンの逆時間エスディーイー定理」が奇跡のような答えをくれます。"
+        cue: "c5_anderson"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "逆過程もまた SDE で書け、$d\\x = [\\mathbf{f} - g(t)^2\\nabla_{\\x}\\log p_t(\\x)]\\,dt + g(t)\\,d\\bar{\\mathbf{w}}$ となります！"
+        voice_text: "逆過程もまたエスディーイーで書け、ディーエックスイコール、エフひくジー二乗かけるスコア、ディーティーたすジーディーダブリュバーとなります！"
+        cue: "c5_rev_eq"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "注目してください。時間を逆巻きにするために必要な未知の情報は、スコア $\\nabla_{\\x}\\log p_t(\\x)$ だけです！"
+        voice_text: "注目してください。時間を逆巻きにするために必要な未知の情報は、スコア、ナブラエックス、ログピーティーかっこエックスだけです！"
+        cue: "c5_only_score"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "つまり連続時刻 $t$ で条件付きスコアを学ぶ DSM 損失を最小化すれば、どんな SDE も逆再生できます。"
+        voice_text: "つまり連続時刻ティーで条件付きスコアを学ぶディーエスエム損失を最小化すれば、どんなエスディーイーも逆再生できます。"
+        cue: "c5_cont_dsm"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "さらに数値解法（予測子）とランジュバン（補正子）を組み合わせる PC サンプラーで精度を高めます。"
+        voice_text: "さらに数値解法、予測子とランジュバン、補正子を組み合わせるピーシーサンプラーで精度を高めます。"
+        cue: "c5_pc_sampler"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "時間反転に必要なのがスコア関数だけとは圧巻なのだ！やっぱり確率の揺らぎ $d\\bar{\\mathbf{w}}$ が必須なのだね！"
+        voice_text: "時間反転に必要なのがスコア関数だけとは圧巻なのだ！やっぱり確率の揺らぎディーダブリュバーが必須なのだね！"
+        cue: "c5_zunda_rev"
+        pause_after: 0.4
+      - speaker: tsumugi
+        style: normal
+        emotion: sharp
+        mode: cutin
+        caption: "ねえ、逆SDEって毎回ランダムなノイズ $d\\bar{\\mathbf{w}}$ を足しながらフラフラ戻るよね？"
+        voice_text: "ねえ、逆エスディーイーって毎回ランダムなノイズ、ディーダブリュバーを足しながらフラフラ戻るよね？"
+        cue: "c5_tsumugi_cutin"
+        pause_after: 0.2
+      - speaker: tsumugi
+        style: normal
+        emotion: normal
+        mode: cutin
+        caption: "もし途中のランダム性を完全にゼロにして、決まったレールだけで同じ分布 $p_t(\\x)$ を再現できないの？"
+        voice_text: "もし途中のランダム性を完全にゼロにして、決まったレールだけで同じ分布ピーティーかっこエックスを再現できないの？"
+        cue: "c5_tsumugi_follow"
+        pause_after: 0.45
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "つむぎさん、実はそれが可能なんです！鍵を握るのが「フォッカー・プランク方程式」です。"
+        cue: "c5_phase2_fpe"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "粒子1個ではなく、確率密度 $p_t(\\x)$ 全体の時間変化は $\\partial_t p_t = -\\nabla\\cdot(\\mathbf{f}p_t) + (1/2)g^2\\Delta p_t$ に従います。"
+        voice_text: "粒子1個ではなく、確率密度ピーティー全体の時間変化は、偏微分ピーティーイコール、マイナス発散エフピーティーたす、にぶんのいちジー二乗ラプラシアンピーティーに従います。"
+        cue: "c5_fpe_eq"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "うわっ、$\\nabla\\cdot$ とか三角の $\\Delta$（ラプラシアン）とか一気に増えたのだ！どういう意味なのだ？"
+        voice_text: "うわっ、ナブラドットとか三角のラプラシアンとか一気に増えたのだ！どういう意味なのだ？"
+        cue: "c5_zunda_div_q"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "今日最後のミニ復習です。発散 $\\nabla\\cdot$ は砂や水の「1点からの湧き出し・吸い込み」を測ります。"
+        voice_text: "今日最後のミニ復習です。発散ナブラドットは砂や水の「1点からの湧き出し・吸い込み」を測ります。"
+        cue: "c5_review_div"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ラプラシアン $\\Delta p$ は高校の2階微分 $f''(x)$ の多次元版で、尖った山を平らにならす拡散の力です。"
+        voice_text: "ラプラシアン、デルタピーは高校の2階微分エフツーダッシュエックスの多次元版で、尖った山を平らにならす拡散の力です。"
+        cue: "c5_review_lap"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ここで魔法の1手！高校の対数微分 $(\\log p)' = p'/p$ より、$\\nabla p_t = p_t\\,\\nabla\\log p_t$ と書き換えます。"
+        voice_text: "ここで魔法の1手！高校の対数微分、ログピーの微分イコール、ピーダッシュわるピーより、ナブラピーティーイコール、ピーティーかけるスコアと書き換えます。"
+        cue: "c5_log_trick"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "これを拡散項へ入れて左の発散 $\\nabla\\cdot$ にまとめると、純粋な決定論の「連続の式」に化けます！"
+        voice_text: "これを拡散項へ入れて左の発散ナブラドットにまとめると、純粋な決定論の「連続の式」に化けます！"
+        cue: "c5_merge_cont"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "そこから生まれるのが、ノイズゼロの「確率フローODE」$d\\x = [\\mathbf{f} - (1/2)g^2\\nabla\\log p_t]\\,dt$ です！"
+        voice_text: "そこから生まれるのが、ノイズゼロの「確率フローオーディーイー」、ディーエックスイコール、エフひくにぶんのいちジー二乗スコア、ディーティーです！"
+        cue: "c5_pfode_eq"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "逆SDEと比べてください。ノイズ $d\\bar{\\mathbf{w}}$ が消え、スコアの係数だけがちょうど「半分（$1/2$）」になります。"
+        voice_text: "逆エスディーイーと比べてください。ノイズ、ディーダブリュバーが消え、スコアの係数だけがちょうど「半分、にぶんのいち」になります。"
+        cue: "c5_half_magic"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: surprise
+        caption: "高校の対数微分1行だけで、ノイズを消して係数 $1/2$ の決定的ODEが同じ確率分布を生むのだ！？"
+        voice_text: "高校の対数微分1行だけで、ノイズを消して係数にぶんのいちの決定的オーディーイーが同じ確率分布を生むのだ！？"
+        cue: "c5_zunda_half"
+        pause_after: 0.45
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "最後に、同じ周辺分布 $p_t(\\x)$ を共有する「逆SDE」と「確率フローODE」の使い分けを整理しましょう。"
+        voice_text: "最後に、同じ周辺分布ピーティーかっこエックスを共有する「逆エスディーイー」と「確率フローオーディーイー」の使い分けを整理しましょう。"
+        cue: "c5_phase3_compare"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "逆SDEはノイズの揺らぎがスコアの推定誤差を自動で補正するため、細部の質感や品質に強いです。"
+        voice_text: "逆エスディーイーはノイズの揺らぎがスコアの推定誤差を自動で補正するため、細部の質感や品質に強いです。"
+        cue: "c5_sde_pros"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "一方、確率フローODEは軌道が滑らかで、高次ODEソルバーによる劇的な高速サンプリングが可能です。"
+        voice_text: "一方、確率フローオーディーイーは軌道が滑らかで、高次オーディーイーソルバーによる劇的な高速サンプリングが可能です。"
+        cue: "c5_ode_pros1"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "さらにデータ $\\x_0$ とノイズ $\\x_T$ が1対1に結ばれるため、厳密な対数尤度計算や潜在編集もできます！"
+        voice_text: "さらにデータエックスゼロとノイズエックスティーが1対1に結ばれるため、厳密な対数尤度計算や潜在編集もできます！"
+        cue: "c5_ode_pros2"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: question
+        caption: "待って！確率フローODEって「速度の場」でノイズを絵に運んでるよね？最初から速度を直接学べばよくない？"
+        voice_text: "待って！確率フローオーディーイーって「速度の場」でノイズを絵に運んでるよね？最初から速度を直接学べばよくない？"
+        cue: "c5_zunda_ep3_q"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "ずんだもん、素晴らしい直感です！その「速度場 $\\mathbf{v}_\\theta(\\x,t)$ を直接学ぶ」発想こそ第3回の主役、"
+        voice_text: "ずんだもん、素晴らしい直感です！その「速度場ブイシータかっこエックス、ティーを直接学ぶ」発想こそ第3回の主役、"
+        cue: "c5_metan_ep3"
+        pause_after: 0.2
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "「Flow Matching と3つの視点の大統一」へとそのままつながっていくんです！"
+        voice_text: "「フローマッチングと3つの視点の大統一」へとそのままつながっていくんです！"
+        cue: "c5_bridge_ep3"
+        pause_after: 0.5
+
+  - id: "ch06_summary"
+    title: "6. まとめ：スコアの幾何学が開いた連続世界"
+    layout: "default"
+    lines:
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "第2回お疲れ様でした！スコアの幾何学から Score SDE まで、今日の本質を3点で振り返ります。"
+        voice_text: "第2回お疲れ様でした！スコアの幾何学からスコアエスディーイーまで、今日の本質を3点で振り返ります。"
+        cue: "c6_intro"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ポイント1、対数微分 $\\nabla_{\\x}\\log p$ で計算不能な $Z_\\theta$ を消し、ランジュバン動力学で生成可能にしました。"
+        voice_text: "ポイント1、対数微分ナブラエックスログピーで計算不能なゼットシータを消し、ランジュバン動力学で生成可能にしました。"
+        cue: "c6_point1"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ポイント2、DSM と多段階ノイズ NCSN でトレースと多様体の壁を突破し、DDPM との共通構造が見えました。"
+        voice_text: "ポイント2、ディーエスエムと多段階ノイズ、エヌシーエスエヌでトレースと多様体の壁を突破し、ディーディーピーエムとの共通構造が見えました。"
+        cue: "c6_point2"
+        pause_after: 0.25
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "ポイント3、Score SDE が VE/VP を統一し、対数微分1手で係数 $1/2$ の確率フローODEが導かれました。"
+        voice_text: "ポイント3、スコアエスディーイーがブイイーとブイピーを統一し、対数微分1手で係数にぶんのいちの確率フローオーディーイーが導かれました。"
+        cue: "c6_point3"
+        pause_after: 0.35
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "正規化定数・トレース・ブラウン運動・発散とラプラシアン、4つの大学数学も図でスッキリ繋がったのだ！"
+        cue: "c6_zunda_recap"
+        pause_after: 0.35
+      - speaker: metan
+        style: normal
+        emotion: explain
+        caption: "次回第3回は、いよいよ「Flow Matching と3つの視点の大統一」を徹底解剖します。"
+        voice_text: "次回第3回は、いよいよ「フローマッチングと3つの視点の大統一」を徹底解剖します。"
+        cue: "c6_next_ep3"
+        pause_after: 0.3
+      - speaker: metan
+        style: normal
+        emotion: smile
+        caption: "変分・スコア・フローの3理論が1本の数式で結ばれる瞬間をお楽しみに。ぜひ次回もご覧ください！"
+        cue: "c6_next_hook"
+        pause_after: 0.3
+      - speaker: zundamon
+        style: normal
+        emotion: smile
+        caption: "第3回の大統一も絶対に見逃せないのだ！また次回の動画で会おうなのだ！"
+        cue: "c6_zunda_bye"
+        pause_after: 0.6

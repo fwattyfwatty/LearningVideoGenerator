@@ -1,0 +1,176 @@
+<style>
+  .c5-scene { position: relative; height: 100%; font-family: "Noto Sans JP", sans-serif; }
+  .c5-phase { position: absolute; inset: 10px 24px 36px 24px; box-sizing: border-box; gap: 12px; }
+  .c5-heading { font-size: 28px; }
+  .c5-legend { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--bg-card-muted); border: 1px solid var(--border-subtle); font-size: 14px; font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
+  .c5-head-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .c5-dot-amber { color: #f59e0b; font-weight: 800; }
+  .c5-dot-green { color: #10b981; font-weight: 800; }
+  .c5-dot-violet { color: #8b5cf6; font-weight: 800; }
+  .c5-body-a { flex: 1; min-height: 0; gap: 14px; }
+  .c5-evo-card { padding: 14px 18px; justify-content: space-between; }
+  .c5-evo-desc { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.45; color: var(--text-primary); }
+  .c5-cross-stage { flex: 1; min-height: 195px; padding: 8px 16px; }
+  .c5-cross-stage svg { width: 100%; height: 100%; }
+  .c5-phase-b-top { flex: 1; min-height: 245px; }
+  .c5-bend-stage { height: 100%; padding: 8px 14px; }
+  .c5-bend-stage svg { width: 100%; height: 100%; }
+  .c5-ep4-card { padding: 16px 22px; justify-content: space-between; height: 100%; }
+  .c5-ep4-item { padding: 10px 14px; border-radius: 12px; background: var(--bg-card-muted); border: 1px solid var(--border-subtle); font-size: 19px; font-weight: 700; color: var(--text-primary); }
+  .c5-bridge-card { flex: 0 0 auto; padding: 14px 22px; gap: 12px; }
+  .c5-bridge-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .c5-view-box { flex: 1; padding: 10px 16px; border-radius: 14px; background: var(--bg-card-muted); border: 2px solid var(--border-subtle); text-align: center; font-size: 19px; font-weight: 800; color: var(--text-primary); }
+  .c5-view-teal { border-color: #14b8a6; background: rgba(20,184,166,0.12); }
+  .c5-view-cyan { border-color: #0ea5e9; background: rgba(14,165,233,0.12); }
+  .c5-view-violet { border-color: #8b5cf6; background: rgba(139,92,246,0.14); }
+  .c5-arrow-mid { font-size: 24px; font-weight: 900; color: var(--accent-primary); flex-shrink: 0; }
+  .c5-tex-nowrap { white-space: nowrap; }
+  .c5-svg-sub { font-family: "Noto Sans JP", sans-serif; font-weight: 700; fill: var(--text-secondary); font-size: 15px; }
+  #c5-phase-b { opacity: 0; }
+</style>
+<div class="c5-scene">
+  <div id="c5-phase-a" class="c5-phase dg-col dg-wide-safe">
+    <div class="dg-title-bar dg-cutin-head">
+      <h2 class="dg-heading c5-heading">画像生成の進化 3 世代 ＆ ランダムペアの「軌道交差」</h2>
+      <div class="c5-head-right">
+        <span class="c5-legend"><span class="c5-dot-amber">[左] ε (t=1)</span> → <span class="c5-dot-green">[右] x₀ (t=0)</span> | <span class="c5-dot-violet">[紫] v<sub>θ</sub></span></span>
+        <span class="dg-pill-accent">Phase 1　1歩ワープできない理由</span>
+      </div>
+    </div>
+    <div class="c5-body-a dg-stack dg-cutin-body">
+      <div id="c5-evo-grid" class="dg-grid-3">
+        <div id="c5-gen1" class="dg-card dg-card-danger dg-stack c5-evo-card">
+          <div class="dg-card-head"><h3 class="dg-card-title">① 正規化フロー (NF)</h3><span class="dg-pill-danger">確率採点</span></div>
+          <p class="c5-evo-desc">画素数 <span class="dg-tex-inline c5-tex-nowrap" data-tex="D"></span> に対し <span class="dg-tex-inline c5-tex-nowrap" data-tex="\det"></span> が <span class="dg-tex-inline c5-tex-nowrap" data-tex="O(D^3)"></span> で爆発し、逆戻り構造も必須</p>
+        </div>
+        <div id="c5-gen2" class="dg-card dg-card-warn dg-stack c5-evo-card">
+          <div class="dg-card-head"><h3 class="dg-card-title">② 連続化 (CNF)</h3><span class="dg-pill-warn">発散で O(D)</span></div>
+          <p class="c5-evo-desc">斜めねじれ消滅で <span class="dg-tex-inline c5-tex-nowrap" data-tex="O(D)"></span> に軽量化！でも 100 歩往復が超低速</p>
+        </div>
+        <div id="c5-gen3" class="dg-card-glow dg-stack c5-evo-card">
+          <div class="dg-card-head"><h3 class="dg-card-title">③ Flow Matching / RF</h3><span class="dg-pill-accent">採点ゼロ</span></div>
+          <p class="c5-evo-desc">内分点の直線矢印をマネするだけ！数〜十数歩の 1 行学習</p>
+        </div>
+      </div>
+      <div id="c5-cross-a" class="dg-svg-stage c5-cross-stage">
+        <svg viewBox="0 0 1200 198" role="img" aria-label="ランダムペアの猫と犬の直線軌道が中央で交差する疑問図">
+          <defs>
+            <marker id="c5-arr-v" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <g id="c5-eps1">
+            <rect x="46" y="14" width="190" height="72" rx="14" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="2.4"/>
+            <g fill="#f59e0b" opacity="0.88"><circle cx="74" cy="40" r="3.5"/><circle cx="92" cy="34" r="3"/><circle cx="84" cy="58" r="3.5"/><circle cx="102" cy="52" r="3"/><circle cx="72" cy="68" r="3"/></g>
+            <text x="172" y="48" text-anchor="middle" font-size="18" fill="#fbbf24" font-weight="800">砂嵐 <tspan class="dg-svg-math">ε</tspan><tspan class="dg-svg-math-rm" dy="-6" font-size="12">(1)</tspan></text>
+            <text x="172" y="72" text-anchor="middle" class="c5-svg-sub">(<tspan class="dg-svg-math">t</tspan> = 1)</text>
+          </g>
+          <g id="c5-eps2">
+            <rect x="46" y="112" width="190" height="72" rx="14" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="2.4"/>
+            <g fill="#f59e0b" opacity="0.88"><circle cx="74" cy="138" r="3.5"/><circle cx="92" cy="132" r="3"/><circle cx="84" cy="156" r="3.5"/><circle cx="102" cy="150" r="3"/><circle cx="72" cy="166" r="3"/></g>
+            <text x="172" y="146" text-anchor="middle" font-size="18" fill="#fbbf24" font-weight="800">砂嵐 <tspan class="dg-svg-math">ε</tspan><tspan class="dg-svg-math-rm" dy="-6" font-size="12">(2)</tspan></text>
+            <text x="172" y="170" text-anchor="middle" class="c5-svg-sub">(<tspan class="dg-svg-math">t</tspan> = 1)</text>
+          </g>
+          <path id="c5-cross-l1" d="M244 50 L954 148" fill="none" stroke="#a78bfa" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#c5-arr-v)"/>
+          <path id="c5-cross-l2" d="M244 148 L954 50" fill="none" stroke="#34d399" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#c5-arr-v)"/>
+          <g id="c5-cross-zone">
+            <circle cx="599" cy="99" r="30" fill="rgba(239,68,68,0.22)" stroke="#ef4444" stroke-width="3"/>
+            <text x="599" y="108" text-anchor="middle" font-size="28" fill="#fca5a5" font-weight="900">？</text>
+            <rect x="380" y="148" width="438" height="36" rx="12" fill="rgba(239,68,68,0.18)" stroke="#ef4444" stroke-width="2"/>
+            <text x="599" y="172" text-anchor="middle" font-size="16" fill="#fecaca" font-weight="800">直線なら 1 歩でワープできるはず…でも交差したら？</text>
+          </g>
+          <g id="c5-target-cat">
+            <rect x="964" y="14" width="190" height="72" rx="14" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="2.4"/>
+            <path d="M988 54 L992 32 L1002 40 L1014 40 L1024 32 L1028 54 C1028 66 1018 72 1008 72 C998 72 988 66 988 54 Z" fill="rgba(16,185,129,0.28)" stroke="#10b981" stroke-width="2.2"/>
+            <text x="1090" y="48" text-anchor="middle" font-size="18" fill="#34d399" font-weight="800">猫 <tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="-6" font-size="12">(2)</tspan><tspan dy="9" font-size="12">0</tspan></text>
+            <text x="1090" y="72" text-anchor="middle" class="c5-svg-sub">(<tspan class="dg-svg-math">t</tspan> = 0)</text>
+          </g>
+          <g id="c5-target-dog">
+            <rect x="964" y="112" width="190" height="72" rx="14" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="2.4"/>
+            <path d="M986 144 Q982 160 990 162 L994 150 Q1008 168 1022 150 L1026 162 Q1034 160 1030 144 Q1026 130 1008 130 Q990 130 986 144 Z" fill="rgba(16,185,129,0.28)" stroke="#10b981" stroke-width="2.2"/>
+            <text x="1090" y="146" text-anchor="middle" font-size="18" fill="#34d399" font-weight="800">犬 <tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="-6" font-size="12">(1)</tspan><tspan dy="9" font-size="12">0</tspan></text>
+            <text x="1090" y="170" text-anchor="middle" class="c5-svg-sub">(<tspan class="dg-svg-math">t</tspan> = 0)</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div id="c5-phase-b" class="c5-phase dg-col dg-wide-safe">
+    <div class="dg-title-bar dg-cutin-head">
+      <h2 class="dg-heading c5-heading">軌道交差によるわずかな曲がり ＆ 後編「大統一」への招待</h2>
+      <div class="c5-head-right">
+        <span class="c5-legend"><span class="c5-dot-amber">[左] ε (t=1)</span> → <span class="c5-dot-green">[右] x₀ (t=0)</span> | <span class="c5-dot-violet">[紫] v<sub>θ</sub></span></span>
+        <span class="dg-pill-ok">Phase 2　3つの視点が 1 つに繋がる！</span>
+      </div>
+    </div>
+    <div id="c5-cross-b-grid" class="dg-grid-2 c5-phase-b-top">
+      <div id="c5-bend-svg" class="dg-svg-stage c5-bend-stage">
+        <svg viewBox="0 0 740 274" role="img" aria-label="ODEの軌道は交差できず平均されて滑らかに曲がる図">
+          <defs>
+            <marker id="c5-arr-b" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <text x="20" y="28" font-size="18" fill="#c4b5fd" font-weight="800">ODE の道は交差できない → 交差点で平均され曲がる</text>
+          <path d="M126 76 L614 202" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="2.4" stroke-dasharray="6 6"/>
+          <path d="M126 202 L614 76" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="2.4" stroke-dasharray="6 6"/>
+          <path id="c5-bend-p1" d="M126 76 C280 96, 330 128, 370 128 C410 128, 460 96, 614 76" fill="none" stroke="#a78bfa" stroke-width="4.5" stroke-linecap="round" marker-end="url(#c5-arr-b)"/>
+          <path id="c5-bend-p2" d="M126 202 C280 182, 330 150, 370 150 C410 150, 460 182, 614 202" fill="none" stroke="#34d399" stroke-width="4.5" stroke-linecap="round" marker-end="url(#c5-arr-b)"/>
+          <rect x="242" y="218" width="256" height="36" rx="10" fill="rgba(139,92,246,0.2)" stroke="#8b5cf6" stroke-width="2"/>
+          <text x="370" y="242" text-anchor="middle" font-size="15" fill="#ddd6fe" font-weight="800">向きが平均され、互いに避けて曲がる</text>
+          <circle cx="110" cy="76" r="14" fill="#f59e0b"/><text x="64" y="82" text-anchor="middle" font-size="16" fill="#fbbf24" font-weight="800"><tspan class="dg-svg-math">ε</tspan><tspan class="dg-svg-math-rm" dy="-5" font-size="11">(1)</tspan></text>
+          <circle cx="110" cy="202" r="14" fill="#f59e0b"/><text x="64" y="208" text-anchor="middle" font-size="16" fill="#fbbf24" font-weight="800"><tspan class="dg-svg-math">ε</tspan><tspan class="dg-svg-math-rm" dy="-5" font-size="11">(2)</tspan></text>
+          <circle cx="630" cy="76" r="14" fill="#10b981"/><text x="684" y="82" text-anchor="middle" font-size="16" fill="#34d399" font-weight="800">猫 <tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="-5" font-size="11">(2)</tspan><tspan dy="8" font-size="11">0</tspan></text>
+          <circle cx="630" cy="202" r="14" fill="#10b981"/><text x="684" y="208" text-anchor="middle" font-size="16" fill="#34d399" font-weight="800">犬 <tspan class="dg-svg-math">x</tspan><tspan class="dg-svg-math-rm" dy="-5" font-size="11">(1)</tspan><tspan dy="8" font-size="11">0</tspan></text>
+        </svg>
+      </div>
+      <div id="c5-ep4-card" class="dg-card dg-card-warn dg-stack c5-ep4-card">
+        <div class="dg-card-head">
+          <h3 class="dg-card-title">第 4 回で解決！最適輸送 (OT) と Reflow</h3>
+          <span class="dg-pill-warn">真の直線へ</span>
+        </div>
+        <div class="c5-ep4-item">原因：ランダムにペアを組むから道が交差してしまう</div>
+        <div class="c5-ep4-item">解決：交差しないペアに組み替えて「真の直線」にする</div>
+        <div class="dg-callout dg-callout-warn">直線化できれば、ついに 1 歩〜数歩の超高速ワープが実現！</div>
+      </div>
+    </div>
+    <div id="c5-ep3b-preview" class="dg-card-glow dg-stack c5-bridge-card">
+      <div class="dg-card-head">
+        <h3 class="dg-card-title">次回【第 3 回・後編】3 つの視点の大統一 ＆ 第 1・2 回総復習</h3>
+        <span class="dg-pill-accent">1 本の方程式へ</span>
+      </div>
+      <div class="c5-bridge-row">
+        <div id="c5-view-1" class="c5-view-box c5-view-teal">第 1 回：変分 <span class="dg-tex-inline c5-tex-nowrap" data-tex="\boldsymbol{\epsilon}_\theta"></span>（ノイズ予測）</div>
+        <span class="c5-arrow-mid">⇄</span>
+        <div id="c5-view-2" class="c5-view-box c5-view-cyan">第 2 回：スコア <span class="dg-tex-inline c5-tex-nowrap" data-tex="\mathbf{s}_\theta"></span>（確率の坂道）</div>
+        <span class="c5-arrow-mid">⇄</span>
+        <div id="c5-view-3" class="c5-view-box c5-view-violet">第 3 回前編：速度場 <span class="dg-tex-inline c5-tex-nowrap" data-tex="\mathbf{v}_\theta"></span>（流れの矢印）</div>
+      </div>
+      <div id="c5-ep3b-note" class="dg-callout">第 1・2 回の記号を総復習してから、変分・スコア・フローを 1 本の方程式で大統一します！</div>
+    </div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch05_crossing_and_bridge'] = function (tl, cues, data) {
+    const m = window.dgMotion;
+    const endT = (data && data.duration ? data.duration - 0.25 : cues.c5_next_ep3b + 6.0);
+
+    m.reveal(tl, '#c5-phase-a .dg-title-bar, #c5-gen1, #c5-gen2, #c5-gen3, #c5-cross-a', cues.c5_evo_map - 0.1, { y: 12, duration: 0.4, stagger: 0.08 });
+    m.focus(tl, '#c5-gen1, #c5-gen2', '#c5-gen1, #c5-gen2, #c5-gen3', cues.c5_evo_12);
+    m.focus(tl, '#c5-gen3', '#c5-gen1, #c5-gen2, #c5-gen3', cues.c5_evo_3, { until: cues.c5_zunda_1step - 0.4 });
+
+    m.pulse(tl, '#c5-cross-l1, #c5-cross-l2', cues.c5_zunda_1step, cues.c5_tsumugi_cutin - 0.2, { minOpacity: 0.55 });
+    m.pulse(tl, '#c5-cross-zone', cues.c5_tsumugi_cutin, cues.c5_phase2_cross - 0.2, { minOpacity: 0.65, scale: 1.05 });
+
+    m.switchPhase(tl, '#c5-phase-a', '#c5-phase-b', cues.c5_phase2_cross, { duration: 0.18 });
+    m.drawPath(tl, '#c5-bend-p1, #c5-bend-p2', cues.c5_cross_curve, { duration: 1.0, stagger: 0.15 });
+    m.focus(tl, '#c5-ep4-card', '#c5-bend-svg, #c5-ep4-card', cues.c5_cross_curve + 1.2, { until: cues.c5_zunda_dejavu - 0.4 });
+
+    m.pulse(tl, '#c5-ep3b-preview', cues.c5_zunda_dejavu, cues.c5_bridge_3views - 0.2, { minOpacity: 0.78, scale: 1.015 });
+    m.focus(tl, '#c5-view-1', '#c5-view-1, #c5-view-2, #c5-view-3', cues.c5_bridge_3views);
+    m.focus(tl, '#c5-view-2', '#c5-view-1, #c5-view-2, #c5-view-3', cues.c5_bridge_3views + 2.2);
+    m.focus(tl, '#c5-view-3', '#c5-view-1, #c5-view-2, #c5-view-3', cues.c5_bridge_3views + 4.4, { until: cues.c5_bridge_unify - 0.4 });
+    m.pulse(tl, '#c5-ep3b-note, #c5-view-1, #c5-view-2, #c5-view-3', cues.c5_zunda_review_req, endT, { minOpacity: 0.72, scale: 1.02 });
+  };
+</script>

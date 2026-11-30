@@ -1,0 +1,114 @@
+<style>
+  .c6-scene { font-family: "Noto Sans JP", sans-serif; gap: 14px; padding-bottom: 44px; box-sizing: border-box; }
+  .c6-grid { flex: 1; min-height: 0; align-items: stretch; }
+  .c6-pt-body { gap: 14px; flex: 1; justify-content: center; }
+  .c6-pt-desc { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.52; color: var(--text-primary); }
+  .c6-pt-sub { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.48; color: var(--text-secondary); }
+  .c6-chip-eq { padding: 14px 16px; align-items: center; text-align: center; }
+  .c6-chip-eq .katex { font-size: 1.42em; }
+  .c6-review-recap { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 18px; border-radius: 14px; background: color-mix(in srgb, #8b5cf6 12%, var(--bg-card)); border: 1px solid color-mix(in srgb, #8b5cf6 52%, var(--border-subtle)); flex-shrink: 0; }
+  .c6-recap-items { display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; }
+  .c6-recap-tag { padding: 4px 11px; border-radius: 999px; background: var(--bg-card-muted); border: 1px solid var(--border-strong); font-size: 16px; font-weight: 700; color: var(--text-primary); white-space: nowrap; }
+  .c6-next-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px; border-radius: 16px; background: radial-gradient(circle at 20% 50%, color-mix(in srgb, #8b5cf6 22%, transparent), var(--bg-card) 70%); border: 2px solid #8b5cf6; box-shadow: 0 0 24px color-mix(in srgb, #8b5cf6 24%, transparent); flex-shrink: 0; }
+  .c6-next-main { display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 900; color: var(--text-primary); }
+  .c6-next-badge { padding: 4px 14px; border-radius: 999px; background: #8b5cf6; color: #ffffff; font-size: 16px; font-weight: 800; white-space: nowrap; }
+  .c6-next-rest { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
+</style>
+<div class="c6-scene dg-col">
+  <div class="dg-title-bar">
+    <h2 class="dg-heading">第2回まとめ：スコアの幾何学が開いた連続世界</h2>
+    <span class="dg-pill-ok">Part B Ch.3 &amp; Ch.4 完結</span>
+  </div>
+
+  <div class="dg-grid-3 c6-grid">
+    <div id="c6-p1" class="dg-card dg-card-flex">
+      <div class="dg-card-head dg-card-head-left">
+        <div class="dg-card-title-group">
+          <svg width="24" height="24" aria-hidden="true"><use href="#dg-ico-compass" color="var(--accent-primary)"/></svg>
+          <h3 class="dg-card-title">POINT 1：<span class="dg-math-inline">Z<sub>θ</sub></span> 消去とランジュバン</h3>
+        </div>
+      </div>
+      <div class="dg-stack c6-pt-body">
+        <p class="c6-pt-desc">対数微分で難攻不落の正規化定数 <span class="dg-math-inline">Z<sub>θ</sub></span> を完全消去。確率の山の勾配だけを追う。</p>
+        <p class="c6-pt-sub">勾配登坂 ＋ 熱ゆらぎ（<span class="dg-tex-inline" data-tex="\sqrt{\eta}\,\z_k"></span>）で1点崩壊を防ぎ、多峰分布から生成する。</p>
+      </div>
+      <div class="dg-math-box c6-chip-eq">
+        <div data-tex="\nabla_{\x}\log p_\theta = -\nabla_{\x}E_\theta"></div>
+      </div>
+    </div>
+
+    <div id="c6-p2" class="dg-card dg-card-flex">
+      <div class="dg-card-head dg-card-head-left">
+        <div class="dg-card-title-group">
+          <svg width="24" height="24" aria-hidden="true"><use href="#dg-ico-layers" color="var(--accent-warn)"/></svg>
+          <h3 class="dg-card-title">POINT 2：DSM と多段階 NCSN</h3>
+        </div>
+      </div>
+      <div class="dg-stack c6-pt-body">
+        <p class="c6-pt-desc">ノイズ除去スコアマッチング（DSM）により、高次元で爆発するヤコビアン対角和 <span class="dg-tex-inline" data-tex="\mathrm{tr}"></span> を回避。</p>
+        <p class="c6-pt-sub">大→小ノイズ <span class="dg-tex-inline" data-tex="\sigma_1 > \dots > \sigma_L"></span> と焼鈍ランジュバンで多様体・低密度の壁を突破。</p>
+      </div>
+      <div class="dg-math-box c6-chip-eq" style="border-left-color: var(--accent-warn);">
+        <div data-tex="\nabla\log q_\sigma(\tilde{\x}\mid\x) = -\eps/\sigma"></div>
+      </div>
+    </div>
+
+    <div id="c6-p3" class="dg-card-glow dg-card-flex">
+      <div class="dg-card-head dg-card-head-left">
+        <div class="dg-card-title-group">
+          <svg width="24" height="24" aria-hidden="true"><use href="#dg-ico-zap" color="var(--accent-ok)"/></svg>
+          <h3 class="dg-card-title">POINT 3：Score SDE と係数 1/2 の PF-ODE</h3>
+        </div>
+      </div>
+      <div class="dg-stack c6-pt-body">
+        <p class="c6-pt-desc">連続時間の順過程 SDE で VE-SDE（NCSN）と VP-SDE（DDPM）を 1 本の枠組みに大統合。</p>
+        <p class="c6-pt-sub">同じ周辺分布 <span class="dg-tex-inline" data-tex="p_t"></span> を保つ決定的 PF-ODE は係数 <span class="dg-tex-inline" data-tex="1/2"></span> が鍵。</p>
+      </div>
+      <div class="dg-math-box c6-chip-eq" style="border-left-color: var(--accent-ok);">
+        <div data-tex="d\x = [\mathbf{f} - \tfrac{1}{2}g^2\nabla\log p_t]\,dt"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="c6-review-recap" class="c6-review-recap">
+    <span class="dg-pill-accent">今日の大学数学ミニ復習 4選</span>
+    <div class="c6-recap-items">
+      <span class="c6-recap-tag">① 正規化定数 <span class="dg-math-inline">Z<sub>θ</sub></span></span>
+      <span class="c6-recap-tag">② ヤコビ行列トレース <span class="dg-tex-inline" data-tex="\mathrm{tr}"></span></span>
+      <span class="c6-recap-tag">③ ブラウン運動 <span class="dg-tex-inline" data-tex="\sqrt{dt}"></span></span>
+      <span class="c6-recap-tag">④ 発散 <span class="dg-tex-inline" data-tex="\nabla\cdot"></span> とラプラシアン <span class="dg-tex-inline" data-tex="\Delta"></span></span>
+    </div>
+  </div>
+
+  <div id="c6-next-bar" class="c6-next-bar">
+    <div class="c6-next-main">
+      <span class="c6-next-badge">次回予告</span>
+      <span>#3 Flow Matching と「3つの視点の大統一」</span>
+    </div>
+    <div class="c6-next-rest">
+      <span class="dg-pill-muted">#4 最適輸送と CFG</span>
+      <span class="dg-pill-muted">#5 高次ソルバー・Flow-Map</span>
+      <span class="dg-pill-muted">#6 離散拡散</span>
+    </div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch06_summary'] = function (tl, cues, data) {
+    const motion = window.dgMotion;
+    const endT = data && data.duration ? data.duration - 0.25 : cues.c6_zunda_bye + 5.0;
+
+    gsap.set('#c6-next-bar', { opacity: 0 });
+
+    motion.reveal(tl, '#c6-p1, #c6-p2, #c6-p3, #c6-review-recap', cues.c6_intro, { y: 12, duration: 0.38, stagger: 0.07 });
+
+    motion.focus(tl, '#c6-p1', '#c6-p1, #c6-p2, #c6-p3', cues.c6_point1, { dimOpacity: 0.48 });
+    motion.focus(tl, '#c6-p2', '#c6-p1, #c6-p2, #c6-p3', cues.c6_point2, { dimOpacity: 0.48 });
+    motion.focus(tl, '#c6-p3', '#c6-p1, #c6-p2, #c6-p3', cues.c6_point3, { dimOpacity: 0.48 });
+
+    motion.unfocus(tl, '#c6-p1, #c6-p2, #c6-p3', cues.c6_zunda_recap);
+    motion.pulse(tl, '#c6-review-recap', cues.c6_zunda_recap, cues.c6_next_ep3 - 0.2, { scale: 1.015, minOpacity: 0.88 });
+
+    motion.reveal(tl, '#c6-next-bar', cues.c6_next_ep3, { y: 12, duration: 0.4 });
+    motion.pulse(tl, '#c6-next-bar', cues.c6_next_ep3 + 0.45, endT, { scale: 1.018, minOpacity: 0.86 });
+  };
+</script>

@@ -1,0 +1,277 @@
+<style>
+  .c2-scene { position: relative; height: 100%; font-family: "Noto Sans JP", sans-serif; }
+  .c2-phase { position: absolute; inset: 0; padding-bottom: 18px; box-sizing: border-box; gap: 14px; }
+  .c2-review-left { display: flex; align-items: center; gap: 14px; flex-wrap: nowrap; min-width: 0; }
+  .c2-review-text { font-size: 20px; font-weight: 800; color: var(--text-primary); display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+  .c2-review-svg { width: 210px; height: 54px; flex-shrink: 0; }
+  .c2-hero-card { flex: 1; min-height: 220px; justify-content: center; gap: 10px; }
+  .c2-hero-card .dg-eq-step { gap: 32px; }
+  .c2-hero-card .katex { font-size: 1.76em; }
+  .c2-eq-stage-tall { flex: 1; min-height: 210px; }
+  .c2-step-tag { font-size: 20px; font-weight: 800; color: var(--accent-primary); letter-spacing: 0.04em; }
+  .c2-phase-b-hero { min-height: 148px; padding: 14px 24px; flex-shrink: 0; }
+  .c2-eq-stage-b { min-height: 108px; }
+  .c2-eq-b2-math .katex { font-size: 1.42em; }
+  .c2-phase-c-hero { min-height: 132px; padding: 14px 24px; flex-shrink: 0; }
+  .c2-phase-c-hero .katex { font-size: 1.62em; }
+  .c2-grid-fill { flex: 1; min-height: 0; }
+  .c2-col-card { display: flex; flex-direction: column; gap: 12px; min-height: 0; box-sizing: border-box; }
+  .c2-curse-box { flex-direction: column; align-items: stretch; justify-content: space-between; padding: 16px 22px; gap: 10px; }
+  .c2-bar-row { display: flex; align-items: center; gap: 14px; }
+  .c2-bar-lbl { width: 175px; font-size: 18px; font-weight: 800; color: var(--text-primary); flex-shrink: 0; }
+  .c2-svg-fill { width: 100%; height: 100%; }
+  .c2-svg-txt { font-family: "Noto Sans JP", sans-serif; font-weight: 800; fill: var(--text-primary); }
+  .c2-svg-sub { font-family: "Noto Sans JP", sans-serif; font-weight: 700; fill: var(--text-secondary); font-size: 15px; }
+  .c2-compact-callout { padding: 10px 16px; font-size: 18px; }
+  #c2-phase-b, #c2-phase-c { opacity: 0; }
+</style>
+<div class="c2-scene">
+  <div id="c2-phase-a" class="c2-phase dg-col">
+    <div class="dg-title-bar">
+      <h2 class="dg-heading">生成モデルの出発点：KL最小化 ⇔ 最尤推定</h2>
+      <span class="dg-pill-accent">Phase 1　期待値と対数法則</span>
+    </div>
+    <div id="c2-review-exp" class="dg-review-card">
+      <div class="c2-review-left">
+        <span class="dg-pill-accent">大学数学ミニ復習</span>
+        <div class="c2-review-text">
+          <span>高校：</span>
+          <span class="dg-tex-inline" data-tex="\sum_i x_i P(x_i)"></span>
+          <span>を連続分布へ拡張 ⇒</span>
+          <span class="dg-tex-inline" data-tex="\E_{\x\sim p}[\,\cdot\,]"></span>
+          <span>（分布 <i>p</i> 上の期待値）</span>
+        </div>
+      </div>
+      <svg class="c2-review-svg" viewBox="0 0 210 54" role="img" aria-label="離散棒グラフから連続の期待値曲線への拡張">
+        <rect x="10" y="34" width="12" height="14" rx="2" fill="#818cf8" opacity="0.6"/>
+        <rect x="28" y="20" width="12" height="28" rx="2" fill="#818cf8" opacity="0.8"/>
+        <rect x="46" y="10" width="12" height="38" rx="2" fill="#818cf8"/>
+        <rect x="64" y="26" width="12" height="22" rx="2" fill="#818cf8" opacity="0.7"/>
+        <path d="M90 27 H112" stroke="#14b8a6" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <path d="M124 46 C140 46, 148 8, 165 8 C182 8, 190 46, 206 46" fill="rgba(20,184,166,0.22)" stroke="#14b8a6" stroke-width="2.8"/>
+      </svg>
+    </div>
+    <div id="c2-eq-hero-a" class="dg-eq-card dg-eq-hero c2-hero-card">
+      <div class="dg-eq-stage c2-eq-stage-tall">
+        <div id="c2-eq-1" class="dg-eq-step">
+          <span class="c2-step-tag">STEP 1　2つの分布のズレを測る KL ダイバージェンス</span>
+          <div data-tex="\min_{\theta}\;\KL(p_{\mathrm{data}} \,\|\, p_{\theta}) = \E_{\x\sim p_{\mathrm{data}}}\!\left[\log \frac{p_{\mathrm{data}}(\x)}{p_{\theta}(\x)}\right] \ge 0"></div>
+        </div>
+        <div id="c2-eq-2" class="dg-eq-step">
+          <span class="c2-step-tag">STEP 2　高校の対数法則 log(A / B) = log A − log B で分解</span>
+          <div data-tex="= \htmlId{c2-const-term}{\htmlClass{dg-eq-term dg-eq-term-danger}{\E[\log p_{\mathrm{data}}(\x)]}} - \htmlId{c2-lik-term}{\htmlClass{dg-eq-term dg-eq-term-ok}{\E_{\x\sim p_{\mathrm{data}}}\![\log p_{\theta}(\x)]}}"></div>
+        </div>
+        <div id="c2-eq-3" class="dg-eq-step">
+          <span class="c2-step-tag">STEP 3　定数を消去 ⇒「対数尤度の最大化（最尤推定）」に一致</span>
+          <div data-tex="\Longleftrightarrow\quad \max_{\theta}\; \htmlId{c2-mle-core}{\htmlClass{dg-eq-term dg-eq-term-ok}{\E_{\x\sim p_{\mathrm{data}}}\![\log p_{\theta}(\x)]}}"></div>
+        </div>
+      </div>
+    </div>
+    <div id="c2-brace-a" class="dg-brace-row">
+      <div id="c2-brace-al" class="dg-brace-note dg-brace-note-danger">定数項：θ に無関係で最適化ではゼロ消去</div>
+      <div id="c2-brace-ar" class="dg-brace-note dg-brace-note-ok">対数尤度：本物を作る確率 <span class="dg-math-inline">log <i>p</i><sub>θ</sub>(<i>x</i>)</span> を最大化</div>
+    </div>
+  </div>
+
+  <div id="c2-phase-b" class="c2-phase dg-col">
+    <div class="dg-title-bar">
+      <h2 class="dg-heading">高次元積分の壁と VAE の変分下界（ELBO）</h2>
+      <span class="dg-pill-warn">Phase 2　次元の呪いを突破</span>
+    </div>
+    <div id="c2-review-int" class="dg-review-card">
+      <div class="c2-review-left">
+        <span class="dg-pill-accent">大学数学ミニ復習</span>
+        <div class="c2-review-text">
+          <span>高校：</span>
+          <span class="dg-tex-inline" data-tex="\sum_{\z}"></span>
+          <span>（全パターン和）⇒ 連続周辺化積分</span>
+          <span class="dg-tex-inline" data-tex="p_\theta(\x)=\int p_\theta(\x,\z)\,d\z"></span>
+        </div>
+      </div>
+      <svg class="c2-review-svg" viewBox="0 0 210 54" role="img" aria-label="総和から連続積分面積への拡張">
+        <rect x="14" y="28" width="14" height="20" rx="2" fill="#fbbf24" opacity="0.65"/>
+        <rect x="32" y="14" width="14" height="34" rx="2" fill="#fbbf24" opacity="0.85"/>
+        <rect x="50" y="20" width="14" height="28" rx="2" fill="#fbbf24" opacity="0.7"/>
+        <path d="M78 27 H106" stroke="#4ade80" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <path d="M118 46 Q162 4 202 46 Z" fill="rgba(74,222,128,0.24)" stroke="#4ade80" stroke-width="2.6"/>
+        <text x="160" y="38" text-anchor="middle" font-size="14" fill="#4ade80" font-weight="800">∫ dz</text>
+      </svg>
+    </div>
+    <div id="c2-eq-hero-b" class="dg-eq-card dg-eq-hero c2-phase-b-hero">
+      <div class="dg-eq-stage c2-eq-stage-b">
+        <div id="c2-eq-b1" class="dg-eq-step">
+          <div data-tex="p_\theta(\x) = \htmlId{c2-int-danger}{\htmlClass{dg-eq-term dg-eq-term-danger}{\int p_\theta(\x\mid\z)\,p(\z)\,d\z}}"></div>
+        </div>
+        <div id="c2-eq-b2" class="dg-eq-step">
+          <div class="c2-eq-b2-math" data-tex="\log p_\theta(\x) = \htmlId{c2-t-rec}{\htmlClass{dg-eq-term dg-eq-term-ok}{\E_{q_\phi}[\log p_\theta(\x\mid\z)]}} - \htmlId{c2-t-reg}{\htmlClass{dg-eq-term dg-eq-term-warn}{\KL(q_\phi\,\|\,p(\z))}} + \htmlId{c2-t-gap}{\htmlClass{dg-eq-term dg-eq-term-accent}{\KL(q_\phi\,\|\,p_\theta)\ge 0}}"></div>
+        </div>
+      </div>
+    </div>
+    <div class="dg-grid-2 c2-grid-fill">
+      <div id="c2-curse-box" class="dg-svg-stage c2-curse-box">
+        <div class="dg-card-head">
+          <h3 class="dg-card-title">次元の呪い（格子点の爆発）</h3>
+          <span class="dg-pill-danger">計算不能</span>
+        </div>
+        <div class="c2-bar-row">
+          <span class="c2-bar-lbl">1D（10点）</span>
+          <div class="dg-bar-track"><div id="c2-bar-1d" class="dg-bar-fill dg-bar-fill-ok" style="width: 12%"></div></div>
+        </div>
+        <div class="c2-bar-row">
+          <span class="c2-bar-lbl">2D（100点）</span>
+          <div class="dg-bar-track"><div id="c2-bar-2d" class="dg-bar-fill" style="width: 34%"></div></div>
+        </div>
+        <div class="c2-bar-row">
+          <span class="c2-bar-lbl"><span class="dg-math-inline">100D（10<sup>100</sup>点）</span></span>
+          <div class="dg-bar-track"><div id="c2-bar-100d" class="dg-bar-fill dg-bar-fill-warn" style="width: 100%"></div></div>
+        </div>
+        <div class="dg-callout dg-callout-danger c2-compact-callout">全空間の積分は指数的に爆発し直接計算は不可能！</div>
+      </div>
+      <div id="c2-floor-box" class="dg-svg-stage">
+        <svg class="c2-svg-fill" viewBox="0 0 640 264" role="img" aria-label="ELBOの床押し上げ幾何図">
+          <line x1="62" y1="22" x2="62" y2="236" stroke="#64748b" stroke-width="2.5"/>
+          <g id="c2-ceil-group">
+            <line x1="82" y1="68" x2="604" y2="68" stroke="#818cf8" stroke-width="3" stroke-dasharray="8 6"/>
+            <text x="343" y="54" text-anchor="middle" font-size="18" fill="#a5b4fc" font-weight="800">天井：<tspan class="dg-svg-math">log p</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="13">θ</tspan><tspan class="dg-svg-math" dy="-4">(x)</tspan> ↑ 押し上げ</text>
+          </g>
+          <g id="c2-svg-gap">
+            <rect x="108" y="76" width="474" height="56" rx="12" fill="rgba(20,184,166,0.2)" stroke="#14b8a6" stroke-width="2.5"/>
+            <text x="345" y="110" text-anchor="middle" font-size="18" fill="#5eead4" font-weight="800">非負の隙間：KL(<tspan class="dg-svg-math">q</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="13">φ</tspan><tspan dy="-4"> ‖ </tspan><tspan class="dg-svg-math">p</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="13">θ</tspan><tspan dy="-4">) ≥ 0</tspan></text>
+          </g>
+          <g id="c2-floor-group">
+            <line x1="92" y1="140" x2="598" y2="140" stroke="#4ade80" stroke-width="3"/>
+            <text x="345" y="160" text-anchor="middle" font-size="16" fill="#86efac" font-weight="800">▲ 下界（ELBO）を押し上げる ▲</text>
+            <g id="c2-svg-rec">
+              <rect x="108" y="168" width="234" height="56" rx="12" fill="rgba(74,222,128,0.18)" stroke="#4ade80" stroke-width="2.5"/>
+              <text x="225" y="202" text-anchor="middle" font-size="17" fill="#86efac" font-weight="800">再構成項（緑）</text>
+            </g>
+            <g id="c2-svg-reg">
+              <rect x="356" y="168" width="226" height="56" rx="12" fill="rgba(251,191,36,0.18)" stroke="#fbbf24" stroke-width="2.5"/>
+              <text x="469" y="202" text-anchor="middle" font-size="17" fill="#fde68a" font-weight="800">正則化項（黄）</text>
+            </g>
+          </g>
+          <text x="345" y="252" text-anchor="middle" class="c2-svg-sub">ELBO を最大化 ⇒ 非負の隙間が支えとなり天井 <tspan class="dg-svg-math">log p</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="11">θ</tspan><tspan class="dg-svg-math" dy="-3">(x)</tspan><tspan dy="0"> も上昇</tspan></text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div id="c2-phase-c" class="c2-phase dg-col">
+    <div class="dg-title-bar">
+      <h2 class="dg-heading">再パラメータ化トリックと 1段VAE の限界</h2>
+      <span class="dg-pill-ok">Phase 3　連鎖律と次の問い</span>
+    </div>
+    <div class="dg-eq-card dg-eq-hero c2-phase-c-hero">
+      <div data-tex="\z = \htmlId{c2-r-mu}{\htmlClass{dg-eq-term dg-eq-term-ok}{\boldsymbol{\mu}_\phi(\x)}} + \htmlId{c2-r-sig}{\htmlClass{dg-eq-term dg-eq-term-accent}{\boldsymbol{\sigma}_\phi(\x)}} \odot \htmlId{c2-r-eps}{\htmlClass{dg-eq-term dg-eq-term-warn}{\eps}},\quad \eps \sim \N(\mathbf{0},\mathbf{I})"></div>
+    </div>
+    <div class="dg-grid-2 c2-grid-fill">
+      <div id="c2-card-reparam" class="dg-card-glow c2-col-card">
+        <div class="dg-card-head">
+          <h3 class="dg-card-title">計算グラフ：確率ノードを外に分離</h3>
+          <span class="dg-pill-ok">勾配が通る</span>
+        </div>
+        <div class="dg-svg-stage">
+          <svg class="c2-svg-fill" viewBox="0 0 580 245" role="img" aria-label="再パラメータ化トリックの計算グラフと逆伝播">
+            <defs>
+              <marker id="c2-arr-ok" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+                <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <marker id="c2-arr-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+                <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#14b8a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+            <rect x="18" y="88" width="128" height="68" rx="14" fill="rgba(129,140,248,0.16)" stroke="#818cf8" stroke-width="2.5"/>
+            <text x="82" y="128" text-anchor="middle" font-size="18" class="c2-svg-txt">Encoder φ(<tspan class="dg-svg-math">x</tspan>)</text>
+            <path d="M146 106 L206 66" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#c2-arr-ok)"/>
+            <path d="M146 138 L206 174" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#c2-arr-ok)"/>
+            <g id="c2-node-mu">
+              <rect x="210" y="34" width="122" height="56" rx="12" fill="rgba(74,222,128,0.16)" stroke="#4ade80" stroke-width="2.5"/>
+              <text x="271" y="68" text-anchor="middle" font-size="20" fill="#86efac" font-weight="800"><tspan class="dg-svg-math">μ</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="14">φ</tspan><tspan class="dg-svg-math" dy="-4">(x)</tspan></text>
+            </g>
+            <g id="c2-node-sig">
+              <rect x="210" y="148" width="122" height="56" rx="12" fill="rgba(20,184,166,0.16)" stroke="#14b8a6" stroke-width="2.5"/>
+              <text x="271" y="182" text-anchor="middle" font-size="20" fill="#5eead4" font-weight="800"><tspan class="dg-svg-math">σ</tspan><tspan class="dg-svg-math-rm" dy="4" font-size="14">φ</tspan><tspan class="dg-svg-math" dy="-4">(x)</tspan></text>
+            </g>
+            <g id="c2-node-eps">
+              <rect x="424" y="16" width="136" height="52" rx="12" fill="rgba(251,191,36,0.16)" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <text x="492" y="48" text-anchor="middle" font-size="18" fill="#fde68a" font-weight="800"><tspan class="dg-svg-math">ε</tspan> ~ N(0, I)</text>
+            </g>
+            <path d="M332 64 L420 138" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#c2-arr-ok)"/>
+            <path d="M332 174 L420 154" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#c2-arr-ok)"/>
+            <path d="M492 68 L492 114" stroke="#fbbf24" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#c2-arr-ok)"/>
+            <rect x="424" y="118" width="136" height="60" rx="14" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="492" y="155" text-anchor="middle" font-size="20" class="c2-svg-txt"><tspan class="dg-svg-math">z</tspan> = <tspan class="dg-svg-math">μ</tspan> + <tspan class="dg-svg-math">σ</tspan>⊙<tspan class="dg-svg-math">ε</tspan></text>
+            <path id="c2-grad-back" d="M460 186 Q290 242 96 164" fill="none" stroke="#14b8a6" stroke-width="3.6" marker-end="url(#c2-arr-teal)"/>
+            <path id="c2-grad-flow" d="M460 186 Q290 242 96 164" fill="none" stroke="#99f6e4" stroke-width="2.8"/>
+            <text x="290" y="232" text-anchor="middle" font-size="16" fill="#5eead4" font-weight="800">逆伝播 ∇φ（確率ノード ε を回避して直通）</text>
+          </svg>
+        </div>
+      </div>
+      <div id="c2-card-limit" class="dg-card c2-col-card">
+        <div class="dg-card-head">
+          <h3 class="dg-card-title">1段 VAE の限界とぼやけ問題</h3>
+          <span class="dg-pill-warn">次の課題</span>
+        </div>
+        <div class="dg-svg-stage">
+          <svg class="c2-svg-fill" viewBox="0 0 580 185" role="img" aria-label="単峰ガウスから複雑多峰分布への1段ジャンプによる平均ぼやけ">
+            <defs>
+              <marker id="c2-arr-warn" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+                <path d="M2 2.5 L10 6 L2 9.5" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+            <path d="M36 142 C60 142, 74 44, 102 44 C130 44, 144 142, 168 142" fill="rgba(129,140,248,0.22)" stroke="#818cf8" stroke-width="3"/>
+            <text x="102" y="168" text-anchor="middle" class="c2-svg-sub">単純な 1山 N(0, I)</text>
+            <path d="M388 142 C406 142, 412 36, 434 36 C454 36, 462 114, 476 114 C490 114, 498 36, 518 36 C540 36, 546 142, 564 142" fill="rgba(74,222,128,0.18)" stroke="#4ade80" stroke-width="3"/>
+            <ellipse cx="476" cy="96" rx="46" ry="26" fill="rgba(248,113,113,0.26)" stroke="#f87171" stroke-width="2.4" stroke-dasharray="5 4"/>
+            <text x="476" y="101" text-anchor="middle" font-size="15" fill="#fca5a5" font-weight="800">平均でぼやけ</text>
+            <text x="476" y="168" text-anchor="middle" class="c2-svg-sub">複雑な多峰 <tspan class="dg-svg-math">p</tspan><tspan class="dg-svg-math-rm" dy="3" font-size="12">data</tspan><tspan class="dg-svg-math" dy="-3">(x)</tspan></text>
+            <path id="c2-jump-arrow" d="M160 66 Q300 10 426 86" fill="none" stroke="#fbbf24" stroke-width="4" stroke-dasharray="8 6" marker-end="url(#c2-arr-warn)"/>
+            <text x="295" y="28" text-anchor="middle" font-size="17" fill="#fde68a" font-weight="800">1回の大ジャンプに無理！</text>
+          </svg>
+        </div>
+        <div id="c2-bridge-callout" class="dg-callout dg-callout-warn c2-compact-callout">解決策：大ジャンプを T 段階の小さな一歩へ刻む！</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.__diagramBuilders['ch02_dgm_and_vae'] = function (tl, cues, data) {
+    const motion = window.dgMotion;
+    const endT = Math.max(cues.c2_zunda_bridge + 2.0, (data && data.duration ? data.duration - 0.25 : 206.0));
+
+    motion.reveal(tl, '#c2-phase-a .dg-title-bar, #c2-review-exp, #c2-eq-hero-a', cues.c2_kl_intro, { y: 12, duration: 0.35, stagger: 0.08 });
+    motion.pulse(tl, '#c2-review-exp', cues.c2_review_exp, cues.c2_kl_nonneg, { scale: 1.015, minOpacity: 0.85 });
+    motion.pulse(tl, '#c2-eq-1', cues.c2_kl_nonneg, cues.c2_kl_expand - 0.15, { scale: 1.015, minOpacity: 0.85 });
+
+    motion.swapEq(tl, '#c2-eq-1', '#c2-eq-2', cues.c2_kl_expand);
+    motion.revealBrace(tl, '#c2-brace-al, #c2-brace-ar', cues.c2_kl_expand + 0.2, { stagger: 0.16 });
+    motion.strikeOut(tl, '#c2-const-term', cues.c2_kl_strike, { badge: 'θに無関係・定数' });
+    motion.swapEq(tl, '#c2-eq-2', '#c2-eq-3', cues.c2_mle_equiv);
+    motion.highlightTerm(tl, '#c2-brace-ar', cues.c2_mle_equiv + 0.1, cues.c2_phase2_elbo - 0.25, { siblings: '#c2-brace-al, #c2-brace-ar', dimOpacity: 0.32 });
+    motion.pulse(tl, '#c2-mle-core', cues.c2_zunda_mle, cues.c2_phase2_elbo - 0.25, { scale: 1.03, minOpacity: 0.88 });
+
+    motion.switchPhase(tl, '#c2-phase-a', '#c2-phase-b', cues.c2_phase2_elbo, { duration: 0.16 });
+    motion.pulse(tl, '#c2-review-int', cues.c2_review_int, cues.c2_curse_dim, { scale: 1.015, minOpacity: 0.85 });
+    motion.pulse(tl, '#c2-int-danger', cues.c2_curse_dim, cues.c2_zunda_wall, { scale: 1.04, minOpacity: 0.86 });
+    motion.barGrow(tl, '#c2-bar-1d, #c2-bar-2d, #c2-bar-100d', cues.c2_curse_dim + 0.2, { duration: 0.65, stagger: 0.18 });
+    motion.pulse(tl, '#c2-curse-box', cues.c2_zunda_wall, cues.c2_elbo_intro - 0.15, { scale: 1.015, minOpacity: 0.88 });
+
+    motion.swapEq(tl, '#c2-eq-b1', '#c2-eq-b2', cues.c2_elbo_identity);
+    tl.to('#c2-floor-group', { y: -34, duration: 1.4, ease: 'power2.inOut' }, cues.c2_elbo_gap + 0.2);
+    tl.to('#c2-svg-gap', { y: -32, duration: 1.4, ease: 'power2.inOut' }, cues.c2_elbo_gap + 0.2);
+    tl.to('#c2-ceil-group', { y: -30, duration: 1.4, ease: 'power2.inOut' }, cues.c2_elbo_gap + 0.2);
+    motion.syncColorPulse(tl, '#c2-t-gap', '#c2-svg-gap', cues.c2_elbo_gap, cues.c2_zunda_elbo - 0.15);
+    motion.syncColorPulse(tl, '#c2-t-rec', '#c2-svg-rec', cues.c2_elbo_terms, cues.c2_elbo_terms + 3.6);
+    motion.syncColorPulse(tl, '#c2-t-reg', '#c2-svg-reg', cues.c2_elbo_terms + 3.6, cues.c2_phase3_reparam - 0.25);
+
+    motion.switchPhase(tl, '#c2-phase-b', '#c2-phase-c', cues.c2_phase3_reparam, { duration: 0.16 });
+    motion.syncColorPulse(tl, '#c2-r-mu', '#c2-node-mu', cues.c2_reparam_intro, cues.c2_reparam_grad - 0.15);
+    motion.syncColorPulse(tl, '#c2-r-sig', '#c2-node-sig', cues.c2_reparam_intro + 2.5, cues.c2_reparam_grad - 0.15);
+    motion.syncColorPulse(tl, '#c2-r-eps', '#c2-node-eps', cues.c2_reparam_intro + 4.5, cues.c2_reparam_grad - 0.15);
+    motion.drawPath(tl, '#c2-grad-back', cues.c2_reparam_grad, { duration: 0.75 });
+    motion.flowDash(tl, '#c2-grad-flow', cues.c2_reparam_grad + 0.5, cues.c2_vae_limit - 0.15, { dash: '9 10', speed: 46, initialOpacity: 0, opacity: 0.95 });
+    motion.pulse(tl, '#c2-card-reparam', cues.c2_zunda_reparam, cues.c2_vae_limit - 0.15, { scale: 1.015, minOpacity: 0.88 });
+    motion.drawPath(tl, '#c2-jump-arrow', cues.c2_vae_limit, { duration: 0.9 });
+    motion.pulse(tl, '#c2-bridge-callout', cues.c2_vae_blur, endT, { scale: 1.025, minOpacity: 0.86 });
+  };
+</script>

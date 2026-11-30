@@ -1,0 +1,5025 @@
+{
+  "generatedAt": "2026-11-23T22:59:21.584Z",
+  "meta": {
+    "title": "徹底解剖！ The Principles of Diffusion Models 第1回：生成モデルの本質と「変分的視点」— VAEからDDPMへの一本道",
+    "series": "徹底解剖！ The Principles of Diffusion Models",
+    "episode": "第1回",
+    "theme": "tech-dark",
+    "accent_color": "#14b8a6",
+    "bgm": null,
+    "fps": 30,
+    "width": 1920,
+    "height": 1080
+  },
+  "totalDuration": 833.9153,
+  "chapters": [
+    {
+      "id": "ch01_intro",
+      "title": "1. 導入：拡散モデルを「原理」から解剖する",
+      "layout": "title",
+      "start": 0,
+      "end": 92.2389,
+      "duration": 92.2389,
+      "cues": {
+        "c1_title": 0.45,
+        "c1_zunda_ask": 5.8987,
+        "c1_dgm_goal": 15.4967,
+        "c1_noise_to_data": 23.5514,
+        "c1_book_intro": 30.1341,
+        "c1_three_views": 36.3008,
+        "c1_series_map": 43.4701,
+        "c1_zunda_ready": 51.0734,
+        "c1_metan_reassure": 58.8901,
+        "c1_ep1_goals_1": 65.9848,
+        "c1_ep1_goals_2": 73.4348,
+        "c1_ep1_goals_3": 79.0535,
+        "c1_go": 85.0142
+      },
+      "lines": [
+        {
+          "index": 1,
+          "id": "ch01_intro_001",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "こんにちは、四国めたんです。今日から全6回の新シリーズが始まります。",
+          "voiceText": "こんにちは、四国めたんです。今日から全6回の新シリーズが始まります。",
+          "audioFile": "audio/lines/ch01_intro_001.wav",
+          "hash": "480f70d28225a791",
+          "start": 0.45,
+          "end": 5.5487,
+          "globalStart": 0.45,
+          "globalEnd": 5.5487,
+          "duration": 5.0987,
+          "mouthSpans": [
+            {
+              "start": 0.63,
+              "end": 1.23
+            },
+            {
+              "start": 1.53,
+              "end": 2.37
+            },
+            {
+              "start": 2.79,
+              "end": 5.31
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c1_title"
+        },
+        {
+          "index": 2,
+          "id": "ch01_intro_002",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "question",
+          "se": null,
+          "caption": "ずんだもんなのだ！今回は『The Principles of Diffusion Models』を解剖するのだ？",
+          "voiceText": "ずんだもんなのだ！今回は『ザ・プリンシプルズ・オブ・ディフュージョン・モデルズ』を解剖するのだ？",
+          "audioFile": "audio/lines/ch01_intro_002.wav",
+          "hash": "5c96ec79d125db2b",
+          "start": 5.8987,
+          "end": 15.1467,
+          "globalStart": 5.8987,
+          "globalEnd": 15.1467,
+          "duration": 9.248,
+          "mouthSpans": [
+            {
+              "start": 6.0787,
+              "end": 7.0387
+            },
+            {
+              "start": 7.3987,
+              "end": 7.9987
+            },
+            {
+              "start": 8.4787,
+              "end": 8.7187
+            },
+            {
+              "start": 9.3787,
+              "end": 9.7387
+            },
+            {
+              "start": 9.8587,
+              "end": 10.2187
+            },
+            {
+              "start": 10.6987,
+              "end": 10.9987
+            },
+            {
+              "start": 11.5987,
+              "end": 12.3187
+            },
+            {
+              "start": 12.7387,
+              "end": 13.2787
+            },
+            {
+              "start": 13.8187,
+              "end": 14.9587
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c1_zunda_ask"
+        },
+        {
+          "index": 3,
+          "id": "ch01_intro_003",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "はい。生成AIの本質は、データ丸暗記ではなく未知の確率分布 $p_{\\mathrm{data}}(\\x)$ を学ぶことです。",
+          "voiceText": "はい。生成エーアイの本質は、データ丸暗記ではなく未知の確率分布ピーデータかっこエックスを学ぶことです。",
+          "audioFile": "audio/lines/ch01_intro_003.wav",
+          "hash": "53cf95f9e83b759c",
+          "start": 15.4967,
+          "end": 23.2514,
+          "globalStart": 15.4967,
+          "globalEnd": 23.2514,
+          "duration": 7.7547,
+          "mouthSpans": [
+            {
+              "start": 15.6167,
+              "end": 15.8567
+            },
+            {
+              "start": 16.5167,
+              "end": 18.1967
+            },
+            {
+              "start": 18.4967,
+              "end": 23.0567
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c1_dgm_goal"
+        },
+        {
+          "index": 4,
+          "id": "ch01_intro_004",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "単純な標準正規分布のノイズから、複雑な画像分布を変換して作り出すのが目標です。",
+          "voiceText": "単純なひょうじゅんせいきぶんぷのノイズから、複雑な画像分布を変換して作り出すのが目標です。",
+          "audioFile": "audio/lines/ch01_intro_004.wav",
+          "hash": "76e10d9a28e23a14",
+          "start": 23.5514,
+          "end": 29.8341,
+          "globalStart": 23.5514,
+          "globalEnd": 29.8341,
+          "duration": 6.2827,
+          "mouthSpans": [
+            {
+              "start": 23.7314,
+              "end": 26.0114
+            },
+            {
+              "start": 26.4314,
+              "end": 29.1314
+            },
+            {
+              "start": 29.3114,
+              "end": 29.6714
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c1_noise_to_data"
+        },
+        {
+          "index": 5,
+          "id": "ch01_intro_005",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "原典の教科書では、ばらばらに見える拡散モデル群を統一的な視点で整理しています。",
+          "voiceText": "原典の教科書では、ばらばらに見える拡散モデル群を統一的な視点で整理しています。",
+          "audioFile": "audio/lines/ch01_intro_005.wav",
+          "hash": "8288fbfdeb6befe2",
+          "start": 30.1341,
+          "end": 36.0008,
+          "globalStart": 30.1341,
+          "globalEnd": 36.0008,
+          "duration": 5.8667,
+          "mouthSpans": [
+            {
+              "start": 30.2541,
+              "end": 31.5741
+            },
+            {
+              "start": 31.8741,
+              "end": 35.7741
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c1_book_intro"
+        },
+        {
+          "index": 6,
+          "id": "ch01_intro_006",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "つまり「変分的視点」「スコアベース視点」「フロー視点」の3つが実は同じ原理なのです。",
+          "voiceText": "つまり「へんぶんてきしてん」「スコアベース視点」「フロー視点」の3つが実は同じ原理なのです。",
+          "audioFile": "audio/lines/ch01_intro_006.wav",
+          "hash": "d4d86308b9dba604",
+          "start": 36.3008,
+          "end": 43.1701,
+          "globalStart": 36.3008,
+          "globalEnd": 43.1701,
+          "duration": 6.8693,
+          "mouthSpans": [
+            {
+              "start": 36.4208,
+              "end": 36.7808
+            },
+            {
+              "start": 37.2008,
+              "end": 38.1008
+            },
+            {
+              "start": 38.5808,
+              "end": 39.4808
+            },
+            {
+              "start": 40.0808,
+              "end": 40.6208
+            },
+            {
+              "start": 40.9808,
+              "end": 43.0208
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c1_three_views"
+        },
+        {
+          "index": 7,
+          "id": "ch01_intro_007",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "全6回で基礎から最適輸送・高速化・離散拡散まで、数式と図解で順番に解き明かします。",
+          "voiceText": "全6回で基礎から最適輸送・高速化・離散拡散まで、数式と図解で順番に解き明かします。",
+          "audioFile": "audio/lines/ch01_intro_007.wav",
+          "hash": "56eacb7da71f8f5c",
+          "start": 43.4701,
+          "end": 50.7234,
+          "globalStart": 43.4701,
+          "globalEnd": 50.7234,
+          "duration": 7.2533,
+          "mouthSpans": [
+            {
+              "start": 43.5901,
+              "end": 45.5701
+            },
+            {
+              "start": 45.9301,
+              "end": 46.1701
+            },
+            {
+              "start": 46.3501,
+              "end": 46.4701
+            },
+            {
+              "start": 46.8301,
+              "end": 47.8501
+            },
+            {
+              "start": 48.3301,
+              "end": 50.5501
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c1_series_map"
+        },
+        {
+          "index": 8,
+          "id": "ch01_intro_008",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "worry",
+          "se": null,
+          "caption": "高校の微積や対数、$\\sum$ やベクトルの内分なら分かるけど、大学数学はうろ覚えなのだ…",
+          "voiceText": "高校の微積や対数、シグマやベクトルの内分なら分かるけど、大学数学はうろ覚えなのだ…",
+          "audioFile": "audio/lines/ch01_intro_008.wav",
+          "hash": "153bcfc1108e876e",
+          "start": 51.0734,
+          "end": 58.5401,
+          "globalStart": 51.0734,
+          "globalEnd": 58.5401,
+          "duration": 7.4667,
+          "mouthSpans": [
+            {
+              "start": 51.2534,
+              "end": 52.4534
+            },
+            {
+              "start": 52.5734,
+              "end": 52.6934
+            },
+            {
+              "start": 52.8134,
+              "end": 52.9334
+            },
+            {
+              "start": 53.3534,
+              "end": 54.0134
+            },
+            {
+              "start": 54.1934,
+              "end": 55.8734
+            },
+            {
+              "start": 56.2934,
+              "end": 56.6534
+            },
+            {
+              "start": 56.8334,
+              "end": 57.3734
+            },
+            {
+              "start": 57.4934,
+              "end": 58.3934
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c1_zunda_ready"
+        },
+        {
+          "index": 9,
+          "id": "ch01_intro_009",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "大丈夫です。大学数学の記号が出るたびに、高校数学からのミニ復習を挟んで進めます。",
+          "voiceText": "大丈夫です。大学数学の記号が出るたびに、高校数学からのミニ復習を挟んで進めます。",
+          "audioFile": "audio/lines/ch01_intro_009.wav",
+          "hash": "ee662fbe9eb42fb3",
+          "start": 58.8901,
+          "end": 65.6848,
+          "globalStart": 58.8901,
+          "globalEnd": 65.6848,
+          "duration": 6.7947,
+          "mouthSpans": [
+            {
+              "start": 59.0101,
+              "end": 59.7301
+            },
+            {
+              "start": 60.1501,
+              "end": 62.1901
+            },
+            {
+              "start": 62.5501,
+              "end": 63.2701
+            },
+            {
+              "start": 63.3901,
+              "end": 63.9901
+            },
+            {
+              "start": 64.1101,
+              "end": 65.4901
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c1_metan_reassure"
+        },
+        {
+          "index": 10,
+          "id": "ch01_intro_010",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "第1回の今日は、最初の柱である「変分的視点」を直感と図解中心で徹底解説します。",
+          "voiceText": "第1回の今日は、最初の柱である「へんぶんてきしてん」を直感と図解中心で徹底解説します。",
+          "audioFile": "audio/lines/ch01_intro_010.wav",
+          "hash": "79c3556d292ef646",
+          "start": 65.9848,
+          "end": 73.1848,
+          "globalStart": 65.9848,
+          "globalEnd": 73.1848,
+          "duration": 7.2,
+          "mouthSpans": [
+            {
+              "start": 66.1048,
+              "end": 66.4648
+            },
+            {
+              "start": 66.5848,
+              "end": 67.2448
+            },
+            {
+              "start": 67.6048,
+              "end": 68.6848
+            },
+            {
+              "start": 69.1048,
+              "end": 70.0048
+            },
+            {
+              "start": 70.3048,
+              "end": 71.9848
+            },
+            {
+              "start": 72.1048,
+              "end": 73.0048
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c1_ep1_goals_1"
+        },
+        {
+          "index": 11,
+          "id": "ch01_intro_011",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "①積分の壁とELBO、②階層型VAEからDDPMへの道筋、",
+          "voiceText": "①積分の壁とエルボ、②かいそうがたブイエーイーからディーディーピーエムへの道筋、",
+          "audioFile": "audio/lines/ch01_intro_011.wav",
+          "hash": "8027cc60870ecbcd",
+          "start": 73.4348,
+          "end": 78.8535,
+          "globalStart": 73.4348,
+          "globalEnd": 78.8535,
+          "duration": 5.4187,
+          "mouthSpans": [
+            {
+              "start": 73.5548,
+              "end": 75.0548
+            },
+            {
+              "start": 75.4148,
+              "end": 78.7148
+            }
+          ],
+          "pauseAfter": 0.2,
+          "cue": "c1_ep1_goals_2"
+        },
+        {
+          "index": 12,
+          "id": "ch01_intro_012",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "normal",
+          "se": null,
+          "caption": "そして③なぜノイズ予測だけで絵が描けるのか、この3本柱を一緒に見ていきましょう。",
+          "voiceText": "そして③なぜノイズ予測だけで絵が描けるのか、この3本柱を一緒に見ていきましょう。",
+          "audioFile": "audio/lines/ch01_intro_012.wav",
+          "hash": "4d6ba57703821314",
+          "start": 79.0535,
+          "end": 84.6642,
+          "globalStart": 79.0535,
+          "globalEnd": 84.6642,
+          "duration": 5.6107,
+          "mouthSpans": [
+            {
+              "start": 79.1735,
+              "end": 81.9335
+            },
+            {
+              "start": 82.2335,
+              "end": 84.5735
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c1_ep1_goals_3"
+        },
+        {
+          "index": 13,
+          "id": "ch01_intro_013",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "高校数学からつながるなら安心なのだ！ノイズ予測の正体、さっそく見ていくのだ！",
+          "voiceText": "高校数学からつながるなら安心なのだ！ノイズ予測の正体、さっそく見ていくのだ！",
+          "audioFile": "audio/lines/ch01_intro_013.wav",
+          "hash": "c066f7d607227edf",
+          "start": 85.0142,
+          "end": 91.4889,
+          "globalStart": 85.0142,
+          "globalEnd": 91.4889,
+          "duration": 6.4747,
+          "mouthSpans": [
+            {
+              "start": 85.1942,
+              "end": 85.9742
+            },
+            {
+              "start": 86.1542,
+              "end": 86.3342
+            },
+            {
+              "start": 86.5142,
+              "end": 87.9542
+            },
+            {
+              "start": 88.2542,
+              "end": 89.5742
+            },
+            {
+              "start": 90.2942,
+              "end": 90.8342
+            },
+            {
+              "start": 90.9542,
+              "end": 91.3142
+            }
+          ],
+          "pauseAfter": 0,
+          "cue": "c1_go"
+        }
+      ]
+    },
+    {
+      "id": "ch02_dgm_and_vae",
+      "title": "2. 生成モデルの壁とVAE：なぜELBOが必要か",
+      "layout": "default",
+      "start": 92.2389,
+      "end": 298.4386,
+      "duration": 206.1997,
+      "cues": {
+        "c2_kl_intro": 0.45,
+        "c2_kl_def": 7.886,
+        "c2_zunda_exp_q": 14.1913,
+        "c2_review_exp": 22.0293,
+        "c2_review_kl": 31.538,
+        "c2_kl_nonneg": 38.4013,
+        "c2_kl_expand": 44.7526,
+        "c2_kl_strike": 52.3946,
+        "c2_mle_equiv": 59.7986,
+        "c2_zunda_mle": 67.5299,
+        "c2_phase2_elbo": 75.6172,
+        "c2_zunda_int_q": 82.0505,
+        "c2_review_int": 91.6698,
+        "c2_curse_dim": 99.6745,
+        "c2_zunda_wall": 106.3925,
+        "c2_elbo_intro": 113.5372,
+        "c2_elbo_identity": 122.9605,
+        "c2_elbo_gap": 130.7198,
+        "c2_zunda_elbo": 138.4511,
+        "c2_elbo_terms": 146.3744,
+        "c2_phase3_reparam": 154.1311,
+        "c2_reparam_intro": 161.9051,
+        "c2_reparam_grad": 170.4111,
+        "c2_zunda_reparam": 177.8331,
+        "c2_vae_limit": 185.2764,
+        "c2_vae_blur": 192.3531,
+        "c2_zunda_bridge": 198.8044
+      },
+      "lines": [
+        {
+          "index": 1,
+          "id": "ch02_dgm_and_vae_001",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "まず、モデルの分布 $p_\\theta(\\x)$ を本物の分布 $p_{\\mathrm{data}}(\\x)$ に近づける方法から考えます。",
+          "voiceText": "まず、モデルの分布ピーシータかっこエックスを本物の分布ピーデータかっこエックスに近づける方法から考えます。",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_001.wav",
+          "hash": "0f85d91f59254b7c",
+          "start": 0.45,
+          "end": 7.586,
+          "globalStart": 92.6889,
+          "globalEnd": 99.8249,
+          "duration": 7.136,
+          "mouthSpans": [
+            {
+              "start": 0.57,
+              "end": 0.81
+            },
+            {
+              "start": 1.17,
+              "end": 1.89
+            },
+            {
+              "start": 2.01,
+              "end": 2.91
+            },
+            {
+              "start": 3.03,
+              "end": 7.41
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c2_kl_intro"
+        },
+        {
+          "index": 2,
+          "id": "ch02_dgm_and_vae_002",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "2つの分布のズレを測る指標として、KLダイバージェンスを最小化するのが出発点です。",
+          "voiceText": "2つの分布のズレを測る指標として、ケーエルダイバージェンスを最小化するのが出発点です。",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_002.wav",
+          "hash": "aeae9526065ea5ea",
+          "start": 7.886,
+          "end": 13.8913,
+          "globalStart": 100.1249,
+          "globalEnd": 106.1302,
+          "duration": 6.0053,
+          "mouthSpans": [
+            {
+              "start": 8.066,
+              "end": 10.226
+            },
+            {
+              "start": 10.646,
+              "end": 13.706
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c2_kl_def"
+        },
+        {
+          "index": 3,
+          "id": "ch02_dgm_and_vae_003",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "question",
+          "se": null,
+          "caption": "ちょっと待って！式にある $\\E_{\\x\\sim p}$ って記号と、KLダイバージェンスって何なのだ？",
+          "voiceText": "ちょっと待って！式にあるイー、エックスチルダピーって記号と、ケーエルダイバージェンスって何なのだ？",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_003.wav",
+          "hash": "e533398b7f7adbb0",
+          "start": 14.1913,
+          "end": 21.6793,
+          "globalStart": 106.4302,
+          "globalEnd": 113.9182,
+          "duration": 7.488,
+          "mouthSpans": [
+            {
+              "start": 14.3113,
+              "end": 14.4913
+            },
+            {
+              "start": 14.6113,
+              "end": 14.8513
+            },
+            {
+              "start": 14.9713,
+              "end": 15.0913
+            },
+            {
+              "start": 15.5713,
+              "end": 16.2313
+            },
+            {
+              "start": 17.4313,
+              "end": 17.7313
+            },
+            {
+              "start": 17.8513,
+              "end": 18.0313
+            },
+            {
+              "start": 18.3913,
+              "end": 18.7513
+            },
+            {
+              "start": 19.2313,
+              "end": 20.3713
+            },
+            {
+              "start": 20.6113,
+              "end": 21.5113
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c2_zunda_exp_q"
+        },
+        {
+          "index": 4,
+          "id": "ch02_dgm_and_vae_004",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "ここで大学数学のミニ復習です。$\\E_{\\x\\sim p}$ は高校の期待値 $\\sum x P(x)$ の連続版なんです。",
+          "voiceText": "ここで大学数学のミニ復習です。イー、エックスチルダピーは高校の期待値、シグマエックスピーかっこエックスの連続版なんです。",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_004.wav",
+          "hash": "9519a5126b6b884d",
+          "start": 22.0293,
+          "end": 31.288,
+          "globalStart": 114.2682,
+          "globalEnd": 123.5269,
+          "duration": 9.2587,
+          "mouthSpans": [
+            {
+              "start": 22.1493,
+              "end": 23.7093
+            },
+            {
+              "start": 23.8293,
+              "end": 24.3093
+            },
+            {
+              "start": 24.9093,
+              "end": 25.0893
+            },
+            {
+              "start": 25.6893,
+              "end": 25.8693
+            },
+            {
+              "start": 25.9893,
+              "end": 27.4293
+            },
+            {
+              "start": 27.5493,
+              "end": 27.9693
+            },
+            {
+              "start": 28.3293,
+              "end": 29.7093
+            },
+            {
+              "start": 29.8293,
+              "end": 31.0893
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c2_review_exp"
+        },
+        {
+          "index": 5,
+          "id": "ch02_dgm_and_vae_005",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "なめらかな確率の山の重みで平均を取る記号で、KLは2つの山のズレを測る物差しです。",
+          "voiceText": "なめらかな確率の山の重みで平均を取る記号で、ケーエルは2つの山のズレを測るものさしです。",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_005.wav",
+          "hash": "d5031bec577c5498",
+          "start": 31.538,
+          "end": 38.1513,
+          "globalStart": 123.7769,
+          "globalEnd": 130.3902,
+          "duration": 6.6133,
+          "mouthSpans": [
+            {
+              "start": 31.658,
+              "end": 34.838
+            },
+            {
+              "start": 35.318,
+              "end": 35.858
+            },
+            {
+              "start": 35.978,
+              "end": 37.958
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c2_review_kl"
+        },
+        {
+          "index": 6,
+          "id": "ch02_dgm_and_vae_006",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "KLは常に0以上で、モデル分布と本物の分布がぴったり重なったときだけ0になります。",
+          "voiceText": "ケーエルは常に0以上で、モデル分布と本物の分布がぴったり重なったときだけ0になります。",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_006.wav",
+          "hash": "2e2feab1a83f635d",
+          "start": 38.4013,
+          "end": 44.5026,
+          "globalStart": 130.6402,
+          "globalEnd": 136.7415,
+          "duration": 6.1013,
+          "mouthSpans": [
+            {
+              "start": 38.5813,
+              "end": 40.2013
+            },
+            {
+              "start": 40.5013,
+              "end": 44.2813
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c2_kl_nonneg"
+        },
+        {
+          "index": 7,
+          "id": "ch02_dgm_and_vae_007",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "では高校の対数法則 $\\log(A/B) = \\log A - \\log B$ でKLを2つに分けましょう。",
+          "voiceText": "では高校の対数法則、ログエーわるビーイコール、ログエーひくログビーで、ケーエルを2つに分けましょう。",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_007.wav",
+          "hash": "1a1fda54f9ea900f",
+          "start": 44.7526,
+          "end": 52.1446,
+          "globalStart": 136.9915,
+          "globalEnd": 144.3835,
+          "duration": 7.392,
+          "mouthSpans": [
+            {
+              "start": 44.8726,
+              "end": 46.6126
+            },
+            {
+              "start": 46.9126,
+              "end": 48.2926
+            },
+            {
+              "start": 48.6526,
+              "end": 49.1326
+            },
+            {
+              "start": 49.2526,
+              "end": 49.9126
+            },
+            {
+              "start": 50.3926,
+              "end": 52.0126
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c2_kl_expand"
+        },
+        {
+          "index": 8,
+          "id": "ch02_dgm_and_vae_008",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "左の項 $\\E[\\log p_{\\mathrm{data}}(\\x)]$ はモデル $\\theta$ と無関係な定数なので、スパッと消せます。",
+          "voiceText": "左の項、イーのログピーデータかっこエックスは、モデルシータと無関係な定数なので、スパッと消せます。",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_008.wav",
+          "hash": "fed48a713c9ea9eb",
+          "start": 52.3946,
+          "end": 59.4986,
+          "globalStart": 144.6335,
+          "globalEnd": 151.7375,
+          "duration": 7.104,
+          "mouthSpans": [
+            {
+              "start": 52.5146,
+              "end": 53.2346
+            },
+            {
+              "start": 53.6546,
+              "end": 55.0946
+            },
+            {
+              "start": 55.2146,
+              "end": 55.5146
+            },
+            {
+              "start": 55.8146,
+              "end": 58.0346
+            },
+            {
+              "start": 58.5746,
+              "end": 59.2946
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c2_kl_strike"
+        },
+        {
+          "index": 9,
+          "id": "ch02_dgm_and_vae_009",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "すると残るのは対数尤度 $\\E[\\log p_\\theta(\\x)]$ の最大化、つまり最尤推定に一致します！",
+          "voiceText": "すると残るのは対数尤度、イーのログピーシータかっこエックスの最大化、つまり最尤推定に一致します！",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_009.wav",
+          "hash": "aa46b7b4471ff5fc",
+          "start": 59.7986,
+          "end": 67.1799,
+          "globalStart": 152.0375,
+          "globalEnd": 159.4188,
+          "duration": 7.3813,
+          "mouthSpans": [
+            {
+              "start": 59.9186,
+              "end": 61.6586
+            },
+            {
+              "start": 62.1386,
+              "end": 63.6386
+            },
+            {
+              "start": 63.7586,
+              "end": 64.6586
+            },
+            {
+              "start": 65.0786,
+              "end": 66.9986
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c2_mle_equiv"
+        },
+        {
+          "index": 10,
+          "id": "ch02_dgm_and_vae_010",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "surprise",
+          "se": null,
+          "caption": "おお！高校の対数の引き算だけで、KL最小化が最尤推定に化けたのだ！スッキリなのだ！",
+          "voiceText": "おお！高校のたいすうの引き算だけで、ケーエル最小化がさいゆうすいていに化けたのだ！スッキリなのだ！",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_010.wav",
+          "hash": "afd4ca889871ee66",
+          "start": 67.5299,
+          "end": 75.1672,
+          "globalStart": 159.7688,
+          "globalEnd": 167.4061,
+          "duration": 7.6373,
+          "mouthSpans": [
+            {
+              "start": 68.3099,
+              "end": 69.0899
+            },
+            {
+              "start": 69.2099,
+              "end": 69.5099
+            },
+            {
+              "start": 69.7499,
+              "end": 70.3499
+            },
+            {
+              "start": 70.8299,
+              "end": 71.9699
+            },
+            {
+              "start": 72.1499,
+              "end": 73.7099
+            },
+            {
+              "start": 74.3699,
+              "end": 75.0299
+            }
+          ],
+          "pauseAfter": 0.45,
+          "cue": "c2_zunda_mle"
+        },
+        {
+          "index": 11,
+          "id": "ch02_dgm_and_vae_011",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "次に複雑な画像を表現するため、絵の設計図にあたる潜在変数 $\\z$ を導入します。",
+          "voiceText": "次に複雑な画像を表現するため、絵の設計図にあたる潜在変数ゼットを導入します。",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_011.wav",
+          "hash": "1fb999a712c2a807",
+          "start": 75.6172,
+          "end": 81.7505,
+          "globalStart": 167.8561,
+          "globalEnd": 173.9894,
+          "duration": 6.1333,
+          "mouthSpans": [
+            {
+              "start": 75.7372,
+              "end": 76.0972
+            },
+            {
+              "start": 76.2772,
+              "end": 78.0172
+            },
+            {
+              "start": 78.3772,
+              "end": 81.5572
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c2_phase2_elbo"
+        },
+        {
+          "index": 12,
+          "id": "ch02_dgm_and_vae_012",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "question",
+          "se": null,
+          "caption": "この $\\int p_\\theta(\\x,\\z)\\,d\\z$ って積分は、高校の面積計算とどう違うのだ？",
+          "voiceText": "このインテグラル、ピーシータかっこエックス、ゼット、ディーゼットって積分は、高校の面積計算とどう違うのだ？",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_012.wav",
+          "hash": "a511182e7ddd47b2",
+          "start": 82.0505,
+          "end": 91.3198,
+          "globalStart": 174.2894,
+          "globalEnd": 183.5587,
+          "duration": 9.2693,
+          "mouthSpans": [
+            {
+              "start": 82.2305,
+              "end": 83.1305
+            },
+            {
+              "start": 83.6105,
+              "end": 84.3305
+            },
+            {
+              "start": 84.4505,
+              "end": 84.6905
+            },
+            {
+              "start": 85.5905,
+              "end": 85.7105
+            },
+            {
+              "start": 85.8305,
+              "end": 86.0105
+            },
+            {
+              "start": 86.5505,
+              "end": 87.0905
+            },
+            {
+              "start": 87.2105,
+              "end": 87.3305
+            },
+            {
+              "start": 87.5105,
+              "end": 87.9905
+            },
+            {
+              "start": 88.4105,
+              "end": 89.3105
+            },
+            {
+              "start": 89.4905,
+              "end": 90.3305
+            },
+            {
+              "start": 90.5105,
+              "end": 91.1705
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c2_zunda_int_q"
+        },
+        {
+          "index": 13,
+          "id": "ch02_dgm_and_vae_013",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "高校の「あり得る全パターンの合計 $\\sum$」を、連続な変数 $\\z$ へ広げた周辺化積分です。",
+          "voiceText": "高校の「あり得る全パターンの合計シグマ」を、連続な変数ゼットへ広げた周辺化積分です。",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_013.wav",
+          "hash": "a5858875a1c276bb",
+          "start": 91.6698,
+          "end": 99.4245,
+          "globalStart": 183.9087,
+          "globalEnd": 191.6634,
+          "duration": 7.7547,
+          "mouthSpans": [
+            {
+              "start": 91.8498,
+              "end": 92.3898
+            },
+            {
+              "start": 92.6898,
+              "end": 94.7298
+            },
+            {
+              "start": 95.1498,
+              "end": 95.3298
+            },
+            {
+              "start": 96.2298,
+              "end": 99.2298
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c2_review_int"
+        },
+        {
+          "index": 14,
+          "id": "ch02_dgm_and_vae_014",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "worry",
+          "se": null,
+          "caption": "ところが $\\z$ が100次元だと、各軸10分割でも $10^{100}$ 通りになり計算が破綻します。",
+          "voiceText": "ところがゼットが100次元だと、各軸10分割でもじゅうのひゃくじょう通りになり計算が破綻します。",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_014.wav",
+          "hash": "dba5e74138c086b6",
+          "start": 99.6745,
+          "end": 106.0425,
+          "globalStart": 191.9134,
+          "globalEnd": 198.2814,
+          "duration": 6.368,
+          "mouthSpans": [
+            {
+              "start": 99.7945,
+              "end": 101.5345
+            },
+            {
+              "start": 101.8945,
+              "end": 105.8545
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c2_curse_dim"
+        },
+        {
+          "index": 15,
+          "id": "ch02_dgm_and_vae_015",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "worry",
+          "se": null,
+          "caption": "次元の呪いで高次元の積分が計算不能なのだ！これじゃ最尤推定が止まってしまうのだ！",
+          "voiceText": "次元の呪いで高次元の積分が計算不能なのだ！これじゃさいゆうすいていが止まってしまうのだ！",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_015.wav",
+          "hash": "8ecf2abda7230783",
+          "start": 106.3925,
+          "end": 113.1872,
+          "globalStart": 198.6314,
+          "globalEnd": 205.4261,
+          "duration": 6.7947,
+          "mouthSpans": [
+            {
+              "start": 106.5725,
+              "end": 107.4725
+            },
+            {
+              "start": 107.5925,
+              "end": 108.1925
+            },
+            {
+              "start": 108.4325,
+              "end": 110.1125
+            },
+            {
+              "start": 110.4725,
+              "end": 110.7725
+            },
+            {
+              "start": 110.8925,
+              "end": 111.2525
+            },
+            {
+              "start": 111.3725,
+              "end": 111.8525
+            },
+            {
+              "start": 112.0325,
+              "end": 113.0525
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c2_zunda_wall"
+        },
+        {
+          "index": 16,
+          "id": "ch02_dgm_and_vae_016",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "そこで登場するのがVAEと変分下界、ELBOです。扱いやすいエンコーダ $q_\\phi(\\z\\mid\\x)$ を導入します。",
+          "voiceText": "そこで登場するのがブイエーイーと変分下界、エルボです。扱いやすいエンコーダ、キューファイかっこゼットじょうけんつきエックスを導入します。",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_016.wav",
+          "hash": "85a525386cce381b",
+          "start": 113.5372,
+          "end": 122.7105,
+          "globalStart": 205.7761,
+          "globalEnd": 214.9494,
+          "duration": 9.1733,
+          "mouthSpans": [
+            {
+              "start": 113.6572,
+              "end": 116.4772
+            },
+            {
+              "start": 116.8972,
+              "end": 117.3772
+            },
+            {
+              "start": 117.6772,
+              "end": 119.1172
+            },
+            {
+              "start": 119.5372,
+              "end": 122.5372
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c2_elbo_intro"
+        },
+        {
+          "index": 17,
+          "id": "ch02_dgm_and_vae_017",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "すると $\\log p_\\theta(\\x)$ は「ELBO」と「近似誤差のKL」の足し算へ厳密に書き換えられます。",
+          "voiceText": "するとログピーシータかっこエックスは、「エルボ」と「近似誤差のケーエル」の足し算へ厳密に書き換えられます。",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_017.wav",
+          "hash": "177a64cb42938a9a",
+          "start": 122.9605,
+          "end": 130.4698,
+          "globalStart": 215.1994,
+          "globalEnd": 222.7087,
+          "duration": 7.5093,
+          "mouthSpans": [
+            {
+              "start": 123.0805,
+              "end": 124.3405
+            },
+            {
+              "start": 124.4605,
+              "end": 125.0605
+            },
+            {
+              "start": 125.4205,
+              "end": 125.7805
+            },
+            {
+              "start": 126.2005,
+              "end": 126.3205
+            },
+            {
+              "start": 126.8005,
+              "end": 127.9405
+            },
+            {
+              "start": 128.2405,
+              "end": 129.5605
+            },
+            {
+              "start": 129.7405,
+              "end": 130.2805
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c2_elbo_identity"
+        },
+        {
+          "index": 18,
+          "id": "ch02_dgm_and_vae_018",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "右端の近似誤差KLは必ず0以上なので、ELBOは常に $\\log p_\\theta(\\x)$ より下にある下界です。",
+          "voiceText": "右端の近似誤差ケーエルは必ずゼロ以上なので、エルボは常にログピーシータかっこエックスより下にある下界です。",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_018.wav",
+          "hash": "ab3aaecf012d22a2",
+          "start": 130.7198,
+          "end": 138.1011,
+          "globalStart": 222.9587,
+          "globalEnd": 230.34,
+          "duration": 7.3813,
+          "mouthSpans": [
+            {
+              "start": 130.8398,
+              "end": 133.9598
+            },
+            {
+              "start": 134.3198,
+              "end": 136.0598
+            },
+            {
+              "start": 136.1798,
+              "end": 136.3598
+            },
+            {
+              "start": 136.4798,
+              "end": 137.9198
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c2_elbo_gap"
+        },
+        {
+          "index": 19,
+          "id": "ch02_dgm_and_vae_019",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "surprise",
+          "se": null,
+          "caption": "なるほど！床にあたるELBOを下から押し上げれば、天井の $\\log p_\\theta(\\x)$ も一緒に上がるのだ！",
+          "voiceText": "なるほど！床にあたるエルボを下から押し上げれば、天井のログピーシータかっこエックスも一緒に上がるのだ！",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_019.wav",
+          "hash": "a0bd79b1a316e0a8",
+          "start": 138.4511,
+          "end": 146.0244,
+          "globalStart": 230.69,
+          "globalEnd": 238.2633,
+          "duration": 7.5733,
+          "mouthSpans": [
+            {
+              "start": 138.5711,
+              "end": 139.1111
+            },
+            {
+              "start": 139.6511,
+              "end": 141.9911
+            },
+            {
+              "start": 142.4711,
+              "end": 143.6111
+            },
+            {
+              "start": 143.7311,
+              "end": 143.9711
+            },
+            {
+              "start": 144.0911,
+              "end": 144.3311
+            },
+            {
+              "start": 144.5711,
+              "end": 144.7511
+            },
+            {
+              "start": 144.9311,
+              "end": 145.8911
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c2_zunda_elbo"
+        },
+        {
+          "index": 20,
+          "id": "ch02_dgm_and_vae_020",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "ELBOの中身は「絵を直す復元力（緑）」と「$\\z$ を正規分布へ整える力（黄）」の綱引きです。",
+          "voiceText": "エルボの中身は「絵を直す復元力」と「ゼットを正規分布へ整える力」の綱引きです。",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_020.wav",
+          "hash": "65ad40458fdf1fa6",
+          "start": 146.3744,
+          "end": 153.6811,
+          "globalStart": 238.6133,
+          "globalEnd": 245.92,
+          "duration": 7.3067,
+          "mouthSpans": [
+            {
+              "start": 146.4944,
+              "end": 147.4544
+            },
+            {
+              "start": 147.8144,
+              "end": 149.0144
+            },
+            {
+              "start": 149.4344,
+              "end": 149.6144
+            },
+            {
+              "start": 150.3344,
+              "end": 150.4544
+            },
+            {
+              "start": 150.5744,
+              "end": 152.4944
+            },
+            {
+              "start": 152.7344,
+              "end": 153.1544
+            },
+            {
+              "start": 153.2744,
+              "end": 153.5144
+            }
+          ],
+          "pauseAfter": 0.45,
+          "cue": "c2_elbo_terms"
+        },
+        {
+          "index": 21,
+          "id": "ch02_dgm_and_vae_021",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "question",
+          "se": null,
+          "caption": "待って！ELBOを微分したいけど、確率のサイコロ（乱数）って微分できないんじゃないのだ？",
+          "voiceText": "待って！エルボを微分したいけど、確率のサイコロ（乱数）って微分できないんじゃないのだ？",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_021.wav",
+          "hash": "9bfe39192ec43aee",
+          "start": 154.1311,
+          "end": 161.5551,
+          "globalStart": 246.37,
+          "globalEnd": 253.794,
+          "duration": 7.424,
+          "mouthSpans": [
+            {
+              "start": 154.2511,
+              "end": 154.4311
+            },
+            {
+              "start": 154.5511,
+              "end": 154.7311
+            },
+            {
+              "start": 155.0911,
+              "end": 155.5711
+            },
+            {
+              "start": 155.7511,
+              "end": 156.5311
+            },
+            {
+              "start": 157.1311,
+              "end": 157.3111
+            },
+            {
+              "start": 157.4311,
+              "end": 158.0911
+            },
+            {
+              "start": 158.5111,
+              "end": 158.6911
+            },
+            {
+              "start": 158.8111,
+              "end": 158.9911
+            },
+            {
+              "start": 159.5311,
+              "end": 161.3911
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c2_phase3_reparam"
+        },
+        {
+          "index": 22,
+          "id": "ch02_dgm_and_vae_022",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "とても良い疑問です！そこで $\\z = \\boldsymbol{\\mu}_\\phi(\\x) + \\boldsymbol{\\sigma}_\\phi(\\x) \\odot \\eps$ と乱数 $\\eps$ を外出しにします。",
+          "voiceText": "とても良い疑問です！そこでゼットイコール、ミューファイたすシグマファイかけるイプシロンと、乱数イプシロンを外出しにします。",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_022.wav",
+          "hash": "488669d802ee82d1",
+          "start": 161.9051,
+          "end": 170.1611,
+          "globalStart": 254.144,
+          "globalEnd": 262.4,
+          "duration": 8.256,
+          "mouthSpans": [
+            {
+              "start": 162.0251,
+              "end": 163.1051
+            },
+            {
+              "start": 163.5251,
+              "end": 164.6051
+            },
+            {
+              "start": 165.2051,
+              "end": 167.4851
+            },
+            {
+              "start": 167.9651,
+              "end": 169.9451
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c2_reparam_intro"
+        },
+        {
+          "index": 23,
+          "id": "ch02_dgm_and_vae_023",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "これなら高校の合成関数の微分（連鎖律）がそのまま $\\boldsymbol{\\mu}_\\phi$ と $\\boldsymbol{\\sigma}_\\phi$ へ流れて学習できるんです。",
+          "voiceText": "これなら高校の合成関数の微分、連鎖律がそのままミューファイとシグマファイへ流れて学習できるんです。",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_023.wav",
+          "hash": "e48ae9bd9ae0e3ff",
+          "start": 170.4111,
+          "end": 177.4831,
+          "globalStart": 262.65,
+          "globalEnd": 269.722,
+          "duration": 7.072,
+          "mouthSpans": [
+            {
+              "start": 170.5311,
+              "end": 172.8111
+            },
+            {
+              "start": 173.4111,
+              "end": 177.3111
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c2_reparam_grad"
+        },
+        {
+          "index": 24,
+          "id": "ch02_dgm_and_vae_024",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "question",
+          "se": null,
+          "caption": "乱数を横に逃がして微分を通すのだ！でも1段のVAEだけで綺麗な写真は描けるのだ？",
+          "voiceText": "乱数を横に逃がして微分を通すのだ！でも1段のブイエーイーだけで綺麗な写真は描けるのだ？",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_024.wav",
+          "hash": "8d556ad2d6f96e47",
+          "start": 177.8331,
+          "end": 184.9264,
+          "globalStart": 270.072,
+          "globalEnd": 277.1653,
+          "duration": 7.0933,
+          "mouthSpans": [
+            {
+              "start": 177.9531,
+              "end": 178.1931
+            },
+            {
+              "start": 178.3131,
+              "end": 180.1731
+            },
+            {
+              "start": 180.2931,
+              "end": 180.5931
+            },
+            {
+              "start": 180.9531,
+              "end": 181.3131
+            },
+            {
+              "start": 181.4331,
+              "end": 183.2931
+            },
+            {
+              "start": 183.5331,
+              "end": 184.7331
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c2_zunda_reparam"
+        },
+        {
+          "index": 25,
+          "id": "ch02_dgm_and_vae_025",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "serious",
+          "se": null,
+          "caption": "そこが限界なんです。1段VAEは単純な鐘型分布から一気に写真へ飛ぶ大ジャンプになります。",
+          "voiceText": "そこが限界なんです。1段ブイエーイーは単純な鐘型分布から一気に写真へ飛ぶ大ジャンプになります。",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_025.wav",
+          "hash": "66ec5c19c4300b02",
+          "start": 185.2764,
+          "end": 192.1031,
+          "globalStart": 277.5153,
+          "globalEnd": 284.342,
+          "duration": 6.8267,
+          "mouthSpans": [
+            {
+              "start": 185.3964,
+              "end": 186.5964
+            },
+            {
+              "start": 187.0164,
+              "end": 189.4764
+            },
+            {
+              "start": 189.5964,
+              "end": 191.8764
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c2_vae_limit"
+        },
+        {
+          "index": 26,
+          "id": "ch02_dgm_and_vae_026",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "無理に1回で変換しようとするため、細かい特徴が平均化されて画像がぼやけやすいのです。",
+          "voiceText": "無理に1回で変換しようとするため、細かい特徴が平均化されて画像がぼやけやすいのです。",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_026.wav",
+          "hash": "7da27a4375f5c864",
+          "start": 192.3531,
+          "end": 198.4544,
+          "globalStart": 284.592,
+          "globalEnd": 290.6933,
+          "duration": 6.1013,
+          "mouthSpans": [
+            {
+              "start": 192.4731,
+              "end": 192.8931
+            },
+            {
+              "start": 193.0131,
+              "end": 194.6331
+            },
+            {
+              "start": 194.9331,
+              "end": 195.4731
+            },
+            {
+              "start": 195.5931,
+              "end": 198.2931
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c2_vae_blur"
+        },
+        {
+          "index": 27,
+          "id": "ch02_dgm_and_vae_027",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "question",
+          "se": null,
+          "caption": "1回の大ジャンプが無理なら、変換を何段階もの小さな一歩に刻めばいいんじゃないのだ？",
+          "voiceText": "1回の大ジャンプが無理なら、変換を何段階もの小さな一歩に刻めばいいんじゃないのだ？",
+          "audioFile": "audio/lines/ch02_dgm_and_vae_027.wav",
+          "hash": "356c172f964a31a7",
+          "start": 198.8044,
+          "end": 205.4497,
+          "globalStart": 291.0433,
+          "globalEnd": 297.6886,
+          "duration": 6.6453,
+          "mouthSpans": [
+            {
+              "start": 199.1644,
+              "end": 200.7844
+            },
+            {
+              "start": 201.2044,
+              "end": 202.1044
+            },
+            {
+              "start": 202.2244,
+              "end": 202.6444
+            },
+            {
+              "start": 202.7644,
+              "end": 203.1844
+            },
+            {
+              "start": 203.3644,
+              "end": 203.6044
+            },
+            {
+              "start": 203.7844,
+              "end": 205.2844
+            }
+          ],
+          "pauseAfter": 0,
+          "cue": "c2_zunda_bridge"
+        }
+      ]
+    },
+    {
+      "id": "ch03_hvae_to_ddpm",
+      "title": "3. 階層型VAEからDDPMへ：閉形式ワープの魔法",
+      "layout": "wide",
+      "start": 298.4386,
+      "end": 457.2234,
+      "duration": 158.7848,
+      "cues": {
+        "c3_hvae_intro": 0.45,
+        "c3_hvae_problem": 6.8727,
+        "c3_ddpm_3rules": 13.53,
+        "c3_rule1_dim": 19.9773,
+        "c3_rule3_prior": 28.1206,
+        "c3_forward_eq": 36.0613,
+        "c3_zunda_gauss_q": 44.756,
+        "c3_review_gauss": 51.8473,
+        "c3_review_sphere": 59.6813,
+        "c3_zunda_vp": 66.8473,
+        "c3_vp_answer": 74.952,
+        "c3_vp_math": 81.0687,
+        "c3_phase2_warp": 88.5694,
+        "c3_zunda_loop": 96.0127,
+        "c3_alpha_def": 102.7734,
+        "c3_repro_prop": 110.7994,
+        "c3_closed_form": 118.9747,
+        "c3_zunda_aha": 129.5967,
+        "c3_schedule_curve": 137.7974,
+        "c3_schedule_note": 144.5434,
+        "c3_zunda_ready4": 151.5601
+      },
+      "lines": [
+        {
+          "index": 1,
+          "id": "ch03_hvae_to_ddpm_001",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "まさにその発想で、潜在変数を $T$ 段階つないだものがマルコフ型階層VAE（HVAE）です。",
+          "voiceText": "まさにその発想で、潜在変数をティー段階つないだものがマルコフ型エイチブイエーイーです。",
+          "audioFile": "audio/lines/ch03_hvae_to_ddpm_001.wav",
+          "hash": "78a089317d137585",
+          "start": 0.45,
+          "end": 6.5727,
+          "globalStart": 298.8886,
+          "globalEnd": 305.0113,
+          "duration": 6.1227,
+          "mouthSpans": [
+            {
+              "start": 0.57,
+              "end": 1.77
+            },
+            {
+              "start": 2.19,
+              "end": 6.39
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c3_hvae_intro"
+        },
+        {
+          "index": 2,
+          "id": "ch03_hvae_to_ddpm_002",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "worry",
+          "se": null,
+          "caption": "ただ全段階のエンコーダとデコーダを同時に学ぶと、計算が重く学習も不安定になります。",
+          "voiceText": "ただ全段階のエンコーダとデコーダを同時に学ぶと、計算が重く学習も不安定になります。",
+          "audioFile": "audio/lines/ch03_hvae_to_ddpm_002.wav",
+          "hash": "977d232605ea303d",
+          "start": 6.8727,
+          "end": 13.23,
+          "globalStart": 305.3113,
+          "globalEnd": 311.6686,
+          "duration": 6.3573,
+          "mouthSpans": [
+            {
+              "start": 6.9927,
+              "end": 10.1127
+            },
+            {
+              "start": 10.5327,
+              "end": 13.0527
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c3_hvae_problem"
+        },
+        {
+          "index": 3,
+          "id": "ch03_hvae_to_ddpm_003",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "そこでDDPMは、エンコーダ側に3つの思い切った制約を入れて一気にシンプルにしました。",
+          "voiceText": "そこでディーディーピーエムは、エンコーダ側に3つの思い切った制約を入れて一気にシンプルにしました。",
+          "audioFile": "audio/lines/ch03_hvae_to_ddpm_003.wav",
+          "hash": "7a444afb235f7908",
+          "start": 13.53,
+          "end": 19.7273,
+          "globalStart": 311.9686,
+          "globalEnd": 318.1659,
+          "duration": 6.1973,
+          "mouthSpans": [
+            {
+              "start": 13.65,
+              "end": 15.03
+            },
+            {
+              "start": 15.39,
+              "end": 18.27
+            },
+            {
+              "start": 18.39,
+              "end": 19.65
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c3_ddpm_3rules"
+        },
+        {
+          "index": 4,
+          "id": "ch03_hvae_to_ddpm_004",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "①各ステップの $\\x_t$ は元画像 $\\x_0$ と同じ次元を保ち、②前向き処理は固定のノイズ付加にします。",
+          "voiceText": "第1に各ステップのエックスティーは元画像エックスゼロと同じ次元を保ち、第2に前向き処理は固定のノイズ付加にします。",
+          "audioFile": "audio/lines/ch03_hvae_to_ddpm_004.wav",
+          "hash": "d9d7948bacc805ac",
+          "start": 19.9773,
+          "end": 27.8706,
+          "globalStart": 318.4159,
+          "globalEnd": 326.3092,
+          "duration": 7.8933,
+          "mouthSpans": [
+            {
+              "start": 20.0973,
+              "end": 21.4773
+            },
+            {
+              "start": 21.5973,
+              "end": 24.6573
+            },
+            {
+              "start": 25.0173,
+              "end": 27.0573
+            },
+            {
+              "start": 27.1773,
+              "end": 27.6573
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c3_rule1_dim"
+        },
+        {
+          "index": 5,
+          "id": "ch03_hvae_to_ddpm_005",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "③十分なステップ $T$ を重ねた終点 $\\x_T$ が標準正規分布 $\\N(\\mathbf{0},\\mathbf{I})$ に届くよう設計します。",
+          "voiceText": "第3に十分なステップティーを重ねた終点エックスティーが標準正規分布エヌかっこゼロ、アイに届くよう設計します。",
+          "audioFile": "audio/lines/ch03_hvae_to_ddpm_005.wav",
+          "hash": "32d37ceb3ee644a7",
+          "start": 28.1206,
+          "end": 35.8113,
+          "globalStart": 326.5592,
+          "globalEnd": 334.2499,
+          "duration": 7.6907,
+          "mouthSpans": [
+            {
+              "start": 28.2406,
+              "end": 29.5606
+            },
+            {
+              "start": 29.6806,
+              "end": 33.7006
+            },
+            {
+              "start": 34.0606,
+              "end": 35.6206
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c3_rule3_prior"
+        },
+        {
+          "index": 6,
+          "id": "ch03_hvae_to_ddpm_006",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "1ステップの前向き遷移は $q(\\x_t\\mid\\x_{t-1}) = \\N(\\sqrt{1-\\beta_t}\\,\\x_{t-1},\\, \\beta_t\\mathbf{I})$ です。",
+          "voiceText": "1ステップの前向き遷移キューは、平均ルートいちひくベータティー掛けるエックスティーひくいち、分散ベータティーアイの正規分布です。",
+          "audioFile": "audio/lines/ch03_hvae_to_ddpm_006.wav",
+          "hash": "561e83b4ba564c7d",
+          "start": 36.0613,
+          "end": 44.456,
+          "globalStart": 334.4999,
+          "globalEnd": 342.8946,
+          "duration": 8.3947,
+          "mouthSpans": [
+            {
+              "start": 36.1813,
+              "end": 36.6013
+            },
+            {
+              "start": 36.7213,
+              "end": 38.1013
+            },
+            {
+              "start": 38.4613,
+              "end": 39.4213
+            },
+            {
+              "start": 39.6013,
+              "end": 40.6213
+            },
+            {
+              "start": 40.7413,
+              "end": 41.1613
+            },
+            {
+              "start": 41.2813,
+              "end": 41.6413
+            },
+            {
+              "start": 42.1213,
+              "end": 44.2813
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c3_forward_eq"
+        },
+        {
+          "index": 7,
+          "id": "ch03_hvae_to_ddpm_007",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "question",
+          "se": null,
+          "caption": "ちょっと待って！正規分布の後ろにある太字の「$\\mathbf{I}$」って何なのだ？高校では見なかったのだ。",
+          "voiceText": "ちょっと待って！正規分布の後ろにある太字のアイって何なのだ？高校では見なかったのだ。",
+          "audioFile": "audio/lines/ch03_hvae_to_ddpm_007.wav",
+          "hash": "f66356b954174c30",
+          "start": 44.756,
+          "end": 51.4973,
+          "globalStart": 343.1946,
+          "globalEnd": 349.9359,
+          "duration": 6.7413,
+          "mouthSpans": [
+            {
+              "start": 44.936,
+              "end": 45.056
+            },
+            {
+              "start": 45.176,
+              "end": 45.416
+            },
+            {
+              "start": 45.536,
+              "end": 45.656
+            },
+            {
+              "start": 46.196,
+              "end": 46.676
+            },
+            {
+              "start": 46.796,
+              "end": 47.696
+            },
+            {
+              "start": 47.876,
+              "end": 48.416
+            },
+            {
+              "start": 48.536,
+              "end": 49.376
+            },
+            {
+              "start": 49.796,
+              "end": 51.356
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c3_zunda_gauss_q"
+        },
+        {
+          "index": 8,
+          "id": "ch03_hvae_to_ddpm_008",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "大学数学ミニ復習です。$\\mathbf{I}$ は単位行列で、全ピクセルに独立かつ同じ強さのノイズを足す印です。",
+          "voiceText": "大学数学ミニ復習です。アイは単位行列で、全ピクセルに独立かつ同じ強さのノイズを足す印です。",
+          "audioFile": "audio/lines/ch03_hvae_to_ddpm_008.wav",
+          "hash": "56473ed9c5aa05ca",
+          "start": 51.8473,
+          "end": 59.4313,
+          "globalStart": 350.2859,
+          "globalEnd": 357.8699,
+          "duration": 7.584,
+          "mouthSpans": [
+            {
+              "start": 51.9673,
+              "end": 53.1073
+            },
+            {
+              "start": 53.2273,
+              "end": 53.7073
+            },
+            {
+              "start": 54.0673,
+              "end": 55.3273
+            },
+            {
+              "start": 55.8073,
+              "end": 59.2273
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c3_review_gauss"
+        },
+        {
+          "index": 9,
+          "id": "ch03_hvae_to_ddpm_009",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "1次元の鐘型カーブを多次元へ広げた、どの方向にも均等な丸いノイズの雲をイメージしてください。",
+          "voiceText": "1次元の鐘型カーブを多次元へ広げた、どの方向にも均等な丸いノイズの雲をイメージしてください。",
+          "audioFile": "audio/lines/ch03_hvae_to_ddpm_009.wav",
+          "hash": "bc57411d9bf699d7",
+          "start": 59.6813,
+          "end": 66.4973,
+          "globalStart": 358.1199,
+          "globalEnd": 364.9359,
+          "duration": 6.816,
+          "mouthSpans": [
+            {
+              "start": 59.8013,
+              "end": 62.4413
+            },
+            {
+              "start": 62.7413,
+              "end": 66.4013
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c3_review_sphere"
+        },
+        {
+          "index": 10,
+          "id": "ch03_hvae_to_ddpm_010",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "question",
+          "se": null,
+          "caption": "なるほど、全画素に均等なノイズなのだ！でも平均に $\\sqrt{1-\\beta_t}$ を掛けるのはどうしてなのだ？",
+          "voiceText": "なるほど、全画素に均等なノイズなのだ！でも平均にルートいちひくベータティーを掛けるのはどうしてなのだ？",
+          "audioFile": "audio/lines/ch03_hvae_to_ddpm_010.wav",
+          "hash": "8ea23190d6dbb553",
+          "start": 66.8473,
+          "end": 74.602,
+          "globalStart": 365.2859,
+          "globalEnd": 373.0406,
+          "duration": 7.7547,
+          "mouthSpans": [
+            {
+              "start": 66.9673,
+              "end": 67.5073
+            },
+            {
+              "start": 67.9873,
+              "end": 68.5873
+            },
+            {
+              "start": 68.7073,
+              "end": 70.0273
+            },
+            {
+              "start": 70.3873,
+              "end": 70.8673
+            },
+            {
+              "start": 70.9873,
+              "end": 71.7073
+            },
+            {
+              "start": 72.0073,
+              "end": 72.7873
+            },
+            {
+              "start": 72.9673,
+              "end": 73.3273
+            },
+            {
+              "start": 73.5073,
+              "end": 74.4073
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c3_zunda_vp"
+        },
+        {
+          "index": 11,
+          "id": "ch03_hvae_to_ddpm_011",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "もし掛けずにノイズを足し続けると、ステップごとに分散が膨らみ続けて発散するからです。",
+          "voiceText": "もし掛けずにノイズを足し続けると、ステップごとに分散が膨らみ続けてはっさんするからです。",
+          "audioFile": "audio/lines/ch03_hvae_to_ddpm_011.wav",
+          "hash": "6dc13d6de56148a6",
+          "start": 74.952,
+          "end": 80.8187,
+          "globalStart": 373.3906,
+          "globalEnd": 379.2573,
+          "duration": 5.8667,
+          "mouthSpans": [
+            {
+              "start": 75.072,
+              "end": 76.992
+            },
+            {
+              "start": 77.592,
+              "end": 77.712
+            },
+            {
+              "start": 77.832,
+              "end": 78.792
+            },
+            {
+              "start": 78.912,
+              "end": 80.652
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c3_vp_answer"
+        },
+        {
+          "index": 12,
+          "id": "ch03_hvae_to_ddpm_012",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "二乗の和 $(\\sqrt{1-\\beta_t})^2 + (\\sqrt{\\beta_t})^2 = 1$ により、全体の分散を常に1へ保っています。",
+          "voiceText": "二乗の和、いちひくベータティープラスベータティーイコール1により、全体の分散を常に1へ保っています。",
+          "audioFile": "audio/lines/ch03_hvae_to_ddpm_012.wav",
+          "hash": "9d795aa4d5d7e775",
+          "start": 81.0687,
+          "end": 88.1194,
+          "globalStart": 379.5073,
+          "globalEnd": 386.558,
+          "duration": 7.0507,
+          "mouthSpans": [
+            {
+              "start": 81.1887,
+              "end": 81.7887
+            },
+            {
+              "start": 82.0287,
+              "end": 84.9687
+            },
+            {
+              "start": 85.4487,
+              "end": 87.9087
+            }
+          ],
+          "pauseAfter": 0.45,
+          "cue": "c3_vp_math"
+        },
+        {
+          "index": 13,
+          "id": "ch03_hvae_to_ddpm_013",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "さらにこの固定ルールには、学習を劇的に速くする「一発ワープ閉形式」の魔法があります。",
+          "voiceText": "さらにこの固定ルールには、学習を劇的に速くする「一発ワープへいけいしき」の魔法があります。",
+          "audioFile": "audio/lines/ch03_hvae_to_ddpm_013.wav",
+          "hash": "548f1b92c10ff517",
+          "start": 88.5694,
+          "end": 95.6627,
+          "globalStart": 387.008,
+          "globalEnd": 394.1013,
+          "duration": 7.0933,
+          "mouthSpans": [
+            {
+              "start": 88.6894,
+              "end": 90.1894
+            },
+            {
+              "start": 90.4894,
+              "end": 91.1494
+            },
+            {
+              "start": 91.2694,
+              "end": 92.1694
+            },
+            {
+              "start": 92.8294,
+              "end": 94.1494
+            },
+            {
+              "start": 94.5094,
+              "end": 95.4694
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c3_phase2_warp"
+        },
+        {
+          "index": 14,
+          "id": "ch03_hvae_to_ddpm_014",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "worry",
+          "se": null,
+          "caption": "でもステップ $T$ が1000回あったら、学習のたびに1000回順番に足すのは大変そうなのだ。",
+          "voiceText": "でもステップティーが1000回あったら、学習のたびに1000回順番に足すのは大変そうなのだ。",
+          "audioFile": "audio/lines/ch03_hvae_to_ddpm_014.wav",
+          "hash": "1731eb80f507349d",
+          "start": 96.0127,
+          "end": 102.4234,
+          "globalStart": 394.4513,
+          "globalEnd": 400.862,
+          "duration": 6.4107,
+          "mouthSpans": [
+            {
+              "start": 96.1327,
+              "end": 96.4327
+            },
+            {
+              "start": 96.5527,
+              "end": 96.6727
+            },
+            {
+              "start": 96.7927,
+              "end": 97.2127
+            },
+            {
+              "start": 97.3927,
+              "end": 97.8727
+            },
+            {
+              "start": 97.9927,
+              "end": 98.2327
+            },
+            {
+              "start": 98.7727,
+              "end": 100.7527
+            },
+            {
+              "start": 100.8727,
+              "end": 101.1127
+            },
+            {
+              "start": 101.2927,
+              "end": 101.5927
+            },
+            {
+              "start": 101.7127,
+              "end": 102.2527
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c3_zunda_loop"
+        },
+        {
+          "index": 15,
+          "id": "ch03_hvae_to_ddpm_015",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "そこで $\\alpha_t = 1 - \\beta_t$、さらにその累積積を $\\abar_t$ とおいて、2ステップ分を展開しましょう。",
+          "voiceText": "そこでアルファティーイコールいちひくベータティー、さらにその累積積をアルファバーティーとおいて、2ステップ分を展開しましょう。",
+          "audioFile": "audio/lines/ch03_hvae_to_ddpm_015.wav",
+          "hash": "eddfafd9dd5f9ee1",
+          "start": 102.7734,
+          "end": 110.5494,
+          "globalStart": 401.212,
+          "globalEnd": 408.988,
+          "duration": 7.776,
+          "mouthSpans": [
+            {
+              "start": 102.8934,
+              "end": 104.4534
+            },
+            {
+              "start": 104.6334,
+              "end": 105.2334
+            },
+            {
+              "start": 105.7734,
+              "end": 108.3534
+            },
+            {
+              "start": 108.6534,
+              "end": 110.4534
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c3_alpha_def"
+        },
+        {
+          "index": 16,
+          "id": "ch03_hvae_to_ddpm_016",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "独立な正規乱数の和は分散が足し算になり、展開すると途中の $+\\alpha_2$ と $-\\alpha_2$ が綺麗に消えます！",
+          "voiceText": "独立な正規乱数の和は分散が足し算になり、展開すると途中のプラスアルファツーとマイナスアルファツーが綺麗に消えます！",
+          "audioFile": "audio/lines/ch03_hvae_to_ddpm_016.wav",
+          "hash": "50cdbdf2cdf38601",
+          "start": 110.7994,
+          "end": 118.7247,
+          "globalStart": 409.238,
+          "globalEnd": 417.1633,
+          "duration": 7.9253,
+          "mouthSpans": [
+            {
+              "start": 110.9194,
+              "end": 113.9194
+            },
+            {
+              "start": 114.3994,
+              "end": 118.5394
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c3_repro_prop"
+        },
+        {
+          "index": 17,
+          "id": "ch03_hvae_to_ddpm_017",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "これを $t$ 回続けると、一発ワープ式 $\\x_t = \\sqrt{\\abar_t}\\,\\x_0 + \\sqrt{1-\\abar_t}\\,\\eps$ が得られます。",
+          "voiceText": "これをティー回続けると、一発ワープ式エックスティーイコール、ルートアルファバーティー掛けるエックスゼロ、たすルートいちひくアルファバーティー掛けるイプシロンが得られます。",
+          "audioFile": "audio/lines/ch03_hvae_to_ddpm_017.wav",
+          "hash": "abd86d4456887ad3",
+          "start": 118.9747,
+          "end": 129.2467,
+          "globalStart": 417.4133,
+          "globalEnd": 427.6853,
+          "duration": 10.272,
+          "mouthSpans": [
+            {
+              "start": 119.0947,
+              "end": 120.4747
+            },
+            {
+              "start": 120.9547,
+              "end": 123.1147
+            },
+            {
+              "start": 123.5347,
+              "end": 125.0347
+            },
+            {
+              "start": 125.1547,
+              "end": 125.5747
+            },
+            {
+              "start": 125.9347,
+              "end": 126.6547
+            },
+            {
+              "start": 126.8347,
+              "end": 129.0547
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c3_closed_form"
+        },
+        {
+          "index": 18,
+          "id": "ch03_hvae_to_ddpm_018",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "surprise",
+          "se": null,
+          "caption": "うわあ！途中の $\\alpha_2$ がスパッと打ち消し合って、$\\x_0$ から任意の $\\x_t$ へ一発で飛べるのだ！",
+          "voiceText": "うわあ！途中のアルファツーがスパッと打ち消し合って、エックスゼロから任意のエックスティーへ一発で飛べるのだ！",
+          "audioFile": "audio/lines/ch03_hvae_to_ddpm_018.wav",
+          "hash": "4c236dc477f9fb0f",
+          "start": 129.5967,
+          "end": 137.4474,
+          "globalStart": 428.0353,
+          "globalEnd": 435.886,
+          "duration": 7.8507,
+          "mouthSpans": [
+            {
+              "start": 129.7767,
+              "end": 130.1367
+            },
+            {
+              "start": 130.9767,
+              "end": 131.6367
+            },
+            {
+              "start": 131.7567,
+              "end": 131.9967
+            },
+            {
+              "start": 132.1767,
+              "end": 132.2967
+            },
+            {
+              "start": 132.4167,
+              "end": 132.5367
+            },
+            {
+              "start": 132.7167,
+              "end": 133.3167
+            },
+            {
+              "start": 134.0967,
+              "end": 135.2967
+            },
+            {
+              "start": 135.7767,
+              "end": 136.1367
+            },
+            {
+              "start": 136.2567,
+              "end": 136.3767
+            },
+            {
+              "start": 136.4967,
+              "end": 136.6167
+            },
+            {
+              "start": 136.7967,
+              "end": 137.2767
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c3_zunda_aha"
+        },
+        {
+          "index": 19,
+          "id": "ch03_hvae_to_ddpm_019",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "この $\\abar_t$ を 1 から 0 へ滑らかに下げることで、元画像が徐々に純粋なノイズへ溶けていきます。",
+          "voiceText": "このアルファバーティーを1から0へ滑らかに下げることで、元画像が徐々に純粋なノイズへ溶けていきます。",
+          "audioFile": "audio/lines/ch03_hvae_to_ddpm_019.wav",
+          "hash": "4d7041b446b4a4af",
+          "start": 137.7974,
+          "end": 144.2934,
+          "globalStart": 436.236,
+          "globalEnd": 442.732,
+          "duration": 6.496,
+          "mouthSpans": [
+            {
+              "start": 137.9774,
+              "end": 141.0374
+            },
+            {
+              "start": 141.3374,
+              "end": 144.0974
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c3_schedule_curve"
+        },
+        {
+          "index": 20,
+          "id": "ch03_hvae_to_ddpm_020",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "前向きの破壊準備はこれで完了です。いよいよ次は「逆向きの復元」のELBOを解きましょう。",
+          "voiceText": "前向きの破壊準備はこれで完了です。いよいよ次は「逆向きの復元」のエルボを解きましょう。",
+          "audioFile": "audio/lines/ch03_hvae_to_ddpm_020.wav",
+          "hash": "f9128e1dbdf3582a",
+          "start": 144.5434,
+          "end": 151.2101,
+          "globalStart": 442.982,
+          "globalEnd": 449.6487,
+          "duration": 6.6667,
+          "mouthSpans": [
+            {
+              "start": 144.6634,
+              "end": 146.9434
+            },
+            {
+              "start": 147.4234,
+              "end": 148.2634
+            },
+            {
+              "start": 148.5634,
+              "end": 149.1634
+            },
+            {
+              "start": 149.3434,
+              "end": 149.5834
+            },
+            {
+              "start": 150.0034,
+              "end": 151.0834
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c3_schedule_note"
+        },
+        {
+          "index": 21,
+          "id": "ch03_hvae_to_ddpm_021",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "固定ガウスにしたおかげで一発ワープが手に入ったのだ！逆向きの復元も楽しみなのだ！",
+          "voiceText": "固定ガウスにしたおかげで一発ワープが手に入ったのだ！逆向きの復元も楽しみなのだ！",
+          "audioFile": "audio/lines/ch03_hvae_to_ddpm_021.wav",
+          "hash": "7b3a0139926a0b6f",
+          "start": 151.5601,
+          "end": 158.0348,
+          "globalStart": 449.9987,
+          "globalEnd": 456.4734,
+          "duration": 6.4747,
+          "mouthSpans": [
+            {
+              "start": 151.8601,
+              "end": 152.3401
+            },
+            {
+              "start": 152.4601,
+              "end": 153.4201
+            },
+            {
+              "start": 153.5401,
+              "end": 154.0201
+            },
+            {
+              "start": 154.3201,
+              "end": 155.2801
+            },
+            {
+              "start": 155.8801,
+              "end": 156.3601
+            },
+            {
+              "start": 156.4801,
+              "end": 157.8601
+            }
+          ],
+          "pauseAfter": 0,
+          "cue": "c3_zunda_ready4"
+        }
+      ]
+    },
+    {
+      "id": "ch04_elbo_breakdown",
+      "title": "4. ELBOの分解と単純化：なぜ「ノイズ予測」だけで勝てるのか",
+      "layout": "default",
+      "start": 457.2234,
+      "end": 634.1661,
+      "duration": 176.9427,
+      "cues": {
+        "c4_elbo_start": 0.45,
+        "c4_elbo_3terms": 7.2247,
+        "c4_lt_drop": 16.3067,
+        "c4_lt1_core": 23.0954,
+        "c4_zunda_stuck": 30.3787,
+        "c4_x0_trick": 36.3074,
+        "c4_bayes_post": 43.8854,
+        "c4_bayes_calc": 51.7941,
+        "c4_phase2_mu": 59.2734,
+        "c4_mu_interp": 65.5714,
+        "c4_mu_colors": 72.6161,
+        "c4_mu_to_eps": 79.6894,
+        "c4_gauss_kl": 87.5127,
+        "c4_zunda_mse": 94.06,
+        "c4_tsumugi_cutin": 101.7527,
+        "c4_tsumugi_follow": 109.768,
+        "c4_phase3_simple": 116.5893,
+        "c4_equiv_tri": 123.7193,
+        "c4_wt_formula": 133.7153,
+        "c4_wt_spike": 140.504,
+        "c4_wt_meaning": 147.1967,
+        "c4_lsimple_win": 153.726,
+        "c4_fid_vs_nll": 160.4507,
+        "c4_zunda_simple": 168.6194
+      },
+      "lines": [
+        {
+          "index": 1,
+          "id": "ch04_elbo_breakdown_001",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "ここが第1回の最大の山場です。DDPMのELBOを展開して3つの項に分けてみましょう。",
+          "voiceText": "ここが第1回の最大の山場です。ディーディーピーエムのエルボを展開して3つの項に分けてみましょう。",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_001.wav",
+          "hash": "f4b9df2426b50e83",
+          "start": 0.45,
+          "end": 6.9247,
+          "globalStart": 457.6734,
+          "globalEnd": 464.1481,
+          "duration": 6.4747,
+          "mouthSpans": [
+            {
+              "start": 0.57,
+              "end": 1.23
+            },
+            {
+              "start": 1.35,
+              "end": 2.73
+            },
+            {
+              "start": 3.15,
+              "end": 5.31
+            },
+            {
+              "start": 5.43,
+              "end": 6.81
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c4_elbo_start"
+        },
+        {
+          "index": 2,
+          "id": "ch04_elbo_breakdown_002",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "マルコフ性で整理すると、終端項 $L_T$、各時刻のKLの和 $L_{t-1}$、最終復元 $L_0$ に分かれます。",
+          "voiceText": "マルコフ性で整理すると、終端項エルティー、各時刻のケーエルの和エルティーマイナスワン、最終復元エルゼロに分かれます。",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_002.wav",
+          "hash": "309cffd57baa660e",
+          "start": 7.2247,
+          "end": 16.0567,
+          "globalStart": 464.4481,
+          "globalEnd": 473.2801,
+          "duration": 8.832,
+          "mouthSpans": [
+            {
+              "start": 7.3447,
+              "end": 8.8447
+            },
+            {
+              "start": 9.3247,
+              "end": 10.4047
+            },
+            {
+              "start": 10.8847,
+              "end": 13.4047
+            },
+            {
+              "start": 13.9447,
+              "end": 15.8647
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c4_elbo_3terms"
+        },
+        {
+          "index": 3,
+          "id": "ch04_elbo_breakdown_003",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "まず終端項 $L_T$ は学習パラメータ $\\theta$ を含まない定数なので、最適化からスパッと消せます。",
+          "voiceText": "まず終端項エルティーは学習パラメータシータを含まない定数なので、最適化からスパッと消せます。",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_003.wav",
+          "hash": "a7fe3e0f4c89546f",
+          "start": 16.3067,
+          "end": 22.8454,
+          "globalStart": 473.5301,
+          "globalEnd": 480.0688,
+          "duration": 6.5387,
+          "mouthSpans": [
+            {
+              "start": 16.4267,
+              "end": 19.3667
+            },
+            {
+              "start": 19.4867,
+              "end": 20.6867
+            },
+            {
+              "start": 21.1067,
+              "end": 21.4067
+            },
+            {
+              "start": 21.5267,
+              "end": 21.8267
+            },
+            {
+              "start": 21.9467,
+              "end": 22.6067
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c4_lt_drop"
+        },
+        {
+          "index": 4,
+          "id": "ch04_elbo_breakdown_004",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "核心は中間の $L_{t-1}$、つまり真の逆遷移 $q(\\x_{t-1}\\mid\\x_t)$ とモデル $p_\\theta$ を合わせるKL項です。",
+          "voiceText": "核心は中間のエルティーマイナスワン、つまり真の逆遷移キューとモデルピーシータを合わせるケーエル項です。",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_004.wav",
+          "hash": "27681cd084f1fc6f",
+          "start": 23.0954,
+          "end": 30.0287,
+          "globalStart": 480.3188,
+          "globalEnd": 487.2521,
+          "duration": 6.9333,
+          "mouthSpans": [
+            {
+              "start": 23.2154,
+              "end": 25.4954
+            },
+            {
+              "start": 25.9754,
+              "end": 29.8754
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c4_lt1_core"
+        },
+        {
+          "index": 5,
+          "id": "ch04_elbo_breakdown_005",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "worry",
+          "se": null,
+          "caption": "ちょっと待って！真の逆遷移 $q(\\x_{t-1}\\mid\\x_t)$ って全データ分布がないと計算できないのだ！",
+          "voiceText": "ちょっと待って！真の逆遷移キューは全データ分布がないと計算できないのだ！",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_005.wav",
+          "hash": "339ef585eb3586d1",
+          "start": 30.3787,
+          "end": 35.9574,
+          "globalStart": 487.6021,
+          "globalEnd": 493.1808,
+          "duration": 5.5787,
+          "mouthSpans": [
+            {
+              "start": 30.4987,
+              "end": 30.6787
+            },
+            {
+              "start": 30.7987,
+              "end": 31.0387
+            },
+            {
+              "start": 31.1587,
+              "end": 31.2787
+            },
+            {
+              "start": 31.6987,
+              "end": 31.9987
+            },
+            {
+              "start": 32.3587,
+              "end": 32.5987
+            },
+            {
+              "start": 32.7187,
+              "end": 33.0187
+            },
+            {
+              "start": 33.1387,
+              "end": 33.8587
+            },
+            {
+              "start": 33.9787,
+              "end": 34.5187
+            },
+            {
+              "start": 34.6387,
+              "end": 35.7787
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c4_zunda_stuck"
+        },
+        {
+          "index": 6,
+          "id": "ch04_elbo_breakdown_006",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "素晴らしい指摘です！そこで「元の正解画像 $\\x_0$ を条件に固定する」という鮮やかな手を使います。",
+          "voiceText": "素晴らしい指摘です！そこで「元の正解画像エックスゼロを条件に固定する」という鮮やかな手を使います。",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_006.wav",
+          "hash": "0e8b000aa7f1505b",
+          "start": 36.3074,
+          "end": 43.6354,
+          "globalStart": 493.5308,
+          "globalEnd": 500.8588,
+          "duration": 7.328,
+          "mouthSpans": [
+            {
+              "start": 36.4274,
+              "end": 37.4474
+            },
+            {
+              "start": 37.8674,
+              "end": 38.2274
+            },
+            {
+              "start": 38.5274,
+              "end": 40.8674
+            },
+            {
+              "start": 40.9874,
+              "end": 41.4674
+            },
+            {
+              "start": 41.8874,
+              "end": 43.4474
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c4_x0_trick"
+        },
+        {
+          "index": 7,
+          "id": "ch04_elbo_breakdown_007",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "高校のベイズの定理を適用すると、未知の逆向き確率が「知っている前向き確率3つの比」に変わります。",
+          "voiceText": "高校のベイズの定理を適用すると、未知の逆向き確率が「知っている前向き確率3つの比」に変わります。",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_007.wav",
+          "hash": "6d87e9c4bbacf59a",
+          "start": 43.8854,
+          "end": 51.5441,
+          "globalStart": 501.1088,
+          "globalEnd": 508.7675,
+          "duration": 7.6587,
+          "mouthSpans": [
+            {
+              "start": 44.0654,
+              "end": 46.2854
+            },
+            {
+              "start": 46.6454,
+              "end": 47.3654
+            },
+            {
+              "start": 47.4854,
+              "end": 48.0854
+            },
+            {
+              "start": 48.3854,
+              "end": 50.3654
+            },
+            {
+              "start": 50.7254,
+              "end": 51.3254
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c4_bayes_post"
+        },
+        {
+          "index": 8,
+          "id": "ch04_elbo_breakdown_008",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "前向き確率はすべてガウス分布なので、指数を平方完成すれば厳密な逆事後分布もガウスになります。",
+          "voiceText": "前向き確率はすべてガウス分布なので、指数をへいほうかんせいすればげんみつな逆じごぶんぷもガウスになります。",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_008.wav",
+          "hash": "a264e0d72c59f23b",
+          "start": 51.7941,
+          "end": 58.8234,
+          "globalStart": 509.0175,
+          "globalEnd": 516.0468,
+          "duration": 7.0293,
+          "mouthSpans": [
+            {
+              "start": 51.9141,
+              "end": 54.2541
+            },
+            {
+              "start": 54.6741,
+              "end": 58.6341
+            }
+          ],
+          "pauseAfter": 0.45,
+          "cue": "c4_bayes_calc"
+        },
+        {
+          "index": 9,
+          "id": "ch04_elbo_breakdown_009",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "では、その厳密な逆事後分布の平均 $\\mutilde_t$ がどんな意味を持つか図解で見てみましょう。",
+          "voiceText": "では、その厳密な逆事後分布の平均ミューチルダティーがどんな意味を持つか図解で見てみましょう。",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_009.wav",
+          "hash": "346b88c79685ef61",
+          "start": 59.2734,
+          "end": 65.3214,
+          "globalStart": 516.4968,
+          "globalEnd": 522.5448,
+          "duration": 6.048,
+          "mouthSpans": [
+            {
+              "start": 59.3934,
+              "end": 59.6934
+            },
+            {
+              "start": 59.9934,
+              "end": 65.2134
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c4_phase2_mu"
+        },
+        {
+          "index": 10,
+          "id": "ch04_elbo_breakdown_010",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "見た目は少し厳つい式ですが、本質は高校数学の「ベクトル内分点」とまったく同じです！",
+          "voiceText": "見た目は少し厳つい式ですが、本質は高校数学の「ベクトルないぶんてん」とまったく同じです！",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_010.wav",
+          "hash": "5d093e2f986f2b9a",
+          "start": 65.5714,
+          "end": 72.3661,
+          "globalStart": 522.7948,
+          "globalEnd": 529.5895,
+          "duration": 6.7947,
+          "mouthSpans": [
+            {
+              "start": 65.6914,
+              "end": 67.5514
+            },
+            {
+              "start": 67.7914,
+              "end": 69.3514
+            },
+            {
+              "start": 69.7714,
+              "end": 69.8914
+            },
+            {
+              "start": 70.0114,
+              "end": 70.7914
+            },
+            {
+              "start": 71.1514,
+              "end": 72.2314
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c4_mu_interp"
+        },
+        {
+          "index": 11,
+          "id": "ch04_elbo_breakdown_011",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "ゴール $\\x_0$（緑）へ引く重みと、現在地 $\\x_t$（黄）に残る重みを足し合わせた点が次の一歩です。",
+          "voiceText": "ゴール、エックスゼロへ引く重みと、現在地エックスティーに残る重みを足し合わせた点が次の一歩です。",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_011.wav",
+          "hash": "606c2df837889409",
+          "start": 72.6161,
+          "end": 79.3894,
+          "globalStart": 529.8395,
+          "globalEnd": 536.6128,
+          "duration": 6.7733,
+          "mouthSpans": [
+            {
+              "start": 72.7361,
+              "end": 73.0961
+            },
+            {
+              "start": 73.4561,
+              "end": 73.5761
+            },
+            {
+              "start": 73.6961,
+              "end": 74.2361
+            },
+            {
+              "start": 74.3561,
+              "end": 74.9561
+            },
+            {
+              "start": 75.3761,
+              "end": 78.8561
+            },
+            {
+              "start": 78.9761,
+              "end": 79.2161
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c4_mu_colors"
+        },
+        {
+          "index": 12,
+          "id": "ch04_elbo_breakdown_012",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "さらに一発ワープ式で $\\x_0$ を消去すると、「今の $\\x_t$ からノイズ $\\eps$ を少し引く式」に化けます！",
+          "voiceText": "さらに一発ワープ式でエックスゼロを消去すると、「今のエックスティーからノイズイプシロンを少し引く式」に化けます！",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_012.wav",
+          "hash": "12be8fd4a44c3d4f",
+          "start": 79.6894,
+          "end": 87.2627,
+          "globalStart": 536.9128,
+          "globalEnd": 544.4861,
+          "duration": 7.5733,
+          "mouthSpans": [
+            {
+              "start": 79.8094,
+              "end": 80.2294
+            },
+            {
+              "start": 80.3494,
+              "end": 81.3694
+            },
+            {
+              "start": 81.4894,
+              "end": 82.7494
+            },
+            {
+              "start": 83.1694,
+              "end": 83.5894
+            },
+            {
+              "start": 83.7094,
+              "end": 85.5694
+            },
+            {
+              "start": 85.8094,
+              "end": 85.9294
+            },
+            {
+              "start": 86.5294,
+              "end": 87.0694
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c4_mu_to_eps"
+        },
+        {
+          "index": 13,
+          "id": "ch04_elbo_breakdown_013",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "分散を固定すればガウス間のKLは平均の二乗誤差に落ち、ノイズを当てるだけで済むのです。",
+          "voiceText": "分散を固定すればガウス間のケーエルは平均のにじょうごさに落ち、ノイズを当てるだけで済むのです。",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_013.wav",
+          "hash": "3f46e75716e1e4ce",
+          "start": 87.5127,
+          "end": 93.71,
+          "globalStart": 544.7361,
+          "globalEnd": 550.9334,
+          "duration": 6.1973,
+          "mouthSpans": [
+            {
+              "start": 87.6327,
+              "end": 91.6527
+            },
+            {
+              "start": 91.9527,
+              "end": 93.5727
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c4_gauss_kl"
+        },
+        {
+          "index": 14,
+          "id": "ch04_elbo_breakdown_014",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "surprise",
+          "se": null,
+          "caption": "うわあ！複雑なKLダイバージェンスが、内分点とノイズ引き算の二乗誤差に変わったのだ！",
+          "voiceText": "うわあ！複雑なケーエルダイバージェンスが、ないぶんてんとノイズ引き算のにじょうごさに変わったのだ！",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_014.wav",
+          "hash": "15c4eebbdc03b6c7",
+          "start": 94.06,
+          "end": 101.3027,
+          "globalStart": 551.2834,
+          "globalEnd": 558.5261,
+          "duration": 7.2427,
+          "mouthSpans": [
+            {
+              "start": 94.3,
+              "end": 94.6
+            },
+            {
+              "start": 95.5,
+              "end": 95.74
+            },
+            {
+              "start": 95.86,
+              "end": 97.12
+            },
+            {
+              "start": 97.3,
+              "end": 97.48
+            },
+            {
+              "start": 97.78,
+              "end": 98.98
+            },
+            {
+              "start": 99.16,
+              "end": 99.7
+            },
+            {
+              "start": 99.82,
+              "end": 100.36
+            },
+            {
+              "start": 100.54,
+              "end": 101.14
+            }
+          ],
+          "pauseAfter": 0.45,
+          "cue": "c4_zunda_mse"
+        },
+        {
+          "index": 15,
+          "id": "ch04_elbo_breakdown_015",
+          "speaker": "tsumugi",
+          "speakerName": "春日部つむぎ",
+          "style": "normal",
+          "speakerId": 8,
+          "mode": "cutin",
+          "emotion": "sharp",
+          "se": null,
+          "caption": "ねえ、理論では平均 $\\boldsymbol{\\mu}_\\theta$ を予測してるのに、実際のDDPMはノイズ $\\eps_\\theta$ を予測するよね？",
+          "voiceText": "ねえ、理論では平均ミューシータを予測してるのに、実際のディーディーピーエムはノイズイプシロンシータを予測するよね？",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_015.wav",
+          "hash": "953919e33f9d0815",
+          "start": 101.7527,
+          "end": 109.518,
+          "globalStart": 558.9761,
+          "globalEnd": 566.7414,
+          "duration": 7.7653,
+          "mouthSpans": [
+            {
+              "start": 101.8727,
+              "end": 102.1127
+            },
+            {
+              "start": 102.8927,
+              "end": 103.3727
+            },
+            {
+              "start": 103.4927,
+              "end": 105.2927
+            },
+            {
+              "start": 105.7727,
+              "end": 107.9927
+            },
+            {
+              "start": 108.1127,
+              "end": 108.6527
+            },
+            {
+              "start": 108.8327,
+              "end": 109.3127
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c4_tsumugi_cutin"
+        },
+        {
+          "index": 16,
+          "id": "ch04_elbo_breakdown_016",
+          "speaker": "tsumugi",
+          "speakerName": "春日部つむぎ",
+          "style": "normal",
+          "speakerId": 8,
+          "mode": "cutin",
+          "emotion": "worry",
+          "se": null,
+          "caption": "しかもELBOから出た係数 $w_t$ を勝手に削って $L_{\\mathrm{simple}}$ にしちゃって、数学的に大丈夫なの？",
+          "voiceText": "しかもエルボから出た係数ダブリューティーを勝手に削ってエルシンプルにしちゃって、数学的に大丈夫なの？",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_016.wav",
+          "hash": "e9462445ecf9e290",
+          "start": 109.768,
+          "end": 116.1893,
+          "globalStart": 566.9914,
+          "globalEnd": 573.4127,
+          "duration": 6.4213,
+          "mouthSpans": [
+            {
+              "start": 109.888,
+              "end": 113.548
+            },
+            {
+              "start": 113.668,
+              "end": 113.788
+            },
+            {
+              "start": 113.908,
+              "end": 114.028
+            },
+            {
+              "start": 114.508,
+              "end": 114.748
+            },
+            {
+              "start": 114.868,
+              "end": 116.008
+            }
+          ],
+          "pauseAfter": 0.4,
+          "cue": "c4_tsumugi_follow"
+        },
+        {
+          "index": 17,
+          "id": "ch04_elbo_breakdown_017",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "つむぎさん、核心を突く質問ですね。まず最初の疑問、予測ターゲットの違いから答えましょう。",
+          "voiceText": "つむぎさん、核心を突く質問ですね。まず最初の疑問、予測ターゲットの違いから答えましょう。",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_017.wav",
+          "hash": "8e4cf33d94b36148",
+          "start": 116.5893,
+          "end": 123.4693,
+          "globalStart": 573.8127,
+          "globalEnd": 580.6927,
+          "duration": 6.88,
+          "mouthSpans": [
+            {
+              "start": 116.7093,
+              "end": 117.3093
+            },
+            {
+              "start": 117.6693,
+              "end": 119.2293
+            },
+            {
+              "start": 119.5893,
+              "end": 120.6093
+            },
+            {
+              "start": 121.0893,
+              "end": 121.3893
+            },
+            {
+              "start": 121.5093,
+              "end": 121.8093
+            },
+            {
+              "start": 121.9293,
+              "end": 123.3693
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c4_phase3_simple"
+        },
+        {
+          "index": 18,
+          "id": "ch04_elbo_breakdown_018",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "$\\x_t$ と $\\abar_t$ の関係から、平均予測 $\\boldsymbol{\\mu}_\\theta$・元画像予測 $\\xhat_0$・ノイズ予測 $\\eps_\\theta$ は完全に等価です。",
+          "voiceText": "エックスティーとアルファバーティーの関係から、平均予測ミューシータ、元画像予測エックスゼロハット、ノイズ予測イプシロンシータは完全に等価です。",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_018.wav",
+          "hash": "a64d3b48ee564590",
+          "start": 123.7193,
+          "end": 133.4153,
+          "globalStart": 580.9427,
+          "globalEnd": 590.6387,
+          "duration": 9.696,
+          "mouthSpans": [
+            {
+              "start": 123.8393,
+              "end": 126.1793
+            },
+            {
+              "start": 126.5393,
+              "end": 126.7193
+            },
+            {
+              "start": 126.8393,
+              "end": 127.9793
+            },
+            {
+              "start": 128.2193,
+              "end": 129.8993
+            },
+            {
+              "start": 130.0193,
+              "end": 130.1393
+            },
+            {
+              "start": 130.5593,
+              "end": 133.2593
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c4_equiv_tri"
+        },
+        {
+          "index": 19,
+          "id": "ch04_elbo_breakdown_019",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "次に係数ですが、ノイズ予測へ書き直すと二乗誤差の前に時刻ごとの重み $w_t$ が現れます。",
+          "voiceText": "次に係数ですが、ノイズ予測へ書き直すと二乗誤差の前に時刻ごとの重みダブリューティーが現れます。",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_019.wav",
+          "hash": "72ea4133b6f65d79",
+          "start": 133.7153,
+          "end": 140.254,
+          "globalStart": 590.9387,
+          "globalEnd": 597.4774,
+          "duration": 6.5387,
+          "mouthSpans": [
+            {
+              "start": 133.8353,
+              "end": 135.0353
+            },
+            {
+              "start": 135.2753,
+              "end": 140.0753
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c4_wt_formula"
+        },
+        {
+          "index": 20,
+          "id": "ch04_elbo_breakdown_020",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "serious",
+          "se": null,
+          "caption": "グラフの通り、厳密な $w_t$ はノイズがほぼ無い小さい $t$ で値が極端に跳ね上がってしまいます。",
+          "voiceText": "グラフの通り、厳密なダブリューティーはノイズがほぼ無い小さいティーで値が極端に跳ね上がってしまいます。",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_020.wav",
+          "hash": "a501d62aff40fd89",
+          "start": 140.504,
+          "end": 146.9467,
+          "globalStart": 597.7274,
+          "globalEnd": 604.1701,
+          "duration": 6.4427,
+          "mouthSpans": [
+            {
+              "start": 140.624,
+              "end": 141.404
+            },
+            {
+              "start": 141.764,
+              "end": 145.184
+            },
+            {
+              "start": 145.304,
+              "end": 146.744
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c4_wt_spike"
+        },
+        {
+          "index": 21,
+          "id": "ch04_elbo_breakdown_021",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "そのまま学ぶと、人間には見えない微細なピクセルノイズばかり気にして大枠が疎かになります。",
+          "voiceText": "そのまま学ぶと、人間には見えない微細なピクセルノイズばかり気にして大枠が疎かになります。",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_021.wav",
+          "hash": "cc33d4173986a116",
+          "start": 147.1967,
+          "end": 153.426,
+          "globalStart": 604.4201,
+          "globalEnd": 610.6494,
+          "duration": 6.2293,
+          "mouthSpans": [
+            {
+              "start": 147.3167,
+              "end": 148.3367
+            },
+            {
+              "start": 148.7567,
+              "end": 150.3167
+            },
+            {
+              "start": 150.4967,
+              "end": 153.2567
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c4_wt_meaning"
+        },
+        {
+          "index": 22,
+          "id": "ch04_elbo_breakdown_022",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "そこで Ho らの論文は思い切って $w_t$ を消し、重みを 1 に揃えた $L_{\\mathrm{simple}}$ を採用しました。",
+          "voiceText": "そこでホーらの論文は思い切ってダブリューティーを消し、重みを1に揃えたエルシンプルを採用しました。",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_022.wav",
+          "hash": "d75554b6d26d06c4",
+          "start": 153.726,
+          "end": 160.2007,
+          "globalStart": 610.9494,
+          "globalEnd": 617.4241,
+          "duration": 6.4747,
+          "mouthSpans": [
+            {
+              "start": 153.846,
+              "end": 156.846
+            },
+            {
+              "start": 157.146,
+              "end": 160.086
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c4_lsimple_win"
+        },
+        {
+          "index": 23,
+          "id": "ch04_elbo_breakdown_023",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "大きい $t$ の大局構造を厚く学べるようになり、対数尤度より知覚品質 FID が劇的に向上したのです。",
+          "voiceText": "大きいティーの大局構造を厚く学べるようになり、対数尤度より知覚品質エフアイディーが劇的に向上したのです。",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_023.wav",
+          "hash": "ddfecfcb1e7a0a1b",
+          "start": 160.4507,
+          "end": 168.2694,
+          "globalStart": 617.6741,
+          "globalEnd": 625.4928,
+          "duration": 7.8187,
+          "mouthSpans": [
+            {
+              "start": 160.5707,
+              "end": 161.6507
+            },
+            {
+              "start": 161.7707,
+              "end": 163.6307
+            },
+            {
+              "start": 164.0507,
+              "end": 165.2507
+            },
+            {
+              "start": 165.4307,
+              "end": 166.6907
+            },
+            {
+              "start": 166.8707,
+              "end": 168.1307
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c4_fid_vs_nll"
+        },
+        {
+          "index": 24,
+          "id": "ch04_elbo_breakdown_024",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "細かい画素誤差より、まず全体の構図をしっかり描くための重み調整だったのだね！納得なのだ！",
+          "voiceText": "細かい画素誤差より、まず全体の構図をしっかり描くための重み調整だったのだね！納得なのだ！",
+          "audioFile": "audio/lines/ch04_elbo_breakdown_024.wav",
+          "hash": "62ef5bce5d61ecab",
+          "start": 168.6194,
+          "end": 176.1927,
+          "globalStart": 625.8428,
+          "globalEnd": 633.4161,
+          "duration": 7.5733,
+          "mouthSpans": [
+            {
+              "start": 168.7994,
+              "end": 170.0594
+            },
+            {
+              "start": 170.4794,
+              "end": 172.0394
+            },
+            {
+              "start": 172.1594,
+              "end": 172.6394
+            },
+            {
+              "start": 172.7594,
+              "end": 174.7394
+            },
+            {
+              "start": 175.3994,
+              "end": 176.0594
+            }
+          ],
+          "pauseAfter": 0,
+          "cue": "c4_zunda_simple"
+        }
+      ]
+    },
+    {
+      "id": "ch05_training_sampling",
+      "title": "5. 学習と生成のアルゴリズム、そして第2回への伏線",
+      "layout": "wide",
+      "start": 634.1661,
+      "end": 773.41,
+      "duration": 139.2439,
+      "cues": {
+        "c5_train_intro": 0.45,
+        "c5_train_steps": 6.9153,
+        "c5_train_parallel": 16.0186,
+        "c5_sample_eq": 22.8893,
+        "c5_sample_formula": 30.3926,
+        "c5_zunda_noise_q": 37.5799,
+        "c5_noise_reason1": 45.1726,
+        "c5_noise_reason2": 51.9719,
+        "c5_tsumugi_cutin": 59.4086,
+        "c5_tsumugi_follow": 65.2513,
+        "c5_phase2_bridge": 71.71,
+        "c5_score_reveal": 76.76,
+        "c5_zunda_nabla_q": 83.0547,
+        "c5_review_nabla": 89.8367,
+        "c5_review_uphill": 98.6947,
+        "c5_score_eq": 107.208,
+        "c5_zunda_mindblown": 114.918,
+        "c5_two_questions_1": 123.4173,
+        "c5_bridge_ep2": 130.9846
+      },
+      "lines": [
+        {
+          "index": 1,
+          "id": "ch05_training_sampling_001",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "これでDDPMの学習と生成（サンプリング）の完全なアルゴリズムが揃いました。",
+          "voiceText": "これでディーディーピーエムの学習と生成（サンプリング）の完全なアルゴリズムが揃いました。",
+          "audioFile": "audio/lines/ch05_training_sampling_001.wav",
+          "hash": "44f6cb571950c6ec",
+          "start": 0.45,
+          "end": 6.6153,
+          "globalStart": 634.6161,
+          "globalEnd": 640.7814,
+          "duration": 6.1653,
+          "mouthSpans": [
+            {
+              "start": 0.57,
+              "end": 2.91
+            },
+            {
+              "start": 3.39,
+              "end": 4.05
+            },
+            {
+              "start": 4.35,
+              "end": 6.51
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c5_train_intro"
+        },
+        {
+          "index": 2,
+          "id": "ch05_training_sampling_002",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "学習はデータ $\\x_0$・ランダムな時刻 $t$・乱数 $\\eps$ を選び、一発ワープで作った $\\x_t$ から $\\eps$ を当てます。",
+          "voiceText": "学習はデータエックスゼロ、ランダムな時刻ティー、乱数イプシロンを選び、一発ワープで作ったエックスティーからイプシロンを当てます。",
+          "audioFile": "audio/lines/ch05_training_sampling_002.wav",
+          "hash": "82bc23f8851f2c02",
+          "start": 6.9153,
+          "end": 15.7686,
+          "globalStart": 641.0814,
+          "globalEnd": 649.9347,
+          "duration": 8.8533,
+          "mouthSpans": [
+            {
+              "start": 7.0353,
+              "end": 8.5953
+            },
+            {
+              "start": 9.0153,
+              "end": 9.7953
+            },
+            {
+              "start": 9.9753,
+              "end": 10.1553
+            },
+            {
+              "start": 10.6353,
+              "end": 12.0153
+            },
+            {
+              "start": 12.3753,
+              "end": 12.4953
+            },
+            {
+              "start": 12.6153,
+              "end": 13.8153
+            },
+            {
+              "start": 13.9353,
+              "end": 15.5553
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c5_train_steps"
+        },
+        {
+          "index": 3,
+          "id": "ch05_training_sampling_003",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "1000ステップを順番に回さず、好きな時刻 $t$ を並列に学べるため計算がとても効率的です。",
+          "voiceText": "1000ステップを順番に回さず、好きな時刻ティーを並列に学べるため計算がとても効率的です。",
+          "audioFile": "audio/lines/ch05_training_sampling_003.wav",
+          "hash": "4e031a62651447f9",
+          "start": 16.0186,
+          "end": 22.5893,
+          "globalStart": 650.1847,
+          "globalEnd": 656.7554,
+          "duration": 6.5707,
+          "mouthSpans": [
+            {
+              "start": 16.1986,
+              "end": 16.6186
+            },
+            {
+              "start": 16.7386,
+              "end": 17.9386
+            },
+            {
+              "start": 18.4186,
+              "end": 19.0186
+            },
+            {
+              "start": 19.1386,
+              "end": 22.4386
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c5_train_parallel"
+        },
+        {
+          "index": 4,
+          "id": "ch05_training_sampling_004",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "一方の生成時は、純粋なノイズ $\\x_T$ から始めて $t = T$ から 1 へ順番に下っていきます。",
+          "voiceText": "一方の生成時は、純粋なノイズエックスティーから始めてティーイコールラージティーから1へ順番に下っていきます。",
+          "audioFile": "audio/lines/ch05_training_sampling_004.wav",
+          "hash": "a0ff636a8d431e8a",
+          "start": 22.8893,
+          "end": 30.1426,
+          "globalStart": 657.0554,
+          "globalEnd": 664.3087,
+          "duration": 7.2533,
+          "mouthSpans": [
+            {
+              "start": 23.0093,
+              "end": 23.1293
+            },
+            {
+              "start": 23.2493,
+              "end": 24.3293
+            },
+            {
+              "start": 24.6893,
+              "end": 25.6493
+            },
+            {
+              "start": 25.7693,
+              "end": 29.9693
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c5_sample_eq"
+        },
+        {
+          "index": 5,
+          "id": "ch05_training_sampling_005",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "予測ノイズ $\\eps_\\theta$ を引いて次の一歩を求めたあと、最後にランダムなゆらぎ $+\\sigma_t\\z$ を足します。",
+          "voiceText": "予測ノイズイプシロンシータを引いて次の一歩を求めたあと、最後にランダムなゆらぎシグマティーゼットを足します。",
+          "audioFile": "audio/lines/ch05_training_sampling_005.wav",
+          "hash": "371816f4c6e639e5",
+          "start": 30.3926,
+          "end": 37.2299,
+          "globalStart": 664.5587,
+          "globalEnd": 671.396,
+          "duration": 6.8373,
+          "mouthSpans": [
+            {
+              "start": 30.5126,
+              "end": 33.8726
+            },
+            {
+              "start": 34.2926,
+              "end": 37.0526
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c5_sample_formula"
+        },
+        {
+          "index": 6,
+          "id": "ch05_training_sampling_006",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "question",
+          "se": null,
+          "caption": "えっ、せっかくノイズを引いたのに、どうして最後に新しいノイズ $\\sigma_t\\z$ を足し直すのだ？",
+          "voiceText": "えっ、せっかくノイズを引いたのに、どうして最後に新しいノイズシグマティーゼットを足し直すのだ？",
+          "audioFile": "audio/lines/ch05_training_sampling_006.wav",
+          "hash": "f385dff3c621a07f",
+          "start": 37.5799,
+          "end": 44.8226,
+          "globalStart": 671.746,
+          "globalEnd": 678.9887,
+          "duration": 7.2427,
+          "mouthSpans": [
+            {
+              "start": 37.7599,
+              "end": 37.8799
+            },
+            {
+              "start": 38.8999,
+              "end": 39.5599
+            },
+            {
+              "start": 39.6799,
+              "end": 40.2199
+            },
+            {
+              "start": 40.5799,
+              "end": 41.5399
+            },
+            {
+              "start": 41.7199,
+              "end": 43.5799
+            },
+            {
+              "start": 43.7599,
+              "end": 44.1199
+            },
+            {
+              "start": 44.2399,
+              "end": 44.6599
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c5_zunda_noise_q"
+        },
+        {
+          "index": 7,
+          "id": "ch05_training_sampling_007",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "もしノイズを足さず平均だけ辿ると、多様性が潰れてぼやけた平均的な絵に吸い込まれてしまいます。",
+          "voiceText": "もしノイズを足さず平均だけ辿ると、多様性が潰れてぼやけた平均的な絵に吸い込まれてしまいます。",
+          "audioFile": "audio/lines/ch05_training_sampling_007.wav",
+          "hash": "c5755bb172e51691",
+          "start": 45.1726,
+          "end": 51.7219,
+          "globalStart": 679.3387,
+          "globalEnd": 685.888,
+          "duration": 6.5493,
+          "mouthSpans": [
+            {
+              "start": 45.2926,
+              "end": 47.4526
+            },
+            {
+              "start": 47.8726,
+              "end": 51.5326
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c5_noise_reason1"
+        },
+        {
+          "index": 8,
+          "id": "ch05_training_sampling_008",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "適度なゆらぎ $+\\sigma_t\\z$ を保つことで、多峰性の山の各ピークへ綺麗に分岐して多様な絵が生まれます。",
+          "voiceText": "適度なゆらぎシグマティーゼットを保つことで、多峰性の山の各ピークへ綺麗に分岐して多様な絵が生まれます。",
+          "audioFile": "audio/lines/ch05_training_sampling_008.wav",
+          "hash": "4e7adafb506faf19",
+          "start": 51.9719,
+          "end": 58.9586,
+          "globalStart": 686.138,
+          "globalEnd": 693.1247,
+          "duration": 6.9867,
+          "mouthSpans": [
+            {
+              "start": 52.0919,
+              "end": 54.5519
+            },
+            {
+              "start": 54.9119,
+              "end": 56.0519
+            },
+            {
+              "start": 56.2319,
+              "end": 58.7519
+            }
+          ],
+          "pauseAfter": 0.45,
+          "cue": "c5_noise_reason2"
+        },
+        {
+          "index": 9,
+          "id": "ch05_training_sampling_009",
+          "speaker": "tsumugi",
+          "speakerName": "春日部つむぎ",
+          "style": "normal",
+          "speakerId": 8,
+          "mode": "cutin",
+          "emotion": "sharp",
+          "se": null,
+          "caption": "ねえ、決まった方向へ引き戻しながらランダムなゆらぎ $\\sigma_t\\z$ を足して歩くのって、",
+          "voiceText": "ねえ、決まった方向へ引き戻しながらランダムなゆらぎシグマティーゼットを足して歩くのって、",
+          "audioFile": "audio/lines/ch05_training_sampling_009.wav",
+          "hash": "2aed77cf23389d42",
+          "start": 59.4086,
+          "end": 65.0513,
+          "globalStart": 693.5747,
+          "globalEnd": 699.2174,
+          "duration": 5.6427,
+          "mouthSpans": [
+            {
+              "start": 59.5286,
+              "end": 59.7086
+            },
+            {
+              "start": 60.5486,
+              "end": 61.4486
+            },
+            {
+              "start": 61.5686,
+              "end": 64.0886
+            },
+            {
+              "start": 64.2086,
+              "end": 64.9286
+            }
+          ],
+          "pauseAfter": 0.2,
+          "cue": "c5_tsumugi_cutin"
+        },
+        {
+          "index": 10,
+          "id": "ch05_training_sampling_010",
+          "speaker": "tsumugi",
+          "speakerName": "春日部つむぎ",
+          "style": "normal",
+          "speakerId": 8,
+          "mode": "cutin",
+          "emotion": "normal",
+          "se": null,
+          "caption": "物理のブラウン運動や確率微分方程式そのものに見えない？VAE以外の見方はないの？",
+          "voiceText": "物理のブラウン運動や確率微分方程式そのものに見えない？ブイエーイー以外の見方はないの？",
+          "audioFile": "audio/lines/ch05_training_sampling_010.wav",
+          "hash": "32620b7c21f662ea",
+          "start": 65.2513,
+          "end": 71.31,
+          "globalStart": 699.4174,
+          "globalEnd": 705.4761,
+          "duration": 6.0587,
+          "mouthSpans": [
+            {
+              "start": 65.3713,
+              "end": 66.5113
+            },
+            {
+              "start": 66.6913,
+              "end": 68.9113
+            },
+            {
+              "start": 69.5113,
+              "end": 71.1313
+            }
+          ],
+          "pauseAfter": 0.4,
+          "cue": "c5_tsumugi_follow"
+        },
+        {
+          "index": 11,
+          "id": "ch05_training_sampling_011",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "つむぎさん、まさにそれが第2回へ直結する決定的な発見なんです！",
+          "voiceText": "つむぎさん、まさにそれが第2回へ直結する決定的な発見なんです！",
+          "audioFile": "audio/lines/ch05_training_sampling_011.wav",
+          "hash": "f4cd0ccff42c71a8",
+          "start": 71.71,
+          "end": 76.51,
+          "globalStart": 705.8761,
+          "globalEnd": 710.6761,
+          "duration": 4.8,
+          "mouthSpans": [
+            {
+              "start": 71.83,
+              "end": 72.43
+            },
+            {
+              "start": 72.79,
+              "end": 75.67
+            },
+            {
+              "start": 75.79,
+              "end": 76.33
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c5_phase2_bridge"
+        },
+        {
+          "index": 12,
+          "id": "ch05_training_sampling_012",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "実はガウス分布 $q(\\x_t\\mid\\x_0)$ の対数を $\\x_t$ で微分すると、驚くべき関係式が現れます。",
+          "voiceText": "実はガウス分布キューの対数をエックスティーで微分すると、驚くべき関係式が現れます。",
+          "audioFile": "audio/lines/ch05_training_sampling_012.wav",
+          "hash": "2dfee10e1b5ecc7f",
+          "start": 76.76,
+          "end": 82.7547,
+          "globalStart": 710.9261,
+          "globalEnd": 716.9208,
+          "duration": 5.9947,
+          "mouthSpans": [
+            {
+              "start": 76.88,
+              "end": 78.86
+            },
+            {
+              "start": 78.98,
+              "end": 80.18
+            },
+            {
+              "start": 80.54,
+              "end": 81.08
+            },
+            {
+              "start": 81.2,
+              "end": 82.58
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c5_score_reveal"
+        },
+        {
+          "index": 13,
+          "id": "ch05_training_sampling_013",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "question",
+          "se": null,
+          "caption": "ちょっと待って！その逆三角形の記号 $\\nabla$（ナブラ）って、高校の微分とどうつながるのだ？",
+          "voiceText": "ちょっと待って！その逆三角形の記号ナブラって、高校の微分とどうつながるのだ？",
+          "audioFile": "audio/lines/ch05_training_sampling_013.wav",
+          "hash": "14b08d059360458a",
+          "start": 83.0547,
+          "end": 89.4867,
+          "globalStart": 717.2208,
+          "globalEnd": 723.6528,
+          "duration": 6.432,
+          "mouthSpans": [
+            {
+              "start": 83.2347,
+              "end": 83.3547
+            },
+            {
+              "start": 83.4747,
+              "end": 83.7147
+            },
+            {
+              "start": 83.8347,
+              "end": 83.9547
+            },
+            {
+              "start": 84.4347,
+              "end": 84.6147
+            },
+            {
+              "start": 84.9147,
+              "end": 85.2747
+            },
+            {
+              "start": 85.3947,
+              "end": 85.6947
+            },
+            {
+              "start": 85.8747,
+              "end": 86.4747
+            },
+            {
+              "start": 86.5947,
+              "end": 86.7147
+            },
+            {
+              "start": 87.1347,
+              "end": 88.3947
+            },
+            {
+              "start": 88.5147,
+              "end": 89.2947
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c5_zunda_nabla_q"
+        },
+        {
+          "index": 14,
+          "id": "ch05_training_sampling_014",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "最後の大学数学ミニ復習です。$\\nabla$ は高校の傾き $f'(x)$ を多次元の山へ広げた「勾配ベクトル」です。",
+          "voiceText": "最後の大学数学ミニ復習です。ナブラは高校の傾きエフダッシュエックスを多次元の山へ広げた「勾配ベクトル」です。",
+          "audioFile": "audio/lines/ch05_training_sampling_014.wav",
+          "hash": "88b9ccdc3f23d3eb",
+          "start": 89.8367,
+          "end": 98.4447,
+          "globalStart": 724.0028,
+          "globalEnd": 732.6108,
+          "duration": 8.608,
+          "mouthSpans": [
+            {
+              "start": 89.9567,
+              "end": 91.5167
+            },
+            {
+              "start": 91.6967,
+              "end": 92.1767
+            },
+            {
+              "start": 92.5967,
+              "end": 94.8167
+            },
+            {
+              "start": 94.9367,
+              "end": 96.6167
+            },
+            {
+              "start": 96.9167,
+              "end": 97.3967
+            },
+            {
+              "start": 97.5167,
+              "end": 97.6967
+            },
+            {
+              "start": 98.0567,
+              "end": 98.2367
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c5_review_nabla"
+        },
+        {
+          "index": 15,
+          "id": "ch05_training_sampling_015",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "つまり $\\nabla\\log q(\\x_t)$ は、確率の高い「本物の絵の山」が一番急に登れる方向を指すコンパスなんです。",
+          "voiceText": "つまりナブラログキューかっこエックスティーは、確率の高い「本物の絵の山」が一番急に登れる方向を指すコンパスなんです。",
+          "audioFile": "audio/lines/ch05_training_sampling_015.wav",
+          "hash": "15927fde3d2e1cb3",
+          "start": 98.6947,
+          "end": 106.908,
+          "globalStart": 732.8608,
+          "globalEnd": 741.0741,
+          "duration": 8.2133,
+          "mouthSpans": [
+            {
+              "start": 98.8147,
+              "end": 100.0747
+            },
+            {
+              "start": 100.1947,
+              "end": 100.3747
+            },
+            {
+              "start": 100.4947,
+              "end": 101.0347
+            },
+            {
+              "start": 101.3347,
+              "end": 102.1747
+            },
+            {
+              "start": 102.5347,
+              "end": 103.5547
+            },
+            {
+              "start": 103.7947,
+              "end": 106.7347
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c5_review_uphill"
+        },
+        {
+          "index": 16,
+          "id": "ch05_training_sampling_016",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "そしてノイズ予測 $\\eps_\\theta(\\x_t, t)$ は、このスコア関数 $\\nabla\\log q(\\x_t)$ の $-\\sqrt{1-\\abar_t}$ 倍に一致します！",
+          "voiceText": "そしてノイズ予測イプシロンシータは、このスコア関数ナブラログキューのマイナスルートいちひくアルファバーティー倍に一致します！",
+          "audioFile": "audio/lines/ch05_training_sampling_016.wav",
+          "hash": "966d26f45c8c3643",
+          "start": 107.208,
+          "end": 114.568,
+          "globalStart": 741.3741,
+          "globalEnd": 748.7341,
+          "duration": 7.36,
+          "mouthSpans": [
+            {
+              "start": 107.328,
+              "end": 109.308
+            },
+            {
+              "start": 109.668,
+              "end": 112.488
+            },
+            {
+              "start": 112.608,
+              "end": 114.348
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c5_score_eq"
+        },
+        {
+          "index": 17,
+          "id": "ch05_training_sampling_017",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "surprise",
+          "se": null,
+          "caption": "変分法で導いたノイズ予測が、確率の山の傾き「スコア関数」とそのままつながっていたのだ！？",
+          "voiceText": "変分法で導いたノイズ予測が、確率の山のかたむき「スコア関数」とそのままつながっていたのだ！？",
+          "audioFile": "audio/lines/ch05_training_sampling_017.wav",
+          "hash": "fc62846efef9ccab",
+          "start": 114.918,
+          "end": 123.0673,
+          "globalStart": 749.0841,
+          "globalEnd": 757.2334,
+          "duration": 8.1493,
+          "mouthSpans": [
+            {
+              "start": 115.098,
+              "end": 115.938
+            },
+            {
+              "start": 116.058,
+              "end": 117.378
+            },
+            {
+              "start": 117.918,
+              "end": 118.098
+            },
+            {
+              "start": 118.218,
+              "end": 119.178
+            },
+            {
+              "start": 119.958,
+              "end": 120.378
+            },
+            {
+              "start": 120.498,
+              "end": 120.618
+            },
+            {
+              "start": 121.038,
+              "end": 122.058
+            },
+            {
+              "start": 122.178,
+              "end": 122.898
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c5_zunda_mindblown"
+        },
+        {
+          "index": 18,
+          "id": "ch05_training_sampling_018",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "一方で、①1000回近い逐次生成の重さと、②ステップを連続にしたときの姿という問いが残ります。",
+          "voiceText": "一方で、①1000回近いちくじ生成の重さと、②ステップを連続にしたときの姿という問いが残ります。",
+          "audioFile": "audio/lines/ch05_training_sampling_018.wav",
+          "hash": "8346e4f817250e8d",
+          "start": 123.4173,
+          "end": 130.7346,
+          "globalStart": 757.5834,
+          "globalEnd": 764.9007,
+          "duration": 7.3173,
+          "mouthSpans": [
+            {
+              "start": 123.5373,
+              "end": 123.6573
+            },
+            {
+              "start": 123.8373,
+              "end": 124.1373
+            },
+            {
+              "start": 124.5573,
+              "end": 127.0173
+            },
+            {
+              "start": 127.3773,
+              "end": 127.7373
+            },
+            {
+              "start": 127.8573,
+              "end": 130.5573
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c5_two_questions_1"
+        },
+        {
+          "index": 19,
+          "id": "ch05_training_sampling_019",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "この確率の山のコンパスと連続極限こそ、第2回「スコアの幾何学と Score SDE」の主役です。",
+          "voiceText": "この確率の山のコンパスと連続極限こそ、第2回「スコアの幾何学とスコアエスディーイー」の主役です。",
+          "audioFile": "audio/lines/ch05_training_sampling_019.wav",
+          "hash": "6073a2dfa6cfbaf9",
+          "start": 130.9846,
+          "end": 138.4939,
+          "globalStart": 765.1507,
+          "globalEnd": 772.66,
+          "duration": 7.5093,
+          "mouthSpans": [
+            {
+              "start": 131.1046,
+              "end": 133.0846
+            },
+            {
+              "start": 133.2046,
+              "end": 133.9846
+            },
+            {
+              "start": 134.3446,
+              "end": 134.8846
+            },
+            {
+              "start": 135.3046,
+              "end": 135.7246
+            },
+            {
+              "start": 135.9046,
+              "end": 136.0846
+            },
+            {
+              "start": 136.2046,
+              "end": 137.2846
+            },
+            {
+              "start": 137.6446,
+              "end": 138.3046
+            }
+          ],
+          "pauseAfter": 0,
+          "cue": "c5_bridge_ep2"
+        }
+      ]
+    },
+    {
+      "id": "ch06_summary",
+      "title": "6. まとめ：変分的視点が見せてくれた一本道",
+      "layout": "default",
+      "start": 773.41,
+      "end": 833.9153,
+      "duration": 60.5053,
+      "cues": {
+        "c6_intro": 0.45,
+        "c6_point1": 6.286,
+        "c6_point2": 14.7067,
+        "c6_point3": 22.53,
+        "c6_zunda_recap": 31.0827,
+        "c6_next_ep2": 39.4114,
+        "c6_closing": 47.9567,
+        "c6_zunda_bye": 55.286
+      },
+      "lines": [
+        {
+          "index": 1,
+          "id": "ch06_summary_001",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "第1回お疲れ様でした！最後に今日の本質を3つのポイントで振り返りましょう。",
+          "voiceText": "第1回お疲れ様でした！最後に今日の本質を3つのポイントで振り返りましょう。",
+          "audioFile": "audio/lines/ch06_summary_001.wav",
+          "hash": "b0ce316b12d25018",
+          "start": 0.45,
+          "end": 5.986,
+          "globalStart": 773.86,
+          "globalEnd": 779.396,
+          "duration": 5.536,
+          "mouthSpans": [
+            {
+              "start": 0.57,
+              "end": 2.31
+            },
+            {
+              "start": 2.61,
+              "end": 5.85
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c6_intro"
+        },
+        {
+          "index": 2,
+          "id": "ch06_summary_002",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "ポイント1、対数法則でKL最小化＝最尤推定を導き、高次元積分の壁を ELBO で突破しました。",
+          "voiceText": "ポイント1、対数法則でケーエル最小化イコール最尤推定を導き、高次元積分の壁をエルボで突破しました。",
+          "audioFile": "audio/lines/ch06_summary_002.wav",
+          "hash": "38b5ec8c5957b489",
+          "start": 6.286,
+          "end": 14.4567,
+          "globalStart": 779.696,
+          "globalEnd": 787.8667,
+          "duration": 8.1707,
+          "mouthSpans": [
+            {
+              "start": 6.406,
+              "end": 7.126
+            },
+            {
+              "start": 7.546,
+              "end": 11.446
+            },
+            {
+              "start": 11.806,
+              "end": 14.326
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c6_point1"
+        },
+        {
+          "index": 3,
+          "id": "ch06_summary_003",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "ポイント2、階層型VAEを3制約で固定化し、分散保存と一発ワープの閉形式を得ました。",
+          "voiceText": "ポイント2、階層型ブイエーイーを3制約で固定化し、分散保存と一発ワープの閉形式を得ました。",
+          "audioFile": "audio/lines/ch06_summary_003.wav",
+          "hash": "2c82bd96f2b6ab96",
+          "start": 14.7067,
+          "end": 22.28,
+          "globalStart": 788.1167,
+          "globalEnd": 795.69,
+          "duration": 7.5733,
+          "mouthSpans": [
+            {
+              "start": 14.8267,
+              "end": 15.4267
+            },
+            {
+              "start": 15.8467,
+              "end": 18.6667
+            },
+            {
+              "start": 19.1467,
+              "end": 22.2067
+            }
+          ],
+          "pauseAfter": 0.25,
+          "cue": "c6_point2"
+        },
+        {
+          "index": 4,
+          "id": "ch06_summary_004",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "ポイント3、$\\x_0$ 条件付けの内分点と重み調整 $L_{\\mathrm{simple}}$ で大局構造を学ぶノイズ予測が完成しました。",
+          "voiceText": "ポイント3、エックスゼロ条件付けの内分点と重み調整エルシンプルで大局構造を学ぶノイズ予測が完成しました。",
+          "audioFile": "audio/lines/ch06_summary_004.wav",
+          "hash": "c29e1a0183bfb53f",
+          "start": 22.53,
+          "end": 30.7327,
+          "globalStart": 795.94,
+          "globalEnd": 804.1427,
+          "duration": 8.2027,
+          "mouthSpans": [
+            {
+              "start": 22.65,
+              "end": 23.37
+            },
+            {
+              "start": 23.85,
+              "end": 27.93
+            },
+            {
+              "start": 28.05,
+              "end": 30.63
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c6_point3"
+        },
+        {
+          "index": 5,
+          "id": "ch06_summary_005",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "高校数学からの復習つきで、VAEとベイズの定理からノイズ予測まで一本につながってスッキリなのだ！",
+          "voiceText": "高校数学からの復習つきで、ブイエーイーとベイズの定理からノイズ予測まで一本につながってスッキリなのだ！",
+          "audioFile": "audio/lines/ch06_summary_005.wav",
+          "hash": "82cace49e4135f45",
+          "start": 31.0827,
+          "end": 39.0614,
+          "globalStart": 804.4927,
+          "globalEnd": 812.4714,
+          "duration": 7.9787,
+          "mouthSpans": [
+            {
+              "start": 31.2627,
+              "end": 32.0427
+            },
+            {
+              "start": 32.2227,
+              "end": 32.5227
+            },
+            {
+              "start": 32.7627,
+              "end": 33.0627
+            },
+            {
+              "start": 33.2427,
+              "end": 33.4827
+            },
+            {
+              "start": 33.9627,
+              "end": 34.5627
+            },
+            {
+              "start": 34.8027,
+              "end": 35.8227
+            },
+            {
+              "start": 36.0027,
+              "end": 36.9627
+            },
+            {
+              "start": 37.1427,
+              "end": 37.3827
+            },
+            {
+              "start": 37.5627,
+              "end": 38.0427
+            },
+            {
+              "start": 38.2827,
+              "end": 38.8827
+            }
+          ],
+          "pauseAfter": 0.35,
+          "cue": "c6_zunda_recap"
+        },
+        {
+          "index": 6,
+          "id": "ch06_summary_006",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "explain",
+          "se": null,
+          "caption": "次回第2回は、今日の伏線だった「スコアの幾何学と確率微分方程式 Score SDE」を徹底解剖します。",
+          "voiceText": "次回第2回は、今日の伏線だった「スコアの幾何学と確率微分方程式スコアエスディーイー」を徹底解剖します。",
+          "audioFile": "audio/lines/ch06_summary_006.wav",
+          "hash": "105867d85cd047fc",
+          "start": 39.4114,
+          "end": 47.6567,
+          "globalStart": 812.8214,
+          "globalEnd": 821.0667,
+          "duration": 8.2453,
+          "mouthSpans": [
+            {
+              "start": 39.5314,
+              "end": 40.5514
+            },
+            {
+              "start": 40.9114,
+              "end": 41.2114
+            },
+            {
+              "start": 41.3314,
+              "end": 41.7514
+            },
+            {
+              "start": 41.8714,
+              "end": 41.9914
+            },
+            {
+              "start": 42.4714,
+              "end": 42.8314
+            },
+            {
+              "start": 42.9514,
+              "end": 43.1914
+            },
+            {
+              "start": 43.3114,
+              "end": 45.6514
+            },
+            {
+              "start": 46.1914,
+              "end": 46.4314
+            },
+            {
+              "start": 46.5514,
+              "end": 47.4514
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c6_next_ep2"
+        },
+        {
+          "index": 7,
+          "id": "ch06_summary_007",
+          "speaker": "metan",
+          "speakerName": "四国めたん",
+          "style": "normal",
+          "speakerId": 2,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "SDE と決定的な確率フローODEがなぜ一致するのかもお楽しみに。ぜひ次回もご覧ください！",
+          "voiceText": "エスディーイーと決定的な確率フローオーディーイーがなぜ一致するのかもお楽しみに。ぜひ次回もご覧ください！",
+          "audioFile": "audio/lines/ch06_summary_007.wav",
+          "hash": "152a884e96855e1f",
+          "start": 47.9567,
+          "end": 54.986,
+          "globalStart": 821.3667,
+          "globalEnd": 828.396,
+          "duration": 7.0293,
+          "mouthSpans": [
+            {
+              "start": 48.0767,
+              "end": 52.8767
+            },
+            {
+              "start": 53.3567,
+              "end": 54.8567
+            }
+          ],
+          "pauseAfter": 0.3,
+          "cue": "c6_closing"
+        },
+        {
+          "index": 8,
+          "id": "ch06_summary_008",
+          "speaker": "zundamon",
+          "speakerName": "ずんだもん",
+          "style": "normal",
+          "speakerId": 3,
+          "mode": "normal",
+          "emotion": "smile",
+          "se": null,
+          "caption": "第2回も絶対に見るのだ！また次回の動画で会おうなのだ！",
+          "voiceText": "第2回も絶対に見るのだ！また次回の動画で会おうなのだ！",
+          "audioFile": "audio/lines/ch06_summary_008.wav",
+          "hash": "16f1e4ab3ef53f03",
+          "start": 55.286,
+          "end": 59.7553,
+          "globalStart": 828.696,
+          "globalEnd": 833.1653,
+          "duration": 4.4693,
+          "mouthSpans": [
+            {
+              "start": 55.406,
+              "end": 56.306
+            },
+            {
+              "start": 56.426,
+              "end": 57.326
+            },
+            {
+              "start": 57.626,
+              "end": 57.926
+            },
+            {
+              "start": 58.046,
+              "end": 59.606
+            }
+          ],
+          "pauseAfter": 0,
+          "cue": "c6_zunda_bye"
+        }
+      ]
+    }
+  ]
+}
